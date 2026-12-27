@@ -24,6 +24,7 @@
 
 #include "bbs.h"
 #include "bbstelnet.h"
+#include "edit.h"
 
 #define MAXSEARCH 200
 
@@ -324,18 +325,32 @@ char *prompt, *data;
 			continue;
 		}
 		if (ch == '\177' || ch == '\010') {
+			int p, rw;
 			if (temp == data)
 				continue;
-			temp--;
-			count--;
+			p = ed_utf8_prev(data, count);
+			rw = ed_utf8_str_width(data + p, count - p);
+			if (rw <= 0)
+				rw = 1;
+			count = p;
+			temp = data + count;
 			*temp = '\0';
 			ClearSubList(cwlist);
 			cwlist = GetSubList(data, toplev);
 			morelist = NULL;
-			x--;
+			x -= rw;
+			if (x < origx)
+				x = origx;
 			move(y, x);
 			outc(' ');
 			move(y, x);
+			continue;
+		}
+		if (ch >= 0x80 && ch <= 0xFF) {
+			char seq[8];
+			/* BBS user IDs are ASCII; consume a full UTF-8 sequence
+			   so a stray multibyte byte cannot corrupt the buffer. */
+			ed_read_utf8_seq(ch, seq);
 			continue;
 		}
 		if ((ch < 255) && (count < STRLEN) && !iscntrl(ch)) {
@@ -489,28 +504,32 @@ char *prompt, *data;
 			move(y, x);
 			continue;
 		} else if (ch == '\177' || ch == '\010') {
+			int p, rw, j;
 			if (temp == data)
 				continue;
-			dbchar = 0;
-			eatnum = 1;
-			for (i = 0; i < count - 1; i++)
-				if (dbchar)
-					dbchar = 0;
-				else if (data[i] & 0x80)
-					dbchar = 1;
-			if (dbchar)
-				eatnum = 2;
-			count -= eatnum;
-			temp -= eatnum;
+			p = ed_utf8_prev(data, count);
+			rw = ed_utf8_str_width(data + p, count - p);
+			if (rw <= 0)
+				rw = 1;
+			j = count - p;
+			count = p;
+			temp = data + count;
 			*temp = 0;
 			cwlist = NULL;
 			cwnum = 0;
 			full = 0;
 			morenum = 0;
-			x -= eatnum;
+			x -= rw;
+			if (x < origx)
+				x = origx;
 			move(y, x);
-			for (i = 0; i < eatnum; i++, outc(' ')) ;
+			while (j-- > 0)
+				outc(' ');
 			move(y, x);
+			continue;
+		} else if (ch >= 0x80 && ch <= 0xFF) {
+			char seq[8];
+			ed_read_utf8_seq(ch, seq);
 			continue;
 		} else if ((count < IDLEN) && !iscntrl(ch)) {
 			*temp++ = ch;

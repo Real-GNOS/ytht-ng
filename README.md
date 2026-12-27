@@ -8,6 +8,7 @@ ytht-ng
 - GCC 10+ / 现代 autotools 构建修复：`-fno-common`、旧式 `inline`、`configure.ac` 中的 ICU 检测与链接。
 - 仓库内文本文件与 BBS 数据文件由 GBK/GB18030 转为 UTF-8；二进制结构 `struct boardheader` 中的中文 `title/type` 字段改为 UTF-8 并在保持 512 字节记录大小的前提下扩宽。
 - 终端输出 UTF-8 化：`smth_screen` 单元格改为 Unicode codepoint（含宽字符双列显示），`more` 的行宽计算改为按 UTF-8 显示宽度。
+- 交互式编辑器（`src/edit.c`、`src/io.c` 的 `getdata`）使用 libicu (`unicode/utf8.h`、`unicode/uchar.h`) 处理 UTF-8 输入、光标/退格按码点移动、显示宽度与折行；`namecomplete.c` 也会完整消费非 ASCII 输入序列，避免截断半个字符。
 - `ythtlib/newconvcode.c` 改用 libicu（`libicuuc` + `libicudata`）实现 UTF-8 ↔ Big5 流式转换，替代原 GB2312/Big5 码表实现。
 - 修复 `show_brdlist` 中 `title` 缓冲区过小导致 glibc fortify 检测到栈溢出崩溃的问题。
 

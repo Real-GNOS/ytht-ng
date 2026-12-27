@@ -32,7 +32,7 @@ char savedOriginLine[250];
 int editview = 0;
 static char searchtext[80];
 
-static void insertChar(struct edit *edit, const char ch);
+static void insertSeq(struct edit *edit, const char *seq, int slen);
 static void insertStr(struct edit *edit, char *str);
 static void editMsgLine(struct edit *edit);
 static void redraw(struct edit *edit);
@@ -83,76 +83,69 @@ allocNextLine(struct textLine *ln)
 int
 indb(char *ptr, int n)
 {
-	int db = 0, i;
-	if (!enabledbchar)
+	if (!enabledbchar || n <= 0)
 		return 0;
-	for (i = 0; i < n; i++, ptr++) {
-		if (!db) {
-			if ((unsigned char) *ptr >= 128)
-				db = 1;
-		} else
-			db = 0;
-	}
-	return db;
+	return ((unsigned char) ptr[n] & 0xC0) == 0x80;
 }
 
 //measureLine 取得一个显示行的内容, 最大显示宽度 maxwidth, 返回值为字节数
-//p0 所指向内容若包含 '\n', '\r' 字符, 则 measureLine 不会跨过这些字符.
-//若 p0 所指向字符串包含 '\t', 会对 '\t' 进行宽度解释.
-//cutmode = 0: 切断到上一词首, 但是如果词首在 0, 则不回到词首
-//cutmode = 1: 切断回到上一词首, 不管词首是否在 0
-//cutmode = 2: 不按照词切断
+//按 UTF-8 码点（libicu）计算显示宽度，不会把多字节字符切开.
 int
 measureLine(char *p0, int size, int maxwidth, int cutmode, int *width)
 {
-	int i, w, db = 0, lastspace = 0, lastwidth = 0, w1;
-	char *p = p0;
-	if (size == 0 || maxwidth <= 0) {
+	int i = 0, w = 0, lastspace = 0, lastwidth = 0;
+	if (size <= 0 || maxwidth <= 0) {
 		*width = 0;
 		return 0;
 	}
-	for (i = 0, w = 0; i < size; i++, p++) {
-		if (*p == '\n' || *p == '\r')
+	while (i < size) {
+		unsigned char c = (unsigned char) p0[i];
+		unsigned int cp = 0;
+		int n, cw;
+		if (c == '\n' || c == '\r') {
+			*width = w;
 			return i;
-		if (*p == '\t') {
-			w1 = (w + 8) / 8 * 8;
+		}
+		if (c == '\t') {
+			int w1 = (w + 8) / 8 * 8;
 			if (w1 > maxwidth) {
 				*width = w;
 				return i;
-			} else if (w1 == maxwidth) {
+			}
+			if (w1 == maxwidth) {
 				*width = w1;
 				return i + 1;
 			}
 			lastspace = i + 1;
 			lastwidth = w1;
 			w = w1;
+			i++;
 			continue;
 		}
-		w++;
-		if (!db) {
-			if ((unsigned char) *p >= 128)
-				db = 1;
-			else if (isblank(*p)) {
-				lastwidth = w;
-				lastspace = i + 1;
-			}
-		} else {
-			db = 0;
-			lastspace = i + 1;
-		}
-		//这里应该只有 w == maxwidth, 不会发生 w > maxwidth
-		if (w >= maxwidth) {
-			if (db) {
-				*width = w - 1;
-				return i;
-			} else if ((cutmode == 0 && lastspace > 0)
-				   || cutmode == 1) {
+		n = ed_utf8_decode(p0 + i, size - i, &cp);
+		if (n <= 0) {
+			n = 1;
+			cp = c;
+			cw = 1;
+		} else
+			cw = ed_utf8_width_cp(cp);
+		if (w + cw > maxwidth) {
+			if ((cutmode == 0 || cutmode == 1) && lastspace > 0) {
 				*width = lastwidth;
 				return lastspace;
-			} else {
-				*width = w;
-				return i + 1;
 			}
+			*width = w;
+			return i;
+		}
+		w += cw;
+		i += n;
+		if (cp == ' ' || cp == '\t' || cp >= 0x80) {
+			lastspace = i;
+			lastwidth = w;
+		}
+		if (w >= maxwidth) {
+			*width = w;
+			return i;
 		}
 	}
 	*width = w;
@@ -162,29 +155,28 @@ measureLine(char *p0, int size, int maxwidth, int cutmode, int *width)
 int
 measureWidth(char *ptr, int size)
 {
-	int i, w;
-	for (i = 0, w = 0; i < size; i++) {
-		if (ptr[i] == '\t')
-			w = (w + 8) / 8 * 8;
-		else
-			w++;
-	}
-	return w;
+	return ed_utf8_str_width(ptr, size);
 }
 
 static void
-insertChar(struct edit *edit, const char ch)
+insertSeq(struct edit *edit, const char *seq, int slen)
 {
 	struct textLine *ln = edit->curline, *newln;
-	int len, width;
-	if (!edit->overwrite)
-		memmove(ln->text + edit->col + 1, ln->text + edit->col,
-			ln->len - edit->col);
-	ln->text[edit->col] = ch;
-	edit->col++;
+	int len, width, oldlen = 0;
+	if (edit->col < 0)
+		edit->col = 0;
+	if (edit->col > ln->len)
+		edit->col = ln->len;
+	if (edit->overwrite && edit->col < ln->len)
+		oldlen = ed_utf8_next(ln->text, ln->len, edit->col) - edit->col;
+	if (ln->len - oldlen + slen >= (int)sizeof (ln->text))
+		return;
+	memmove(ln->text + edit->col + slen, ln->text + edit->col + oldlen,
+		ln->len - edit->col - oldlen);
+	memcpy(ln->text + edit->col, seq, slen);
+	ln->len += slen - oldlen;
+	edit->col += slen;
 	edit->colcur = measureWidth(ln->text, edit->col);
-	if (!edit->overwrite || edit->col > ln->len)
-		ln->len++;
 	ln->changed = 1;
 	len = measureLine(ln->text, ln->len, MAXLINELEN, 0, &width);
 	if (len == ln->len && width < MAXLINELEN) {
@@ -194,9 +186,11 @@ insertChar(struct edit *edit, const char ch)
 	newln = allocNextLine(ln);
 	newln->br = ln->br;
 	ln->br = 0;
-	memcpy(newln->text, ln->text + len, ln->len - len);
-	newln->len = ln->len - len;
-	ln->len = len;
+	if (len < ln->len) {
+		memcpy(newln->text, ln->text + len, ln->len - len);
+		newln->len = ln->len - len;
+		ln->len = len;
+	}
 	edit->redrawall = 1;
 	reflow(newln, 0);
 	if (edit->col > len || edit->colcur >= MAXLINELEN) {
@@ -212,9 +206,16 @@ insertChar(struct edit *edit, const char ch)
 static void
 insertStr(struct edit *edit, char *str)
 {
-	while (*str) {
-		insertChar(edit, *str);
-		str++;
+	int len = strlen(str), i = 0;
+	while (i < len) {
+		unsigned int cp;
+		int n = ed_utf8_decode(str + i, len - i, &cp);
+		if (n <= 0) {
+			i++;
+			continue;
+		}
+		insertSeq(edit, str + i, n);
+		i += n;
 	}
 }
 
@@ -240,7 +241,7 @@ reflow(struct textLine *ln, int tillend)
 			ln->changed = 1;
 			continue;
 		}
-		len = min(MAXLINELEN - ln->len, nextln->len);
+		len = min((int)sizeof (ln->text) - 1 - ln->len, nextln->len);
 		if (len) {
 			memcpy(ln->text + ln->len, nextln->text, len);
 			//从下一行抓取的字符数
@@ -279,13 +280,27 @@ printTextLine(struct textLine *ln)
 	int i, y, x;
 	if (ln->selected)
 		prints("\033[7m");
-	for (i = 0; i < ln->len; i++) {
-		if (ln->text[i] == '\033')
+	for (i = 0; i < ln->len; ) {
+		if (ln->text[i] == '\033') {
 			prints("\033[33m*\033[37m");
-		else if (ln->text[i] == '\t')
+			i++;
+		} else if (ln->text[i] == '\t') {
 			prints("\t");
-		else
+			i++;
+		} else if ((unsigned char)ln->text[i] >= 0x80) {
+			unsigned int cp;
+			int n = ed_utf8_decode(ln->text + i, ln->len - i, &cp);
+			if (n <= 0) {
+				prints("?");
+				i++;
+			} else {
+				outns(ln->text + i, n);
+				i += n;
+			}
+		} else {
 			outc(ln->text[i]);
+			i++;
+		}
 	}
 	if (!editview) {
 		getyx(&y, &x);
@@ -346,7 +361,7 @@ editMsgLine(struct edit *edit)
 	prints
 	    ("状态 [\033[32m%s\033[33m][\033[32m%d\033[33m,\033[32m%d\033[33m][\033[32m%s\033[33m][\033[32m%s\033[33m] ",
 	     edit->overwrite ? "Rep" : "Ins", edit->line + 1,
-	     edit->col + 1, "X", editview ? " " : "~");
+	     edit->colcur + 1, "X", editview ? " " : "~");
 	prints("时间\033[1;33;44m【\033[1;32m%16s\033[33m】     \033[m",
 	       Ctime(now_t));
 }
@@ -667,14 +682,20 @@ insertFromFile(struct edit *edit)
 	MMAP_TRY {
 		if (mmapfile(filename, &mf) < 0)
 			MMAP_RETURN_VOID;
-		for (n = 0; n < mf.size; n++) {
-			ch = mf.ptr[n];
-			if (isprint2(ch) || ch == '\t' || ch == KEY_ESC) {
-				insertChar(edit, ch);
+		for (n = 0; n < mf.size;) {
+			unsigned int cp;
+			int clen = ed_utf8_decode(mf.ptr + n, mf.size - n, &cp);
+			if (clen <= 0) {
+				n++;
 				continue;
 			}
-			if (ch == '\n')
-				doEditKey(edit, ch);
+			if (cp == '\n') {
+				doEditKey(edit, '\n');
+			} else if (cp == '\t' || cp == KEY_ESC || cp >= 0x20) {
+				if (cp != 0x7f)
+					insertSeq(edit, mf.ptr + n, clen);
+			}
+			n += clen;
 		}
 	}
 	MMAP_CATCH {
@@ -770,9 +791,8 @@ doEditKey(struct edit *edit, int key)
 		break;
 	case KEY_LEFT:
 		if (edit->col) {
-			edit->col--;
-			if (indb(edit->curline->text, edit->col))
-				edit->col--;
+			edit->col = ed_utf8_prev(edit->curline->text,
+						 edit->col);
 			edit->colcur =
 			    measureWidth(edit->curline->text, edit->col);
 		} else if (edit->curline->prev) {
@@ -791,10 +811,9 @@ doEditKey(struct edit *edit, int key)
 		break;
 	case KEY_RIGHT:
 		if (edit->col < edit->curline->len) {
-			edit->col++;
-			if (edit->col < edit->curline->len
-			    && indb(edit->curline->text, edit->col))
-				edit->col++;
+			edit->col = ed_utf8_next(edit->curline->text,
+						 edit->curline->len,
+						 edit->col);
 			edit->colcur =
 			    measureWidth(edit->curline->text, edit->col);
 			if (edit->colcur >= MAXLINELEN) {
@@ -929,16 +948,14 @@ doEditKey(struct edit *edit, int key)
 		edit->curline->changed = 1;
 		if (edit->col < edit->curline->len) {
 			char *ptr = edit->curline->text;
-			if (edit->col + 1 < edit->curline->len
-			    && indb(ptr, edit->col + 1)) {
-				memmove(ptr + edit->col, ptr + edit->col + 2,
-					edit->curline->len - edit->col - 2);
-				edit->curline->len -= 2;
-			} else {
-				memmove(ptr + edit->col, ptr + edit->col + 1,
-					edit->curline->len - edit->col - 1);
-				edit->curline->len--;
-			}
+			int end = ed_utf8_next(ptr, edit->curline->len,
+					       edit->col);
+			int n = end - edit->col;
+			if (n <= 0)
+				n = 1;
+			memmove(ptr + edit->col, ptr + end,
+				edit->curline->len - end);
+			edit->curline->len -= n;
 		} else if (edit->curline->br) {
 			edit->curline->br = 0;
 		} else if (edit->curline->next) {
@@ -947,13 +964,11 @@ doEditKey(struct edit *edit, int key)
 			ln = edit->curline->next;
 			ptr = ln->text;
 			if (ln->len) {
-				if (indb(ptr, 1) && ln->len > 1) {
-					memmove(ptr, ptr + 2, ln->len - 2);
-					ln->len -= 2;
-				} else {
-					memmove(ptr, ptr + 1, ln->len - 1);
-					ln->len--;
-				}
+				int end = ed_utf8_next(ptr, ln->len, 0);
+				if (end <= 0)
+					end = 1;
+				memmove(ptr, ptr + end, ln->len - end);
+				ln->len -= end;
 				ln->changed = 1;
 			} else {
 				ln->br = 0;
@@ -1057,9 +1072,17 @@ doEdit(struct edit *edit)
 		ch = igetkey();
 		if (ch == Ctrl('X') || ch == Ctrl('W'))
 			return 1;
+		if (ch >= 0x80 && ch <= 0xFF) {
+			char seq[8];
+			int n = ed_read_utf8_seq(ch, seq);
+			if (n > 0)
+				insertSeq(edit, seq, n);
+			continue;
+		}
 		if (isprint2(ch) || ch == '\t'
 		    || (ch == KEY_ESC && KEY_ESC_arg == KEY_ESC)) {
-			insertChar(edit, ch);
+			char seq = (char)ch;
+			insertSeq(edit, &seq, 1);
 			continue;
 		}
 		if (ch == KEY_ESC) {
@@ -1387,11 +1410,7 @@ input_tools(struct edit *edit)
 			buf[0] = '\0';
 			break;
 		} else if (edit) {
-			const char *ptr = show[page][ch - '0'];
-			while (*ptr) {
-				insertChar(edit, *ptr);
-				ptr++;
-			}
+			insertStr(edit, (char *)show[page][ch - '0']);
 			break;
 		} else {
 			break;

@@ -21,13 +21,14 @@
 */
 #define MAXLINELEN 80 
 #define EXTRALEN 20
+#define MAXLINESTORE (MAXLINELEN * 4 + 8)
 #define REAL_ABORT -1
 #define KEEP_EDITING -2
 #define POST_NOREPLY -3
 
 struct textLine {
         struct textLine *prev, *next;
-        char text[MAXLINELEN + EXTRALEN];
+        char text[MAXLINESTORE];
         int len;
 	char br, changed, selected; //selected 被选择区域的起始行值为 1, 其它被选择行值为 2
 };
@@ -39,3 +40,13 @@ struct edit {
         int overwrite;          //覆盖方式或者插入方式
         int redrawall;
 };
+
+/* UTF-8 editor helpers (implemented with libicu in src/io.c) */
+int ed_utf8_expected(unsigned char c);
+int ed_utf8_decode(const char *s, int len, unsigned int *cp);
+int ed_utf8_encode(unsigned int cp, char *out, int outsize);
+int ed_utf8_width_cp(unsigned int cp);
+int ed_utf8_str_width(const char *s, int len);
+int ed_utf8_prev(const char *s, int pos);
+int ed_utf8_next(const char *s, int len, int pos);
+int ed_read_utf8_seq(int first, char *out);

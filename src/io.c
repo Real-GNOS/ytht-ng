@@ -25,6 +25,130 @@
 #include "bbs.h"
 #include "bbstelnet.h"
 #include "edit.h"
+#include <unicode/uchar.h>
+#include <unicode/utf8.h>
+
+
+/* ---- UTF-8 editing helpers backed by libicu ---- */
+int
+ed_utf8_expected(unsigned char c)
+{
+	if (c < 0x80)
+		return 1;
+	if (c >= 0xC2 && c <= 0xDF)
+		return 2;
+	if (c >= 0xE0 && c <= 0xEF)
+		return 3;
+	if (c >= 0xF0 && c <= 0xF4)
+		return 4;
+	return 0;
+}
+
+int
+ed_utf8_decode(const char *s, int len, unsigned int *cp)
+{
+	int32_t i = 0;
+	UChar32 c;
+	if (len <= 0)
+		return 0;
+	U8_NEXT((const uint8_t *)s, i, len, c);
+	if (i <= 0 || c < 0)
+		return -1;
+	if (cp)
+		*cp = (unsigned int)c;
+	return (int)i;
+}
+
+int
+ed_utf8_encode(unsigned int cp, char *out, int outsize)
+{
+	int32_t i = 0;
+	int err = 0;
+	if (cp > 0x10FFFF || outsize <= 0)
+		return 0;
+	U8_APPEND((uint8_t *)out, i, outsize, (UChar32)cp, err);
+	if (err)
+		return 0;
+	return (int)i;
+}
+
+int
+ed_utf8_width_cp(unsigned int cp)
+{
+	UChar32 c = (UChar32)cp;
+	int32_t ea, gc;
+	if (cp == '\t')
+		return 8;
+	if (cp < 0x20 || cp == 0x7F)
+		return 1;
+	ea = u_getIntPropertyValue(c, UCHAR_EAST_ASIAN_WIDTH);
+	if (ea == U_EA_WIDE || ea == U_EA_FULLWIDTH)
+		return 2;
+	if (u_getCombiningClass(c) != 0)
+		return 0;
+	gc = u_getIntPropertyValue(c, UCHAR_GENERAL_CATEGORY);
+	if (gc == U_FORMAT_CHAR || gc == U_NON_SPACING_MARK || gc == U_ENCLOSING_MARK)
+		return 0;
+	return 1;
+}
+
+int
+ed_utf8_str_width(const char *s, int len)
+{
+	int i = 0, w = 0;
+	while (i < len) {
+		unsigned int cp;
+		int n;
+		if (s[i] == '\t') {
+			w = (w + 8) / 8 * 8;
+			i++;
+			continue;
+		}
+		n = ed_utf8_decode(s + i, len - i, &cp);
+		if (n <= 0) {
+			i++;
+			w++;
+			continue;
+		}
+		w += ed_utf8_width_cp(cp);
+		i += n;
+	}
+	return w;
+}
+
+int
+ed_utf8_prev(const char *s, int pos)
+{
+	int32_t i;
+	UChar32 c;
+	if (pos <= 0)
+		return 0;
+	i = pos;
+	U8_PREV((const uint8_t *)s, 0, i, c);
+	if (i < 0)
+		i = 0;
+	if (i >= pos)
+		i = pos - 1;
+	return (int)i;
+}
+
+int
+ed_utf8_next(const char *s, int len, int pos)
+{
+	int32_t i;
+	UChar32 c;
+	if (pos >= len)
+		return len;
+	if (pos < 0)
+		pos = 0;
+	i = pos;
+	U8_NEXT((const uint8_t *)s, i, len, c);
+	if (i <= pos)
+		i = pos + 1;
+	if (i > len)
+		i = len;
+	return (int)i;
+}
 
 #define OBUFSIZE  (1024*4)
 #define IBUFSIZE  (256)
@@ -297,7 +421,7 @@ filter_telnet(unsigned char *s, int *len)
 static int
 igetch2()
 {
-	char c;
+	unsigned char c;
 
       igetagain2:
 	while ((icurrchar2 < ibufsize2) && (inbuf[icurrchar2] == 0))
@@ -401,7 +525,7 @@ igetch2()
 static int
 igetch()
 {
-	char c;
+	unsigned char c;
 	extern int RMSG;
 
 	if (RMSG == YEA && ((uinfo.mode == CHAT1) || (uinfo.mode == CHAT2)
@@ -578,6 +702,25 @@ igetkey()
 	}
 }
 
+int
+ed_read_utf8_seq(int first, char *out)
+{
+	int need, i, c, n;
+	unsigned int cp;
+	need = ed_utf8_expected((unsigned char)first);
+	if (need <= 1)
+		return -1;
+	out[0] = (char)first;
+	for (i = 1; i < need; i++) {
+		c = igetkey();
+		if (c < 0 || c > 255 || (c & 0xC0) != 0x80)
+			return -1;
+		out[i] = (char)c;
+	}
+	n = ed_utf8_decode(out, need, &cp);
+	return (n == need) ? need : -1;
+}
+
 char
 askone(line, col, prompt, menu, dft)
 int line, col;
@@ -619,83 +762,74 @@ getdata(line, col, prompt, buf, len, echo, clearlabel)
 int line, col, len, echo, clearlabel;
 char *prompt, *buf;
 {
-	int ch, clen = 0, curr = 0, x, y;
-	char tmp[STRLEN];
-	int dbchar, i;
+	int ch, clen = 0, curr = 0, x, y, slen;
+	char seq[8];
 	extern int scr_cols;
 	extern int RMSG;
 	extern int have_msg_unread;
 	extern int k_getdata_val;
 
-	if (clearlabel == YEA) {
+	if (len <= 0)
+		return 0;
+	if (clearlabel == YEA)
 		buf[0] = 0;
-	}
 	move(line, col);
-	if (prompt) {
+	if (prompt)
 		prints("%s", prompt);
-	}
 	getyx(&y, &x);
 	clen = strlen(buf);
-	curr = (clen >= len) ? len - 1 : clen;
-	buf[curr] = '\0';
-	prints("%s", buf);
-	if (echo == NA) {
-		while ((ch = igetkey()) != '\r') {
-			if (RMSG == YEA && have_msg_unread == 0) {
-				if (ch == Ctrl('Z') || ch == KEY_UP) {
-					buf[0] = Ctrl('Z');
-					clen = 1;
-					break;
-				}
-				if (ch == Ctrl('A') || ch == KEY_DOWN) {
-					buf[0] = Ctrl('A');
-					clen = 1;
-					break;
-				}
-			}
-			if (ch == '\n')
-				break;
-			if (ch == '\177' || ch == Ctrl('H')) {
-				if (clen == 0) {
-					continue;
-				}
-				clen--;
-				getyx(&y, &x);
-				move(y, x - 1);
-				outc(' ');
-				move(y, x - 1);
-				continue;
-			}
-			if (!isprint2(ch)) {
-				continue;
-			}
-			if (clen >= len - 1) {
-				continue;
-			}
-			buf[clen++] = ch;
-			if (echo)
-				outc(ch);
-			else
-				outc('*');
-		}
-		buf[clen] = '\0';
-		outc('\n');
-		return clen;
-	}
-	clrtoeol();
+	if (clen > len - 1)
+		clen = len - 1;
+	curr = clen;
+	buf[clen] = '\0';
+	if (echo != NA)
+		prints("%s", buf);
 	while (1) {
 		ch = igetkey();
-		if ((RMSG == YEA) && have_msg_unread == 0) {
+		if (RMSG == YEA && have_msg_unread == 0) {
 			if (ch == Ctrl('Z') || ch == KEY_UP) {
 				buf[0] = Ctrl('Z');
+				buf[1] = '\0';
 				clen = 1;
 				break;
 			}
 			if (ch == Ctrl('A') || ch == KEY_DOWN) {
 				buf[0] = Ctrl('A');
+				buf[1] = '\0';
 				clen = 1;
 				break;
 			}
+		}
+		if (echo == NA) {
+			if (ch == '\n' || ch == '\r')
+				break;
+			if (ch == '\177' || ch == Ctrl('H')) {
+				int p;
+				if (curr == 0)
+					continue;
+				p = ed_utf8_prev(buf, curr);
+				memmove(buf + p, buf + curr, clen - curr);
+				clen -= curr - p;
+				curr = p;
+				buf[clen] = '\0';
+				continue;
+			}
+			if (ch >= 0x80 && ch <= 0xFF) {
+				slen = ed_read_utf8_seq(ch, seq);
+				if (slen <= 0)
+					continue;
+			} else if (isprint2(ch)) {
+				seq[0] = (char)ch;
+				slen = 1;
+			} else
+				continue;
+			if (curr + slen >= len)
+				continue;
+			memmove(buf + curr + slen, buf + curr, clen - curr + 1);
+			memcpy(buf + curr, seq, slen);
+			clen += slen;
+			curr = clen;
+			continue;
 		}
 		if (uinfo.mode == KILLER && RMSG != YEA
 		    && (ch == KEY_UP || ch == KEY_DOWN || ch == KEY_PGUP
@@ -711,136 +845,84 @@ char *prompt, *buf;
 			continue;
 		}
 		if (ch == '\177' || ch == Ctrl('H')) {
-			if (curr == 0) {
+			int p;
+			if (curr == 0)
 				continue;
-			}
-			strcpy(tmp, &buf[curr]);
-			if (enabledbchar) {
-				dbchar = 0;
-				for (i = 0; i < curr - 1; i++)
-					if (dbchar)
-						dbchar = 0;
-					else if (buf[i] & 0x80)
-						dbchar = 1;
-				if (dbchar) {
-					curr--;
-					clen--;
-				}
-			}
-			buf[--curr] = '\0';
-			(void) strcat(buf, tmp);
-			clen--;
+			p = ed_utf8_prev(buf, curr);
+			memmove(buf + p, buf + curr, clen - curr + 1);
+			clen -= curr - p;
+			curr = p;
 			move(y, x);
 			prints("%s", buf);
 			clrtoeol();
-			move(y, x + curr);
+			move(y, x + ed_utf8_str_width(buf, curr));
 			continue;
 		}
 		if (ch == KEY_DEL) {
-			int pos = curr + 1;
-			if (curr >= clen) {
-				curr = clen;
+			int e, n;
+			if (curr >= clen)
 				continue;
-			}
-			if (enabledbchar) {
-				dbchar = 0;
-				for (i = clen - 1; i >= curr + 1; i--)
-					if (dbchar)
-						dbchar = 0;
-					else if (buf[i] & 0x80)
-						dbchar = 1;
-				if (dbchar) {
-					pos = curr + 2;
-					clen--;
-				}
-			}
-			strcpy(tmp, &buf[pos]);
-			buf[curr] = '\0';
-			(void) strcat(buf, tmp);
-			clen--;
+			e = ed_utf8_next(buf, clen, curr);
+			n = e - curr;
+			memmove(buf + curr, buf + e, clen - e + 1);
+			clen -= n;
 			move(y, x);
 			prints("%s", buf);
 			clrtoeol();
-			move(y, x + curr);
+			move(y, x + ed_utf8_str_width(buf, curr));
 			continue;
 		}
 		if (ch == KEY_LEFT) {
-			if (curr == 0) {
-				continue;
+			if (curr > 0) {
+				curr = ed_utf8_prev(buf, curr);
+				move(y, x + ed_utf8_str_width(buf, curr));
 			}
-			curr--;
-			if (enabledbchar) {
-				int i, j = 0;
-				for (i = 0; i < curr; i++)
-					if (j)
-						j = 0;
-					else if (buf[i] < 0)
-						j = 1;
-				if (j) {
-					curr--;
-				}
-			}
-			move(y, x + curr);
 			continue;
 		}
 		if (ch == Ctrl('E') || ch == KEY_END) {
 			curr = clen;
-			move(y, x + curr);
+			move(y, x + ed_utf8_str_width(buf, curr));
 			continue;
 		}
 		if (ch == Ctrl('A') || ch == KEY_HOME) {
 			curr = 0;
-			move(y, x + curr);
+			move(y, x);
 			continue;
 		}
 		if (ch == KEY_RIGHT) {
-			if (curr >= clen) {
-				curr = clen;
+			if (curr < clen) {
+				curr = ed_utf8_next(buf, clen, curr);
+				move(y, x + ed_utf8_str_width(buf, curr));
+			}
+			continue;
+		}
+		if (ch >= 0x80 && ch <= 0xFF) {
+			slen = ed_read_utf8_seq(ch, seq);
+			if (slen <= 0)
 				continue;
-			}
-			curr++;
-			if (enabledbchar) {
-				int i, j = 0;
-				for (i = 0; i < curr; i++)
-					if (j)
-						j = 0;
-					else if (buf[i] < 0)
-						j = 1;
-				if (j) {
-					curr++;
-				}
-			}
-
-			move(y, x + curr);
+		} else if (isprint2(ch)) {
+			seq[0] = (char)ch;
+			slen = 1;
+		} else
 			continue;
-		}
-		if (!isprint2(ch)) {
+		if (x + ed_utf8_str_width(buf, clen)
+		    + ed_utf8_str_width(seq, slen) >= scr_cols
+		    || curr + slen >= len)
 			continue;
-		}
-
-		if (x + clen >= scr_cols || clen >= len - 1) {
-			continue;
-		}
-
-		if (!buf[curr]) {
-			buf[curr + 1] = '\0';
-			buf[curr] = ch;
-		} else {
-			strncpy(tmp, &buf[curr], len);
-			buf[curr] = ch;
-			buf[curr + 1] = '\0';
-			strncat(buf, tmp, len - curr);
-		}
-		curr++;
-		clen++;
+		memmove(buf + curr + slen, buf + curr, clen - curr + 1);
+		memcpy(buf + curr, seq, slen);
+		curr += slen;
+		clen += slen;
 		move(y, x);
 		prints("%s", buf);
-		move(y, x + curr);
+		clrtoeol();
+		move(y, x + ed_utf8_str_width(buf, curr));
 	}
 	buf[clen] = '\0';
 	if (echo) {
 		move(y, x);
 		prints("%s", buf);
+		clrtoeol();
 	}
 	outc('\n');
 	return clen;
@@ -909,326 +991,309 @@ raw_read(int fd, char *buf, int len)
 #endif
 }
 
+struct mgrow {
+	int start, end;
+};
+
+static int
+mg_build_rows(const char *buf, int blen, int startx, int col, int maxcol,
+	      struct mgrow *rows, int maxrows)
+{
+	int i = 0, y = 0, x = startx;
+	if (maxrows <= 0)
+		return 0;
+	rows[0].start = 0;
+	while (i < blen) {
+		unsigned int cp;
+		int n = ed_utf8_decode(buf + i, blen - i, &cp);
+		int cw;
+		if (n <= 0) {
+			i++;
+			x++;
+			continue;
+		}
+		if (cp == '\n' || cp == '\r') {
+			rows[y].end = i + n;
+			i += n;
+			x = col;
+			y++;
+			if (y >= maxrows) {
+				y = maxrows - 1;
+				break;
+			}
+			rows[y].start = i;
+			continue;
+		}
+		cw = ed_utf8_width_cp(cp);
+		if (x + cw > maxcol + 1) {
+			rows[y].end = i;
+			x = col;
+			y++;
+			if (y >= maxrows) {
+				y = maxrows - 1;
+				break;
+			}
+			rows[y].start = i;
+		}
+		x += cw;
+		i += n;
+	}
+	rows[y].end = blen;
+	return y + 1;
+}
+
+static int
+mg_draw(char *buf, int blen, int now, int starty, int startx, int col,
+	int maxcol, int maxline, int *cursory, int *cursorx, int *endy)
+{
+	int i = 0, y = starty, x = startx, cy = starty, cx = startx;
+	int shown_cur = 0;
+	move(starty, startx);
+	clrtoeol();
+	while (i < blen) {
+		unsigned int cp;
+		int n = ed_utf8_decode(buf + i, blen - i, &cp);
+		int cw;
+		if (i == now) {
+			cy = y;
+			cx = x;
+			shown_cur = 1;
+		}
+		if (n <= 0) {
+			i++;
+			continue;
+		}
+		if (cp == '\n' || cp == '\r') {
+			clrtoeol();
+			y++;
+			x = col;
+			move(y, x);
+			clrtoeol();
+			i += n;
+			continue;
+		}
+		cw = ed_utf8_width_cp(cp);
+		if (x + cw > maxcol + 1) {
+			clrtoeol();
+			y++;
+			x = col;
+			move(y, x);
+			clrtoeol();
+		}
+		{
+			char cbuf[8];
+			if (n > 0 && n < (int)sizeof (cbuf)) {
+				memcpy(cbuf, buf + i, n);
+				cbuf[n] = '\0';
+				prints("%s", cbuf);
+			}
+		}
+		x += cw;
+		i += n;
+	}
+	if (!shown_cur && now >= blen) {
+		cy = y;
+		cx = x;
+	}
+	clrtoeol();
+	{
+		int yy;
+		for (yy = y + 1; yy <= starty + maxline && yy < t_lines - 1; yy++) {
+			move(yy, col);
+			clrtoeol();
+		}
+	}
+	move(cy, cx);
+	*cursory = cy;
+	*cursorx = cx;
+	*endy = y;
+	return 0;
+}
+
+static int
+mg_cur_col(const char *buf, int from, int to)
+{
+	int w = 0;
+	while (from < to) {
+		unsigned int cp;
+		int n = ed_utf8_decode(buf + from, to - from, &cp);
+		if (n <= 0) {
+			from++;
+			w++;
+			continue;
+		}
+		w += ed_utf8_width_cp(cp);
+		from += n;
+	}
+	return w;
+}
+
 int
 multi_getdata(int line, int col, int maxcol, char *prompt, char *buf, int len,
 	      int maxline, int clearlabel)
 {
-	int ch, x, y, startx, starty, now, i, j, k, i0, chk, cursorx =
-	    0, cursory = 0;
-	char savebuffer[25][LINELEN * 3];
+	int ch, x, y, startx, starty, now, blen, slen;
+	int cursory = 0, cursorx = 0, endy = 0;
+	char seq[8];
+	struct mgrow rows[128];
 	extern int RMSG;
 
-	if (clearlabel == 1) {
+	if (clearlabel == 1)
 		buf[0] = 0;
-	}
 	move(line, col);
 	if (prompt)
 		prints("%s", prompt);
 	getyx(&starty, &startx);
 	now = strlen(buf);
-	for (i = 0; i < 24; i++)
-		saveline(i, 0, savebuffer[i]);
 
 	while (1) {
-		y = starty;
-		x = startx;
-		move(y, x);
-		chk = 0;
-		if (now == 0) {
-			cursory = y;
-			cursorx = x;
-		}
-		for (i = 0; i < strlen(buf); i++) {
-			if (chk)
-				chk = 0;
-			else if (buf[i] < 0)
-				chk = 1;
-			if (chk && x >= maxcol)
-				x++;
-			if (buf[i] != 13 && buf[i] != 10) {
-				if (x > maxcol) {
-					clrtoeol();
-					x = col;
-					y++;
-					move(y, x);
-				}
-				prints("%c", buf[i]);
-				x++;
-			} else {
-				clrtoeol();
-				x = col;
-				y++;
-				move(y, x);
-			}
-			if (i == now - 1) {
-				cursory = y;
-				cursorx = x;
-			}
-		}
-		clrtoeol();
-		move(cursory, cursorx);
+		blen = strlen(buf);
+		if (now > blen)
+			now = blen;
+		mg_draw(buf, blen, now, starty, startx, col, maxcol, maxline,
+			&cursory, &cursorx, &endy);
 		ch = igetkey();
-		if ((ch == '\n' || ch == '\r'))	// && num_in_buf()==0)
+		if (ch == '\n' || ch == '\r')
 			break;
-		for (i = starty; i <= y; i++)
-			saveline(i, 1, savebuffer[i]);
 		if (1 == RMSG
 		    && (KEY_UP == ch || KEY_DOWN == ch || Ctrl('Z') == ch
 			|| Ctrl('A') == ch)
-		    && (!buf[0])) {
+		    && (!buf[0]))
 			return -ch;
-		}
+		slen = 0;
+		if (ch >= 0x80 && ch <= 0xFF)
+			slen = ed_read_utf8_seq(ch, seq);
 		switch (ch) {
 		case Ctrl('Q'):
-//              case '\n':
-//              case '\r':
-			if (y - starty + 1 < maxline) {
-				for (i = strlen(buf) + 1; i > now; i--)
-					buf[i] = buf[i - 1];
+			if (endy - starty + 1 < maxline && blen + 1 < len - 1) {
+				memmove(buf + now + 1, buf + now, blen - now + 1);
 				buf[now++] = '\n';
 			}
 			break;
 		case KEY_UP:
-			if (cursory > starty) {
-				y = starty;
-				x = startx;
-				chk = 0;
-				if (y == cursory - 1 && x <= cursorx)
-					now = 0;
-				for (i = 0; i < strlen(buf); i++) {
-					if (chk)
-						chk = 0;
-					else if (buf[i] < 0)
-						chk = 1;
-					if (chk && x >= maxcol)
-						x++;
-					if (buf[i] != 13 && buf[i] != 10) {
-						if (x > maxcol) {
-							x = col;
-							y++;
-						}
-						x++;
-					} else {
-						x = col;
-						y++;
-					}
-					if (!enabledbchar || !chk)
-						if (y == cursory - 1
-						    && x <= cursorx)
-							now = i + 1;
-				}
-			}
-			break;
 		case KEY_DOWN:
-			if (cursory < y) {
-				y = starty;
-				x = startx;
-				chk = 0;
-				if (y == cursory + 1 && x <= cursorx)
-					now = 0;
-				for (i = 0; i < strlen(buf); i++) {
-					if (chk)
-						chk = 0;
-					else if (buf[i] < 0)
-						chk = 1;
-					if (chk && x >= maxcol)
-						x++;
-					if (buf[i] != 13 && buf[i] != 10) {
-						if (x > maxcol) {
-							x = col;
-							y++;
-						}
-						x++;
-					} else {
-						x = col;
-						y++;
-					}
-					if (!enabledbchar || !chk)
-						if (y == cursory + 1
-						    && x <= cursorx)
-							now = i + 1;
+		{
+			int nr, i, currow = 0, oldrow, want, w, best;
+			nr = mg_build_rows(buf, blen, startx, col, maxcol,
+					   rows, 128);
+			for (i = 0; i < nr; i++)
+				if (now >= rows[i].start
+				    && (now < rows[i].end || i == nr - 1)) {
+					currow = i;
+					break;
 				}
+			oldrow = currow;
+			if (ch == KEY_UP) {
+				if (currow == 0)
+					break;
+				currow--;
+			} else {
+				if (currow >= nr - 1)
+					break;
+				currow++;
 			}
+			i = now;
+			if (i > rows[oldrow].end)
+				i = rows[oldrow].end;
+			want = mg_cur_col(buf, rows[oldrow].start, i);
+			i = rows[currow].start;
+			w = 0;
+			best = i;
+			while (i < rows[currow].end) {
+				unsigned int cp;
+				int n = ed_utf8_decode(buf + i, rows[currow].end - i, &cp);
+				if (n <= 0)
+					break;
+				if (cp == '\n' || cp == '\r')
+					break;
+				if (w + ed_utf8_width_cp(cp) > want)
+					break;
+				w += ed_utf8_width_cp(cp);
+				i += n;
+				best = i;
+			}
+			now = best;
 			break;
+		}
 		case '\177':
 		case Ctrl('H'):
 			if (now > 0) {
-				for (i = now - 1; i < strlen(buf); i++)
-					buf[i] = buf[i + 1];
-				now--;
-				if (enabledbchar) {
-					chk = 0;
-					for (i = 0; i < now; i++) {
-						if (chk)
-							chk = 0;
-						else if (buf[i] < 0)
-							chk = 1;
-					}
-					if (chk) {
-						for (i = now - 1;
-						     i < strlen(buf); i++)
-							buf[i] = buf[i + 1];
-						now--;
-					}
-				}
+				int p = ed_utf8_prev(buf, now);
+				memmove(buf + p, buf + now, blen - now + 1);
+				now = p;
 			}
 			break;
 		case KEY_DEL:
-			if (now < strlen(buf)) {
-				if (enabledbchar) {
-					chk = 0;
-					for (i = 0; i < now + 1; i++) {
-						if (chk)
-							chk = 0;
-						else if (buf[i] < 0)
-							chk = 1;
-					}
-					if (chk)
-						for (i = now; i < strlen(buf);
-						     i++)
-							buf[i] = buf[i + 1];
-				}
-				for (i = now; i < strlen(buf); i++)
-					buf[i] = buf[i + 1];
+			if (now < blen) {
+				int e = ed_utf8_next(buf, blen, now);
+				memmove(buf + now, buf + e, blen - e + 1);
 			}
 			break;
 		case KEY_LEFT:
-			if (now > 0) {
-				now--;
-				if (enabledbchar) {
-					chk = 0;
-					for (i = 0; i < now; i++) {
-						if (chk)
-							chk = 0;
-						else if (buf[i] < 0)
-							chk = 1;
-					}
-					if (chk)
-						now--;
-				}
-			}
+			if (now > 0)
+				now = ed_utf8_prev(buf, now);
 			break;
 		case KEY_RIGHT:
-			if (now < strlen(buf)) {
-				now++;
-				if (enabledbchar) {
-					chk = 0;
-					for (i = 0; i < now; i++) {
-						if (chk)
-							chk = 0;
-						else if (buf[i] < 0)
-							chk = 1;
-					}
-					if (chk)
-						now++;
-				}
-			}
+			if (now < blen)
+				now = ed_utf8_next(buf, blen, now);
 			break;
 		case KEY_HOME:
 		case Ctrl('A'):
-			now--;
-			while (now >= 0 && buf[now] != '\n' && buf[now] != '\r')
+			while (now > 0 && buf[now - 1] != '\n' && buf[now - 1] != '\r')
 				now--;
-			now++;
 			break;
 		case KEY_END:
 		case Ctrl('E'):
-			while (now < strlen(buf) && buf[now] != '\n'
-			       && buf[now] != '\r')
+			while (now < blen && buf[now] != '\n' && buf[now] != '\r')
 				now++;
 			break;
 		case KEY_PGUP:
 			now = 0;
 			break;
 		case KEY_PGDN:
-			now = strlen(buf);
+			now = blen;
 			break;
 		case Ctrl('Y'):
-			i0 = strlen(buf);
-			i = now - 1;
-			while (i >= 0 && buf[i] != '\n' && buf[i] != '\r')
-				i--;
-			i++;
-			if (!buf[i])
-				break;
-			j = now;
-			while (j < i0 - 1 && buf[j] != '\n' && buf[j] != '\r')
-				j++;
-			if (j >= i0 - 1)
-				j = i0 - 1;
-			j = j - i + 1;
-			if (j < 0)
-				j = 0;
-			for (k = 0; k < i0 - i - j + 1; k++)
-				buf[i + k] = buf[i + j + k];
-
-			y = starty;
-			x = startx;
-			chk = 0;
-			if (y == cursory && x <= cursorx)
-				now = 0;
-			for (i = 0; i < strlen(buf); i++) {
-				if (chk)
-					chk = 0;
-				else if (buf[i] < 0)
-					chk = 1;
-				if (chk && x >= maxcol)
-					x++;
-				if (buf[i] != 13 && buf[i] != 10) {
-					if (x > maxcol) {
-						x = col;
-						y++;
-					}
-					x++;
-				} else {
-					x = col;
-					y++;
-				}
-				if (!enabledbchar || !chk)
-					if (y == cursory && x <= cursorx)
-						now = i + 1;
-			}
-
-			if (now > strlen(buf))
-				now = strlen(buf);
+		{
+			int a = now, b = now;
+			while (a > 0 && buf[a - 1] != '\n' && buf[a - 1] != '\r')
+				a--;
+			while (b < blen && buf[b] != '\n' && buf[b] != '\r')
+				b++;
+			if (b < blen)
+				b++;
+			memmove(buf + a, buf + b, blen - b + 1);
+			now = a;
 			break;
+		}
 		default:
-			if (isprint2(ch) && strlen(buf) < len - 1) {
-				for (i = strlen(buf) + 1; i > now; i--)
-					buf[i] = buf[i - 1];
-				buf[now++] = ch;
-				y = starty;
-				x = startx;
-				chk = 0;
-				for (i = 0; i < strlen(buf); i++) {
-					if (chk)
-						chk = 0;
-					else if (buf[i] < 0)
-						chk = 1;
-					if (chk && x >= maxcol)
-						x++;
-					if (buf[i] != 13 && buf[i] != 10) {
-						if (x > maxcol) {
-							x = col;
-							y++;
-						}
-						x++;
-					} else {
-						x = col;
-						y++;
-					}
+			if ((ch >= 0x80 && ch <= 0xFF) || isprint2(ch)) {
+				if (ch >= 0x80 && ch <= 0xFF) {
+					if (slen <= 0)
+						break;
+				} else {
+					seq[0] = (char)ch;
+					slen = 1;
 				}
-				if (y - starty + 1 > maxline) {
-					for (i = now - 1; i < strlen(buf); i++)
-						buf[i] = buf[i + 1];
-					now--;
+				if (blen + slen < len - 1) {
+					memmove(buf + now + slen, buf + now,
+						blen - now + 1);
+					memcpy(buf + now, seq, slen);
+					now += slen;
+					blen += slen;
+					if (mg_build_rows(buf, blen, startx, col,
+							  maxcol, rows, 128) > maxline) {
+						now -= slen;
+						blen -= slen;
+						memmove(buf + now, buf + now + slen,
+							blen - now + 1);
+					}
 				}
 			}
 			break;
 		}
 	}
-
-	return y - starty + 1;
+	return endy - starty + 1;
 }
 
 void

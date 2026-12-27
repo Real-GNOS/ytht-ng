@@ -538,7 +538,7 @@ const struct sectree *sec;
 			sprintf(buf, "[%s] %s", bptr->header.type,
 				bptr->header.title);
 			if (ptr->status == 'p')
-				memcpy(buf, "[只读]", 6);
+				sprintf(buf, "[只读] %s", bptr->header.title);
 			prints("%-13s%s%-28s %c %-12s%4d %6d\n", ptr->name, (ptr->flag & VOTE_FLAG) ? "\033[1;31mV\033[m" : " ", buf, ptr->status, (tmpBM[0] == '\0' ? "诚征版主中" : tmpBM), bptr->inboard, bptr->score);	//USERPERM(currentuser, PERM_POST)?ptr->status:' ',
 		}
 	}

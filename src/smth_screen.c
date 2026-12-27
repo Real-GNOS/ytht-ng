@@ -991,19 +991,31 @@ prints(char *format, ...)
 					bp = nullstr;
 				if (val) {
 					int slen = strlen(bp);
+					int i = 0, w = 0, pad;
 
-					if (val <= slen)
-						outns(bp, val);
-					else if (sgn > 0) {
-						int len;
-						for (len = val - slen;
-						     len > 0; len--)
+					while (i < slen) {
+						uint32_t cp;
+						int n = utf8_decode((const unsigned char *)bp + i,
+								    slen - i, &cp);
+						int cw;
+						if (n <= 0) {
+							n = 1;
+							cp = (unsigned char)bp[i];
+						}
+						cw = cp_width(cp);
+						if (w + cw > val)
+							break;
+						w += cw;
+						i += n;
+					}
+					pad = val - w;
+					if (sgn > 0) {
+						for (; pad > 0; pad--)
 							outc(' ');
-						outns(bp, slen);
+						outns(bp, i);
 					} else {
-						outns(bp, slen);
-						for (slen = val - slen;
-						     slen > 0; slen--)
+						outns(bp, i);
+						for (; pad > 0; pad--)
 							outc(' ');
 					}
 				} else
