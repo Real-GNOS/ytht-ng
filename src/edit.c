@@ -1060,16 +1060,35 @@ doEditKey(struct edit *edit, int key)
 	return 1;
 }
 
+static void
+insertDroppedImages(struct edit *edit)
+{
+	char name[80], marker[128];
+	while (kitty_take_dropped_image(name, sizeof (name))) {
+		if (edit->curline->len > 0)
+			doEditKey(edit, '\r');
+		snprintf(marker, sizeof (marker), "[[ytht-img:%s]]", name);
+		insertStr(edit, marker);
+		doEditKey(edit, '\r');
+		edit->redrawall = 1;
+	}
+}
+
 static int
 doEdit(struct edit *edit)
 {
 	int ch;
 	edit->redrawall = 1;
+	insertDroppedImages(edit);
 	while (1) {
 		//if (ibufsize == icurrchar) {
 		redraw(edit);
 		//}
 		ch = igetkey();
+		if (kitty_has_dropped_image()) {
+			insertDroppedImages(edit);
+			edit->redrawall = 1;
+		}
 		if (ch == Ctrl('X') || ch == Ctrl('W'))
 			return 1;
 		if (ch >= 0x80 && ch <= 0xFF) {

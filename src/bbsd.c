@@ -61,8 +61,7 @@ static void
 telnet_init()
 {
 	static char svr[] = {
-//              IAC, DO, TELOPT_TTYPE,
-//              IAC, SB, TELOPT_TTYPE, TELQUAL_SEND, IAC, SE,
+		IAC, DO, TELOPT_TTYPE,
 		IAC, WILL, TELOPT_ECHO,
 		IAC, WILL, TELOPT_SGA,
 		IAC, WILL, TELOPT_BINARY,

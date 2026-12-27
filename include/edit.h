@@ -50,3 +50,13 @@ int ed_utf8_str_width(const char *s, int len);
 int ed_utf8_prev(const char *s, int pos);
 int ed_utf8_next(const char *s, int len, int pos);
 int ed_read_utf8_seq(int first, char *out);
+
+/* Kitty terminal protocol support (implemented in src/io.c) */
+extern int terminal_is_kitty;
+extern int terminal_kitty_keyboard;
+extern int terminal_kitty_graphics;
+extern char terminal_type[128];
+void telnet_probe_ttype(void);
+int kitty_has_dropped_image(void);
+int kitty_take_dropped_image(char *out, int outsize);
+void kitty_show_image_file(const char *path, int cols);

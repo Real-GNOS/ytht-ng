@@ -322,9 +322,141 @@ num_in_buf()
 char lastch;
 int telnet_state = 0;
 int naw_col, naw_ln, naw_changed = 0;
+
+/* ------------------------------------------------------------------ */
+/* Kitty terminal protocol support: TTYPE, Keyboard, Graphics, OSC 72 */
+/* ------------------------------------------------------------------ */
+int terminal_is_kitty = 0;
+int terminal_kitty_keyboard = 0;
+int terminal_kitty_graphics = 0;
+char terminal_type[128] = "";
+static char terminal_type_raw[128] = "";
+
+static int ttype_probe_sent = 0;
+static int ttype_send_sent = 0;
+static int telnet_cmd = 0;
+static int sb_opt = -1;
+static unsigned char sb_buf[4096];
+static int sb_len = 0;
+
+static unsigned char osc_buf[70000];
+static int osc_len = 0;
+static int osc_state = 0;	/* 1 collecting, 2 after ESC in OSC */
+
+static int dnd_receiving = 0;
+static char dnd_req_mime[64] = "";
+static int dnd_req_idx = 0;
+static unsigned char *dnd_buf = NULL;
+static int dnd_len = 0, dnd_cap = 0;
+static char dnd_pending_image[80] = "";
+static char dnd_mimes[24][64];
+static int dnd_mime_count = 0;
+
+/* Kitty File transfer over the TTY (OSC 5113) state */
+static char ft_sid[80] = "";
+static char ft_path[2048] = "";
+static char ft_path_b64[2800] = "";
+static int ft_wait_ok = 0;
+static int ft_receiving = 0;
+static unsigned char *ft_buf = NULL;
+static int ft_len = 0, ft_cap = 0;
+static int b64_encode_chunk(const unsigned char *in, int n, char *out);
+static void kitty_ft_request_file(const char *path);
+
+static void kitty_direct_write(const char *s, int n)
+{
+	if (n <= 0)
+		return;
+	oflush();
+#ifdef SSHBBS
+	ssh_write(0, s, n);
+#else
+	while (n > 0) {
+		int w = write(0, s, n);
+		if (w <= 0)
+			break;
+		s += w;
+		n -= w;
+	}
+#endif
+}
+
+static void kitty_send_str(const char *s)
+{
+	kitty_direct_write(s, strlen(s));
+}
+
+void
+telnet_probe_ttype(void)
+{
+	static const unsigned char seq[] = { IAC, DO, TELOPT_TTYPE };
+	if (ttype_probe_sent)
+		return;
+	ttype_probe_sent = 1;
+	kitty_direct_write((const char *) seq, sizeof (seq));
+}
+
+static void
+kitty_enable_after_ttype(void)
+{
+	if (terminal_is_kitty && !terminal_kitty_keyboard) {
+		terminal_kitty_keyboard = 1;
+		terminal_kitty_graphics = 1;
+		/* Official Kitty keyboard protocol: push flags=1 (disambiguate) */
+		kitty_send_str("\033[>1u");
+		/* Official OSC 72 drag-and-drop: start accepting drops */
+		kitty_send_str("\033]72;t=a;image/png image/jpeg image/gif text/uri-list\033\\");
+	}
+}
+
+static void
+kitty_on_terminal_type(const unsigned char *p, int len)
+{
+	int i;
+	char tmp[128];
+	while (len > 0 && (p[len - 1] == 0 || p[len - 1] == '\r'
+			   || p[len - 1] == '\n'))
+		len--;
+	if (len <= 0)
+		return;
+	i = len < (int) sizeof (tmp) - 1 ? len : (int) sizeof (tmp) - 1;
+	memcpy(tmp, p, i);
+	tmp[i] = 0;
+	strsncpy(terminal_type_raw, tmp, sizeof (terminal_type_raw));
+	/* Official TERM identifier for Kitty, per kitty glossary: xterm-kitty */
+	if (!strcasecmp(tmp, "xterm-kitty")) {
+		terminal_is_kitty = 1;
+		strcpy(terminal_type, "xterm-kitty");
+		kitty_enable_after_ttype();
+	} else {
+		terminal_is_kitty = 0;
+		terminal_kitty_keyboard = 0;
+		terminal_kitty_graphics = 0;
+		strsncpy(terminal_type, tmp, sizeof (terminal_type));
+	}
+}
+
+static void
+telnet_process_sb(void)
+{
+	if (sb_opt == TELOPT_TTYPE && sb_len >= 1 && sb_buf[0] == TELQUAL_IS) {
+		kitty_on_terminal_type(sb_buf + 1, sb_len - 1);
+	} else if (sb_opt == TELOPT_NAWS && sb_len >= 4) {
+		int cols = ((int) sb_buf[0] << 8) | sb_buf[1];
+		int lines = ((int) sb_buf[2] << 8) | sb_buf[3];
+		if (cols > 0 && lines > 0) {
+			naw_col = cols;
+			naw_ln = lines;
+			naw_changed = 1;
+			do_naws(naw_ln, naw_col);
+		}
+	}
+	sb_len = 0;
+	sb_opt = -1;
+}
+
 static int
-telnet_machine(ch)
-unsigned char ch;
+telnet_machine(int ch)
 {
 	switch (telnet_state) {
 	case 255:		/* after the first IAC */
@@ -333,89 +465,776 @@ unsigned char ch;
 		case DONT:
 		case WILL:
 		case WONT:
+			telnet_cmd = ch;
 			telnet_state = 1;
 			break;
-		case SB:	/* loop forever looking for the SE */
+		case SB:
 			telnet_state = 2;
+			sb_opt = -1;
+			sb_len = 0;
 			break;
 		case IAC:
+			telnet_state = 0;
 			return IAC;
 		default:
-			telnet_state = 0;	/* other telnet command */
-		}
-		break;
-	case 1:		/* Get the DO,DONT,WILL,WONT */
-		telnet_state = 0;	/* the ch is the telnet option */
-		break;
-	case 2:		/* the telnet suboption */
-		if (ch == 31)	/* 改变行列 */
-			telnet_state = 4;
-		if (ch == IAC)
-			telnet_state = 3;	/* wait for SE */
-		break;
-	case 3:		/* wait for se */
-		if (naw_changed) {
-			naw_changed = 0;
-			do_naws(naw_ln, naw_col);
-		}
-		if (ch == SE) {
 			telnet_state = 0;
-			break;
-		} else
-			telnet_state = 2;
-		break;
-	case 4:
-		if (ch != 0)
-			telnet_state = 3;
-		else
-			telnet_state = 5;
-		break;
-	case 5:
-		naw_col = ch;
-		telnet_state = 6;
-		break;
-	case 6:
-		if (ch != 0)
-			telnet_state = 3;
-		else {
-			naw_changed = 1;
-			telnet_state = 7;
 		}
 		break;
-	case 7:
-		naw_ln = ch;
-		telnet_state = 2;
+	case 1:		/* option after DO/DONT/WILL/WONT */
+		telnet_state = 0;
+		if (telnet_cmd == WILL && ch == TELOPT_TTYPE) {
+			if (!ttype_send_sent) {
+				static const unsigned char seq[] = {
+					IAC, SB, TELOPT_TTYPE,
+					TELQUAL_SEND, IAC, SE
+				};
+				ttype_send_sent = 1;
+				kitty_direct_write((const char *) seq,
+						   sizeof (seq));
+			}
+		}
+		break;
+	case 2:		/* first byte of SB is option */
+		sb_opt = ch;
+		sb_len = 0;
+		telnet_state = 3;
+		break;
+	case 3:		/* SB payload */
+		if (ch == IAC)
+			telnet_state = 4;
+		else if (sb_len < (int) sizeof (sb_buf))
+			sb_buf[sb_len++] = (unsigned char) ch;
+		break;
+	case 4:		/* IAC inside SB: SE or escaped IAC */
+		if (ch == SE) {
+			telnet_process_sb();
+			telnet_state = 0;
+		} else if (ch == IAC) {
+			if (sb_len < (int) sizeof (sb_buf))
+				sb_buf[sb_len++] = IAC;
+			telnet_state = 3;
+		} else {
+			telnet_state = 3;
+		}
 		break;
 	}
 	return 0;
+}
+
+/* ---- base64 / OSC 72 drag-and-drop ---- */
+static int
+b64_val(int c)
+{
+	if (c >= 'A' && c <= 'Z')
+		return c - 'A';
+	if (c >= 'a' && c <= 'z')
+		return c - 'a' + 26;
+	if (c >= '0' && c <= '9')
+		return c - '0' + 52;
+	if (c == '+')
+		return 62;
+	if (c == '/')
+		return 63;
+	return -1;
+}
+
+static unsigned char *
+b64_decode(const char *in, int inlen, int *outlen)
+{
+	unsigned char *out;
+	int i, n = 0, acc = 0, bits = 0;
+	out = malloc((inlen / 4 + 2) * 3 + 4);
+	if (!out)
+		return NULL;
+	for (i = 0; i < inlen; i++) {
+		int v;
+		if (in[i] == '=' || in[i] == '\r' || in[i] == '\n'
+		    || in[i] == ' ' || in[i] == '\t')
+			continue;
+		v = b64_val((unsigned char) in[i]);
+		if (v < 0)
+			continue;
+		acc = (acc << 6) | v;
+		bits += 6;
+		if (bits >= 8) {
+			bits -= 8;
+			out[n++] = (unsigned char) ((acc >> bits) & 0xFF);
+		}
+	}
+	*outlen = n;
+	return out;
+}
+
+static void
+dnd_reset_receive(void)
+{
+	dnd_receiving = 0;
+	dnd_req_mime[0] = 0;
+	dnd_req_idx = 0;
+	if (dnd_buf) {
+		free(dnd_buf);
+		dnd_buf = NULL;
+	}
+	dnd_len = dnd_cap = 0;
+}
+
+static void
+kitty_notify(const char *msg)
+{
+	char buf[256];
+	snprintf(buf, sizeof (buf), "\033]9;%s\033\\", msg);
+	kitty_send_str(buf);
+}
+
+static int
+kitty_image_ext(const unsigned char *d, int n, char *ext, int extsz)
+{
+	if (n >= 8 && d[0] == 0x89 && d[1] == 'P' && d[2] == 'N'
+	    && d[3] == 'G') {
+		strcpy(ext, "png");
+		return 0;
+	}
+	if (n >= 3 && d[0] == 0xFF && d[1] == 0xD8 && d[2] == 0xFF) {
+		strcpy(ext, "jpg");
+		return 0;
+	}
+	if (n >= 6 && (!memcmp(d, "GIF87a", 6) || !memcmp(d, "GIF89a", 6))) {
+		strcpy(ext, "gif");
+		return 0;
+	}
+	if (n >= 12 && !memcmp(d, "RIFF", 4) && !memcmp(d + 8, "WEBP", 4)) {
+		strcpy(ext, "webp");
+		return 0;
+	}
+	ext[0] = 0;
+	return -1;
+}
+
+static int
+kitty_save_image(const unsigned char *data, int len, char *name, int namesz)
+{
+	char ext[8], path[512];
+	FILE *fp;
+	static int seqno = 0;
+	time_t now = time(NULL);
+	if (len <= 0 || kitty_image_ext(data, len, ext, sizeof (ext)) < 0)
+		return -1;
+	mkdir(MY_BBS_HOME "/images", 0777);
+	seqno++;
+	snprintf(name, namesz, "img-%ld-%d-%d.%s", (long) now,
+		 (int) (getpid() % 10000), seqno, ext);
+	snprintf(path, sizeof (path), MY_BBS_HOME "/images/%s", name);
+	fp = fopen(path, "wb");
+	if (!fp)
+		return -1;
+	if (fwrite(data, 1, len, fp) != (size_t) len) {
+		fclose(fp);
+		unlink(path);
+		return -1;
+	}
+	fclose(fp);
+	return 0;
+}
+
+/* ---- Kitty File transfer over the TTY (OSC 5113) ---- */
+static void
+ft_reset_buf(void)
+{
+	if (ft_buf) {
+		free(ft_buf);
+		ft_buf = NULL;
+	}
+	ft_len = ft_cap = 0;
+}
+
+static void
+ft_append(const unsigned char *d, int n)
+{
+	if (n <= 0)
+		return;
+	if (ft_len + n + 1 > ft_cap) {
+		int nc = ft_cap ? ft_cap * 2 : 65536;
+		unsigned char *nb;
+		while (nc < ft_len + n + 1)
+			nc *= 2;
+		nb = realloc(ft_buf, nc);
+		if (!nb)
+			return;
+		ft_buf = nb;
+		ft_cap = nc;
+	}
+	memcpy(ft_buf + ft_len, d, n);
+	ft_len += n;
+	ft_buf[ft_len] = 0;
+}
+
+static void
+kitty_ft_request_file(const char *path)
+{
+	char seq[3000];
+	if (!terminal_is_kitty || ft_sid[0])
+		return;
+	if (!path || strlen(path) >= sizeof (ft_path) - 1)
+		return;
+	strsncpy(ft_path, path, sizeof (ft_path));
+	b64_encode_chunk((const unsigned char *) path, strlen(path),
+			 ft_path_b64);
+	snprintf(ft_sid, sizeof (ft_sid), "bbs%d%ld", (int) (getpid() % 10000),
+		 (long) (time(NULL) % 100000));
+	ft_wait_ok = 1;
+	ft_receiving = 0;
+	ft_reset_buf();
+	snprintf(seq, sizeof (seq),
+		 "\033]5113;ac=receive;id=%s;sz=1\033\\", ft_sid);
+	kitty_send_str(seq);
+}
+
+static void
+ft_handle_status(const char *stval)
+{
+	char tmp[256];
+	int n = 0;
+	unsigned char *dec = NULL;
+	int dlen = 0;
+	const char *st = stval;
+	if (strchr(stval, ':')) {
+		/* POSIX style error detail may contain a colon */
+	} else {
+		dec = b64_decode(stval, strlen(stval), &dlen);
+		if (dec && dlen > 0 && dlen < (int) sizeof (tmp)) {
+			memcpy(tmp, dec, dlen);
+			tmp[dlen] = 0;
+			if (!strncmp(tmp, "OK", 2) || !strncmp(tmp, "STARTED", 7)
+			    || !strncmp(tmp, "PROGRESS", 8)
+			    || !strncmp(tmp, "CANCELED", 8)
+			    || strchr(tmp, ':'))
+				st = tmp;
+		}
+		if (dec)
+			free(dec);
+	}
+	n = 0;
+	if (ft_wait_ok) {
+		if (!strncmp(st, "OK", 2)) {
+			char seq[3000];
+			ft_wait_ok = 0;
+			ft_receiving = 1;
+			snprintf(seq, sizeof (seq),
+				 "\033]5113;ac=file;id=%s;fid=f1;n=%s\033\\",
+				 ft_sid, ft_path_b64);
+			kitty_send_str(seq);
+		} else if (!strncmp(st, "EPERM", 5)
+			   || !strncmp(st, "ENOENT", 6)
+			   || !strncmp(st, "EIO", 3)) {
+			ft_wait_ok = 0;
+			ft_sid[0] = 0;
+		}
+	}
+	(void) n;
+}
+
+static void
+ft_handle_osc(const char *body)
+{
+	/* body: OSC 5113 ; key=value ; key=value ... */
+	char ac[32] = "", id[96] = "", st[256] = "", d[8192];
+	char fid[64] = "";
+	const char *p = body;
+	d[0] = 0;
+	while (p && *p) {
+		const char *semi = strchr(p, ';');
+		int plen = semi ? (int) (semi - p) : (int) strlen(p);
+		char pair[10000];
+		char *eq;
+		int l = plen < (int) sizeof (pair) - 1 ? plen : (int) sizeof (pair) - 1;
+		memcpy(pair, p, l);
+		pair[l] = 0;
+		eq = strchr(pair, '=');
+		if (eq) {
+			char *k = pair;
+			char *v = eq + 1;
+			*eq = 0;
+			if (!strcmp(k, "ac") || !strcmp(k, "action"))
+				strsncpy(ac, v, sizeof (ac));
+			else if (!strcmp(k, "id"))
+				strsncpy(id, v, sizeof (id));
+			else if (!strcmp(k, "st") || !strcmp(k, "status"))
+				strsncpy(st, v, sizeof (st));
+			else if (!strcmp(k, "d") || !strcmp(k, "data"))
+				strsncpy(d, v, sizeof (d));
+			else if (!strcmp(k, "fid") || !strcmp(k, "file_id"))
+				strsncpy(fid, v, sizeof (fid));
+		}
+		p = semi ? semi + 1 : NULL;
+	}
+	if (!id[0] || strcmp(id, ft_sid) != 0)
+		return;
+	if (!strcmp(ac, "status")) {
+		ft_handle_status(st);
+		return;
+	}
+	if (!strcmp(ac, "file")) {
+		ft_receiving = 1;
+		return;
+	}
+	if (!strcmp(ac, "data") || !strcmp(ac, "end_data")) {
+		int dlen = 0;
+		unsigned char *dec;
+		if (!d[0])
+			return;
+		dec = b64_decode(d, strlen(d), &dlen);
+		if (dec) {
+			ft_append(dec, dlen);
+			free(dec);
+		}
+		if (!strcmp(ac, "end_data")) {
+			char name[80], seq[200];
+			if (ft_buf && kitty_save_image(ft_buf, ft_len, name,
+						       sizeof (name)) == 0) {
+				strsncpy(dnd_pending_image, name,
+					 sizeof (dnd_pending_image));
+				kitty_notify("已通过 Kitty 文件传输接收图片");
+			}
+			snprintf(seq, sizeof (seq),
+				 "\033]5113;ac=finish;id=%s\033\\", ft_sid);
+			kitty_send_str(seq);
+			ft_receiving = 0;
+			ft_wait_ok = 0;
+			ft_reset_buf();
+			ft_sid[0] = 0;
+		}
+		return;
+	}
+	if (!strcmp(ac, "status") || !strcmp(ac, "cancel")) {
+		ft_reset_buf();
+		ft_sid[0] = 0;
+	}
+}
+
+static int
+kitty_save_uri_list(const char *uri, int urilen)
+{
+	char line[2048], path[2048], *p, *q;
+	int i, j;
+	const char *s = uri;
+	int end = urilen;
+	while (end > 0 && (s[end - 1] == '\n' || s[end - 1] == '\r'
+			   || s[end - 1] == 0))
+		end--;
+	for (i = 0; i < end; ) {
+		int ll = 0;
+		while (i < end && s[i] != '\n' && s[i] != '\r' && ll < 1800)
+			line[ll++] = s[i++];
+		while (i < end && (s[i] == '\n' || s[i] == '\r'))
+			i++;
+		line[ll] = 0;
+		if (ll == 0 || line[0] == '#')
+			continue;
+		p = line;
+		if (!strncmp(p, "file://", 7)) {
+			p += 7;
+			if (!strncmp(p, "localhost/", 10))
+				p += 9;
+			else if (*p != '/') {
+				q = strchr(p, '/');
+				if (!q)
+					continue;
+				p = q;
+			}
+		} else if (*p != '/')
+			continue;
+		/* percent-decode */
+		for (j = 0; *p && j < (int) sizeof (path) - 1; p++) {
+			if (*p == '%' && p[1] && p[2]) {
+				int h1 = isdigit((unsigned char) p[1]) ?
+				    p[1] - '0' : (tolower((unsigned char) p[1])
+						  - 'a' + 10);
+				int h2 = isdigit((unsigned char) p[2]) ?
+				    p[2] - '0' : (tolower((unsigned char) p[2])
+						  - 'a' + 10);
+				if (h1 >= 0 && h1 < 16 && h2 >= 0 && h2 < 16) {
+					path[j++] = (char) ((h1 << 4) | h2);
+					p += 2;
+					continue;
+				}
+			}
+			path[j++] = *p;
+		}
+		path[j] = 0;
+		{
+			FILE *fp = fopen(path, "rb");
+			unsigned char *buf;
+			long sz;
+			if (!fp) {
+				/* Local path unavailable (remote TTY): use Kitty's
+				 * OSC 5113 file transfer protocol to fetch it. */
+				if (terminal_is_kitty)
+					kitty_ft_request_file(path);
+				continue;
+			}
+			fseek(fp, 0, SEEK_END);
+			sz = ftell(fp);
+			fseek(fp, 0, SEEK_SET);
+			if (sz <= 0 || sz > 32 * 1024 * 1024) {
+				fclose(fp);
+				continue;
+			}
+			buf = malloc(sz);
+			if (!buf) {
+				fclose(fp);
+				continue;
+			}
+			if (fread(buf, 1, sz, fp) == (size_t) sz) {
+				char name[80];
+				if (kitty_save_image(buf, (int) sz, name,
+						     sizeof (name)) == 0) {
+					strsncpy(dnd_pending_image, name,
+						 sizeof (dnd_pending_image));
+					kitty_notify("已接收拖拽图片");
+				}
+			}
+			free(buf);
+			fclose(fp);
+			return 0;
+		}
+	}
+	return -1;
+}
+
+static void
+dnd_parse_mimes(const char *payload)
+{
+	const char *p = payload;
+	dnd_mime_count = 0;
+	while (*p && dnd_mime_count < 24) {
+		const char *q;
+		int l;
+		while (*p == ' ' || *p == '\t')
+			p++;
+		if (!*p)
+			break;
+		q = p;
+		while (*q && *q != ' ' && *q != '\t')
+			q++;
+		l = q - p;
+		if (l >= (int) sizeof (dnd_mimes[0]))
+			l = sizeof (dnd_mimes[0]) - 1;
+		memcpy(dnd_mimes[dnd_mime_count], p, l);
+		dnd_mimes[dnd_mime_count][l] = 0;
+		dnd_mime_count++;
+		p = q;
+	}
+}
+
+static int
+dnd_pick_mime(void)
+{
+	int i;
+	const char *pref[] = { "image/png", "image/jpeg", "image/gif",
+		"image/webp", NULL
+	};
+	for (i = 0; pref[i]; i++) {
+		int k;
+		for (k = 0; k < dnd_mime_count; k++)
+			if (!strcasecmp(dnd_mimes[k], pref[i]))
+				return k;
+	}
+	for (i = 0; i < dnd_mime_count; i++)
+		if (!strncasecmp(dnd_mimes[i], "image/", 6))
+			return i;
+	for (i = 0; i < dnd_mime_count; i++)
+		if (!strcasecmp(dnd_mimes[i], "text/uri-list"))
+			return i;
+	return -1;
+}
+
+static void
+dnd_finish_receive(void)
+{
+	kitty_send_str("\033]72;t=r:o=1\033\\");
+	if (strcasecmp(dnd_req_mime, "text/uri-list") == 0) {
+		if (dnd_buf)
+			kitty_save_uri_list((const char *) dnd_buf, dnd_len);
+	} else if (dnd_buf) {
+		char name[80];
+		if (kitty_save_image(dnd_buf, dnd_len, name, sizeof (name)) == 0) {
+			strsncpy(dnd_pending_image, name,
+				 sizeof (dnd_pending_image));
+			kitty_notify("已接收拖拽图片");
+		}
+	}
+	dnd_reset_receive();
+}
+
+static void
+dnd_append(const unsigned char *data, int len)
+{
+	if (len <= 0)
+		return;
+	if (dnd_len + len + 1 > dnd_cap) {
+		int nc = dnd_cap ? dnd_cap * 2 : 65536;
+		unsigned char *nb;
+		while (nc < dnd_len + len + 1)
+			nc *= 2;
+		nb = realloc(dnd_buf, nc);
+		if (!nb)
+			return;
+		dnd_buf = nb;
+		dnd_cap = nc;
+	}
+	memcpy(dnd_buf + dnd_len, data, len);
+	dnd_len += len;
+	dnd_buf[dnd_len] = 0;
+}
+
+static void
+kitty_dnd_handle_osc(const char *body)
+{
+	char meta[1024], *semi, *mp;
+	const char *payload = "";
+	char t = 0;
+	int m = 0, i;
+	semi = strchr(body, ';');
+	if (semi) {
+		int ml = semi - body;
+		if (ml > (int) sizeof (meta) - 1)
+			ml = sizeof (meta) - 1;
+		memcpy(meta, body, ml);
+		meta[ml] = 0;
+		payload = semi + 1;
+	} else {
+		strsncpy(meta, body, sizeof (meta));
+	}
+	mp = meta;
+	while (mp && *mp) {
+		char *next = strchr(mp, ':');
+		char *eq;
+		if (next)
+			*next++ = 0;
+		eq = strchr(mp, '=');
+		if (eq) {
+			*eq++ = 0;
+			if (!strcmp(mp, "t"))
+				t = *eq;
+			else if (!strcmp(mp, "m"))
+				m = atoi(eq);
+		}
+		mp = next;
+	}
+	if (t == 'a' || t == 'A' || t == 0)
+		return;
+	if (t == 'm') {
+		/* move over window: accept copy for an image/URI mime */
+		dnd_parse_mimes(payload);
+		i = dnd_pick_mime();
+		if (i >= 0) {
+			char resp[256];
+			snprintf(resp, sizeof (resp),
+				 "\033]72;t=m:o=1;%s\033\\", dnd_mimes[i]);
+			kitty_send_str(resp);
+		} else {
+			kitty_send_str("\033]72;t=m:o=0;\033\\");
+		}
+		return;
+	}
+	if (t == 'M') {
+		char req[128];
+		dnd_parse_mimes(payload);
+		i = dnd_pick_mime();
+		if (i < 0)
+			return;
+		dnd_reset_receive();
+		dnd_receiving = 1;
+		dnd_req_idx = i + 1;
+		strsncpy(dnd_req_mime, dnd_mimes[i], sizeof (dnd_req_mime));
+		snprintf(req, sizeof (req), "\033]72;t=r:x=%d\033\\",
+			 dnd_req_idx);
+		kitty_send_str(req);
+		return;
+	}
+	if (t == 'r') {
+		unsigned char *dec;
+		int dlen = 0;
+		if (!dnd_receiving)
+			return;
+		dec = b64_decode(payload, strlen(payload), &dlen);
+		if (dec) {
+			dnd_append(dec, dlen);
+			free(dec);
+		}
+		if (m == 0)
+			dnd_finish_receive();
+		return;
+	}
+	if (t == 'R' || t == 'E') {
+		dnd_reset_receive();
+		return;
+	}
+}
+
+static void
+osc_dispatch(void)
+{
+	osc_buf[osc_len] = 0;
+	if (osc_len >= 3 && !memcmp(osc_buf, "72;", 3))
+		kitty_dnd_handle_osc((const char *) osc_buf + 3);
+	else if (osc_len >= 6 && !memcmp(osc_buf, "5113;", 5))
+		ft_handle_osc((const char *) osc_buf + 5);
+	osc_len = 0;
 }
 
 static int
 filter_telnet(unsigned char *s, int *len)
 {
 	unsigned char *p1, *p2, *pend;
-	int newlen;
-	newlen = 0;
+	int newlen = 0;
 	for (p1 = s, p2 = s, pend = s + (*len); p1 != pend; p1++) {
 		if (telnet_state) {
-			int ch = 0;
-			ch = telnet_machine(*p1);
-			if (ch == IAC) {	/* 两个IAC */
-				*p2 = IAC;
-				p2++;
+			int ch = telnet_machine(*p1);
+			if (ch == IAC) {
+				*p2++ = IAC;
 				newlen++;
 			}
-		} else {
-			if (*p1 == IAC)
-				telnet_state = 255;
-			else {
-				*p2 = *p1;
-				p2++;
-				newlen++;
-			}
+			continue;
 		}
+		if (osc_state == 1) {
+			if (*p1 == 0x07) {
+				osc_dispatch();
+				osc_state = 0;
+			} else if (*p1 == 0x1b) {
+				osc_state = 2;
+			} else if (osc_len < (int) sizeof (osc_buf) - 1) {
+				osc_buf[osc_len++] = *p1;
+			}
+			continue;
+		}
+		if (osc_state == 2) {
+			if (*p1 == '\\') {
+				osc_dispatch();
+				osc_state = 0;
+			} else {
+				if (osc_len < (int) sizeof (osc_buf) - 2)
+					osc_buf[osc_len++] = 0x1b;
+				if (*p1 != 0x1b && osc_len < (int) sizeof (osc_buf) - 1)
+					osc_buf[osc_len++] = *p1;
+				osc_state = 1;
+			}
+			continue;
+		}
+		if (*p1 == IAC) {
+			telnet_state = 255;
+			continue;
+		}
+		if (*p1 == 0x1b && p1 + 1 < pend && p1[1] == ']') {
+			osc_state = 1;
+			osc_len = 0;
+			p1++;
+			continue;
+		}
+		*p2++ = *p1;
+		newlen++;
 	}
 	return (*len = newlen);
+}
+
+int
+kitty_has_dropped_image(void)
+{
+	return dnd_pending_image[0] != 0;
+}
+
+int
+kitty_take_dropped_image(char *out, int outsize)
+{
+	if (!dnd_pending_image[0])
+		return 0;
+	strsncpy(out, dnd_pending_image, outsize);
+	dnd_pending_image[0] = 0;
+	return 1;
+}
+
+static int
+b64_encode_chunk(const unsigned char *in, int n, char *out)
+{
+	static const char tbl[] =
+	    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+	int i, o = 0;
+	for (i = 0; i < n; i += 3) {
+		unsigned int v = in[i] << 16;
+		if (i + 1 < n)
+			v |= in[i + 1] << 8;
+		if (i + 2 < n)
+			v |= in[i + 2];
+		out[o++] = tbl[(v >> 18) & 63];
+		out[o++] = tbl[(v >> 12) & 63];
+		out[o++] = (i + 1 < n) ? tbl[(v >> 6) & 63] : '=';
+		out[o++] = (i + 2 < n) ? tbl[v & 63] : '=';
+	}
+	out[o] = 0;
+	return o;
+}
+
+/* Send a PNG/JPEG/GIF file directly with the Kitty Graphics protocol
+ * (f=100, t=d, base64 chunks <= 4096 bytes, a=T transmit-and-display). */
+void
+kitty_show_image_file(const char *path, int cols)
+{
+	FILE *fp;
+	long size;
+	unsigned char in[3072];
+	char b64[4200], hdr[192], frame[4500];
+	unsigned int id;
+	int first = 1;
+	long off = 0;
+	fp = fopen(path, "rb");
+	if (!fp)
+		return;
+	fseek(fp, 0, SEEK_END);
+	size = ftell(fp);
+	fseek(fp, 0, SEEK_SET);
+	if (size <= 0) {
+		fclose(fp);
+		return;
+	}
+	id = (unsigned int) (getpid() % 100000 + 1);
+	for (off = 0; off < size; ) {
+		int n = fread(in, 1, sizeof (in), fp);
+		int last, bl, hl, fl;
+		if (n <= 0)
+			break;
+		off += n;
+		last = (off >= size);
+		bl = b64_encode_chunk(in, n, b64);
+		if (first) {
+			hl = snprintf(hdr, sizeof (hdr),
+				      "a=T,f=100,t=d,q=2,c=%d,i=%u,m=%d;",
+				      cols > 0 ? cols : 60, id, last ? 0 : 1);
+			first = 0;
+		} else {
+			hl = snprintf(hdr, sizeof (hdr), "m=%d;",
+				      last ? 0 : 1);
+		}
+		if (hl < 0)
+			hl = 0;
+		if (hl > (int) sizeof (hdr))
+			hl = sizeof (hdr);
+		fl = 0;
+		frame[fl++] = 0x1b;
+		frame[fl++] = '_';
+		frame[fl++] = 'G';
+		if (fl + hl + bl + 2 > (int) sizeof (frame))
+			hl = (int) sizeof (frame) - bl - 2 - fl;
+		if (hl < 0)
+			hl = 0;
+		memcpy(frame + fl, hdr, hl);
+		fl += hl;
+		memcpy(frame + fl, b64, bl);
+		fl += bl;
+		frame[fl++] = 0x1b;
+		frame[fl++] = '\\';
+		kitty_direct_write(frame, fl);
+	}
+	fclose(fp);
 }
 
 static int
@@ -645,12 +1464,81 @@ igetch()
 	return c;
 }
 
+/* Decode a Kitty keyboard protocol CSI ... u sequence (flags=1):
+ * CSI unicode-key-code[:alternate] ; modifiers[:event-type] [; text] u
+ * Modifiers are encoded as 1 + bitmask (shift=1, alt=2, ctrl=4, ...). */
+static int
+kitty_decode_csi_u(const char *params)
+{
+	int key = 0, mods = 1, i = 0, actual;
+	if (params[0] == '?')
+		return 0;	/* query response, not a key event */
+	if (!isdigit((unsigned char) params[i]))
+		return 0;
+	while (isdigit((unsigned char) params[i])) {
+		key = key * 10 + (params[i] - '0');
+		i++;
+	}
+	while (params[i] && params[i] != ';' && params[i] != ':')
+		i++;
+	if (params[i] == ';') {
+		i++;
+		mods = 0;
+		while (isdigit((unsigned char) params[i])) {
+			mods = mods * 10 + (params[i] - '0');
+			i++;
+		}
+		if (mods <= 0)
+			mods = 1;
+	}
+	actual = mods - 1;
+	if (key == 27 && actual == 0) {
+		KEY_ESC_arg = KEY_ESC;
+		return KEY_ESC;
+	}
+	if (actual & 4) {	/* ctrl + key => legacy control byte */
+		if (key >= 'a' && key <= 'z')
+			return key & 037;
+		if (key >= 'A' && key <= 'Z')
+			return (key + 32) & 037;
+		if (key == '[' || key == '\\' || key == ']' || key == '^'
+		    || key == '_' || key == '@')
+			return key & 037;
+		if (key == ' ')
+			return 0;
+	}
+	if (actual & 2)		/* alt+key: drop alt modifier rather than hang */
+		return (key >= 32 && key < 127) ? key : 0;
+	if (key == 13 || key == 10)
+		return '\r';
+	if (key == 9)
+		return '\t';
+	if (key == 127 || key == 8)
+		return 127;
+	if (key >= 32 && key < 127)
+		return key;
+	return 0;
+}
+
+static int
+csi_first_num(const char *s)
+{
+	int n = 0;
+	while (*s >= '0' && *s <= '9') {
+		n = n * 10 + (*s - '0');
+		s++;
+	}
+	return n;
+}
+
 int
 igetkey()
 {
 	int mode;
 	int ch, last;
 	int oldblock;
+	char csi[64];
+	int csi_len = 0;
 	extern int msg_blocked;
 	sigset_t set, oldset;
 	mode = last = 0;
@@ -685,13 +1573,47 @@ igetkey()
 				KEY_ESC_arg = ch;
 				return KEY_ESC;
 			}
-		} else if (mode == 2) {	/* Cursor key */
+		} else if (mode == 2) {	/* Cursor key / CSI parameters */
 			if (ch >= 'A' && ch <= 'D')
 				return KEY_UP + (ch - 'A');
-			else if (ch >= '1' && ch <= '6')
+			else if ((ch >= '0' && ch <= '9') || ch == '?'
+				 || ch == '>' || ch == '<' || ch == '='
+				 || ch == ';' || ch == ':') {
+				if (csi_len < (int) sizeof (csi) - 1) {
+					csi_len = 0;
+					csi[csi_len++] = (char) ch;
+					mode = 4;
+				}
+			} else if (ch >= '1' && ch <= '6')
 				mode = 3;
 			else
 				return ch;
+		} else if (mode == 4) {	/* Full CSI sequence */
+			if (ch >= 0x40 && ch <= 0x7e) {
+				csi[csi_len] = 0;
+				if (ch == 'u') {
+					int k = kitty_decode_csi_u(csi);
+					if (k)
+						return k;
+					mode = 0;
+					last = ch;
+					continue;
+				}
+				if (ch >= 'A' && ch <= 'D'
+				    && csi_first_num(csi) == 1)
+					return KEY_UP + (ch - 'A');
+				if (ch == '~') {
+					int n = csi_first_num(csi);
+					if (n >= 1 && n <= 6)
+						return KEY_HOME + (n - 1);
+				}
+				/* unknown/unsupported CSI: ignore it */
+				mode = 0;
+				last = ch;
+				continue;
+			} else if (csi_len < (int) sizeof (csi) - 1) {
+				csi[csi_len++] = (char) ch;
+			}
 		} else if (mode == 3) {	/* Ins Del Home End PgUp PgDn */
 			if (ch == '~')
 				return KEY_HOME + (last - '1');

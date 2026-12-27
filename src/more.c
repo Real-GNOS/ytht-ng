@@ -25,8 +25,11 @@
 #include <sys/mman.h>
 #include "bbs.h"
 #include "bbstelnet.h"
+#include "edit.h"
 
 static int stuffmode = 0;
+static void show_kitty_images(char *ptr, int size);
+static int img_marker_name(const char *ptr, int len, char *name, int namesz);
 time_t calltime = 0;
 extern int isattached;
 
@@ -648,6 +651,7 @@ mmap_more(char *fn, int quit, char *keystr, char *title)
 		if (mmapfile(fn, &mf) < 0)
 			MMAP_RETURN(-1);
 		retv = mem_more(mf.ptr, mf.size, quit, keystr, fn, title);
+		show_kitty_images(mf.ptr, mf.size);
 	}
 	MMAP_CATCH {
 	}
@@ -655,15 +659,98 @@ mmap_more(char *fn, int quit, char *keystr, char *title)
 	return retv;
 }
 
+static int
+img_marker_name(const char *ptr, int len, char *name, int namesz)
+{
+	static const char pre[] = "[[ytht-img:";
+	int plen = sizeof (pre) - 1;
+	int nl, i;
+	if (len < plen + 3 || strncmp(ptr, pre, plen) != 0)
+		return 0;
+	if (ptr[len - 2] != ']' || ptr[len - 1] != ']')
+		return 0;
+	nl = len - plen - 2;
+	if (nl <= 0 || nl >= namesz)
+		return 0;
+	for (i = 0; i < nl; i++) {
+		unsigned char c = (unsigned char) ptr[plen + i];
+		if (!(isalnum(c) || c == '.' || c == '-' || c == '_'))
+			return 0;
+	}
+	memcpy(name, ptr + plen, nl);
+	name[nl] = 0;
+	return 1;
+}
+
+static int
+has_img_marker(char *ptr, int size)
+{
+	int i = 0;
+	char iname[80];
+	while (i < size) {
+		int j = i;
+		while (j < size && ptr[j] != '\n')
+			j++;
+		if (img_marker_name(ptr + i, j - i, iname, sizeof (iname)))
+			return 1;
+		i = (j < size) ? j + 1 : j;
+	}
+	return 0;
+}
+
+static void
+show_kitty_images(char *ptr, int size)
+{
+	extern int t_lines;
+	int i = 0;
+	char iname[80], path[512];
+	if (!terminal_is_kitty || !has_img_marker(ptr, size))
+		return;
+	/* Flush the pager screen (short articles return without waiting for a
+	 * key), then give the reader a chance to finish the text before the
+	 * full-screen image viewer takes over. */
+	move(t_lines - 1, 0);
+	prints("\033[1;33m按任意键查看图片...\033[m");
+	refresh();
+	oflush();
+	igetkey();
+	while (i < size) {
+		int j = i, len;
+		while (j < size && ptr[j] != '\n')
+			j++;
+		len = j - i;
+		if (img_marker_name(ptr + i, len, iname, sizeof (iname))) {
+			snprintf(path, sizeof (path), MY_BBS_HOME "/images/%s",
+				 iname);
+			clear();
+			move(0, 0);
+			prints("\033[m图片: %s\r\n", iname);
+			refresh();
+			oflush();
+			kitty_show_image_file(path, 60);
+			oflush();
+			igetkey();
+		}
+		i = (j < size) ? j + 1 : j;
+	}
+	clear();
+	refresh();
+}
+
 static void
 mem_printline(char *ptr, int len, char *fn, char ty, char *begin)
 {
+	char iname[80];
 	if (stuffmode) {
 		char buf[256];
 		memcpy(buf, ptr, (len >= 256) ? 255 : len);
 		buf[(len >= 256) ? 255 : len] = 0;
 		showstuff(buf);
 		prints("\n");
+		return;
+	}
+	if (img_marker_name(ptr, len, iname, sizeof (iname))) {
+		prints("\033[36m[图片：%s]\033[m\n", iname);
 		return;
 	}
 	if (ptr[0] == '-' && ptr[1] == '-' && (len == 2 || ptr[2] == '\r'))

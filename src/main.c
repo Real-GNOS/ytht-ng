@@ -1005,6 +1005,7 @@ char *argv[];
 	}
 	set_cpu_limit(MAXACTIVERUN / (2 * 2));	//第一个2表示两cpu,第二个是为了给点余量
 	init_tty();
+	telnet_probe_ttype();
 #ifndef SSHBBS
 	if (initbbsinfo(&bbsinfo) < 0) {
 		prints("please init shm first\n");
