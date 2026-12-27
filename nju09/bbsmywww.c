@@ -10,7 +10,7 @@ bbsmywww_main()
 	check_msg();
 	printf("<body>");
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜ¶¨ÖÆ½çÃæ");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½å®šåˆ¶ç•Œé¢");
 	changemode(GMENU);
 	if (readuservalue(currentuser->userid, "t_lines", buf, sizeof (buf)) >=
 	    0)
@@ -44,7 +44,7 @@ bbsmywww_main()
 	ptr = getparm("edit_mode");
 	if (ptr[0])
 		edit_mode = atoi(ptr);
-	printf("<center>%s -- WWW¸öÈË¶¨ÖÆ [Ê¹ÓÃÕß: %s]<hr>", BBSNAME,
+	printf("<center>%s -- WWWä¸ªäººå®šåˆ¶ [ä½¿ç”¨è€…: %s]<hr>", BBSNAME,
 	       currentuser->userid);
 //      if (type > 0)
 //              return save_set(t_lines, link_mode, def_mode, att_mode);
@@ -66,29 +66,29 @@ bbsmywww_main()
 	printf("<tr><td>\n");
 	printf("<input type=hidden name=type value=1>");
 	printf
-	    ("Ò»ÆÁÏÔÊ¾µÄÎÄÕÂĞĞÊı(10-40): <input name=t_lines size=8 value=%d><br>\n",
+	    ("ä¸€å±æ˜¾ç¤ºçš„æ–‡ç« è¡Œæ•°(10-40): <input name=t_lines size=8 value=%d><br>\n",
 	     t_lines);
 	printf
-	    ("Á´½ÓÊ¶±ğ (0Ê¶±ğ, 1²»Ê¶±ğ): <input name=link_mode size=8 value=%d><br>\n",
+	    ("é“¾æ¥è¯†åˆ« (0è¯†åˆ«, 1ä¸è¯†åˆ«): <input name=link_mode size=8 value=%d><br>\n",
 	     link_mode);
 	printf
-	    ("°æÃæÄ£Ê½ (0Ò»°ã, 1Ö÷Ìâ): &nbsp;&nbsp;<input name=def_mode size=8 value=%d><br>\n",
+	    ("ç‰ˆé¢æ¨¡å¼ (0ä¸€èˆ¬, 1ä¸»é¢˜): &nbsp;&nbsp;<input name=def_mode size=8 value=%d><br>\n",
 	     def_mode);
 	printf
-	    ("±à¼­Ä£Ê½ (0 ¼òµ¥£¬1 Ëù¼û¼´ËùµÃ): <input name=edit_mode size=8 value=%d><br>\n",
+	    ("ç¼–è¾‘æ¨¡å¼ (0 ç®€å•ï¼Œ1 æ‰€è§å³æ‰€å¾—): <input name=edit_mode size=8 value=%d><br>\n",
 	     edit_mode);
 	printf
-	    ("¸½¼şÄ£Ê½ (0ÆÕÍ¨£¬1ÌØÊâ): &nbsp;&nbsp;<input name=att_mode size=8 value=%d><br><br>\n",
+	    ("é™„ä»¶æ¨¡å¼ (0æ™®é€šï¼Œ1ç‰¹æ®Š): &nbsp;&nbsp;<input name=att_mode size=8 value=%d><br><br>\n",
 	     att_mode);
 	printf
-	    ("<font color=red>¸½¼şÄ£Ê½ÉèÖÃÎª 0 ¿ÉÄÜËÙ¶È±È½Ï¿ì¡£Í¼Æ¬ÏÔÊ¾ÓĞÎÊÌâÕß¿ÉÒÔ½«¸½¼şÄ£Ê½ÉèÖÃÎª 1¡£</font><br>\n");
+	    ("<font color=red>é™„ä»¶æ¨¡å¼è®¾ç½®ä¸º 0 å¯èƒ½é€Ÿåº¦æ¯”è¾ƒå¿«ã€‚å›¾ç‰‡æ˜¾ç¤ºæœ‰é—®é¢˜è€…å¯ä»¥å°†é™„ä»¶æ¨¡å¼è®¾ç½®ä¸º 1ã€‚</font><br>\n");
 	printf
-	    ("ÎÄÕÂÄ£Ê½ (0ÆÕÍ¨£¬1ÌØÊâ): &nbsp;&nbsp;<input name=doc_mode size=8 value=%d><br><br>\n",
+	    ("æ–‡ç« æ¨¡å¼ (0æ™®é€šï¼Œ1ç‰¹æ®Š): &nbsp;&nbsp;<input name=doc_mode size=8 value=%d><br><br>\n",
 	     doc_mode);
 	printf
-	    ("<font color=red>ÎÄÕÂÄ£Ê½ÉèÖÃÎª 0 ¿ÉÄÜËÙ¶È±È½Ï¿ì¡£ÎÄÕÂÏÔÊ¾ÓĞÎÊÌâÕß¿ÉÒÔ½«ÎÄÕÂÄ£Ê½ÉèÖÃÎª 1¡£</font><br>\n");
+	    ("<font color=red>æ–‡ç« æ¨¡å¼è®¾ç½®ä¸º 0 å¯èƒ½é€Ÿåº¦æ¯”è¾ƒå¿«ã€‚æ–‡ç« æ˜¾ç¤ºæœ‰é—®é¢˜è€…å¯ä»¥å°†æ–‡ç« æ¨¡å¼è®¾ç½®ä¸º 1ã€‚</font><br>\n");
 	printf
-	    ("</td></tr><tr><td align=center><input type=submit value=È·¶¨> <input type=reset value=¸´Ô­>\n");
+	    ("</td></tr><tr><td align=center><input type=submit value=ç¡®å®š> <input type=reset value=å¤åŸ>\n");
 	printf("</td></tr></form></table></body></html>\n");
 	return 0;
 }
@@ -99,15 +99,15 @@ save_set(int t_lines, int link_mode, int def_mode, int att_mode, int doc_mode,
 {
 	char buf[20];
 	if (t_lines < 10 || t_lines > 40)
-		http_fatal("´íÎóµÄĞĞÊı");
+		http_fatal("é”™è¯¯çš„è¡Œæ•°");
 	if (link_mode < 0 || link_mode > 1)
-		http_fatal("´íÎóµÄÁ´½ÓÊ¶±ğ²ÎÊı");
+		http_fatal("é”™è¯¯çš„é“¾æ¥è¯†åˆ«å‚æ•°");
 	if (def_mode < 0 || def_mode > 1)
-		http_fatal("´íÎóµÄÈ±Ê¡Ä£Ê½");
+		http_fatal("é”™è¯¯çš„ç¼ºçœæ¨¡å¼");
 	if (att_mode < 0 || att_mode > 1)
-		http_fatal("´íÎóµÄ¸½¼şÄ£Ê½");
+		http_fatal("é”™è¯¯çš„é™„ä»¶æ¨¡å¼");
 	if (doc_mode < 0 || doc_mode > 1)
-		http_fatal("´íÎóµÄÎÄÕÂÄ£Ê½");
+		http_fatal("é”™è¯¯çš„æ–‡ç« æ¨¡å¼");
 
 	sprintf(buf, "%d", t_lines);
 	saveuservalue(currentuser->userid, "t_lines", buf);
@@ -128,7 +128,7 @@ save_set(int t_lines, int link_mode, int def_mode, int att_mode, int doc_mode,
 	w_info->att_mode = att_mode;
 	w_info->doc_mode = doc_mode;
 	w_info->edit_mode = edit_mode;
-	printf("WWW¶¨ÖÆ²ÎÊıÉè¶¨³É¹¦.<br>\n");
-	printf("[<a href='javascript:history.go(-2)'>·µ»Ø</a>]");
+	printf("WWWå®šåˆ¶å‚æ•°è®¾å®šæˆåŠŸ.<br>\n");
+	printf("[<a href='javascript:history.go(-2)'>è¿”å›</a>]");
 	return 0;
 }

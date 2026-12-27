@@ -37,10 +37,10 @@ bbstmpleft_main()
 		printf("<tr><td>"
 		       "<input type=hidden name=lastip1 value=''>"
 		       "<input type=hidden name=lastip2 value=''>"
-		       "ÕÊºÅ<input type=text name=id maxlength=%d size=11><br>"
-		       "ÃÜÂë<input type=password name=pw maxlength=%d size=11><br>"
-		       "·¶Î§<select name=ipmask>\n"
-		       "<option value=0 selected>µ¥IP</option>\n"
+		       "å¸å·<input type=text name=id maxlength=%d size=11><br>"
+		       "å¯†ç <input type=password name=pw maxlength=%d size=11><br>"
+		       "èŒƒå›´<select name=ipmask>\n"
+		       "<option value=0 selected>å•IP</option>\n"
 		       "<option value=1>2 IP</option>\n"
 		       "<option value=2>4 IP</option>\n"
 		       "<option value=3>8 IP</option>\n"
@@ -51,30 +51,30 @@ bbstmpleft_main()
 		       "<option value=8>256 IP</option>\n"
 		       "<option value=15>32768 IP</option></select>"
 		       "<a href=/ipmask.html target=_blank class=red>?</a>\n<br>&nbsp;"
-		       "<input type=submit value=µÇÂ¼>&nbsp;"
-		       "<input type=submit value=×¢²á onclick=\"{top.location.href='/"
+		       "<input type=submit value=ç™»å½•>&nbsp;"
+		       "<input type=submit value=æ³¨å†Œ onclick=\"{top.location.href='/"
 		       SMAGIC "/bbsreg';return false}\">\n"
 		       "</td></tr></form></table>\n", IDLEN, PASSLEN - 1);
 	} else {
-		char buf[256] = "Î´×¢²áÓÃ»§";
-		printf("ÓÃ»§: <a href=bbsqry?userid=%s target=f3>%s</a><br>",
+		char buf[256] = "æœªæ³¨å†Œç”¨æˆ·";
+		printf("ç”¨æˆ·: <a href=bbsqry?userid=%s target=f3>%s</a><br>",
 		       currentuser->userid, currentuser->userid);
 		if (currentuser->userlevel & PERM_LOGINOK)
 			strcpy(buf, cuserexp(countexp(currentuser)));
 		if (currentuser->userlevel & PERM_BOARDS)
-			strcpy(buf, "°æÖ÷");
+			strcpy(buf, "ç‰ˆä¸»");
 		if (currentuser->userlevel & PERM_XEMPT)
-			strcpy(buf, "ÓÀ¾ÃÕÊºÅ");
+			strcpy(buf, "æ°¸ä¹…å¸å·");
 		if (currentuser->userlevel & PERM_SYSOP)
-			strcpy(buf, "±¾Õ¾Õ¾³¤");
-		printf("¼¶±ğ: %s<br>", buf);
-		printf("<a href=bbslogout target=_top>×¢Ïú±¾´ÎµÇÂ¼</a><br>\n");
+			strcpy(buf, "æœ¬ç«™ç«™é•¿");
+		printf("çº§åˆ«: %s<br>", buf);
+		printf("<a href=bbslogout target=_top>æ³¨é”€æœ¬æ¬¡ç™»å½•</a><br>\n");
 	}
 	printf("<hr>");
 
 	printf("&nbsp;&nbsp;<a target=f3 href=boa?secstr=?>" MY_BBS_ID
-	       "¹«¸æ</a><br>\n");
-//      printf("&nbsp;&nbsp;<a target=f3 href=bbs0an>¾«»ª¹«²¼À¸</a><br>\n");
+	       "å…¬å‘Š</a><br>\n");
+//      printf("&nbsp;&nbsp;<a target=f3 href=bbs0an>ç²¾åå…¬å¸ƒæ </a><br>\n");
 #if 0
 	if (loginok && !isguest) {
 		char *ptr, buf[10];
@@ -84,7 +84,7 @@ bbstmpleft_main()
 			      sizeof (buf));
 		mybrdmode = atoi(buf);
 		w_info->mybrd_mode = (mybrdmode != 0);
-		printdiv(&div, "Ô¤¶¨ÌÖÂÛÇø");
+		printdiv(&div, "é¢„å®šè®¨è®ºåŒº");
 		readmybrd(currentuser->userid);
 		for (i = 0; i < mybrdnum; i++) {
 			ptr = mybrd[i];
@@ -98,12 +98,12 @@ bbstmpleft_main()
 			     getbnum(mybrd[i]), ptr);
 		}
 		printf
-		    ("&nbsp;&nbsp;<a target=f3 href=bbsboa?secstr=*>Ô¤¶¨Çø×ÜÀÀ</a><br>\n");
+		    ("&nbsp;&nbsp;<a target=f3 href=bbsboa?secstr=*>é¢„å®šåŒºæ€»è§ˆ</a><br>\n");
 		printf
-		    ("&nbsp;&nbsp;<a target=f3 href=bbsmybrd?mode=1>Ô¤¶¨¹ÜÀí</a><br>\n");
+		    ("&nbsp;&nbsp;<a target=f3 href=bbsmybrd?mode=1>é¢„å®šç®¡ç†</a><br>\n");
 		printf("</div>\n");
 	}
-	printdiv(&div, "·ÖÀàÌÖÂÛÇø");
+	printdiv(&div, "åˆ†ç±»è®¨è®ºåŒº");
 	printsectree(&sectree);
 	printf("</div>\n");
 #endif
@@ -118,19 +118,19 @@ bbstmpleft_main()
 	}
 	printf("</div>\n");
 #endif
-	printdiv(&div, "Ì¸ÌìËµµØ");
+	printdiv(&div, "è°ˆå¤©è¯´åœ°");
 	if (loginok && !isguest) {
 		printf
-		    ("&nbsp;&nbsp;<a href=bbsfriend target=f3>ÔÚÏßºÃÓÑ</a><br>\n");
+		    ("&nbsp;&nbsp;<a href=bbsfriend target=f3>åœ¨çº¿å¥½å‹</a><br>\n");
 	}
 //      printf
-//          ("&nbsp;&nbsp;<a href=bbsufind?search=A&limit=20 target=f3>»·¹ËËÄ·½</a><br>\n");
-	printf("&nbsp;&nbsp;<a href=bbsqry target=f3>²éÑ¯ÍøÓÑ</a><br>\n");
+//          ("&nbsp;&nbsp;<a href=bbsufind?search=A&limit=20 target=f3>ç¯é¡¾å››æ–¹</a><br>\n");
+	printf("&nbsp;&nbsp;<a href=bbsqry target=f3>æŸ¥è¯¢ç½‘å‹</a><br>\n");
 	if (currentuser->userlevel & PERM_PAGE) {
 		printf
-		    ("&nbsp;&nbsp;<a href=bbssendmsg target=f3>·¢ËÍÑ¶Ï¢</a><br>\n");
+		    ("&nbsp;&nbsp;<a href=bbssendmsg target=f3>å‘é€è®¯æ¯</a><br>\n");
 		printf
-		    ("&nbsp;&nbsp;<a href=bbsmsg target=f3>²é¿´ËùÓĞÑ¶Ï¢</a><br>\n");
+		    ("&nbsp;&nbsp;<a href=bbsmsg target=f3>æŸ¥çœ‹æ‰€æœ‰è®¯æ¯</a><br>\n");
 	}
 	printf("</div>\n");
 	if (loginok && !isguest) {
@@ -138,36 +138,36 @@ bbstmpleft_main()
 		char str[STRLEN + 10], *ptr;
 		char taskfile[256];
 #endif
-		printdiv(&div, "¸öÈË¹¤¾ßÏä");
+		printdiv(&div, "ä¸ªäººå·¥å…·ç®±");
 #ifdef HTTPS_DOMAIN
 		strsncpy(str, getsenv("SCRIPT_URL"), STRLEN);
 		ptr = strrchr(str, '/');
 		if (ptr)
 			strcpy(ptr, "/bbspwd");
 		printf("&nbsp;&nbsp;<a target=f3 href=https://" HTTPS_DOMAIN
-		       "%s>ĞŞ¸ÄÃÜÂë</a><br>", str);
+		       "%s>ä¿®æ”¹å¯†ç </a><br>", str);
 #else
-		printf("&nbsp;&nbsp;<a target=f3 href=bbspwd>ĞŞ¸ÄÃÜÂë</a><br>");
+		printf("&nbsp;&nbsp;<a target=f3 href=bbspwd>ä¿®æ”¹å¯†ç </a><br>");
 #endif
-		printf("&nbsp;&nbsp;<a target=f3 href=bbsinfo>¸öÈË×ÊÁÏ</a><br>"
-		       "&nbsp;&nbsp;<a target=f3 href=bbsplan>¸ÄËµÃ÷µµ</a><br>"
-		       "&nbsp;&nbsp;<a target=f3 href=bbssig>¸ÄÇ©Ãûµµ</a><br>"
-		       "&nbsp;&nbsp;<a target=f3 href=bbsparm>ĞŞ¸Ä¸öÈË²ÎÊı</a><br>"
-		       "&nbsp;&nbsp;<a target=f3 href=bbsmywww>WWW¸öÈË¶¨ÖÆ</a><br>"
-		       "&nbsp;&nbsp;<a target=f3 href=bbsmyclass>µ×À¸ÏÔÊ¾µÄ°æÃæ</a><br>"
-		       "&nbsp;&nbsp;<a target=f3 href=bbsnick>ÁÙÊ±¸ÄêÇ³Æ</a><br>"
-		       "&nbsp;&nbsp;<a target=f3 href=bbsstat>ÅÅÃûÍ³¼Æ</a><br>"
-		       "&nbsp;&nbsp;<a target=f3 href=bbsfall>Éè¶¨ºÃÓÑ</a><br>");
+		printf("&nbsp;&nbsp;<a target=f3 href=bbsinfo>ä¸ªäººèµ„æ–™</a><br>"
+		       "&nbsp;&nbsp;<a target=f3 href=bbsplan>æ”¹è¯´æ˜æ¡£</a><br>"
+		       "&nbsp;&nbsp;<a target=f3 href=bbssig>æ”¹ç­¾åæ¡£</a><br>"
+		       "&nbsp;&nbsp;<a target=f3 href=bbsparm>ä¿®æ”¹ä¸ªäººå‚æ•°</a><br>"
+		       "&nbsp;&nbsp;<a target=f3 href=bbsmywww>WWWä¸ªäººå®šåˆ¶</a><br>"
+		       "&nbsp;&nbsp;<a target=f3 href=bbsmyclass>åº•æ æ˜¾ç¤ºçš„ç‰ˆé¢</a><br>"
+		       "&nbsp;&nbsp;<a target=f3 href=bbsnick>ä¸´æ—¶æ”¹æ˜µç§°</a><br>"
+		       "&nbsp;&nbsp;<a target=f3 href=bbsstat>æ’åç»Ÿè®¡</a><br>"
+		       "&nbsp;&nbsp;<a target=f3 href=bbsfall>è®¾å®šå¥½å‹</a><br>");
 		if (currentuser->userlevel & PERM_CLOAK)
 			printf("&nbsp;&nbsp;<a target=f3 "
-			       "onclick='return confirm(\"È·ÊµÇĞ»»ÒşÉí×´Ì¬Âğ?\")' "
-			       "href=bbscloak>ÇĞ»»ÒşÉí</a><br>\n");
+			       "onclick='return confirm(\"ç¡®å®åˆ‡æ¢éšèº«çŠ¶æ€å—?\")' "
+			       "href=bbscloak>åˆ‡æ¢éšèº«</a><br>\n");
 		printf("</div>");
-		printdiv(&div, "´¦ÀíĞÅ¼ş");
-		printf("&nbsp;&nbsp;<a target=f3 href=bbsnewmail>ĞÂÓÊ¼ş</a><br>"
-		       "&nbsp;&nbsp;<a target=f3 href=bbsmail>ËùÓĞÓÊ¼ş</a><br>"
-		       "&nbsp;&nbsp;<a target=f3 href=bbsspam>À¬»øÓÊ¼ş</a><br>"
-		       "&nbsp;&nbsp;<a target=f3 href=bbspstmail>·¢ËÍÓÊ¼ş</a><br>"
+		printdiv(&div, "å¤„ç†ä¿¡ä»¶");
+		printf("&nbsp;&nbsp;<a target=f3 href=bbsnewmail>æ–°é‚®ä»¶</a><br>"
+		       "&nbsp;&nbsp;<a target=f3 href=bbsmail>æ‰€æœ‰é‚®ä»¶</a><br>"
+		       "&nbsp;&nbsp;<a target=f3 href=bbsspam>åƒåœ¾é‚®ä»¶</a><br>"
+		       "&nbsp;&nbsp;<a target=f3 href=bbspstmail>å‘é€é‚®ä»¶</a><br>"
 		       "</div>");
 #ifdef HTTPS_DOMAIN
 		sprintf(taskfile, "dllist/%s.task", currentuser->userid);
@@ -177,27 +177,27 @@ bbstmpleft_main()
 			strcpy(ptr, "/bbsdlprepare");
 		if (file_exist(taskfile))
 			printf("&nbsp;&nbsp;<a target=f3 href=https://"
-			       HTTPS_DOMAIN "%s>¸öÈËÎÄ¼¯ÏÂÔØ</a><br>", str);
+			       HTTPS_DOMAIN "%s>ä¸ªäººæ–‡é›†ä¸‹è½½</a><br>", str);
 #endif
 	}
-	printdiv(&div, "ÌØ±ğ·şÎñ");
-	//printf("&nbsp;&nbsp;<a target=f3 href=bbssechand>¶şÊÖÊĞ³¡</a><br>\n");
-	printf("&nbsp;&nbsp;<a target=f3 href=/wnl.html>ÍòÄêÀú</a><br>\n");
+	printdiv(&div, "ç‰¹åˆ«æœåŠ¡");
+	//printf("&nbsp;&nbsp;<a target=f3 href=bbssechand>äºŒæ‰‹å¸‚åœº</a><br>\n");
+	printf("&nbsp;&nbsp;<a target=f3 href=/wnl.html>ä¸‡å¹´å†</a><br>\n");
 	printf
-	    ("&nbsp;&nbsp;<a target=f3 href=/cgi-bin/cgincce>¿Æ¼¼´Êµä</a><br>\n");
+	    ("&nbsp;&nbsp;<a target=f3 href=/cgi-bin/cgincce>ç§‘æŠ€è¯å…¸</a><br>\n");
 	printf
-	    ("&nbsp;&nbsp;<a target=f3 href=/scicalc.html>¿ÆÑ§¼ÆËãÆ÷</a><br>\n");
+	    ("&nbsp;&nbsp;<a target=f3 href=/scicalc.html>ç§‘å­¦è®¡ç®—å™¨</a><br>\n");
 	printf
-	    ("&nbsp;&nbsp;<a target=f3 href=/periodic/periodic.html>ÔªËØÖÜÆÚ±í</a><br>\n");
+	    ("&nbsp;&nbsp;<a target=f3 href=/periodic/periodic.html>å…ƒç´ å‘¨æœŸè¡¨</a><br>\n");
 	/*printf
-	   ("&nbsp;&nbsp;<a target=f3 href=/cgi-bin/cgiman>LinuxÊÖ²á²éÑ¯</a><br>\n");
-	   printf("&nbsp;&nbsp;<a href=bbsfind target=f3>ÎÄÕÂ²éÑ¯</a><br>\n");
+	   ("&nbsp;&nbsp;<a target=f3 href=/cgi-bin/cgiman>Linuxæ‰‹å†ŒæŸ¥è¯¢</a><br>\n");
+	   printf("&nbsp;&nbsp;<a href=bbsfind target=f3>æ–‡ç« æŸ¥è¯¢</a><br>\n");
 	   printf
-	   ("&nbsp;&nbsp;<a target=f3 href=/cgi-bin/cgifreeip>IPµØÖ·²éÑ¯</a><br>\n");
-	   printf("&nbsp;&nbsp;<a target=f3 href=bbsx?chm=1>ÏÂÔØ¾«»ªÇø</a><br>\n");
+	   ("&nbsp;&nbsp;<a target=f3 href=/cgi-bin/cgifreeip>IPåœ°å€æŸ¥è¯¢</a><br>\n");
+	   printf("&nbsp;&nbsp;<a target=f3 href=bbsx?chm=1>ä¸‹è½½ç²¾ååŒº</a><br>\n");
 	 */
 //      printf
-//          ("&nbsp;&nbsp;<a target=f3 href=home/pub/index.html>³£ÓÃÏÂÔØ</a><br>\n");
+//          ("&nbsp;&nbsp;<a target=f3 href=home/pub/index.html>å¸¸ç”¨ä¸‹è½½</a><br>\n");
 	printf("</div>\n");
 
 	printf("<div class=r>");
@@ -207,17 +207,17 @@ bbstmpleft_main()
 		printf
 		    ("<tr><form action=bbssearchboard method=post target=f3><td>&nbsp;&nbsp;"
 		     "<input type=text style='width:90px' name=match maxlength=24 "
-		     "size=9 value=Ñ¡ÔñÌÖÂÛÇø onclick=\"this.select()\"></td></form></tr>");
+		     "size=9 value=é€‰æ‹©è®¨è®ºåŒº onclick=\"this.select()\"></td></form></tr>");
 	printf
-	    ("<tr><form><td>&nbsp;&nbsp;<input type=button style='width:90px' value='Òş²Ø²Ëµ¥' "
-	     "onclick=\"{if(switchAutoHide()==true) {this.value='Í£Ö¹×Ô¶¯Òş²Ø';top.document.getElementById('fs0').cols='14,*';}"
-	     "else this.value='Òş²Ø²Ëµ¥';return false;}\">"
+	    ("<tr><form><td>&nbsp;&nbsp;<input type=button style='width:90px' value='éšè—èœå•' "
+	     "onclick=\"{if(switchAutoHide()==true) {this.value='åœæ­¢è‡ªåŠ¨éšè—';top.document.getElementById('fs0').cols='14,*';}"
+	     "else this.value='éšè—èœå•';return false;}\">"
 	     "</td></form></tr></table>\n");
-	printf("&nbsp;&nbsp;<a target=f3 href=home?B=BBSHelp>ÓÃ»§°ïÖú</a>\n");
-	//printf("<br>&nbsp;&nbsp;<a href=kick target=f3>ÌßwwwÏÂÕ¾</a>");
+	printf("&nbsp;&nbsp;<a target=f3 href=home?B=BBSHelp>ç”¨æˆ·å¸®åŠ©</a>\n");
+	//printf("<br>&nbsp;&nbsp;<a href=kick target=f3>è¸¢wwwä¸‹ç«™</a>");
 	printf
-	    ("<br>&nbsp;&nbsp;<a href=bbsselstyle target=f3>»»¸ö½çÃæ¿´¿´</a>");
-	//printf ("<br>&nbsp;&nbsp;<a href='http://bug.ytht.org/' target=_BLANK>±¨¸æ Bug</a>");
+	    ("<br>&nbsp;&nbsp;<a href=bbsselstyle target=f3>æ¢ä¸ªç•Œé¢çœ‹çœ‹</a>");
+	//printf ("<br>&nbsp;&nbsp;<a href='http://bug.ytht.org/' target=_BLANK>æŠ¥å‘Š Bug</a>");
 	if (1 || strcmp(MY_BBS_ID, "YTHT"))
 		printf("<br><br><center><img src=/coco.gif>");
 	else {
@@ -232,10 +232,10 @@ bbstmpleft_main()
 		if (USERPERM(currentuser, PERM_LOGINOK)
 		    && !USERPERM(currentuser, PERM_POST))
 			printf
-			    ("<script>alert('Äú±»·â½ûÁËÈ«Õ¾·¢±íÎÄÕÂµÄÈ¨ÏŞ, Çë²Î¿´sysop°æ¹«¸æ, ÆÚÂúºóÔÚsysop°æÉêÇë½â·â. ÈçÓĞÒìÒé, ¿ÉÔÚArbitration°æÌá³öÉêËß.')</script>\n");
+			    ("<script>alert('æ‚¨è¢«å°ç¦äº†å…¨ç«™å‘è¡¨æ–‡ç« çš„æƒé™, è¯·å‚çœ‹sysopç‰ˆå…¬å‘Š, æœŸæ»¡ååœ¨sysopç‰ˆç”³è¯·è§£å°. å¦‚æœ‰å¼‚è®®, å¯åœ¨Arbitrationç‰ˆæå‡ºç”³è¯‰.')</script>\n");
 		mails(currentuser->userid, &i);
 		if (i > 0)
-			printf("<script>alert('ÄúÓĞĞÂĞÅ¼ş!')</script>\n");
+			printf("<script>alert('æ‚¨æœ‰æ–°ä¿¡ä»¶!')</script>\n");
 	}
 	if (loginok && !isguest) {
 		char filename[80];

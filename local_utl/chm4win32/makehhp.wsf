@@ -3,69 +3,69 @@
    <runtime>
      <named
        name="d"
-       helpstring="��Ҫ������Ŀ¼�����ܺ�/z����ͬʱʹ�á�"
+       helpstring="需要处理的目录，不能和/z参数同时使用。"
        type="string"
        required="false"
      />
      <named
        name="z"
-       helpstring="��Ҫ������tgz�ļ������ܺ�/d����ͬʱʹ�ã���Ҫtar��gzip֧�֡�"
+       helpstring="需要处理的tgz文件，不能和/d参数同时使用，需要tar和gzip支持。"
        type="string"
        required="false"
      />
      <named
        name="cygwin"
-       helpstring="tar��gzip����cygwin��"
+       helpstring="tar和gzip来自cygwin。"
        type="string"
        required="false"
      />
      <named
        name="l"
-       helpstring="�����ϸ��Ϣ��ʹ��ʱ�����cscript��ϡ�"
+       helpstring="输出详细信息。使用时建议和cscript配合。"
        type="simple"
        required="false"
      />
      <named
        name="i"
-       helpstring="�Զ���������������"
+       helpstring="自动生成生成索引。"
        type="simple"
        required="false"
      />
      <named
        name="f"
-       helpstring="����ȫ�ļ���(��������chm�ļ���С)��"
+       helpstring="生成全文检索(会大大增加chm文件大小)。"
        type="simple"
        required="false"
      />
      <named
        name="c"
-       helpstring="������project���Զ����룬��ҪMicrosoft HTML Help Workshop֧�֡�"
+       helpstring="在生成project后自动编译，需要Microsoft HTML Help Workshop支持。"
        type="simple"
        required="false"
      />
      <named
        name="e"
-       helpstring="�ڱ�����ɺ��Զ�ɾ��Դ�ļ�(project����Ҫ������Ŀ¼)��ֻ����/c������ͬʹ�á�"
+       helpstring="在编译完成后自动删除源文件(project和需要处理的目录)，只能与/c参数共同使用。"
        type="simple"
        required="false"
      />
      <description>
 SMTH Html Help Project Maker v1.0
 
-��������KirbyZhou��д����ɢ����ѭGPLЭ�顣GPLЭ�������GNU�й�վ�ϲ��ġ�  
-kirbyzhou@263.net/smth bbs �ϵ�kirbyzhou��  
+本软件由KirbyZhou编写，其散播遵循GPL协议。GPL协议可以在GNU中国站上查阅。  
+kirbyzhou@263.net/smth bbs 上的kirbyzhou。  
 Jan 30 2002 
 
-�����������Զ����ɱ��롰ˮľ�廪��BBS������chm�ļ������Html Help Project�ļ���������һ�ο��Դ�����������һ����飬����ĳ����µ�һ����Ŀ¼�����������ɵ�.hhp�ļ���Ҫ��Microsoft HTML Help Workshop���롣�������װ�˸�����������ָ��/c��������������������project�ļ����Զ����롣������װ�˿��õ�tar��gzip��������cygwin�׼����ҵ�����������Ҳ�����Զ���ѹ��tgz�ļ����Դ�����       
+本软件用于自动生成编译“水木清华”BBS精华区chm文件所需的Html Help Project文件。本软件一次可以处理精华区的一个版块，或者某版块下的一个子目录。本软件生成的.hhp文件需要由Microsoft HTML Help Workshop编译。如果您安装了该软件，可以指定/c参数。这样可以在生成project文件后自动编译。若您安装了可用的tar和gzip（可以在cygwin套件中找到），本软件也可以自动解压缩tgz文件加以处理。       
 
-ע�⣺��������һ����Ҫ���������ļ��Ľű����򣬷���������ͷ���ǽ���ܰѱ���������δ֪�Ķ���ű�����Ȼ�������������κι���Ķ�����룬��Ҳ���Ա��������û���ɵ��κο��ܵ��𺦸��𡣴��������У������ڱ������м�����κδ�����û���ɵ��𺦣���ԭ�����޹ء�  
+注意：由于这是一个需要操作本地文件的脚本程序，反病毒程序和防火墙可能把本软件认作未知的恶意脚本。虽然本软件不含有任何故意的恶意代码，但也不对本软件对用户造成的任何可能的损害负责。传播过程中，他人在本软件中加入的任何代码对用户造成的损害，与原作者无关。  
 
-���ڱ��������Ľ�һ����������GPLЭ�飬����ѵĺ����ɵģ������뱣��ԭ���ߵ�������  
+基于本程序代码的进一步开发，由GPL协议，是免费的和自由的，但是请保留原作者的署名。  
 
-��������Microsoft Windows Script Host 5.6��Microsoft Html Help Workshop 1.3�²���ͨ����  
+本软件在Microsoft Windows Script Host 5.6，Microsoft Html Help Workshop 1.3下测试通过。  
      </description>
      <example>
-���磺
+例如：
      makehhp /d:d:\smth\sf
      cscript makehhp /z:d:\smth\sf.html.tgz /c /i /e /cygwin
      </example>
@@ -88,7 +88,7 @@ Default topic=index.html
 Display compile progress=Yes
 Enhanced decompilation=Yes
 Index file=
-Language=0x804 ����(�й�)
+Language=0x804 中文(中国)
 Title=%t
 
 [WINDOWS]
@@ -114,7 +114,7 @@ Default topic=index.html
 Display compile progress=Yes
 Enhanced decompilation=Yes
 Index file=%d.hhk
-Language=0x804 ����(�й�)
+Language=0x804 中文(中国)
 Title=%t
 
 [WINDOWS]
@@ -142,7 +142,7 @@ Display compile progress=Yes
 Enhanced decompilation=Yes
 Full-text search=Yes
 Index file=
-Language=0x804 ����(�й�)
+Language=0x804 中文(中国)
 Title=%t
 
 [WINDOWS]
@@ -169,7 +169,7 @@ Display compile progress=Yes
 Enhanced decompilation=Yes
 Full-text search=Yes
 Index file=%d.hhk
-Language=0x804 ����(�й�)
+Language=0x804 中文(中国)
 Title=%t
 
 [WINDOWS]

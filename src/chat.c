@@ -37,9 +37,9 @@ char chat_station[19];
 #define b_lines t_lines-1
 #define cuser currentuser
 char *msg_seperator = "\
-¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª";
+â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”";
 char *msg_shortulist = "\033[1;33;44m\
- Ê¹ÓÃÕß´úºÅ    Ä¿Ç°×´Ì¬  ©¦ Ê¹ÓÃÕß´úºÅ    Ä¿Ç°×´Ì¬  ©¦ Ê¹ÓÃÕß´úºÅ    Ä¿Ç°×´Ì¬ \033[m";
+ ä½¿ç”¨è€…ä»£å·    ç›®å‰çŠ¶æ€  â”‚ ä½¿ç”¨è€…ä»£å·    ç›®å‰çŠ¶æ€  â”‚ ä½¿ç”¨è€…ä»£å·    ç›®å‰çŠ¶æ€ \033[m";
 
 struct chat_command {
 	char *cmdname;		/* Char-room command length */
@@ -124,7 +124,7 @@ const char *str;
 	}
 	if (recflag == 1)
 		fprintf(rec, "%s\n", str);
-	outs("¡ú");
+	outs("â†’");
 }
 
 void
@@ -195,12 +195,12 @@ char *chatid;
 			case 't':
 				move(0, 0);
 				clrtoeol();
-				sprintf(genbuf, "·¿¼ä£º \033[32m%s", chatroom);
+				sprintf(genbuf, "æˆ¿é—´ï¼š \033[32m%s", chatroom);
 				strncpy(buftopic, bptr + 2, STRLEN - 1);
 				prints
-				    ("\033[1;44;33m %-21s  \033[33m»°Ìâ£º\033[36m%-47s\033[5;31m%6s\033[m",
+				    ("\033[1;44;33m %-21s  \033[33mè¯é¢˜ï¼š\033[36m%-47s\033[5;31m%6s\033[m",
 				     genbuf, bptr + 2,
-				     (recflag == 1) ? "Â¼ÒôÖĞ" : "      ");
+				     (recflag == 1) ? "å½•éŸ³ä¸­" : "      ");
 			}
 		} else {
 			printchatline(bptr);
@@ -292,19 +292,19 @@ char *chatbuf;
 		fclose(stationrec);
 		move(1, 0);
 		clrtobot();
-		prints("\n\nĞò Á¬ÏßÕ¾Ãû³Æ             Á¬ÏßÕ¾Î»Ö·\n");
+		prints("\n\nåº è¿çº¿ç«™åç§°             è¿çº¿ç«™ä½å€\n");
 		prints
 		    ("== =====================  ==============================\n");
 		for (j = 0; j <= i - 1; j++) {
 			move(5 + j, 0);
 			prints("%2d %-22s %-32s", j, stnname[j], stnaddr[j]);
 		}
-		getdata(23, 0, "ÇëÊäÈëÕ¾Ì¨ĞòºÅ£º", temp, 3, DOECHO, YEA);
+		getdata(23, 0, "è¯·è¾“å…¥ç«™å°åºå·ï¼š", temp, 3, DOECHO, YEA);
 		i = atoi(temp);
 		if ((i > j - 1) || (i < 0))
 			i = 0;
 		clear();
-		prints("Á¬Íù¡º%s¡»£¬ÇëÉÔºò...\n", stnname[i]);
+		prints("è¿å¾€ã€%sã€ï¼Œè¯·ç¨å€™...\n", stnname[i]);
 		if (!(h = gethostbyname(stnaddr[i]))) {
 			perror("gethostbyname");
 			return -1;
@@ -330,7 +330,7 @@ char *chatbuf;
 			close(cfd);
 			move(1, 0);
 			clrtoeol();
-			prints("¶Ô·½ÁÄÌìÊÒÃ»¿ª£¬Á¬½ø±¾Õ¾µÄ¹ú¼Ê»áÒéÌü...");
+			prints("å¯¹æ–¹èŠå¤©å®¤æ²¡å¼€ï¼Œè¿è¿›æœ¬ç«™çš„å›½é™…ä¼šè®®å…...");
 			sprintf(runchatbuf, "%d", chatroom);
 #ifdef IRIX
 			if (fork() == 0) {
@@ -365,7 +365,7 @@ char *chatbuf;
 			close(cfd);
 			move(1, 0);
 			clrtoeol();
-			prints("¿ªÆôÁÄÌìÊÒ...");
+			prints("å¼€å¯èŠå¤©å®¤...");
 			sprintf(runchatbuf, "%d", chatroom);
 #ifdef IRIX
 			if (fork() == 0) {
@@ -387,11 +387,11 @@ char *chatbuf;
 		}
 	}
 	while (1) {
-		getdata(2, 0, "ÇëÊäÈëÁÄÌì´úºÅ(ÊäÈë'*'ÍË³ö)£º", inbuf,
+		getdata(2, 0, "è¯·è¾“å…¥èŠå¤©ä»£å·(è¾“å…¥'*'é€€å‡º)ï¼š", inbuf,
 			CHAT_IDLEN, DOECHO, YEA);
 		if (!strcmp(inbuf, "*") || stringfilter(inbuf, 0)) {
 			if (strcmp(inbuf, "*")) {
-				strcpy(genbuf, "ÔÚÁÄÌìÊÒÆğ¹ıÂËÃû");
+				strcpy(genbuf, "åœ¨èŠå¤©å®¤èµ·è¿‡æ»¤å");
 				system_mail_buf(inbuf, strlen(inbuf), "delete", genbuf, currentuser->userid);
 				updatelastpost("deleterequest");
 			}
@@ -403,7 +403,7 @@ char *chatbuf;
 			return 0;
 		}
 		if (stringfilter(inbuf, 2)) {
-			strcpy(genbuf, "ÔÚÁÄÌìÊÒÆğ¹ıÂËÃû");
+			strcpy(genbuf, "åœ¨èŠå¤©å®¤èµ·è¿‡æ»¤å");
 			system_mail_buf(inbuf, strlen(inbuf), "delete", genbuf, currentuser->userid);
 			updatelastpost("deleterequest");
 		}
@@ -422,11 +422,11 @@ char *chatbuf;
 		if (!strcmp(inbuf, CHAT_LOGIN_OK))
 			break;
 		else if (!strcmp(inbuf, CHAT_LOGIN_EXISTS))
-			prints("Õâ¸ö´úºÅÒÑ¾­ÓĞÈËÓÃÁË");
+			prints("è¿™ä¸ªä»£å·å·²ç»æœ‰äººç”¨äº†");
 		else if (!strcmp(inbuf, CHAT_LOGIN_INVALID))
-			prints("Õâ¸ö´úºÅÊÇ´íÎóµÄ");
+			prints("è¿™ä¸ªä»£å·æ˜¯é”™è¯¯çš„");
 		else
-			prints("ÄãÒÑ¾­ÓĞÁíÒ»¸öÊÓ´°½øÈë´ËÁÄÌìÊÒ¡£");
+			prints("ä½ å·²ç»æœ‰å¦ä¸€ä¸ªè§†çª—è¿›å…¥æ­¤èŠå¤©å®¤ã€‚");
 		clrtoeol();
 		refresh();
 		sleep(1);
@@ -492,7 +492,7 @@ char *chatbuf;
 		if (!newmail && chkmail()) {
 			newmail = 1;
 			printchatline
-			    ("\033[1;32m¡ô \033[31mµ±£¡ÓÊ²îËÍĞÅÀ´ÁË...\033[m");
+			    ("\033[1;32mâ—† \033[31må½“ï¼é‚®å·®é€ä¿¡æ¥äº†...\033[m");
 		}
 
 		if (ch == I_OTHERDATA) {	/* incoming */
@@ -528,11 +528,11 @@ char *chatbuf;
 		if (ch == '\n' || ch == '\r') {
 			if (currchar) {
 				if (stringfilter(inbuf, 0)) {
-					strcpy(genbuf, "ÔÚÁÄÌìÊÒËµ¹ıÂË´Ê");
+					strcpy(genbuf, "åœ¨èŠå¤©å®¤è¯´è¿‡æ»¤è¯");
 					system_mail_buf(inbuf, strlen(inbuf), "delete", genbuf, currentuser->userid);
 					updatelastpost("deleterequest");
 					printchatline
-					    ("\033[1;32mÁÄÌìÊÒ½ûÖ¹ÎÛÑÔ»àÓïÅ¶\033[m");
+					    ("\033[1;32mèŠå¤©å®¤ç¦æ­¢æ±¡è¨€ç§½è¯­å“¦\033[m");
 					inbuf[0] = '\0';
 					currchar = 0;
 					move(b_lines, 10);
@@ -541,7 +541,7 @@ char *chatbuf;
 					continue;
 				}
 				if (stringfilter(inbuf, 2)) {
-					sprintf(genbuf, "ÔÚÁÄÌìÊÒËµ¹ıÂË´Ê");
+					sprintf(genbuf, "åœ¨èŠå¤©å®¤è¯´è¿‡æ»¤è¯");
 					system_mail_buf(inbuf, strlen(inbuf), "delete", genbuf, currentuser->userid);
 					updatelastpost("deleterequest");
 				}
@@ -645,12 +645,12 @@ char *arg;
 
 	if (userid == NULL) {
 		printchatline
-		    ("\033[1;37m¡ï \033[33mÇëÊäÈëÄúÒª²éÑ°µÄ ID \033[37m¡ï\033[m");
+		    ("\033[1;37mâ˜… \033[33mè¯·è¾“å…¥æ‚¨è¦æŸ¥å¯»çš„ ID \033[37mâ˜…\033[m");
 		return;
 	}
 	userid++;
 	if (!getuser(userid, &lookupuser)) {
-		printchatline("\033[1;31m²»ÕıÈ·µÄÊ¹ÓÃÕß´úºÅ\033[m");
+		printchatline("\033[1;31mä¸æ­£ç¡®çš„ä½¿ç”¨è€…ä»£å·\033[m");
 		return;
 	}
 	sprintf(qry_mail_dir, "mail/%c/%s/%s", mytoupper(lookupuser->userid[0]),
@@ -659,8 +659,8 @@ char *arg;
 	perf = countperf(lookupuser);
 
 	sprintf(msg,
-		"\033[1;32m%s\033[m (\033[1;37m%s\033[m) ¹²ÉÏÕ¾ \033[1;37m%d\033[m ´Î, ·¢±í"
-		"¹ı \033[1;37m%d\033[m ÆªÎÄÕÂ", lookupuser->userid,
+		"\033[1;32m%s\033[m (\033[1;37m%s\033[m) å…±ä¸Šç«™ \033[1;37m%d\033[m æ¬¡, å‘è¡¨"
+		"è¿‡ \033[1;37m%d\033[m ç¯‡æ–‡ç« ", lookupuser->userid,
 		lookupuser->username, lookupuser->numlogins,
 		lookupuser->numposts);
 
@@ -669,28 +669,28 @@ char *arg;
 	strcpy(genbuf, Ctime(lookupuser->lastlogin));
 	if (is_inprison(lookupuser->userid)) {
 		strcpy(genbuf, Ctime(lookupuser->lastlogin));
-		sprintf(msg, "ÔÚ¼àÓü·şĞÌ£¬ÈëÓüÊ±¼ä[\033[1m%s\033[m]", genbuf);
+		sprintf(msg, "åœ¨ç›‘ç‹±æœåˆ‘ï¼Œå…¥ç‹±æ—¶é—´[\033[1m%s\033[m]", genbuf);
 	} else if (lookupuser->dieday) {
 		sprintf(msg,
-			"ÒÑ¾­ËÀÍö£¬»¹ÓĞ [\033[1m%d\033[m] Ìì¾ÍÒª×ªÊÀÍ¶Ì¥ÁË",
+			"å·²ç»æ­»äº¡ï¼Œè¿˜æœ‰ [\033[1m%d\033[m] å¤©å°±è¦è½¬ä¸–æŠ•èƒäº†",
 			countlife(lookupuser));
 	} else {
 		in.s_addr = lookupuser->lasthost & 0x0000ffff;
 		sprintf(msg,
-			"ÉÏ´ÎÔÚ [\033[1;37m%-24.24s\033[m] ÓÉ [\033[1;37m%s\033[m] µ½±¾Õ¾Ò»ÓÎ",
+			"ä¸Šæ¬¡åœ¨ [\033[1;37m%-24.24s\033[m] ç”± [\033[1;37m%s\033[m] åˆ°æœ¬ç«™ä¸€æ¸¸",
 			genbuf,
-			(lookupuser->lasthost == 0 ? "(²»Ïê)" : inet_ntoa(in)));
+			(lookupuser->lasthost == 0 ? "(ä¸è¯¦)" : inet_ntoa(in)));
 	}
 
 	printchatline(msg);
 
 	sprintf(msg,
-		"ĞÅÏä£º[\033[1;5;37m%2s\033[m]£¬ÉúÃüÁ¦£º[\033[1;37m%d\033[m]",
-		(check_query_mail(qry_mail_dir) == 1) ? "ĞÅ" : "  ",
+		"ä¿¡ç®±ï¼š[\033[1;5;37m%2s\033[m]ï¼Œç”Ÿå‘½åŠ›ï¼š[\033[1;37m%d\033[m]",
+		(check_query_mail(qry_mail_dir) == 1) ? "ä¿¡" : "  ",
 		countlife(lookupuser));
 	printchatline(msg);
-	sprintf(msg, "\033[1;37mÄ¿Ç°%sÕ¾ÉÏ\033[m",
-		(t_search(userid, NA, 1) != NULL) ? "ÔÚ" : "²»ÔÚ");
+	sprintf(msg, "\033[1;37mç›®å‰%sç«™ä¸Š\033[m",
+		(t_search(userid, NA, 1) != NULL) ? "åœ¨" : "ä¸åœ¨");
 	printchatline(msg);
 }
 
@@ -705,7 +705,7 @@ char *arg;
 	userid = strrchr(arg, ' ');
 	if (userid == NULL) {
 		printchatline
-		    ("\033[1;37m¡ï \033[32mÇëÊäÈëÄãÒªÑûÇëµÄ ID\033[37m ¡ï\033[m");
+		    ("\033[1;37mâ˜… \033[32mè¯·è¾“å…¥ä½ è¦é‚€è¯·çš„ ID\033[37m â˜…\033[m");
 		return;
 	} else
 		userid += 1;
@@ -719,14 +719,14 @@ char *arg;
 			good_id = YEA;
 	}
 	if (good_id == YEA && canmsg(uin)) {
-		sprintf(msg, "µ½ %s µÄ %s °üÏáÁÄÁÄÌì", chat_station, chatroom);
+		sprintf(msg, "åˆ° %s çš„ %s åŒ…å¢èŠèŠå¤©", chat_station, chatroom);
 		do_sendmsg(userid, uin, msg, 1, uin->pid);
 		sprintf(msg,
-			"\033[1;37mÒÑ¾­°ïÄãÑûÇë \033[32m%s\033[37m ÁË\033[m",
+			"\033[1;37må·²ç»å¸®ä½ é‚€è¯· \033[32m%s\033[37m äº†\033[m",
 			uin->userid);
 	} else
 		sprintf(msg, "\033[1;32m%s\033[37m %s\033[m", userid,
-			uin ? "ÎŞ·¨ºô½Ğ" : "²¢Ã»ÓĞÉÏÕ¾");
+			uin ? "æ— æ³•å‘¼å«" : "å¹¶æ²¡æœ‰ä¸Šç«™");
 	printchatline(msg);
 }
 
@@ -736,7 +736,7 @@ chat_date()
 	time_t thetime;
 
 	time(&thetime);
-	sprintf(genbuf, "\033[1m %s±ê×¼Ê±¼ä: \033[32m%s\033[0m",
+	sprintf(genbuf, "\033[1m %sæ ‡å‡†æ—¶é—´: \033[32m%s\033[0m",
 		MY_BBS_NAME, ctime(&thetime));
 				       /*---by ylsdd: because of Y2K--*/
 	printchatline(genbuf);
@@ -757,31 +757,31 @@ set_rec()
 		if ((rec = fopen(fname, "w")) == NULL)
 			return;
 
-		printchatline("\033[1;5;32m¿ªÊ¼Â¼Òô...\033[m");
+		printchatline("\033[1;5;32må¼€å§‹å½•éŸ³...\033[m");
 		recflag = 1;
 		move(0, 0);
 		clrtoeol();
-		sprintf(genbuf, "·¿¼ä£º \033[32m%s", chatroom);
+		sprintf(genbuf, "æˆ¿é—´ï¼š \033[32m%s", chatroom);
 		prints
-		    ("\033[1;44;33m %-21s  \033[33m»°Ìâ£º\033[36m%-47s\033[5;31m%6s\033[m",
-		     genbuf, buftopic, (recflag == 1) ? "Â¼ÒôÖĞ" : "      ");
+		    ("\033[1;44;33m %-21s  \033[33mè¯é¢˜ï¼š\033[36m%-47s\033[5;31m%6s\033[m",
+		     genbuf, buftopic, (recflag == 1) ? "å½•éŸ³ä¸­" : "      ");
 
-		fprintf(rec, "±¾¶ÎÓÉ %s", currentuser->userid);
-		fprintf(rec, "ËùÂ¼ÏÂ£¬Ê±¼ä£º %s", ctime(&now));
+		fprintf(rec, "æœ¬æ®µç”± %s", currentuser->userid);
+		fprintf(rec, "æ‰€å½•ä¸‹ï¼Œæ—¶é—´ï¼š %s", ctime(&now));
 	} else {
 		savemode = uinfo.mode;
 		recflag = 0;
 		move(0, 0);
 		clrtoeol();
-		sprintf(genbuf, "·¿¼ä£º \033[32m%s", chatroom);
+		sprintf(genbuf, "æˆ¿é—´ï¼š \033[32m%s", chatroom);
 		prints
-		    ("\033[1;44;33m %-21s  \033[33m»°Ìâ£º\033[36m%-47s\033[5;31m%6s\033[m",
-		     genbuf, buftopic, (recflag == 1) ? "Â¼ÒôÖĞ" : "      ");
+		    ("\033[1;44;33m %-21s  \033[33mè¯é¢˜ï¼š\033[36m%-47s\033[5;31m%6s\033[m",
+		     genbuf, buftopic, (recflag == 1) ? "å½•éŸ³ä¸­" : "      ");
 
-		printchatline("\033[1;5;32mÂ¼Òô½áÊø...\033[m");
-		fprintf(rec, "½áÊøÊ±¼ä£º%s\n", ctime(&now));
+		printchatline("\033[1;5;32må½•éŸ³ç»“æŸ...\033[m");
+		fprintf(rec, "ç»“æŸæ—¶é—´ï¼š%s\n", ctime(&now));
 		fclose(rec);
-		system_mail_file(fname, currentuser->userid, "Â¼Òô½á¹û", currentuser->userid);
+		system_mail_file(fname, currentuser->userid, "å½•éŸ³ç»“æœ", currentuser->userid);
 		unlink(fname);
 		modify_user_mode(savemode);
 	}
@@ -793,8 +793,8 @@ setpager()
 	char buf[STRLEN];
 
 	t_pager();
-	sprintf(buf, "\033[1;32m¡ô \033[31mºô½ĞÆ÷ %s ÁË\033[m",
-		(uinfo.pager & ALL_PAGER) ? "´ò¿ª" : "¹Ø±Õ");
+	sprintf(buf, "\033[1;32mâ—† \033[31må‘¼å«å™¨ %s äº†\033[m",
+		(uinfo.pager & ALL_PAGER) ? "æ‰“å¼€" : "å…³é—­");
 	printchatline(buf);
 
 }
@@ -812,7 +812,7 @@ char *arg;
 
 	if (arg[i] == 0) {
 		if (chat_alias_count != 0) {
-			printchatline("ÒÑ¶¨ÒåµÄalias:");
+			printchatline("å·²å®šä¹‰çš„alias:");
 			for (i = 0; i < chat_alias_count; i++) {
 				if (chat_aliases[i].cmd[0] != 0) {
 					sprintf(buf, "%-9s %s\n",
@@ -823,13 +823,13 @@ char *arg;
 			};
 			return;
 		} else
-			printchatline("Î´¶¨Òåalias\n");
+			printchatline("æœªå®šä¹‰alias\n");
 	};
 
 	arg = &arg[i + 1];
 	for (i = 0; (i < 9) && (arg[i] != 0) && !isspace(arg[i]); i++) ;
 	if (i >= 9) {
-		printchatline("aliasÌ«³¤!\n");
+		printchatline("aliaså¤ªé•¿!\n");
 		return;
 	};
 
@@ -842,7 +842,7 @@ char *arg;
 
 	if (!del)
 		if (chat_alias_count == MAXDEFINEALIAS) {
-			printchatline("×Ô¶¨ÒåaliasÒÑ¾­ÂúÁË\n");
+			printchatline("è‡ªå®šä¹‰aliaså·²ç»æ»¡äº†\n");
 			return;
 		}
 
@@ -869,11 +869,11 @@ char *arg;
 				substitute_record(buf, &chat_aliases[i],
 						  sizeof (chat_aliases[i]),
 						  i + 1);
-				sprintf(buf, "×Ô¶¨ÒåaliasÒÑ¾­É¾³ı\n");
+				sprintf(buf, "è‡ªå®šä¹‰aliaså·²ç»åˆ é™¤\n");
 				printchatline(buf);
 				return;
 			} else {
-				sprintf(buf, "×Ô¶¨Òåalias-%sÒÑ¾­´æÔÚ\n",
+				sprintf(buf, "è‡ªå®šä¹‰alias-%så·²ç»å­˜åœ¨\n",
 					chat_aliases[i].cmd);
 				printchatline(buf);
 				return;
@@ -884,12 +884,12 @@ char *arg;
 		chat_aliases[chat_alias_count].cmd[8] = 0;
 		strncpy(chat_aliases[chat_alias_count].action, action, 80);
 		chat_aliases[chat_alias_count].action[81] = 0;
-		sprintf(buf, "×Ô¶¨Òåalias-%sÒÑ¾­´´½¨\n", arg);
+		sprintf(buf, "è‡ªå®šä¹‰alias-%så·²ç»åˆ›å»º\n", arg);
 		printchatline(buf);
 		i = chat_alias_count;
 		chat_alias_count++;
 	} else {
-		printchatline("Ã»ÕÒµ½×Ô¶¨Òåalias\n");
+		printchatline("æ²¡æ‰¾åˆ°è‡ªå®šä¹‰alias\n");
 		return;
 	}
 	setuserfile(buf, "chatalias");
@@ -925,7 +925,7 @@ int cfd;
 		} else
 			args[arg_count + 1]++;
 	for (i = arg_count + 1; i < 10; i++)
-		args[i] = "´ó¼Ò";
+		args[i] = "å¤§å®¶";
 
 	for (i = 0; i < chat_alias_count; i++) {
 		if (!strncasecmp(chat_aliases[i].cmd, args[0], 8)) {
@@ -980,14 +980,14 @@ char *arg;
 
 	uident = strchr(arg, ' ');
 	if (uident == NULL) {
-		printchatline("\033[1;32mÇëÊäÈëÄãÒª·¢ÏûÏ¢µÄ ID\033[m");
+		printchatline("\033[1;32mè¯·è¾“å…¥ä½ è¦å‘æ¶ˆæ¯çš„ ID\033[m");
 		return;
 	} else
 		uident += 1;
 
 	msgstr = strchr(uident, ' ');
 	if (msgstr == NULL) {
-		printchatline("\033[1;32mÇëÊäÈëÄãÒª·¢µÄÏûÏ¢\033[m");
+		printchatline("\033[1;32mè¯·è¾“å…¥ä½ è¦å‘çš„æ¶ˆæ¯\033[m");
 		return;
 	}
 	*msgstr = 0;
@@ -995,17 +995,17 @@ char *arg;
 
 	uentp = t_search(uident, NA, 1);
 	if (uentp == NULL) {
-		printchatline("\033[1mÏßÉÏÃ»ÓĞÕâ¸öID\033[m");
+		printchatline("\033[1mçº¿ä¸Šæ²¡æœ‰è¿™ä¸ªID\033[m");
 		return;
 	}
 
 	if (do_sendmsg(uentp->userid, uentp, msgstr, 2, 0) != 1) {
-		sprintf(showstr, "\033[1mÎŞ·¨·¢ÏûÏ¢¸ø %s \033[m",
+		sprintf(showstr, "\033[1mæ— æ³•å‘æ¶ˆæ¯ç»™ %s \033[m",
 			uentp->userid);
 		printchatline(showstr);
 		return;
 	}
-	sprintf(showstr, "\033[1mÒÑ¾­¸ø %s ·¢³öÏûÏ¢\033[m", uentp->userid);
+	sprintf(showstr, "\033[1må·²ç»ç»™ %s å‘å‡ºæ¶ˆæ¯\033[m", uentp->userid);
 	printchatline(showstr);
 }
 

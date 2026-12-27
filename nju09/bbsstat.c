@@ -41,15 +41,15 @@ bbsstat_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í²»¼ÓÈëÅÅÃû");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸åŠ å…¥æ’å");
 	if(!file_exist("wwwtmp/stat_age"))
-		http_fatal("±§Ç¸,ÏµÍ³Êı¾İ²»×ã");
+		http_fatal("æŠ±æ­‰,ç³»ç»Ÿæ•°æ®ä¸è¶³");
 	changemode(GMENU);
 
-	printf("<body><center>%s -- ¸öÈËÅÅÃûÍ³¼Æ [Ê¹ÓÃÕß: %s]<hr>\n",
+	printf("<body><center>%s -- ä¸ªäººæ’åç»Ÿè®¡ [ä½¿ç”¨è€…: %s]<hr>\n",
 	       BBSNAME, currentuser->userid);
 	printf
-	    ("<table width=320><tr><td>ÏîÄ¿<td>ÊıÖµ<td>È«Õ¾ÅÅÃû<td>Ïà¶Ô±ÈÀı\n");
+	    ("<table width=320><tr><td>é¡¹ç›®<td>æ•°å€¼<td>å…¨ç«™æ’å<td>ç›¸å¯¹æ¯”ä¾‹\n");
 	mmapfile("wwwtmp/stat_age", &mf);
 	ms = (struct mystat *) (mf.ptr + (mf.size - sizeof (struct mystat)));
 	total = ms->num;
@@ -58,27 +58,27 @@ bbsstat_main()
 			(now_t - currentuser->firstlogin) / 86400);
 	mmapfile(NULL, &mf);
 	mf.ptr = NULL;
-	printf("<tr><td>±¾Õ¾ÍøÁä<td>%ldÌì<td>%d<td>TOP %5.2f%%",
+	printf("<tr><td>æœ¬ç«™ç½‘é¾„<td>%ldå¤©<td>%d<td>TOP %5.2f%%",
 	       (now_t - currentuser->firstlogin) / 86400, lifes,
 	       (lifes * 100.) / total);
 	mmapfile("wwwtmp/stat_login", &mf);
 	logins = search_stat(mf.ptr, mf.size, (currentuser->numlogins));
 	mmapfile(NULL, &mf);
 	mf.ptr = NULL;
-	printf("<tr><td>ÉÏÕ¾´ÎÊı<td>%d´Î<td>%d<td>TOP %5.2f%%",
+	printf("<tr><td>ä¸Šç«™æ¬¡æ•°<td>%dæ¬¡<td>%d<td>TOP %5.2f%%",
 	       currentuser->numlogins, logins, logins * 100. / total);
 	mmapfile("wwwtmp/stat_post", &mf);
 	posts = search_stat(mf.ptr, mf.size, (currentuser->numposts));
 	mmapfile(NULL, &mf);
 	mf.ptr = NULL;
-	printf("<tr><td>·¢±íÎÄÕÂ<td>%d´Î<td>%d<td>TOP %5.2f%%",
+	printf("<tr><td>å‘è¡¨æ–‡ç« <td>%dæ¬¡<td>%d<td>TOP %5.2f%%",
 	       currentuser->numposts, posts, posts * 100. / total);
 	mmapfile("wwwtmp/stat_stay", &mf);
 	stays = search_stat(mf.ptr, mf.size, (currentuser->stay / 60 / 60));
 	mmapfile(NULL, &mf);
 	mf.ptr = NULL;
-	printf("<tr><td>ÔÚÏßÊ±¼ä<td>%ld·ÖÖÓ<td>%d<td>TOP %5.2f%%",
+	printf("<tr><td>åœ¨çº¿æ—¶é—´<td>%ldåˆ†é’Ÿ<td>%d<td>TOP %5.2f%%",
 	       currentuser->stay / 60, stays, stays * 100. / total);
-	printf("</table><br>×ÜÓÃ»§Êı: %d</center></body>", total);
+	printf("</table><br>æ€»ç”¨æˆ·æ•°: %d</center></body>", total);
 	return 0;
 }

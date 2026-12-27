@@ -11,18 +11,18 @@ const static char *field[] =
 	NULL
 };
 const static char *finfo[] =
-    { "ÕÊºÅÎ»ÖÃ", "ÉêÇëÕÊºÅ", "ÕæÊµĞÕÃû", "Ñ§Ğ£Ïµ¼¶", "Ä¿Ç°×¡Ö·",
-	"Á¬Âçµç»°", "±ÏÒµÑ§Ğ£", "·ÇÊ×´Î×¢²á", NULL
+    { "å¸å·ä½ç½®", "ç”³è¯·å¸å·", "çœŸå®å§“å", "å­¦æ ¡ç³»çº§", "ç›®å‰ä½å€",
+	"è¿ç»œç”µè¯", "æ¯•ä¸šå­¦æ ¡", "éé¦–æ¬¡æ³¨å†Œ", NULL
 };
 
 #define NUMREASON 7
-const static char *reason[] = { "ÇëÖØĞÂÌîĞ´ÄúµÄÖĞÎÄÕæÊµĞÕÃû¡£",
-	"ÇëÖØĞÂÌîĞ´Ñ§Ğ£Ïµ¼¶»ò¹¤×÷²¿ÃÅ¡£",
-	"ÇëÖØĞÂÌîĞ´ÍêÕû¾Ó×¡µØÖ·¡£",
-	"×ÊÁÏ¶àÏî²»ºÏ¸ñ£¬ÇëÖØĞÂÌîĞ´¡£",
-	"ËõĞ´»ò¼òĞ´Ãû´Ê²»ÄÜËãÏêÏ¸",
-	"ĞÅÏä»òemail²»ÄÜ×÷ÎªÓĞĞ§µØÖ·¡£",
-	"ÇëÎğÓÃÆ´Òô»òÓ¢ÎÄÌîĞ´×¢²áµ¥¡£"
+const static char *reason[] = { "è¯·é‡æ–°å¡«å†™æ‚¨çš„ä¸­æ–‡çœŸå®å§“åã€‚",
+	"è¯·é‡æ–°å¡«å†™å­¦æ ¡ç³»çº§æˆ–å·¥ä½œéƒ¨é—¨ã€‚",
+	"è¯·é‡æ–°å¡«å†™å®Œæ•´å±…ä½åœ°å€ã€‚",
+	"èµ„æ–™å¤šé¡¹ä¸åˆæ ¼ï¼Œè¯·é‡æ–°å¡«å†™ã€‚",
+	"ç¼©å†™æˆ–ç®€å†™åè¯ä¸èƒ½ç®—è¯¦ç»†",
+	"ä¿¡ç®±æˆ–emailä¸èƒ½ä½œä¸ºæœ‰æ•ˆåœ°å€ã€‚",
+	"è¯·å‹¿ç”¨æ‹¼éŸ³æˆ–è‹±æ–‡å¡«å†™æ³¨å†Œå•ã€‚"
 };
 
 static int
@@ -143,7 +143,7 @@ scanreg_readforms()
 		if ((unum = getuser(fdata[1], &urec)) <= 0
 		    || (atoi(fdata[0]) != unum)) {
 			urec = NULL;
-			printf("ÏµÍ³´íÎó, ²éÎŞ´ËÕÊºÅ.%d\n\n", unum);
+			printf("ç³»ç»Ÿé”™è¯¯, æŸ¥æ— æ­¤å¸å·.%d\n\n", unum);
 			for (n = 0; field[n] != NULL; n++)
 				printf("%s     : %s\n", finfo[n],
 				       nohtml(void1(fdata[n])));
@@ -184,28 +184,28 @@ scanreg_readforms()
 		default:
 			loaduserdata(fdata[1], &udata);
 			printf("<tr><td width=30><nobr>");
-			printf("ÕÊºÅÎ»ÖÃ: %s<br>", fdata[0]);
+			printf("å¸å·ä½ç½®: %s<br>", fdata[0]);
 			printf
-			    ("&nbsp; &nbsp; ´úºÅ: <font class=blu>%s</font><br>",
+			    ("&nbsp; &nbsp; ä»£å·: <font class=blu>%s</font><br>",
 			     urec->userid);
-			printf("ÕæÊµĞÕÃû: <font class=blu>%s</font><br>",
+			printf("çœŸå®å§“å: <font class=blu>%s</font><br>",
 			       fdata[2]);
-			printf("¾Ó×¡×¡Ö·: <font class=blu>%s</font><br>",
+			printf("å±…ä½ä½å€: <font class=blu>%s</font><br>",
 			       fdata[4]);
-			printf("Ñ§Ğ£Ïµ¼¶: <font class=blu>%s</font><br>",
+			printf("å­¦æ ¡ç³»çº§: <font class=blu>%s</font><br>",
 			       fdata[3]);
-			printf("µç×ÓÓÊÏä: %s<br>", udata.email);
-			printf("Á¬Âçµç»°: %s<br>", fdata[5]);
-			printf("±ÏÒµÑ§Ğ£: %s<br>", fdata[6]);
-			printf("ÕÊºÅ½¨Á¢ÈÕÆÚ: %s<br>", Ctime(urec->firstlogin));
-			printf("×î½ü¹âÁÙÈÕÆÚ: %s<br>", Ctime(urec->lastlogin));
+			printf("ç”µå­é‚®ç®±: %s<br>", udata.email);
+			printf("è¿ç»œç”µè¯: %s<br>", fdata[5]);
+			printf("æ¯•ä¸šå­¦æ ¡: %s<br>", fdata[6]);
+			printf("å¸å·å»ºç«‹æ—¥æœŸ: %s<br>", Ctime(urec->firstlogin));
+			printf("æœ€è¿‘å…‰ä¸´æ—¥æœŸ: %s<br>", Ctime(urec->lastlogin));
 			in.s_addr = urec->lasthost;
 			printf
-			    ("×î½ü¹âÁÙ»úÆ÷: <a href=/cgi-bin/cgifreeip?type=1&ip=%s>%s</a>",
+			    ("æœ€è¿‘å…‰ä¸´æœºå™¨: <a href=/cgi-bin/cgifreeip?type=1&ip=%s>%s</a>",
 			     inet_ntoa(in), inet_ntoa(in));
 			printf("</td><td valign=top>");
 			if (urec->userlevel & PERM_LOGINOK) {
-				printf("´ËÕÊºÅ²»ĞèÔÙÌîĞ´×¢²áµ¥.");
+				printf("æ­¤å¸å·ä¸éœ€å†å¡«å†™æ³¨å†Œå•.");
 			} else {
 				if (!rereg)
 					errlog("scanreg recheck reason: %s", errmsg);
@@ -223,14 +223,14 @@ scanreg_readforms()
 				    (" <input type=radio name=result%d value=DEL>DEL",
 				     count);
 				printf
-				    ("&nbsp;&nbsp;&nbsp;&nbsp;<input type=button value=²éĞÕÊÏ onclick=\"javascript:window.open('bbsscanreg_findsurname', 'findsurname', 'toolbar=0, scrollbars=1, location=0, statusbar=1, menubar=0, resizable=1, width=320, height=100');\"><br>\n");
+				    ("&nbsp;&nbsp;&nbsp;&nbsp;<input type=button value=æŸ¥å§“æ° onclick=\"javascript:window.open('bbsscanreg_findsurname', 'findsurname', 'toolbar=0, scrollbars=1, location=0, statusbar=1, menubar=0, resizable=1, width=320, height=100');\"><br>\n");
 				for (n = 0; n < NUMREASON; n++) {
 					printf
 					    ("<input type=radio name=result%d value=%d>%s<br>",
 					     count, n, nohtml(reason[n]));
 				}
 				printf
-				    ("ÆäËû¾Ü¾øÀíÓÉ£¨²»³¬¹ı40×Ö£©<input type=text name=psofresult%d ><br>",
+				    ("å…¶ä»–æ‹’ç»ç†ç”±ï¼ˆä¸è¶…è¿‡40å­—ï¼‰<input type=text name=psofresult%d ><br>",
 				     count);
 				count++;
 			}
@@ -240,7 +240,7 @@ scanreg_readforms()
 		memset(fdata, 0, sizeof (fdata));
 	}
 	printf
-	    (" </table><input type=submit onclick=\"javascript:{return ! confirm('ÆäÊµÎÒ»¹²»Ïëµİ½»,ÎÒÖ»ÊÇ°´´íÁË!');}\" value=submit></form>");
+	    (" </table><input type=submit onclick=\"javascript:{return ! confirm('å…¶å®æˆ‘è¿˜ä¸æƒ³é€’äº¤,æˆ‘åªæ˜¯æŒ‰é”™äº†!');}\" value=submit></form>");
 	fclose(fp);
 }
 
@@ -248,7 +248,7 @@ static void
 scanreg_done()
 {
 	const char *blk[] = {
-		"¨€", "¨", "¨‚", "¨ƒ", "¨„", "¨…", "¨†", "¨‡", " "
+		"â–ˆ", "â–‰", "â–Š", "â–‹", "â–Œ", "â–", "â–", "â–", " "
 	};
 
 	const char *(results[60]), *(userids[60]), *(ps[60]);
@@ -297,7 +297,7 @@ scanreg_done()
 	sprintf(logname, "bbstmpfs/tmp/wwwscanreglog.%d.%s", thispid,
 		currentuser->userid);
 	if ((scanreglog = fopen(logname, "w")) != NULL) {
-		fprintf(scanreglog, "É¾³ıºÍÌø¹ıµÄÓĞ\n");
+		fprintf(scanreglog, "åˆ é™¤å’Œè·³è¿‡çš„æœ‰\n");
 	} else {
 		errlog("open scanreg tmpfile error.");
 	}
@@ -363,7 +363,7 @@ scanreg_done()
 		if (!strcmp(results[n], "DEL")) {
 			FILE *fp;
 			char buf2[STRLEN];
-			sprintf(dellog, "×¢²áĞÅÏ¢ÈçÏÂ\n");
+			sprintf(dellog, "æ³¨å†Œä¿¡æ¯å¦‚ä¸‹\n");
 			loglength = 0;
 			for (i = 0; i < 8; i++) {
 				if (loglength >= sizeof (dellog))
@@ -378,7 +378,7 @@ scanreg_done()
 			memcpy(&tmpu, urec, sizeof (struct userec));
 			tmpu.userlevel &= ~PERM_DEFAULT;
 			updateuserec(&tmpu, 0);
-			sprintf(buf, "%s É¾³ı %s µÄ×¢²áµ¥", currentuser->userid,
+			sprintf(buf, "%s åˆ é™¤ %s çš„æ³¨å†Œå•", currentuser->userid,
 				urec->userid);
 			securityreport(buf, dellog);
 			sprintf(buf2, "bbstmpfs/tmp/scanregdellog.%d.%s",
@@ -407,7 +407,7 @@ scanreg_done()
 				 sizeof (udata.realname));
 			strsncpy(udata.address, fdata[4],
 				 sizeof (udata.address));
-			sprintf(buf, "%s$%s@×Ô¶¯ÉóÅúÏµÍ³", fdata[3], fdata[5]);
+			sprintf(buf, "%s$%s@è‡ªåŠ¨å®¡æ‰¹ç³»ç»Ÿ", fdata[3], fdata[5]);
 			strsncpy(udata.realmail, buf, sizeof (udata.realmail));
 			memcpy(&tmpu, urec, sizeof (struct userec));
 			tmpu.userlevel |= PERM_DEFAULT;	// by ylsdd
@@ -425,16 +425,16 @@ scanreg_done()
 					fprintf(fout, "%s: %s\n", field[i],
 						fdata[i]);
 				fprintf(fout, "Date: %s\n", Ctime(time(NULL)));
-				fprintf(fout, "Approved: ×Ô¶¯ÉóÅúÏµÍ³\n");
+				fprintf(fout, "Approved: è‡ªåŠ¨å®¡æ‰¹ç³»ç»Ÿ\n");
 				fclose(fout);
 			}
 			mail_file("etc/s_fill", urec->userid,
-				  "¹§ìûÄúÍ¨¹ıÉí·İÑéÖ¤", "SYSOP");
+				  "æ­ç¦§æ‚¨é€šè¿‡èº«ä»½éªŒè¯", "SYSOP");
 			mail_file("etc/s_fill2", urec->userid,
-				  "»¶Ó­¼ÓÈë" MY_BBS_NAME "´ó¼ÒÍ¥", "SYSOP");
+				  "æ¬¢è¿åŠ å…¥" MY_BBS_NAME "å¤§å®¶åº­", "SYSOP");
 			sethomefile(buf, urec->userid, "mailcheck");
 			unlink(buf);
-			sprintf(buf, "ÈÃ %s Í¨¹ıÉí·ÖÈ·ÈÏ(×Ô¶¯).", urec->userid);
+			sprintf(buf, "è®© %s é€šè¿‡èº«åˆ†ç¡®è®¤(è‡ªåŠ¨).", urec->userid);
 			napass++;
 			securityreport(buf, buf);
 			continue;
@@ -476,17 +476,17 @@ scanreg_done()
 				fclose(fout);
 			}
 			system_mail_file("etc/s_fill", urec->userid,
-				  "¹§ìûÄúÍ¨¹ıÉí·İÑéÖ¤", currentuser->userid);
+				  "æ­ç¦§æ‚¨é€šè¿‡èº«ä»½éªŒè¯", currentuser->userid);
 			system_mail_file("etc/s_fill2", urec->userid,
-				  "»¶Ó­¼ÓÈë" MY_BBS_NAME "´ó¼ÒÍ¥",
+				  "æ¬¢è¿åŠ å…¥" MY_BBS_NAME "å¤§å®¶åº­",
 				  currentuser->userid);
 			sethomefile(buf, urec->userid, "mailcheck");
 			unlink(buf);
-			sprintf(buf, "ÈÃ %s Í¨¹ıÉí·ÖÈ·ÈÏ.", urec->userid);
+			sprintf(buf, "è®© %s é€šè¿‡èº«åˆ†ç¡®è®¤.", urec->userid);
 			npass++;
 			securityreport(buf, buf);
 		} else {
-			snprintf(buf, sizeof (buf), "<×¢²áÊ§°Ü>%s", results[n]);
+			snprintf(buf, sizeof (buf), "<æ³¨å†Œå¤±è´¥>%s", results[n]);
 			system_mail_file("etc/f_fill", urec->userid, buf,
 				  currentuser->userid);
 			nreject++;
@@ -495,30 +495,30 @@ scanreg_done()
 	}
 	nreject = nreject - nareject;
 	if (scanreglog != NULL) {
-		fprintf(scanreglog, "\n¹²´¦Àí %3d ·İ×¢²áµ¥\n\n", nresult);
+		fprintf(scanreglog, "\nå…±å¤„ç† %3d ä»½æ³¨å†Œå•\n\n", nresult);
 		nresult = nresult - napass - nareject;
-		fprintf(scanreglog, "ÏµÍ³×Ô¶¯ÉóÅú %3d ¸ö\n", napass + nareject);
-		fprintf(scanreglog, "×Ô¶¯Í¨¹ı %3d ¸ö£¬ÍË»Ø %3d ¸ö\n", napass,
+		fprintf(scanreglog, "ç³»ç»Ÿè‡ªåŠ¨å®¡æ‰¹ %3d ä¸ª\n", napass + nareject);
+		fprintf(scanreglog, "è‡ªåŠ¨é€šè¿‡ %3d ä¸ªï¼Œé€€å› %3d ä¸ª\n", napass,
 			nareject);
-		fprintf(scanreglog, "\033[32mÍ¨¹ı\033[0m %3d¸ö Ô¼Õ¼", npass);
+		fprintf(scanreglog, "\033[32mé€šè¿‡\033[0m %3dä¸ª çº¦å ", npass);
 		percent = (npass * 100) / ((nresult <= 0) ? 1 : nresult);
 		for (j = percent / 16; j > 0; j--)
 			fprintf(scanreglog, "%s", blk[0]);
 		fprintf(scanreglog, "%s%d%%\n", blk[8 - (percent % 16) / 2],
 			percent);
-		fprintf(scanreglog, "\033[33mÍË»Ø\033[0m %3d¸ö Ô¼Õ¼", nreject);
+		fprintf(scanreglog, "\033[33mé€€å›\033[0m %3dä¸ª çº¦å ", nreject);
 		percent = (nreject * 100) / ((nresult <= 0) ? 1 : nresult);
 		for (j = percent / 16; j > 0; j--)
 			fprintf(scanreglog, "%s", blk[0]);
 		fprintf(scanreglog, "%s%d%%\n", blk[8 - (percent % 16) / 2],
 			percent);
-		fprintf(scanreglog, "Ìø¹ı %3d¸ö Ô¼Õ¼", nskip);
+		fprintf(scanreglog, "è·³è¿‡ %3dä¸ª çº¦å ", nskip);
 		percent = (nskip * 100) / ((nresult <= 0) ? 1 : nresult);
 		for (j = percent / 16; j > 0; j--)
 			fprintf(scanreglog, "%s", blk[0]);
 		fprintf(scanreglog, "%s%d%%\n", blk[8 - (percent % 16) / 2],
 			percent);
-		fprintf(scanreglog, "\033[31mÉ¾³ı\033[0m %3d¸ö Ô¼Õ¼", ndel);
+		fprintf(scanreglog, "\033[31måˆ é™¤\033[0m %3dä¸ª çº¦å ", ndel);
 		percent = (ndel * 100) / ((nresult <= 0) ? 1 : nresult);
 		for (j = percent / 16; j > 0; j--)
 			fprintf(scanreglog, "%s", blk[0]);
@@ -527,7 +527,7 @@ scanreg_done()
 		fclose(scanreglog);
 		time(&dtime);
 		t = localtime(&dtime);
-		sprintf(buf, "WWW ÕÊºÅÉóÅú¼ÇÂ¼-%d-%02d-%02d-%02d:%02d:%02d",
+		sprintf(buf, "WWW å¸å·å®¡æ‰¹è®°å½•-%d-%02d-%02d-%02d:%02d:%02d",
 			1900 + t->tm_year, 1 + t->tm_mon, t->tm_mday,
 			t->tm_hour, t->tm_min, t->tm_sec);
 		post_article("IDScanRecord", buf, logname, currentuser->userid,

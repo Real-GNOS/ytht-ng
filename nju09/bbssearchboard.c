@@ -34,7 +34,7 @@ searchlist_alphabetical(const char *sectitle, const char *secstr, char *match,
 		return 0;
 
 	printhr();
-	printf("<b>·ÖÇø: <a href=boa?secstr=%s>%s</a></b>", secstr,
+	printf("<b>åˆ†åŒº: <a href=boa?secstr=%s>%s</a></b>", secstr,
 	       nohtml(sectitle));
 	qsort(data, total, sizeof (struct boardmem *), (void *) cmpboard);
 	printf("<table width=100%%>\n");
@@ -69,7 +69,7 @@ searchlist_grouped(char *match, int dored)
 						 match, *match, &bnum);
 	}
 	if (!count) {
-		printf("Ò»¸ö¶¼Ã»ÕÒµ½£¬»»¸ö¹Ø¼ü´ÊÊÔÊÔ£¿");
+		printf("ä¸€ä¸ªéƒ½æ²¡æ‰¾åˆ°ï¼Œæ¢ä¸ªå…³é”®è¯è¯•è¯•ï¼Ÿ");
 	} else if (count == 1 && dored) {
 		char buf[80];
 		sprintf(buf, "home?B=%d", bnum);
@@ -96,9 +96,9 @@ bbssearchboard_main()
 		       "function setEl(value) {location.href='home?B='+value;}\n"
 		       "</script>");
 	}
-	printf("<form>°æÃæËÑË÷£º<input type=text value='%s' name=match> "
+	printf("<form>ç‰ˆé¢æœç´¢ï¼š<input type=text value='%s' name=match> "
 	       "<input type=hidden name=element value='%s'>"
-	       "<input type=submit value=ËÑË÷></form>", nohtml(match), element);
+	       "<input type=submit value=æœç´¢></form>", nohtml(match), element);
 	searchlist_grouped(match, *element ? 0 : 1);
 	return 0;
 }

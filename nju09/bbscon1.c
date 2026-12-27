@@ -15,7 +15,7 @@ bbscon1_main()
 		strsncpy(buf, getparm("F"), 80);
 		ptr = strrchr(buf, '/');
 		if (NULL == ptr)
-			http_fatal("´íÎóµÄ²ÎÊı1");
+			http_fatal("é”™è¯¯çš„å‚æ•°1");
 		strcpy(file, ptr + 1);
 		*ptr = '\0';
 		sprintf(path, "boards/.1984/");
@@ -25,27 +25,27 @@ bbscon1_main()
 		strsncpy(buf, getparm("F"), 80);
 		ptr = strrchr(buf, '/');
 		if (NULL == ptr)
-			http_fatal("´íÎóµÄ²ÎÊı1");
+			http_fatal("é”™è¯¯çš„å‚æ•°1");
 		strcpy(file, ptr + 1);
 		*ptr = '\0';
 		sprintf(path, "boards/.backnumbers/");
 		strcat(path, buf);
 		ptr = strchr(buf, '/');
 		if (NULL == ptr)
-			http_fatal("´íÎóµÄ²ÎÊı2");
+			http_fatal("é”™è¯¯çš„å‚æ•°2");
 		*ptr = '\0';
 		strcpy(board, buf);
 		if (getboard(board) == NULL)
-			http_fatal("´íÎóµÄÌÖÂÛÇø");
+			http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 		break;
 	default:
-		http_fatal("´íÎóµÄ²ÎÊı0");
+		http_fatal("é”™è¯¯çš„å‚æ•°0");
 		break;
 	}
 	if (strncmp(file, "M.", 2) && strncmp(file, "G.", 2))
-		http_fatal("´íÎóµÄ²ÎÊı1");
+		http_fatal("é”™è¯¯çš„å‚æ•°1");
 	if (strstr(file, "..") || strstr(file, "/"))
-		http_fatal("´íÎóµÄ²ÎÊı2");
+		http_fatal("é”™è¯¯çš„å‚æ•°2");
 	sprintf(filename, "%s/%s", path, file);
 	if (*getparm("attachname") == '/') {
 		showbinaryattach(filename);
@@ -55,7 +55,7 @@ bbscon1_main()
 	sprintf(dir, "%s/.DIR", path);
 	ret = get_fileheader_records(dir, filetime, NA_INDEX, 1, &dirinfo, &ent, 1);
 	if (ret == -1)
-		http_fatal("±¾ÎÄ²»´æÔÚ»òÕßÒÑ±»É¾³ı");
+		http_fatal("æœ¬æ–‡ä¸å­˜åœ¨æˆ–è€…å·²è¢«åˆ é™¤");
 	html_header(1);
 	check_msg();
 	printf("<body><center>\n");

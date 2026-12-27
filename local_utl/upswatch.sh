@@ -1,6 +1,6 @@
 #!/bin/sh
-#ÀûÓÃ¼àÊÓÍø¹ØÊÇ·ñÍ¨³©À´ÅÐ¶ÏÊÇ·ñÍ£µç Èç¹ûÍ£µç ¾Í×Ô¶¯Í£Ö¹bbs·þÎñ µÈ´ýÀ´µç
-#ÒÔÏÂÊÇÍø¹ØµØÖ·ºÍ·þÎñÐÅÏ¢ Äã¿ÉÒÔÐÞ¸ÄÕâ¸ö
+#åˆ©ç”¨ç›‘è§†ç½‘å…³æ˜¯å¦é€šç•…æ¥åˆ¤æ–­æ˜¯å¦åœç”µ å¦‚æžœåœç”µ å°±è‡ªåŠ¨åœæ­¢bbsæœåŠ¡ ç­‰å¾…æ¥ç”µ
+#ä»¥ä¸‹æ˜¯ç½‘å…³åœ°å€å’ŒæœåŠ¡ä¿¡æ¯ ä½ å¯ä»¥ä¿®æ”¹è¿™ä¸ª
 GATE=162.105.31.1
 SERVICE="syslog crond inet named sendmail httpd proftpd mysql atd"
 BBSSERV="bbsd bbs yftpd bbsinnd bbspop3d innbbsd"
@@ -10,43 +10,43 @@ n=60
 STOP=0
 
 function stopbbs() {
-	#Í£Ö¹ËùÓÐbbs·þÎñ½ø³Ì
+	#åœæ­¢æ‰€æœ‰bbsæœåŠ¡è¿›ç¨‹
 	for i in $BBSSERV;do
-		killall $i #ÎªÁË·ÀÖ¹ÒâÍâ ¶à´Îkill
+		killall $i #ä¸ºäº†é˜²æ­¢æ„å¤– å¤šæ¬¡kill
 		sleep 2
 		killall -9 $i
 	done
-	#Í£Ö¹ËùÓÐÏµÍ³·þÎñ
+	#åœæ­¢æ‰€æœ‰ç³»ç»ŸæœåŠ¡
 	for i in $SERVICE;do
-		/etc/rc.d/init.d/$i stop #ÎªÁË·ÀÖ¹ÒâÍâ ¶à´ÎÍ£Ö¹
+		/etc/rc.d/init.d/$i stop #ä¸ºäº†é˜²æ­¢æ„å¤– å¤šæ¬¡åœæ­¢
 		sleep 2
 		/etc/rc.d/init.d/$i stop
 		sleep 2
 		/etc/rc.d/init.d/$i stop
 	done
-	#Í£Ö¹ÆäËüÒÔbbsÓÃ»§Éí·ÝÔËÐÐµÄ³ÌÐò ±ÈÈçÍÚµØÀ× ²éµ¥´ÊµÈ
+	#åœæ­¢å…¶å®ƒä»¥bbsç”¨æˆ·èº«ä»½è¿è¡Œçš„ç¨‹åº æ¯”å¦‚æŒ–åœ°é›· æŸ¥å•è¯ç­‰
 	for i in `ps -u $BBSUSER|awk '{print $1}'`;do
 		kill $i
 		sleep 2
 		kill -9 $i
 	done
-	#umountËùÓÐ·ÖÇø Í¬Ê±°Ñ/ mountÎªÖ»¶Á µÈ´ýÍ£µç
+	#umountæ‰€æœ‰åˆ†åŒº åŒæ—¶æŠŠ/ mountä¸ºåªè¯» ç­‰å¾…åœç”µ
 	umount -a
 	sync;sleep 2;sync;sleep 2;sync
 	mount / -o remount,ro
 }
 
 function startbbs() {
-	#mountÎÄ¼þÏµÍ³
+	#mountæ–‡ä»¶ç³»ç»Ÿ
 	mount / -o remount,rw
 	sleep 1
 	mount -a
-	#Æô¶¯ÏµÍ³·þÎñ ×¢ÒâÒòÎªÇ°ÃæstopbbsÊ±ºòshm²¢Ã»ÓÐÇå³ý ËùÒÔhttpd¿ÉÒÔÏÈÓÚbbsdÆð
+	#å¯åŠ¨ç³»ç»ŸæœåŠ¡ æ³¨æ„å› ä¸ºå‰é¢stopbbsæ—¶å€™shmå¹¶æ²¡æœ‰æ¸…é™¤ æ‰€ä»¥httpdå¯ä»¥å…ˆäºŽbbsdèµ·
 	for i in $SERVICE;do
 		/etc/rc.d/init.d/$i start
 		sleep 2
 	done
-	#ÕâÀïÊÇbbsµÄ·þÎñ³ÌÐò ÒòÎª¸÷×ÔÐèÒªµÄÓÃ»§²»Í¬ ËùÒÔÖ»ºÃÓÃÕâÖÖÖ±½ÓÐ´µ½½Å±¾µÄ·½Ê½ Ë­ÄÜ¸Ä¸Ä?
+	#è¿™é‡Œæ˜¯bbsçš„æœåŠ¡ç¨‹åº å› ä¸ºå„è‡ªéœ€è¦çš„ç”¨æˆ·ä¸åŒ æ‰€ä»¥åªå¥½ç”¨è¿™ç§ç›´æŽ¥å†™åˆ°è„šæœ¬çš„æ–¹å¼ è°èƒ½æ”¹æ”¹?
 	/home/bbs/bin/bbsd
 	/home/bbs/bin/bbspop3d
 	su bbs -c "/home/bbs/ftphome/yftpd"
@@ -54,7 +54,7 @@ function startbbs() {
 	su bbs -c "/home/bbs/bin/bbsinnd"
 	su bbs -c "/home/bbs/innd/innbbsd"
 }
-#ÕâÀïÊÇÖ÷¿ò¼Ü
+#è¿™é‡Œæ˜¯ä¸»æ¡†æž¶
 #==============main function start here=======================================
 while true;do
 	if ping $GATE -c $n -w $n -n | grep "100% packet loss" &> /dev/null ; then

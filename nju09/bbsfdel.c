@@ -10,24 +10,24 @@ bbsfdel_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("ÄúÉĞÎ´µÇÂ¼£¬ÇëÏÈµÇÂ¼");
+		http_fatal("æ‚¨å°šæœªç™»å½•ï¼Œè¯·å…ˆç™»å½•");
 	changemode(GMENU);
 	sethomefile(path, currentuser->userid, "friends");
-	printf("<center>%s -- ºÃÓÑÃûµ¥ [Ê¹ÓÃÕß: %s]<hr>\n", BBSNAME,
+	printf("<center>%s -- å¥½å‹åå• [ä½¿ç”¨è€…: %s]<hr>\n", BBSNAME,
 	       currentuser->userid);
 	strsncpy(userid, getparm("userid"), 13);
 	if (userid[0] == 0) {
 		printf("<form action=bbsfdel>\n");
-		printf("ÇëÊäÈëÓûÉ¾³ıµÄºÃÓÑÕÊºÅ: <input type=text><br>\n");
+		printf("è¯·è¾“å…¥æ¬²åˆ é™¤çš„å¥½å‹å¸å·: <input type=text><br>\n");
 		printf("<input type=submit>\n");
 		printf("</form>");
 		http_quit();
 	}
 	loadfriend(currentuser->userid);
 	if (friendnum <= 0)
-		http_fatal("ÄúÃ»ÓĞÉè¶¨ÈÎºÎºÃÓÑ");
+		http_fatal("æ‚¨æ²¡æœ‰è®¾å®šä»»ä½•å¥½å‹");
 	if (!isfriend(userid))
-		http_fatal("´ËÈË±¾À´¾Í²»ÔÚÄãµÄºÃÓÑÃûµ¥Àï");
+		http_fatal("æ­¤äººæœ¬æ¥å°±ä¸åœ¨ä½ çš„å¥½å‹åå•é‡Œ");
 	for (i = 0; i < friendnum; i++) {
 		if (strcasecmp(fff[i].id, userid)) {
 			memcpy(&f[total], &fff[i], sizeof (struct override));
@@ -39,7 +39,7 @@ bbsfdel_main()
 	fclose(fp);
 	initfriends(u_info);
 	printf
-	    ("[%s]ÒÑ´ÓÄúµÄºÃÓÑÃûµ¥ÖĞÉ¾³ı.<br>\n <a href=bbsfall>·µ»ØºÃÓÑÃûµ¥</a>",
+	    ("[%s]å·²ä»æ‚¨çš„å¥½å‹åå•ä¸­åˆ é™¤.<br>\n <a href=bbsfall>è¿”å›å¥½å‹åå•</a>",
 	     userid);
 	http_quit();
 	return 0;

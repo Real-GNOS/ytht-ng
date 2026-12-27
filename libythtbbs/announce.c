@@ -30,19 +30,19 @@ int
 checktitle(char *str)
 {
 	int indextype = 0;
-	if (strstr(str, "¡¾¾«»ªÇøË÷Òı¡¿") == str)
+	if (strstr(str, "ã€ç²¾ååŒºç´¢å¼•ã€‘") == str)
 		indextype = 2;
-	else if (strstr(str, "¡¾¾«»ªÇøÄ¿Â¼Ë÷Òı¡¿") == str)
+	else if (strstr(str, "ã€ç²¾ååŒºç›®å½•ç´¢å¼•ã€‘") == str)
 		indextype = 2;
-	else if (strstr(str, "¡¾¾«»ªÇøÎÄÕÂË÷Òı¡¿") == str)
+	else if (strstr(str, "ã€ç²¾ååŒºæ–‡ç« ç´¢å¼•ã€‘") == str)
 		indextype = 1;
-	else if (strstr(str, "¡¾¾«»ªÇø¸üĞÂË÷Òı¡¿") == str)
+	else if (strstr(str, "ã€ç²¾ååŒºæ›´æ–°ç´¢å¼•ã€‘") == str)
 		indextype = 3;
 	return indextype;
 }
 
 int
-do_testtime(int t, char *path0, int mode, int time)	//mode=0 ²âÊÔËùÓĞÎÄ¼ş mode=1 ²âÊÔ .Names ÎÄ¼ş
+do_testtime(int t, char *path0, int mode, int time)	//mode=0 æµ‹è¯•æ‰€æœ‰æ–‡ä»¶ mode=1 æµ‹è¯• .Names æ–‡ä»¶
 {
 	char names[1024], genbuf[1024], path00[1024];
 	FILE *fp;

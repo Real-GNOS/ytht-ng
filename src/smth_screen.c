@@ -44,10 +44,155 @@ int offsetln = 0;
 int disable_move = 0;
 struct screenline *big_picture = NULL;
 static const char nullstr[] = "(null)";
-static /*struct screenline old_line; */ char tmpbuffer[LINELEN * 3];
+static /*struct screenline old_line; */ char tmpbuffer[SCREENLINE_SAVE_SIZE];
 static char printable[256];
 static void init_screen(int slns, int scols);
 static void rel_move(int was_col, int was_ln, int new_col, int new_ln);
+
+#define WIDE_TAIL 0xFFFFFFFFu
+
+static int
+cp_width(uint32_t cp)
+{
+	if (cp == 0 || cp == WIDE_TAIL)
+		return 0;
+	if (cp < 0x20 || (cp >= 0x7f && cp < 0xa0))
+		return 0;
+	/* combining marks have zero width */
+	if ((cp >= 0x0300 && cp <= 0x036f) || (cp >= 0x200b && cp <= 0x200f)
+	    || (cp >= 0xfe00 && cp <= 0xfe0f))
+		return 0;
+	if (cp >= 0x1100 && (cp <= 0x115f || cp == 0x2329 || cp == 0x232a
+			     || (cp >= 0x2e80 && cp <= 0xa4cf && cp != 0x303f)
+			     || (cp >= 0xac00 && cp <= 0xd7a3)
+			     || (cp >= 0xf900 && cp <= 0xfaff)
+			     || (cp >= 0xfe30 && cp <= 0xfe6f)
+			     || (cp >= 0xff00 && cp <= 0xff60)
+			     || (cp >= 0xffe0 && cp <= 0xffe6)
+			     || (cp >= 0x20000 && cp <= 0x3fffd)))
+		return 2;
+	return 1;
+}
+
+static int
+utf8_decode(const unsigned char *s, int avail, uint32_t *out)
+{
+	int len, i;
+	uint32_t cp;
+	if (!avail || !s)
+		return 0;
+	if (s[0] < 0x80) {
+		*out = s[0];
+		return 1;
+	} else if ((s[0] & 0xe0) == 0xc0) {
+		len = 2;
+		cp = s[0] & 0x1f;
+	} else if ((s[0] & 0xf0) == 0xe0) {
+		len = 3;
+		cp = s[0] & 0x0f;
+	} else if ((s[0] & 0xf8) == 0xf0) {
+		len = 4;
+		cp = s[0] & 0x07;
+	} else {
+		return 0;
+	}
+	if (avail < len)
+		return 0;
+	for (i = 1; i < len; i++) {
+		if ((s[i] & 0xc0) != 0x80)
+			return 0;
+		cp = (cp << 6) | (s[i] & 0x3f);
+	}
+	/* reject overlong / invalid ranges */
+	if ((len == 2 && cp < 0x80) || (len == 3 && cp < 0x800)
+	    || (len == 4 && cp < 0x10000) || cp > 0x10ffff
+	    || (cp >= 0xd800 && cp <= 0xdfff))
+		return 0;
+	*out = cp;
+	return len;
+}
+
+static void
+out_cell(uint32_t cp)
+{
+	char buf[8];
+	int n = 0;
+	if (cp == WIDE_TAIL || cp == 0)
+		return;
+	if (cp < 0x80) {
+		ochar((int) cp);
+		return;
+	}
+	if (cp < 0x800) {
+		buf[n++] = 0xc0 | (cp >> 6);
+		buf[n++] = 0x80 | (cp & 0x3f);
+	} else if (cp < 0x10000) {
+		buf[n++] = 0xe0 | (cp >> 12);
+		buf[n++] = 0x80 | ((cp >> 6) & 0x3f);
+		buf[n++] = 0x80 | (cp & 0x3f);
+	} else {
+		buf[n++] = 0xf0 | (cp >> 18);
+		buf[n++] = 0x80 | ((cp >> 12) & 0x3f);
+		buf[n++] = 0x80 | ((cp >> 6) & 0x3f);
+		buf[n++] = 0x80 | (cp & 0x3f);
+	}
+	output(buf, n);
+}
+
+static void
+emit_cell(uint32_t cp)
+{
+	if (cp == WIDE_TAIL)
+		return;
+	if (cp == 0 || cp == 32) {
+		ochar(32);
+		return;
+	}
+	out_cell(cp);
+}
+
+static void
+put_cp(uint32_t cp)
+{
+	struct screenline *slp;
+	int w = cp_width(cp);
+	if (w <= 0)
+		return;
+	if (w == 2 && cur_col == scr_cols - 1) {
+		if (cur_ln < scr_lns - 1) {
+			cur_col = 0;
+			cur_ln++;
+		} else {
+			cur_col = scr_cols - 2;
+		}
+	}
+	slp = &big_picture[(cur_ln + roll) % scr_lns];
+	slp->lchanged = 1;
+	if (cur_col < scr_cols) {
+		slp->data[cur_col] = cp;
+		slp->mode[cur_col] = cur_mode;
+		slp->color[cur_col] = cur_color;
+		slp->changed[cur_col] = 1;
+	}
+	cur_col++;
+	if (w == 2) {
+		if (cur_col < scr_cols) {
+			slp->data[cur_col] = WIDE_TAIL;
+			slp->mode[cur_col] = cur_mode;
+			slp->color[cur_col] = cur_color;
+			slp->changed[cur_col] = 1;
+		}
+		cur_col++;
+	}
+}
+
+static void
+fill_spaces(uint32_t *p, int n)
+{
+	int i;
+	for (i = 0; i < n; i++)
+		p[i] = 32;
+}
 
 void
 setdefaultfcolor(int i, int j)
@@ -99,25 +244,34 @@ resetcolor()
 int
 num_noans_chr(char *str)
 {
-	int len, i, ansinum, ansi;
+	int len, i, width, ansi, n;
+	uint32_t cp;
+	unsigned char *p = (unsigned char *) str;
 
-	ansinum = 0;
+	width = 0;
 	ansi = 0;
 	len = strlen(str);
 	for (i = 0; i < len; i++) {
 		if (str[i] == KEY_ESC) {
 			ansi = 1;
-			ansinum++;
 			continue;
 		}
 		if (ansi) {
-			if (isalpha(str[i]))
+			if (isalpha((unsigned char) str[i]))
 				ansi = 0;
-			ansinum++;
 			continue;
 		}
+		n = utf8_decode(p + i, len - i, &cp);
+		if (n > 1) {
+			width += cp_width(cp);
+			i += n - 1;
+		} else if (n == 1) {
+			width += cp_width(cp);
+		} else {
+			width++;
+		}
 	}
-	return len - ansinum;
+	return width;
 }
 
 static void
@@ -127,7 +281,7 @@ init_screen(int slns, int scols)
 	struct screenline *oldp = big_picture;
 	int i;
 	for (i = 0; i < 256; i++) {
-		if (isgraph(i) || ((char) i) & 0x80 || i == ' ')
+		if (isgraph(i) || i == ' ')
 			printable[i] = 1;
 		else
 			printable[i] = 0;
@@ -140,7 +294,7 @@ init_screen(int slns, int scols)
 	for (slns = 0; slns < scr_lns; slns++) {
 		slp = &big_picture[slns];
 		slp->lchanged = 1;
-		memset(slp->data, 32, LINELEN);
+		fill_spaces(slp->data, LINELEN);
 		memset(slp->mode, 0, LINELEN);
 		memset(slp->color, 7, LINELEN);
 		memset(slp->changed, 1, LINELEN);
@@ -148,11 +302,11 @@ init_screen(int slns, int scols)
 	roll = 0;
 	if (!oldp)
 		return;
-	//防止屏幕突然变黑 多少恢复一些原来显示的东西
+	//闃叉灞忓箷绐佺劧鍙橀粦 澶氬皯鎭㈠涓�浜涘師鏉ユ樉绀虹殑涓滆タ
 	for (slns = 0; slns < 24; slns++) {
 		slp = &big_picture[slns];
 		oslp = &oldp[slns];
-		memcpy(slp->data, oslp->data, 80);
+		memcpy(slp->data, oslp->data, 80 * sizeof(uint32_t));
 		memcpy(slp->mode, oslp->mode, 80);
 		memcpy(slp->color, oslp->color, 80);
 	}
@@ -168,7 +322,7 @@ clear()
 
 	for (i = 0; i < scr_lns; i++) {
 		slp = &big_picture[i];
-		memset(slp->data, 32, scr_cols);
+		fill_spaces(slp->data, scr_cols);
 		memset(slp->mode, 0, scr_cols);
 		memset(slp->color, 7, scr_cols);
 		memset(slp->changed, 0, scr_cols);
@@ -226,10 +380,7 @@ rel_move(int was_col, int was_ln, int new_col, int new_ln)
 			    && (bp[q].mode[i] == tc_mode);
 		if (p) {
 			for (i = was_col; i < new_col; i++)
-				if (bp[q].data[i] == 0)
-					ochar(32);
-				else
-					ochar(bp[q].data[i]);
+				emit_cell(bp[q].data[i]);
 			return;
 		}
 	}
@@ -289,10 +440,7 @@ rel_move(int was_col, int was_ln, int new_col, int new_ln)
 			if (was_col != 0)
 				ochar('\r');
 			for (i = 0; i < new_col; i++)
-				if (bp[q].data[i] == 0)
-					ochar(32);
-				else
-					ochar(bp[q].data[i]);
+				emit_cell(bp[q].data[i]);
 			return;
 		}
 	}
@@ -422,6 +570,10 @@ refresh()
 
 		rel_move(tc_col, tc_line, 0, i);
 		for (k = 0; k < scr_cols; k++) {
+			if (bp[j].data[k] == WIDE_TAIL) {
+				bp[j].changed[k] = 0;
+				continue;
+			}
 			if ((ndiff(j, k)) && (k < p || count < 5))
 				continue;
 			if (tc_col != k)
@@ -437,9 +589,9 @@ refresh()
 				o_cleol();
 				break;
 			}
-			ochar(bp[j].data[k]);
+			out_cell(bp[j].data[k]);
 			bp[j].changed[k] = 0;
-			tc_col++;
+			tc_col += cp_width(bp[j].data[k]);
 		}
 	}
 	rel_move(tc_col, tc_line, cur_col, cur_ln);
@@ -489,7 +641,7 @@ void
 clear_whole_line(int i)
 {
 	struct screenline *slp = &big_picture[(i + roll) % scr_lns];
-	memset(slp->data, 32, scr_cols);
+	fill_spaces(slp->data, scr_cols);
 	memset(slp->mode, cur_mode, scr_cols);
 	memset(slp->color, cur_color, scr_cols);
 	memset(slp->changed, 1, scr_cols);
@@ -505,7 +657,7 @@ clrtoeol()
 	ln = (cur_ln + roll) % scr_lns;
 	slp = &big_picture[ln];
 	if (t_columns > cur_col) {
-		memset(slp->data + cur_col, 32, t_columns - cur_col);
+		fill_spaces(slp->data + cur_col, t_columns - cur_col);
 		memset(slp->mode + cur_col, cur_mode, t_columns - cur_col);
 		memset(slp->color + cur_col, cur_color, t_columns - cur_col);
 		memset(slp->changed + cur_col, 1, t_columns - cur_col);
@@ -525,26 +677,15 @@ clrtobot()
 void
 outc(unsigned char c)
 {
-	struct screenline *slp;
-
-	if (!isprint2(c)) {
-		if (c == '\n') {	/* do the newline thing */
-			clrtoeol();
-			cur_col = 0;
-			if (cur_ln < scr_lns - 1)
-				cur_ln++;
-		}
+	if (c == '\n') {	/* do the newline thing */
+		clrtoeol();
+		cur_col = 0;
+		if (cur_ln < scr_lns - 1)
+			cur_ln++;
 		return;
 	}
-	slp = &big_picture[(cur_ln + roll) % scr_lns];
-	if (cur_col < scr_cols) {
-		slp->mode[cur_col] = cur_mode;
-		slp->color[cur_col] = cur_color;
-		slp->data[cur_col] = c;
-		slp->changed[cur_col] = 1;
-		slp->lchanged = 1;
-		cur_col++;
-	}
+	if (c >= 32 && c < 127)
+		put_cp(c);
 }
 
 int savey = -1, savex = -1;
@@ -559,20 +700,23 @@ outns(const char *str, int n)
 	int esc_quote, esc_quote_quote;
 
 	while (str < endstr && *str) {
+		if ((unsigned char) *str >= 0x80) {
+			uint32_t cp;
+			int n = utf8_decode((const unsigned char *) str,
+					    (int) (endstr - str), &cp);
+			if (n > 0) {
+				put_cp(cp);
+				str += n;
+			} else {
+				put_cp('?');
+				str++;
+			}
+			continue;
+		}
 		slp = &big_picture[(cur_ln + roll) % scr_lns];
 		if (printable[(unsigned char) *str]) {
-			slp->lchanged = 1;
-			do {
-				if (cur_col < scr_cols) {
-					slp->data[cur_col] = *str;
-					slp->mode[cur_col] = cur_mode;
-					slp->color[cur_col] = cur_color;
-					slp->changed[cur_col] = 1;
-					cur_col++;
-				}
-				str++;
-			} while (str < endstr
-				 && printable[(unsigned char) *str]);
+			put_cp((unsigned char) *str);
+			str++;
 			continue;
 		}
 		if (*str == '\r') {
@@ -768,7 +912,7 @@ outns(const char *str, int n)
 			cur_col = 0;
 			str++;
 			continue;
-		} else if (*str == 9) {	//处理tab
+		} else if (*str == 9) {	//澶勭悊tab
 			j = (cur_col / 8 + 1) * 8 - cur_col;
 			for (i = 0; i < j; i++) {
 				if (cur_col < scr_cols) {
@@ -991,14 +1135,16 @@ saveline(int line, int mode, char *buffer)
 		tmp = buffer;
 	switch (mode) {
 	case 0:
-		memcpy(tmp, slp->data, LINELEN);
-		memcpy(tmp + LINELEN, slp->mode, LINELEN);
-		memcpy(tmp + LINELEN * 2, slp->color, LINELEN);
+		memcpy(tmp, slp->data, LINELEN * sizeof(uint32_t));
+		memcpy(tmp + LINELEN * sizeof(uint32_t), slp->mode, LINELEN);
+		memcpy(tmp + LINELEN * (sizeof(uint32_t) + 1), slp->color,
+		       LINELEN);
 		break;
 	case 1:
-		memcpy(slp->data, tmp, LINELEN);
-		memcpy(slp->mode, tmp + LINELEN, LINELEN);
-		memcpy(slp->color, tmp + LINELEN * 2, LINELEN);
+		memcpy(slp->data, tmp, LINELEN * sizeof(uint32_t));
+		memcpy(slp->mode, tmp + LINELEN * sizeof(uint32_t), LINELEN);
+		memcpy(slp->color, tmp + LINELEN * (sizeof(uint32_t) + 1),
+		       LINELEN);
 		memset(slp->changed, 1, LINELEN);
 		slp->lchanged = 1;
 		break;

@@ -293,9 +293,9 @@ process_key()
               {  
                 input_mode=EAT_MODE;
                 /* Display different eating choices */
-                wmvaddstr(stdscr,15,58,"©°©¤©¤©¤©¤©¤©¤©¤©´");
-                wmvaddstr(stdscr,16,58,"©¦              ©¦");
-                wmvaddstr(stdscr,17,58,"©¸©¤©¤©¤©¤©¤©¤©¤©¼");
+                wmvaddstr(stdscr,15,58,"â”Œâ”€â”€â”€â”€â”€â”€â”€â”");
+                wmvaddstr(stdscr,16,58,"â”‚              â”‚");
+                wmvaddstr(stdscr,17,58,"â””â”€â”€â”€â”€â”€â”€â”€â”˜");
                 for(i=0;i<m;i++)
                 {
                   if(eat_pool[i])

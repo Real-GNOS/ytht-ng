@@ -217,8 +217,8 @@ int num;
 	fstat(fd, &st);
 	len = st.st_size;
 
-	/* lkchu.990428: ernie patch ��� len=0 & pos>0 
-	   (�ڸտ�������Ŀ¼��ȥ���ϣ�ѡ��һ��) ʱ��д������ */
+	/* lkchu.990428: ernie patch 如果 len=0 & pos>0 
+	   (在刚开精华区目录进去贴上，选下一个) 时会写入垃圾 */
 	off = len ? size * pos : 0;
 	lseek(fd, off, SEEK_SET);
 

@@ -40,17 +40,17 @@ bbsdrawscore_main()
 		boardcount++;
 	}
 	printf("</applet>");
-	printf("<br>Ìí¼Ó»òÕßÈ¥µô°æÃæ<form action=bbsdrawscore>");
+	printf("<br>æ·»åŠ æˆ–è€…å»æ‰ç‰ˆé¢<form action=bbsdrawscore>");
 	for (i = 0; i < boardcount; i++)
 		printf(" <input maxlength=32 name='B%d' value='%s'>", i,
 		       board[i]);
 	for (; i < 10; i++)
 		printf(" <input maxlength=32 name='B%d'>", i);
-	printf("<br><input type=checkbox name=relative %s>ÓÃÏà¶ÔÖµ»­Í¼ &nbsp; ",
+	printf("<br><input type=checkbox name=relative %s>ç”¨ç›¸å¯¹å€¼ç”»å›¾ &nbsp; ",
 	       drawrelative ? "checked" : "");
-	printf("<input type=checkbox name=logarithm %s>ÓÃ¶ÔÊı×ø±ê»­Í¼",
+	printf("<input type=checkbox name=logarithm %s>ç”¨å¯¹æ•°åæ ‡ç”»å›¾",
 	       drawlog ? "checked" : "");
-	printf("<br><input type=submit value='È·¶¨'></form>");
+	printf("<br><input type=submit value='ç¡®å®š'></form>");
 	printf("</body></html>");
 	return 0;
 }

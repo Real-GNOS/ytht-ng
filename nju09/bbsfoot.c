@@ -12,14 +12,14 @@ showmyclass()
 		if (!brc_board_read(bx->header.filename, bx->lastpost))
 			ptr = "<font color=red>";
 		printf
-		    ("<a href=home?B=%d target=f3 title='¿ÉÒÔÍ¨¹ı×ó²à¹¤¾ßÀ¸--¸öÈË¹¤¾ßÏäÉèÖÃ´Ë´¦µÄ°æÃæ'>%s%s%s</a> ",
+		    ("<a href=home?B=%d target=f3 title='å¯ä»¥é€šè¿‡å·¦ä¾§å·¥å…·æ --ä¸ªäººå·¥å…·ç®±è®¾ç½®æ­¤å¤„çš„ç‰ˆé¢'>%s%s%s</a> ",
 		     getbnum(brcinfo->myclass), ptr,
 		     brcinfo->myclasstitle[0] ? nohtml(brcinfo->
 						       myclasstitle) :
 		     nohtml(bx->header.title), ptr[0] ? "</font>" : "");
 	} else {
 		printf
-		    ("<a href=bbsmyclass target=f3 title='µã»÷´Ë´¦Éè¶¨×Ô¼ºµÄÍ¬Ñ§Â¼'>ÎÒµÄ°à¼¶</a> ");
+		    ("<a href=bbsmyclass target=f3 title='ç‚¹å‡»æ­¤å¤„è®¾å®šè‡ªå·±çš„åŒå­¦å½•'>æˆ‘çš„ç­çº§</a> ");
 	}
 }
 
@@ -36,12 +36,12 @@ bbsfoot_main()
 		id = currentuser->userid;
 		dt = abs(now_t - w_info->login_start_time) / 60;
 	}
-	printf("Ê±¼ä[%16.16s] ", Ctime(now_t));
-	printf("ÔÚÏß[%d] ", count_online());
+	printf("æ—¶é—´[%16.16s] ", Ctime(now_t));
+	printf("åœ¨çº¿[%d] ", count_online());
 	if (loginok && !isguest)
-		printf("ºÃÓÑ[<a href=bbsfriend target=f3>%d</a>] ",
+		printf("å¥½å‹[<a href=bbsfriend target=f3>%d</a>] ",
 		       countFriend());
-	printf("ÕÊºÅ[<a href=bbsqry?userid=%s target=f3>%s</a>] ", id, id);
+	printf("å¸å·[<a href=bbsqry?userid=%s target=f3>%s</a>] ", id, id);
 	if (loginok && !isguest) {
 		int thistime;
 		lasttime = atoi(getparm("lt"));
@@ -54,19 +54,19 @@ bbsfoot_main()
 			lasttime = thistime;
 		}
 		if (mail_unread == 0) {
-			printf("ĞÅÏä[<a href=bbsmail target=f3>%d·â</a>] ",
+			printf("ä¿¡ç®±[<a href=bbsmail target=f3>%då°</a>] ",
 			       mail_total);
 		} else {
 			printf
-			    ("ĞÅÏä[<a href=bbsmail target=f3>%d(<font color=red>ĞÂĞÅ%d</font>)</a>] ",
+			    ("ä¿¡ç®±[<a href=bbsmail target=f3>%d(<font color=red>æ–°ä¿¡%d</font>)</a>] ",
 			     mail_total, mail_unread);
 		}
 		showmyclass();
 	}
-	printf("Í£Áô[%dĞ¡Ê±%d·Ö] ", dt / 60, dt % 60);
+	printf("åœç•™[%då°æ—¶%dåˆ†] ", dt / 60, dt % 60);
 	printf
 	    ("<script>function refresha(){window.location.reload(false);}</script>");
-	printf("<a href='javascript:refresha()'>Ë¢ĞÂ</a>");
+	printf("<a href='javascript:refresha()'>åˆ·æ–°</a>");
 	printf("<script>setTimeout('self.location.replace("
 	       "\"bbsfoot?lt=%d&mt=%d&mu=%d&sn='+t()+'\")', %d);</script>",
 	       lasttime, mail_total, mail_unread, 400000 + r * 1000);

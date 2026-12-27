@@ -52,9 +52,9 @@ bbssnd_main()
 	use_ubb = strlen(getparm("useubb"));
 	brd = getboard(board);
 	if (brd == 0)
-		http_fatal("´íÎóµÄÌÖÂÛÇøÃû³Æ");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒºåç§°");
 	if (brd->ban == 2)
-		http_fatal("ÒòÎª°æÃæÎÄÕÂ³¬ÏÞ, ±¾°æÔÝÊ±·â±Õ.");
+		http_fatal("å› ä¸ºç‰ˆé¢æ–‡ç« è¶…é™, æœ¬ç‰ˆæš‚æ—¶å°é—­.");
 	strcpy(board, brd->header.filename);
 	sprintf(dir, "boards/%s/.DIR", board);
 	ref = getparm("ref");
@@ -78,7 +78,7 @@ bbssnd_main()
 		}
 	}
 	if (!loginok || (isguest && !guestre))
-		http_fatal("´Ò´Ò¹ý¿Í²»ÄÜ·¢±íÎÄÕÂ£¬ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½å‘è¡¨æ–‡ç« ï¼Œè¯·å…ˆç™»å½•");
 	changemode(POSTING);
 
 	if (!(brd->header.flag & ANONY_FLAG))
@@ -96,19 +96,19 @@ bbssnd_main()
 		i--;
 	}
 	if (title[0] == 0)
-		http_fatal("ÎÄÕÂ±ØÐëÒªÓÐ±êÌâ");
+		http_fatal("æ–‡ç« å¿…é¡»è¦æœ‰æ ‡é¢˜");
 	sig = atoi(getparm("signature"));
 	content = getparm("text");
 	if (usemath && testmath(content))
 		mark |= FH_MATH;
 	if (!has_post_perm(currentuser, brd) && !guestre)
-		http_fatal("´ËÌÖÂÛÇøÊÇÎ¨¶ÁµÄ, »òÊÇÄúÉÐÎÞÈ¨ÏÞÔÚ´Ë·¢±íÎÄÕÂ.");
+		http_fatal("æ­¤è®¨è®ºåŒºæ˜¯å”¯è¯»çš„, æˆ–æ˜¯æ‚¨å°šæ— æƒé™åœ¨æ­¤å‘è¡¨æ–‡ç« .");
 	if (noadm4political(board))
-		http_fatal("¶Ô²»Æð,ÒòÎªÃ»ÓÐ°æÃæ¹ÜÀíÈËÔ±ÔÚÏß,±¾°æÔÝÊ±·â±Õ.");
+		http_fatal("å¯¹ä¸èµ·,å› ä¸ºæ²¡æœ‰ç‰ˆé¢ç®¡ç†äººå‘˜åœ¨çº¿,æœ¬ç‰ˆæš‚æ—¶å°é—­.");
 
 	if ((now_t - w_info->lastposttime) < 6) {
 		w_info->lastposttime = now_t;
-		http_fatal("Á½´Î·¢ÎÄ¼ä¸ô¹ýÃÜ, ÇëÐÝÏ¢¼¸ÃëºóÔÙÊÔ");
+		http_fatal("ä¸¤æ¬¡å‘æ–‡é—´éš”è¿‡å¯†, è¯·ä¼‘æ¯å‡ ç§’åŽå†è¯•");
 	}
 	w_info->lastposttime = now_t;
 	sprintf(filename, "bbstmpfs/tmp/%d.tmp", thispid);
@@ -126,7 +126,7 @@ bbssnd_main()
 		else if (dangerous == 2) {
 		#ifdef POST_WARNING
 			char mtitle[256];
-			sprintf(mtitle, "[·¢±í±¨¾¯] %s %.60s", board, title);
+			sprintf(mtitle, "[å‘è¡¨æŠ¥è­¦] %s %.60s", board, title);
 			mail_file(filename, "delete", mtitle, currentuser->userid);
 			updatelastpost("deleterequest");
 		#endif
@@ -148,7 +148,7 @@ bbssnd_main()
 	} else if (anony)
 		r =
 		    post_article(board, title, filename, "Anonymous",
-				 "ÎÒÊÇÄäÃûÌìÊ¹", "ÄäÃûÌìÊ¹µÄ¼Ò", 0, mark,
+				 "æˆ‘æ˜¯åŒ¿åå¤©ä½¿", "åŒ¿åå¤©ä½¿çš„å®¶", 0, mark,
 				 outgoing, currentuser->userid, thread);
 	else
 		r =
@@ -156,7 +156,7 @@ bbssnd_main()
 				 currentuser->username, fromhost, sig - 1, mark,
 				 outgoing, currentuser->userid, thread);
 	if (r <= 0)
-		http_fatal("ÄÚ²¿´íÎó£¬ÎÞ·¨·¢ÎÄ");
+		http_fatal("å†…éƒ¨é”™è¯¯ï¼Œæ— æ³•å‘æ–‡");
 	if (!is1984 && !to1984) {
 		brc_initial(currentuser->userid, board);
 		brc_add_readt(r);
@@ -176,7 +176,7 @@ bbssnd_main()
 	}
 	if (to1984) {
 		printf("%s<br>\n", BAD_WORD_NOTICE);
-		printf("[<a href='javascript:history.go(-2)'>·µ»Ø</a>]");
+		printf("[<a href='javascript:history.go(-2)'>è¿”å›ž</a>]");
 	} else {
 		sprintf(buf, "bbsdoc?B=%d", getbnumx(brd));
 		redirect(buf);

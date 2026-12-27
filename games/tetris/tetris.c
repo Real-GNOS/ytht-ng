@@ -174,24 +174,24 @@ clear2()
 	prints(tmp);
 	color(8);
 	move(3, 0);
-	prints("                            [33m©°©¤©´     \r\n");
-	prints("                            ©¦£Ô©¦     \r\n");
-	prints("                            ©¸©¤©¼     \r\n");
-	prints("                            [34m©°©¤©´     \r\n");
-	prints("                            ©¦£Å©¦     \r\n");
-	prints("                            ©¸©¤©¼     \r\n");
-	prints("                            [33m©°©¤©´     \r\n");
-	prints("                            ©¦£Ô©¦     \r\n");
-	prints("                            ©¸©¤©¼     \r\n");
-	prints("                            [35m©°©¤©´     \r\n");
-	prints("                            ©¦£Ò©¦     \r\n");
-	prints("                            ©¸©¤©¼     \r\n");
-	prints("                            [31m©°©¤©´     \r\n");
-	prints("                            ©¦£É©¦     \r\n");
-	prints("                            ©¸©¤©¼     \r\n");
-	prints("                            [32m©°©¤©´     \r\n");
-	prints("                            ©¦£Ó©¦     \r\n");
-	prints("                            ©¸©¤©¼[m     \r\n");
+	prints("                            [33mâ”Œâ”€â”     \r\n");
+	prints("                            â”‚ï¼´â”‚     \r\n");
+	prints("                            â””â”€â”˜     \r\n");
+	prints("                            [34mâ”Œâ”€â”     \r\n");
+	prints("                            â”‚ï¼¥â”‚     \r\n");
+	prints("                            â””â”€â”˜     \r\n");
+	prints("                            [33mâ”Œâ”€â”     \r\n");
+	prints("                            â”‚ï¼´â”‚     \r\n");
+	prints("                            â””â”€â”˜     \r\n");
+	prints("                            [35mâ”Œâ”€â”     \r\n");
+	prints("                            â”‚ï¼²â”‚     \r\n");
+	prints("                            â””â”€â”˜     \r\n");
+	prints("                            [31mâ”Œâ”€â”     \r\n");
+	prints("                            â”‚ï¼©â”‚     \r\n");
+	prints("                            â””â”€â”˜     \r\n");
+	prints("                            [32mâ”Œâ”€â”     \r\n");
+	prints("                            â”‚ï¼³â”‚     \r\n");
+	prints("                            â””â”€â”˜[m     \r\n");
 
 	prints("Press '^C', if you want to quit.");
 	move(-2, 0);
@@ -220,7 +220,7 @@ sh(int y, int x, int k, int n, int c)
 		move(y + dy[k][n][e], 2 * (x + dx[k][n][e]));
 		color(c);
 		if (c)
-			prints("¡ö");
+			prints("â– ");
 		else
 			prints("  ");
 	}
@@ -236,7 +236,7 @@ show0()
 		for (x = 0; x <= 11; x++) {
 			color(a[y][x]);
 			if (a[y][x])
-				prints("¡ö");
+				prints("â– ");
 			else
 				prints("  ");
 		}
@@ -267,7 +267,7 @@ quit()
 	color(7);
 	sprintf(tmp, "Quit. Stay time: %d", (int) (time(0) - starttime));
 	tetrislog(tmp);
-	printf("[H[J»¶Ó­³£À´, ÔÙ¼û!\r\n");
+	printf("[H[Jæ¬¢è¿å¸¸æ¥, å†è§!\r\n");
 	sleep(1);
 	fflush(stdout);
 	usleep(500000);
@@ -459,18 +459,18 @@ intr()
 	clear();
 	oflush();
 	sprintf(tmp,
-		"»¶Ó­¹âÁÙ %s. ÄúÊÇ×Ô2001Äê2ÔÂ25ÈÕ±¾ÓÎÏ·µÄµÚ [1;33m%d[m Î»·ÃÎÊÕß.\r\n\r\n",
+		"æ¬¢è¿å…‰ä¸´ %s. æ‚¨æ˜¯è‡ª2001å¹´2æœˆ25æ—¥æœ¬æ¸¸æˆçš„ç¬¬ [1;33m%d[m ä½è®¿é—®è€….\r\n\r\n",
 		userid, count());
 	prints(tmp);
-	prints("¼üÅÌÉèÖÃ: \r\n");
-	prints("×ó: '[1;32ma[m', '[1;32m¡û[m';\r\n");
-	prints("ÓÒ: '[1;32ms[m', '[1;32m¡ú[m';\r\n");
-	prints("ÏÂ: '[1;32mz[m', '[1;32m¡ı[m';\r\n");
+	prints("é”®ç›˜è®¾ç½®: \r\n");
+	prints("å·¦: '[1;32ma[m', '[1;32mâ†[m';\r\n");
+	prints("å³: '[1;32ms[m', '[1;32mâ†’[m';\r\n");
+	prints("ä¸‹: '[1;32mz[m', '[1;32mâ†“[m';\r\n");
 	prints
-	    ("Ë³Ê±Õë×ª¶¯: '[1;32mb[m', <[1;32mCR[m>; ÄæÊ±Õë×ª¶¯: '[1;32mh[m', '[1;32m¡ü[m'; 180¶È×ª¶¯: '[1;32mj[m';\r\n");
-	prints("¿ì½µ: ' ', ÔİÍ£: <[1;32mESC[m>.\r\n");
-	prints("ÍË³ö: '[1;32m^C[m', '[1;32m^D[m'.\r\n\r\n");
-	prints("Ã¿Ïû [1;33m30[m ĞĞÉıÒ»¼¶. \r\n");
+	    ("é¡ºæ—¶é’ˆè½¬åŠ¨: '[1;32mb[m', <[1;32mCR[m>; é€†æ—¶é’ˆè½¬åŠ¨: '[1;32mh[m', '[1;32mâ†‘[m'; 180åº¦è½¬åŠ¨: '[1;32mj[m';\r\n");
+	prints("å¿«é™: ' ', æš‚åœ: <[1;32mESC[m>.\r\n");
+	prints("é€€å‡º: '[1;32m^C[m', '[1;32m^D[m'.\r\n\r\n");
+	prints("æ¯æ¶ˆ [1;33m30[m è¡Œå‡ä¸€çº§. \r\n");
 	oflush();
 	getchar();
 	clear();
@@ -545,9 +545,9 @@ win_showrec()
 	clear();
 	prints
 	    ("[44;37m                        --== " MY_BBS_NAME
-	     " TETRIS ÅÅĞĞ°ñ ==--                         \r\n[m");
+	     " TETRIS æ’è¡Œæ¦œ ==--                         \r\n[m");
 	prints
-	    ("[41m Ãû´Î       Ãû×Ö        ĞĞÊı                      À´×Ô                     ³é½±[m\n\r");
+	    ("[41m åæ¬¡       åå­—        è¡Œæ•°                      æ¥è‡ª                     æŠ½å¥–[m\n\r");
 	for (n = 0; n <= 19; n++) {
 		sprintf(tmp, "[1;37m%3d[32m%13s[0;37m%12d[m%29s\033[33m%20s\n\r", n + 1,
 			topID[n], topT[n], topFROM[n], prize[n]);
@@ -571,7 +571,7 @@ win_checkrec(int dt)
 			if (dt > topT[n]) {
 				topT[n] = dt;
 				strcpy(topFROM[n], userip);
-				strcpy(prize[n], "Î´");
+				strcpy(prize[n], "æœª");
 				win_sort();
 				win_saverec();
 				win_showrec();
@@ -582,7 +582,7 @@ win_checkrec(int dt)
 		strcpy(topID[19], id);
 		topT[19] = dt;
 		strcpy(topFROM[19], userip);
-		strcpy(prize[19], "Î´");
+		strcpy(prize[19], "æœª");
 		win_sort();
 		win_saverec();
 		win_showrec();
@@ -596,7 +596,7 @@ win_sort()
 	int n, n2, tmp;
 	char tmpID[30];
 	clear();
-	prints("×£ºØ! ÄúË¢ĞÂÁË×Ô¼ºµÄ¼ÍÂ¼!\r\n");
+	prints("ç¥è´º! æ‚¨åˆ·æ–°äº†è‡ªå·±çš„çºªå½•!\r\n");
 	oflush();
 	presskey();
 	for (n = 0; n <= 18; n++)

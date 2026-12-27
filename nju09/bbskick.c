@@ -9,13 +9,13 @@ printkickitem(const struct user_info *x)
 	printf("<tr>");
 	printf("<td><a href=bbsqry?userid=%s>%s</a> ", x->userid, x->userid);
 	printf
-	    ("<a onclick='return confirm(\"ÄãÕæµÄÒªÌß³ö¸ÃÓÃ»§Âğ?\")' href=kick?k=%s&f=%s>X</a></td>",
+	    ("<a onclick='return confirm(\"ä½ çœŸçš„è¦è¸¢å‡ºè¯¥ç”¨æˆ·å—?\")' href=kick?k=%s&f=%s>X</a></td>",
 	     x->userid, x->from);
 	printf("<td><a href=bbsqry?userid=%s>%s</a></td>", x->userid,
 	       x->userid);
 	printf("<td><font class=c%d>%20.20s</font></td>", x->pid == 1 ? 35 : 32,
 	       x->from);
-	printf("<td>%s</td>", x->invisible ? "ÒşÉíÖĞ..." : ModeType(x->mode));
+	printf("<td>%s</td>", x->invisible ? "éšèº«ä¸­..." : ModeType(x->mode));
 	if (dt == 0) {
 		printf("<td></td></tr>\n");
 	} else {
@@ -30,7 +30,7 @@ printkicklist(const char *usertokick)
 	int i, multilognum = 0;
 	printf("<hr><table border=1>\n");
 	printf
-	    ("<tr><td>ĞòºÅ</td><td>Ê¹ÓÃÕß´úºÅ</td><td>Ê¹ÓÃÕßêÇ³Æ</td><td>¶¯Ì¬</td><td>·¢´ô</td></tr>\n");
+	    ("<tr><td>åºå·</td><td>ä½¿ç”¨è€…ä»£å·</td><td>ä½¿ç”¨è€…æ˜µç§°</td><td>åŠ¨æ€</td><td>å‘å‘†</td></tr>\n");
 	for (i = 0; i < MAXACTIVE; i++) {
 		x = &(shm_utmp->uinfo[i]);
 		if (x->active == 0 || x->pid != 1)
@@ -42,8 +42,8 @@ printkicklist(const char *usertokick)
 	}
 	if (!multilognum) {
 		printf("</table>");
-		printf("Ã»·¢ÏÖÕâ¸öÈËÔÚÏßß¹,ÄãÇÃ´íÁË?<br>");
-		printf("<a href=kick> ÔÙÊÔÒ»´Î? </a>");
+		printf("æ²¡å‘ç°è¿™ä¸ªäººåœ¨çº¿å–,ä½ æ•²é”™äº†?<br>");
+		printf("<a href=kick> å†è¯•ä¸€æ¬¡? </a>");
 		return;
 	}
 	printf("</table><hr>");
@@ -59,21 +59,21 @@ bbskick_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜ½øĞĞ´Ë²Ù×÷, ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½è¿›è¡Œæ­¤æ“ä½œ, è¯·å…ˆç™»å½•");
 	changemode(LUSERS);
 	tokick = getparm("k");
-	if (strlen(tokick) == 0) {	//Ã»ÓĞÓÃ»§Ãû²ÎÊık¾ÍÒªÇóÊäÈëÒ»¸ö,µ«²»¼ì²éf
+	if (strlen(tokick) == 0) {	//æ²¡æœ‰ç”¨æˆ·åå‚æ•°kå°±è¦æ±‚è¾“å…¥ä¸€ä¸ª,ä½†ä¸æ£€æŸ¥f
 		printf
 		    ("<hr><br><center><form action=kick name=userkicker method=post>");
 		printf
-		    ("ÇëÊäÈëÏ£Íû²éÑ¯ÆäÔÚÏßÇé¿öµÄÓÃ»§id  <input type=text name=k ><input type=submit value=²é¿´></form><hr>");
+		    ("è¯·è¾“å…¥å¸Œæœ›æŸ¥è¯¢å…¶åœ¨çº¿æƒ…å†µçš„ç”¨æˆ·id  <input type=text name=k ><input type=submit value=æŸ¥çœ‹></form><hr>");
 	} else {
 		if (!(currentuser->userlevel & PERM_SYSOP)
 		    && strcmp(currentuser->userid, tokick))
-			http_fatal("´íÎóµÄ²ÎÊı");
+			http_fatal("é”™è¯¯çš„å‚æ•°");
 		f = getparm("f");
-		// f³¤¶ÈÎª0Ê±Ò»°ãÈÏÎªÊÇ´Ó²Ëµ¥·ÃÎÊµÄ
-		//Éú³É°´ÊäÈëµÄid²éÑ¯³öÀ´Í¬Ê±´økºÍf²ÎÊıµÄÃûµ¥
+		// fé•¿åº¦ä¸º0æ—¶ä¸€èˆ¬è®¤ä¸ºæ˜¯ä»èœå•è®¿é—®çš„
+		//ç”ŸæˆæŒ‰è¾“å…¥çš„idæŸ¥è¯¢å‡ºæ¥åŒæ—¶å¸¦kå’Œfå‚æ•°çš„åå•
 		if ((strlen(f) == 0) && (currentuser->userlevel & PERM_SYSOP)) {
 			printkicklist(tokick);
 			return 0;
@@ -85,11 +85,11 @@ bbskick_main()
 				    strcmp(x->from, f))
 					continue;
 				x->wwwinfo.iskicked = 1;
-				printf("ÒÑ¾­Ìß³öÓÃ»§");
+				printf("å·²ç»è¸¢å‡ºç”¨æˆ·");
 				return 0;
 			}
 		}
-		printf("ÎŞ·¨ÕÒµ½ÒªÌß³öµÄÓÃ»§");
+		printf("æ— æ³•æ‰¾åˆ°è¦è¸¢å‡ºçš„ç”¨æˆ·");
 	}
 	return 0;
 }

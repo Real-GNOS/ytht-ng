@@ -8,9 +8,9 @@ bbsform_main()
 	html_header(1);
 	type = atoi(getparm("type"));
 	if (!loginok || isguest)
-		http_fatal("ÄúÉĞÎ´µÇÂ¼, ÇëÖØĞÂµÇÂ¼¡£");
+		http_fatal("æ‚¨å°šæœªç™»å½•, è¯·é‡æ–°ç™»å½•ã€‚");
 	changemode(NEW);
-	printf("%s -- ÌîĞ´×¢²áµ¥<hr>\n", BBSNAME);
+	printf("%s -- å¡«å†™æ³¨å†Œå•<hr>\n", BBSNAME);
 	check_if_ok();
 	if (type == 1) {
 		check_submit_form();
@@ -18,23 +18,23 @@ bbsform_main()
 	}
 	loaduserdata(currentuser->userid, &currentdata);
 	printf
-	    ("ÄúºÃ, %s, ×¢²áµ¥Í¨¹ıºó¼´¿É»ñµÃ×¢²áÓÃ»§µÄÈ¨ÏŞ, ÏÂÃæ¸÷ÏîÎñ±ØÇëÈÏÕæÌîĞ´<br><hr>\n",
+	    ("æ‚¨å¥½, %s, æ³¨å†Œå•é€šè¿‡åå³å¯è·å¾—æ³¨å†Œç”¨æˆ·çš„æƒé™, ä¸‹é¢å„é¡¹åŠ¡å¿…è¯·è®¤çœŸå¡«å†™<br><hr>\n",
 	     currentuser->userid);
 	printf("<form method=post action=bbsform?type=1>\n");
 	printf
-	    ("ÕæÊµĞÕÃû: <input name=realname type=text maxlength=8 size=8 value='%s'><br>\n",
+	    ("çœŸå®å§“å: <input name=realname type=text maxlength=8 size=8 value='%s'><br>\n",
 	     void1(nohtml(currentdata.realname)));
 	printf
-	    ("¾Ó×¡µØÖ·: <input name=address type=text maxlength=32 size=32 value='%s'><br>\n",
+	    ("å±…ä½åœ°å€: <input name=address type=text maxlength=32 size=32 value='%s'><br>\n",
 	     void1(nohtml(currentdata.address)));
 	printf
-	    ("ÁªÂçµç»°(¿ÉÑ¡): <input name=phone type=text maxlength=32 size=32><br>\n");
+	    ("è”ç»œç”µè¯(å¯é€‰): <input name=phone type=text maxlength=32 size=32><br>\n");
 	printf
-	    ("Ñ§Ğ£Ïµ¼¶/¹«Ë¾µ¥Î»: <input name=dept maxlength=60 size=40><br>\n");
+	    ("å­¦æ ¡ç³»çº§/å…¬å¸å•ä½: <input name=dept maxlength=60 size=40><br>\n");
 	printf
-	    ("Ğ£ÓÑ»á/±ÏÒµÑ§Ğ£(¿ÉÑ¡): <input name=assoc maxlength=60 size=42><br><hr><br>\n");
+	    ("æ ¡å‹ä¼š/æ¯•ä¸šå­¦æ ¡(å¯é€‰): <input name=assoc maxlength=60 size=42><br><hr><br>\n");
 	printf
-	    ("<input type=submit value=×¢²á>  <input type=reset value=È¡Ïû>  <input type=button value=²é¿´°ïÖú onclick=\"javascript:{open('/reghelp.html','winreghelp','width=600,height=460,resizeable=yes,scrollbars=yes');}\">\n");
+	    ("<input type=submit value=æ³¨å†Œ>  <input type=reset value=å–æ¶ˆ>  <input type=button value=æŸ¥çœ‹å¸®åŠ© onclick=\"javascript:{open('/reghelp.html','winreghelp','width=600,height=460,resizeable=yes,scrollbars=yes');}\">\n");
 	http_quit();
 	return 0;
 }
@@ -43,9 +43,9 @@ void
 check_if_ok()
 {
 	if (user_perm(currentuser, PERM_LOGINOK))
-		http_fatal("ÄúÒÑ¾­Í¨¹ı±¾Õ¾µÄÉí·İÈÏÖ¤, ÎŞĞèÔÙ´ÎÌîĞ´×¢²áµ¥.");
+		http_fatal("æ‚¨å·²ç»é€šè¿‡æœ¬ç«™çš„èº«ä»½è®¤è¯, æ— éœ€å†æ¬¡å¡«å†™æ³¨å†Œå•.");
 	if (has_fill_form(currentuser->userid))
-		http_fatal("Ä¿Ç°Õ¾³¤ÉĞÎ´´¦ÀíÄúµÄ×¢²áµ¥£¬ÇëÄÍĞÄµÈ´ı.");
+		http_fatal("ç›®å‰ç«™é•¿å°šæœªå¤„ç†æ‚¨çš„æ³¨å†Œå•ï¼Œè¯·è€å¿ƒç­‰å¾….");
 }
 
 void
@@ -55,16 +55,16 @@ check_submit_form()
 	char dept[80], phone[80], assoc[80];
 	struct userdata currentdata;
 	if (strlen(getparm("realname")) < 4)
-		http_fatal("ÇëÊäÈëÕæÊµĞÕÃû(ÇëÓÃÖĞÎÄ, ÖÁÉÙ2¸ö×Ö)");
+		http_fatal("è¯·è¾“å…¥çœŸå®å§“å(è¯·ç”¨ä¸­æ–‡, è‡³å°‘2ä¸ªå­—)");
 	if (strlen(getparm("address")) < 16)
-		http_fatal("¾Ó×¡µØÖ·³¤¶ÈÖÁÉÙÒª16¸ö×Ö·û(»ò8¸öºº×Ö)");
+		http_fatal("å±…ä½åœ°å€é•¿åº¦è‡³å°‘è¦16ä¸ªå­—ç¬¦(æˆ–8ä¸ªæ±‰å­—)");
 	if (strlen(getparm("dept")) < 14)
 		http_fatal
-		    ("¹¤×÷µ¥Î»»òÑ§Ğ£Ïµ¼¶µÄÃû³Æ³¤¶ÈÖÁÉÙÒª14¸ö×Ö·û(»ò7¸öºº×Ö)");
+		    ("å·¥ä½œå•ä½æˆ–å­¦æ ¡ç³»çº§çš„åç§°é•¿åº¦è‡³å°‘è¦14ä¸ªå­—ç¬¦(æˆ–7ä¸ªæ±‰å­—)");
 	loaduserdata(currentuser->userid, &currentdata);
 	fp = fopen("new_register", "a");
 	if (fp == 0)
-		http_fatal("×¢²áÎÄ¼ş´íÎó£¬ÇëÍ¨ÖªSYSOP");
+		http_fatal("æ³¨å†Œæ–‡ä»¶é”™è¯¯ï¼Œè¯·é€šçŸ¥SYSOP");
 	strsncpy(currentdata.realname, getparm("realname"),
 		 sizeof (currentdata.realname));
 	strsncpy(dept, getparm("dept"), 60);
@@ -84,6 +84,6 @@ check_submit_form()
 	fprintf(fp, "----\n");
 	fclose(fp);
 	printf
-	    ("ÄúµÄ×¢²áµ¥ÒÑ³É¹¦Ìá½». Õ¾³¤¼ìÑé¹ıºó»á¸øÄú·¢ĞÅ, ÇëÁôÒâÄúµÄĞÅÏä.<br>"
-	     "<a href=bbsboa>ä¯ÀÀ" MY_BBS_NAME "</a>");
+	    ("æ‚¨çš„æ³¨å†Œå•å·²æˆåŠŸæäº¤. ç«™é•¿æ£€éªŒè¿‡åä¼šç»™æ‚¨å‘ä¿¡, è¯·ç•™æ„æ‚¨çš„ä¿¡ç®±.<br>"
+	     "<a href=bbsboa>æµè§ˆ" MY_BBS_NAME "</a>");
 }

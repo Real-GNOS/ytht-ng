@@ -325,7 +325,7 @@ brc_putblock(struct allbrc *allbrc, struct onebrc_c *brc_c)
 	ptr = allbrc->brc_c;
 	ptr0 = allbrc->brc_c + allbrc->size;
 
-	//±£Ö¤#INFO¶ÎÊÇÔÚµÚÒ»¸öÎ»ÖÃ(ÆäÊµÊÇÎªÁË±ÜÃâ#INFO¶Î¶ªÊ§)
+	//ä¿è¯#INFOæ®µæ˜¯åœ¨ç¬¬ä¸€ä¸ªä½ç½®(å…¶å®æ˜¯ä¸ºäº†é¿å…#INFOæ®µä¸¢å¤±)
 	if (ptr < ptr0 && strcmp(brc_c->data, "#INFO")
 	    && !strcmp(((struct onebrc_c *) ptr)->data, "#INFO")) {
 #if !NEEDALIGN
@@ -437,7 +437,7 @@ void
 brc_putinfo(struct allbrc *allbrc, struct brcinfo *info)
 {
 	struct onebrc_c brc_c = { 0, "#INFO" };
-	char *ptr = brc_c.data + 6;	//Ìø¹ı×Ö·û´®"#INFO", Ïòºó¸½¼Óinfo×ÊÁÏ
+	char *ptr = brc_c.data + 6;	//è·³è¿‡å­—ç¬¦ä¸²"#INFO", å‘åé™„åŠ infoèµ„æ–™
 	int size =
 	    min(sizeof (*info), sizeof (brc_c) - (ptr - (char *) &brc_c));
 	memcpy(ptr, info, size);

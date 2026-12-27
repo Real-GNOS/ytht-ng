@@ -513,34 +513,34 @@ read_stand()
 struct bm_eva *
 get_bm_eva(struct bmstat *data, int fail_flag, int score_thisweek)
 {
-//´Ó¼ÓÔØÔÚÄÚ´æÖĞµÄbmstat historyÖĞ·µ»ØÒ»¸öbmµÄÍ³¼Æµµ°¸
+//ä»åŠ è½½åœ¨å†…å­˜ä¸­çš„bmstat historyä¸­è¿”å›ä¸€ä¸ªbmçš„ç»Ÿè®¡æ¡£æ¡ˆ
 	int bidx, bmidx;
 	size_t offset;
 	struct board_bmstat *brdbms_rd, *brdbms_wr;
 
 	bidx = data->bidx;
 	bmidx = data->bmidx;
-	if (bidx < 0 || bidx >= MAXBOARD || bmidx >= BMNUM || bmidx < 0)	//Ô½½ç
+	if (bidx < 0 || bidx >= MAXBOARD || bmidx >= BMNUM || bmidx < 0)	//è¶Šç•Œ
 		return NULL;
 	offset = bidx * sizeof (struct board_bmstat);
 	brdbms_rd = bmstat_history_mem_rd + offset;
 	brdbms_wr = bmstat_history_mem_wr + offset;
 
-	/*  qsort() by sec ±£Ö¤ÁËÒ»¸ö°æµÄ°æÖ÷ÃÇ²»»áÒÔ½»ÌæsecÉí·Ö½øÈë´Ëº¯Êı,ÓÚÊÇ
-	   Èç¹û·¢ÏÖsecÒÑ±»ÉèÖÃÇÒÓëµ±Ç°Éí·Ö²»·û, ÔòËµÃ÷¸Ã°æËùÓĞ°æÖ÷ÒÑ±»´¦ÀíÒ»´Î,
-	   ¹ÊÖ±½Ó·µ»Ø,±ÜÃâÍ³¼Æ2´Î */
+	/*  qsort() by sec ä¿è¯äº†ä¸€ä¸ªç‰ˆçš„ç‰ˆä¸»ä»¬ä¸ä¼šä»¥äº¤æ›¿secèº«åˆ†è¿›å…¥æ­¤å‡½æ•°,äºæ˜¯
+	   å¦‚æœå‘ç°secå·²è¢«è®¾ç½®ä¸”ä¸å½“å‰èº«åˆ†ä¸ç¬¦, åˆ™è¯´æ˜è¯¥ç‰ˆæ‰€æœ‰ç‰ˆä¸»å·²è¢«å¤„ç†ä¸€æ¬¡,
+	   æ•…ç›´æ¥è¿”å›,é¿å…ç»Ÿè®¡2æ¬¡ */
 	if (brdbms_wr->sec != 0 && data->sec != brdbms_wr->sec)
 		return &(brdbms_wr->bm[bmidx]);
 
-	if (brdbms_wr->boardname[0] == 0) {	//ÈôÄ¿±êÇøÓò¸É¾»,Ö±½ÓĞ´¹ıÈ¥
+	if (brdbms_wr->boardname[0] == 0) {	//è‹¥ç›®æ ‡åŒºåŸŸå¹²å‡€,ç›´æ¥å†™è¿‡å»
 		strcpy(brdbms_wr->boardname, data->board);
 		brdbms_wr->boardscore = data->boardscore;
 		brdbms_wr->sec = data->sec;
 	}
-	if (!strcmp(brdbms_rd->boardname, data->board)) {	//Èç¹û»¹ÊÇÔ­À´µÄ°æÃæ
-		int max_pos = (bmidx > 3) ? 16 : 4;	//´óĞ¡°æÖ÷
+	if (!strcmp(brdbms_rd->boardname, data->board)) {	//å¦‚æœè¿˜æ˜¯åŸæ¥çš„ç‰ˆé¢
+		int max_pos = (bmidx > 3) ? 16 : 4;	//å¤§å°ç‰ˆä¸»
 		int i;
-		for (i = bmidx; i < max_pos; i++) {	//ÏòºóËÑÑ°
+		for (i = bmidx; i < max_pos; i++) {	//å‘åæœå¯»
 			if (!strcmp(brdbms_rd->bm[i].userid, data->userid)) {
 				memcpy(&(brdbms_wr->bm[bmidx]),
 				       &(brdbms_rd->bm[i]),
@@ -548,34 +548,34 @@ get_bm_eva(struct bmstat *data, int fail_flag, int score_thisweek)
 				break;
 			}
 		}
-		if (i == max_pos)	//ÕÒ²»µ½,¼´ĞÂ°æÖ÷
+		if (i == max_pos)	//æ‰¾ä¸åˆ°,å³æ–°ç‰ˆä¸»
 			strcpy(brdbms_wr->bm[bmidx].userid, data->userid);
-	} else			//°æÃæÒÑ±ä¶¯,¿ÉÖ±½ÓĞ´°æÖ÷¹ıÈ¥
+	} else			//ç‰ˆé¢å·²å˜åŠ¨,å¯ç›´æ¥å†™ç‰ˆä¸»è¿‡å»
 		strcpy(brdbms_wr->bm[bmidx].userid, data->userid);
-	//ÉÏÃæÒÑ¾­½«°æÖ÷µµ°¸·Åµ½ÁËbrdbms_wr
+	//ä¸Šé¢å·²ç»å°†ç‰ˆä¸»æ¡£æ¡ˆæ”¾åˆ°äº†brdbms_wr
 
-	if (brdbms_wr->bm[bmidx].leave)	//°æÖ÷Çë¼Ù
+	if (brdbms_wr->bm[bmidx].leave)	//ç‰ˆä¸»è¯·å‡
 		return &(brdbms_wr->bm[bmidx]);
 
-	if (fail_flag == -1) {	// Èç¹û±¾ÖÜ¿¼ÇÚ²»ºÏ¸ñ
+	if (fail_flag == -1) {	// å¦‚æœæœ¬å‘¨è€ƒå‹¤ä¸åˆæ ¼
 		brdbms_wr->bm[bmidx].total_week++;
-		if (!brdbms_wr->bm[bmidx].last_pass)	// ÉÏ´ÎÒ²²»ºÏ¸ñ
+		if (!brdbms_wr->bm[bmidx].last_pass)	// ä¸Šæ¬¡ä¹Ÿä¸åˆæ ¼
 			brdbms_wr->bm[bmidx].week++;
-		else		//ÉÏ´ÎºÏ¸ñ,µ«ÊÇ±¾´Î²»ºÏ¸ñ
+		else		//ä¸Šæ¬¡åˆæ ¼,ä½†æ˜¯æœ¬æ¬¡ä¸åˆæ ¼
 			brdbms_wr->bm[bmidx].week = 1;
 		brdbms_wr->bm[bmidx].last_pass = 0;
-	} else {		//±¾´ÎºÏ¸ñ,Çå³ıÁ¬Ğø¼ÇÂ¼
+	} else {		//æœ¬æ¬¡åˆæ ¼,æ¸…é™¤è¿ç»­è®°å½•
 		brdbms_wr->bm[bmidx].week = 0;
 		brdbms_wr->bm[bmidx].last_pass = 1;
 	}
-	// °æÖ÷ÆÀ·Ö
+	// ç‰ˆä¸»è¯„åˆ†
 	brdbms_wr->bm[bmidx].ave_score = (brdbms_wr->bm[bmidx].ave_score *
 					  brdbms_wr->bm[bmidx].weight +
 					  score_thisweek) /
 	    (brdbms_wr->bm[bmidx].weight + 1);
 	brdbms_wr->bm[bmidx].weight++;
 
-	//ÏÂÃæÁ½¸öif±£Ö¤ÔÚbrdbms_rdÎª¿ÕÊ±ÕıÈ·Ö´ĞĞ
+	//ä¸‹é¢ä¸¤ä¸ªifä¿è¯åœ¨brdbms_rdä¸ºç©ºæ—¶æ­£ç¡®æ‰§è¡Œ
 	if (brdbms_rd->boardname[0] == 0)
 		strcpy(brdbms_rd->boardname, data->board);
 	if (brdbms_rd->bm[bmidx].userid[0] == 0)
@@ -656,12 +656,12 @@ make_bm_score(struct bmstat *data)
 	float op1_score, op2_score, op3_score;
 
 	bidx = data->bidx;
-	if (bidx < 0 || bidx >= MAXBOARD)	//Ô½½ç
+	if (bidx < 0 || bidx >= MAXBOARD)	//è¶Šç•Œ
 		return -1;
 	brdbms_rd = bmstat_history_mem_rd + bidx * sizeof (struct board_bmstat);
 
-	//°æÃæÈËÆøÔö³¤Õ¼ 30%
-	if (strcmp(brdbms_rd->boardname, data->board))	//ĞÂ°æ
+	//ç‰ˆé¢äººæ°”å¢é•¿å  30%
+	if (strcmp(brdbms_rd->boardname, data->board))	//æ–°ç‰ˆ
 		score_partI = 20.0;
 	else {
 		delta_score = (data->boardscore - brdbms_rd->boardscore) /
@@ -672,12 +672,12 @@ make_bm_score(struct bmstat *data)
 		    limit_value(20 * (1 + delta_score * weight), 10, 30);
 	}
 
-	//Í£ÁôÊ±¼äÕ¼ 10%
+	//åœç•™æ—¶é—´å  10%
 	time_score = limit_value(data->stay / 1260.0, 0, 10);
-	if (data->stay > data->inboard * 3600)	//³ÍÖÎ¹Ò°æ
+	if (data->stay > data->inboard * 3600)	//æƒ©æ²»æŒ‚ç‰ˆ
 		time_score /= 2.0;
 
-	//°æÖ÷²Ù×÷Õ¼ 60%
+	//ç‰ˆä¸»æ“ä½œå  60%
 	op1_score =
 	    (data->mark - data->unmark) + (data->digest - data->undigest) +
 	    data->range + data->same + data->delete;
@@ -689,11 +689,11 @@ make_bm_score(struct bmstat *data)
 	op3_score = data->import + data->move;
 	op3_score = limit_value(op3_score * 2.0, 0, 20);
 
-	if (data->bmidx < 4)	//´ó°æÖ÷,¾«»ªÇø²Ù×÷¼Ç·Ö
+	if (data->bmidx < 4)	//å¤§ç‰ˆä¸»,ç²¾ååŒºæ“ä½œè®°åˆ†
 		score_partII = time_score + op1_score + op2_score + op3_score;
 	else
 		score_partII = time_score + (op1_score + op2_score) * 1.5;
-	//Á½²¿·ÖÖ®ºÍ¼´Îª°æÖ÷ÆÀ·Ö
+	//ä¸¤éƒ¨åˆ†ä¹‹å’Œå³ä¸ºç‰ˆä¸»è¯„åˆ†
 	return score_partI + score_partII + 0.5;
 }
 
@@ -702,13 +702,13 @@ send_warning_mail(char *boardname, struct bm_eva *bmeva)
 {
 	char content[256], title[STRLEN];
 
-	snprintf(content, 255, "%s°æ°æÖ÷%s:\n"
-		 "    ÄúÔÚ¸Ã°æµÄ°æÎñ¿¼ÇÚÒÑ¾­Á¬Ğø \033[1;36m%d\033[0m ÖÜ²»ºÏ¸ñ\n"
-		 "    ¾ßÌåÇé¿ö¿Éµ½ÏàÓ¦ÇøÎñ¹ÜÀí°æ»òBM_Club°æ²é¿´\n"
-		 "    Íû½ñºóÄÜ¼ÓÇ¿°æÎñ¹¤×÷, " MY_BBS_NAME
-		 " BBS ÏòÄúµÄĞÁÇÚ¹¤×÷±íÊ¾¸ĞĞ»!\n\n", boardname, bmeva->userid,
+	snprintf(content, 255, "%sç‰ˆç‰ˆä¸»%s:\n"
+		 "    æ‚¨åœ¨è¯¥ç‰ˆçš„ç‰ˆåŠ¡è€ƒå‹¤å·²ç»è¿ç»­ \033[1;36m%d\033[0m å‘¨ä¸åˆæ ¼\n"
+		 "    å…·ä½“æƒ…å†µå¯åˆ°ç›¸åº”åŒºåŠ¡ç®¡ç†ç‰ˆæˆ–BM_Clubç‰ˆæŸ¥çœ‹\n"
+		 "    æœ›ä»Šåèƒ½åŠ å¼ºç‰ˆåŠ¡å·¥ä½œ, " MY_BBS_NAME
+		 " BBS å‘æ‚¨çš„è¾›å‹¤å·¥ä½œè¡¨ç¤ºæ„Ÿè°¢!\n\n", boardname, bmeva->userid,
 		 bmeva->week);
-	sprintf(title, "%s", "[ÏµÍ³Í¨Öª]±§Ç¸, ÄúµÄ°æÎñ¿¼ÇÚ²»ºÏ¸ñ");
+	sprintf(title, "%s", "[ç³»ç»Ÿé€šçŸ¥]æŠ±æ­‰, æ‚¨çš„ç‰ˆåŠ¡è€ƒå‹¤ä¸åˆæ ¼");
 	system_mail_buf(content, strlen(content), bmeva->userid, title,
 			"deliver");
 }
@@ -799,15 +799,15 @@ gen_report_header(char currSec, FILE * fp_p, FILE * fp_p2, char *POST_NAME,
 	int j;
 
 	snprintf(buffer, 1023, "#name: %s\n#pass: %s\n#board: %s\n"
-		 "#title: ÉÏÖÜ%cÇø°æÎñ¿¼ÇÚÍ³¼Æ\n#localpost:\n\n"
-		 "%c Çø °æÎñ %s ¿¼ÇÚ´ï±êÍ³¼Æ\n"
-		 "°´Í£ÁôÊ±¼äÅÅĞò¡£ Y ÎªÒªÇóÇÒ´ï±ê£¬y Îª²»ÑÏ¸ñÒªÇóµ«´ï±ê£¬N Îª²»´ï±ê\n\n",
+		 "#title: ä¸Šå‘¨%cåŒºç‰ˆåŠ¡è€ƒå‹¤ç»Ÿè®¡\n#localpost:\n\n"
+		 "%c åŒº ç‰ˆåŠ¡ %s è€ƒå‹¤è¾¾æ ‡ç»Ÿè®¡\n"
+		 "æŒ‰åœç•™æ—¶é—´æ’åºã€‚ Y ä¸ºè¦æ±‚ä¸”è¾¾æ ‡ï¼Œy ä¸ºä¸ä¸¥æ ¼è¦æ±‚ä½†è¾¾æ ‡ï¼ŒN ä¸ºä¸è¾¾æ ‡\n\n",
 		 POST_NAME, POST_PASS, fn, currSec, currSec, timeperiod);
 	fprintf(fp_p, "%s", buffer);
-	fprintf(fp_p, "%-15s%-20s", "°æÖ÷ID", "°æÃæÃû³Æ");	// Ç°Á½ÁĞÊÇ¹Ì¶¨µÄ:  userid, bname
+	fprintf(fp_p, "%-15s%-20s", "ç‰ˆä¸»ID", "ç‰ˆé¢åç§°");	// å‰ä¸¤åˆ—æ˜¯å›ºå®šçš„:  userid, bname
 	if (fp_p2) {
 		fprintf(fp_p2, "%s", buffer);
-		fprintf(fp_p2, "%-15s%-20s", "°æÖ÷ID", "°æÃæÃû³Æ");
+		fprintf(fp_p2, "%-15s%-20s", "ç‰ˆä¸»ID", "ç‰ˆé¢åç§°");
 	}
 	for (j = 0; j <= ngrp; j++) {
 		sprintf(format, "%%-%ds", (int) (45 / (ngrp + 1)));
@@ -876,10 +876,10 @@ bm_exit()
 	}
 	fp = fp1;
 	for (i = 0; i < 2; i++) {
-		fprintf(fp, "°æÖ÷¹¤×÷Í³¼Æ %s °´·ÖÇø¹éÀà£¬°´Í£ÁôÊ±¼äÅÅĞò.\n",
+		fprintf(fp, "ç‰ˆä¸»å·¥ä½œç»Ÿè®¡ %s æŒ‰åˆ†åŒºå½’ç±»ï¼ŒæŒ‰åœç•™æ—¶é—´æ’åº.\n",
 			timeperiod);
 		fprintf(fp,
-			"telnet·½Ê½ÔÄ¶Á±¾ÎÄ °´ / ¿ÉÒÔÏòºóËÑË÷×Ö·û´®,°´ ? ¿ÉÒÔÏòÇ°ËÑË÷×Ö·û´®.\n");
+			"telnetæ–¹å¼é˜…è¯»æœ¬æ–‡ æŒ‰ / å¯ä»¥å‘åæœç´¢å­—ç¬¦ä¸²,æŒ‰ ? å¯ä»¥å‘å‰æœç´¢å­—ç¬¦ä¸².\n");
 		fp = fp2;
 	}
 	bmc = getdic(bmd, sizeof (struct bmstat), (void *) &data);
@@ -904,7 +904,7 @@ bm_exit()
 					pclose(fp_p2);
 				currSec = data->sec;
 				fprintf(fp,
-					"\n\033[1;36m·ÖÇø %c °æÖ÷¹¤×÷Í³¼Æ\033[m\n\n",
+					"\n\033[1;36måˆ†åŒº %c ç‰ˆä¸»å·¥ä½œç»Ÿè®¡\033[m\n\n",
 					currSec);
 				cross = select_post_target(fn, currSec);
 				fp_p = popen("/usr/bin/mail bbs", "w");	// need to change to pipe at last
@@ -928,21 +928,21 @@ bm_exit()
 			}
 		}
 		fprintf(fp,
-			"%cÇø[%s] °æÃæ %s °æÖ÷ %s Í£ÁôÊ±¼ä %d Ãë °æÃæÈËÆø %d\n",
+			"%cåŒº[%s] ç‰ˆé¢ %s ç‰ˆä¸» %s åœç•™æ—¶é—´ %d ç§’ ç‰ˆé¢äººæ°” %d\n",
 			data->sec, data->class, data->board, data->userid,
 			data->stay, data->boardscore);
-		fprintf(fp, "½ø°æ %4d ´Î ", data->inboard);
-		fprintf(fp, "°æÄÚ·¢ÎÄ %4d Æª ", data->post);
-		fprintf(fp, "ÊÕÈëÎÄÕª %4d Æª ", data->digest);
-		fprintf(fp, "È¥µôÎÄÕª %4d Æª\n", data->undigest);
-		fprintf(fp, "Çø¶Î %4d ´Î ", data->range);
-		fprintf(fp, "±ê¼ÇÎÄÕÂ %4d Æª ", data->mark);
-		fprintf(fp, "È¥µô±ê¼Ç %4d Æª ", data->unmark);
-		fprintf(fp, "É¾³ıÎÄÕÂ %4d Æª\n", data->delete);
-		fprintf(fp, "·â½û %4d ´Î ", data->deny);
-		fprintf(fp, "ÊÕÈë¾«»ª %4d Æª ", data->import);
-		fprintf(fp, "ÕûÀí¾«»ª %4d ´Î ", data->move);
-		fprintf(fp, "ÏàÍ¬Ö÷Ìâ %4d ´Î\n\n", data->same);
+		fprintf(fp, "è¿›ç‰ˆ %4d æ¬¡ ", data->inboard);
+		fprintf(fp, "ç‰ˆå†…å‘æ–‡ %4d ç¯‡ ", data->post);
+		fprintf(fp, "æ”¶å…¥æ–‡æ‘˜ %4d ç¯‡ ", data->digest);
+		fprintf(fp, "å»æ‰æ–‡æ‘˜ %4d ç¯‡\n", data->undigest);
+		fprintf(fp, "åŒºæ®µ %4d æ¬¡ ", data->range);
+		fprintf(fp, "æ ‡è®°æ–‡ç«  %4d ç¯‡ ", data->mark);
+		fprintf(fp, "å»æ‰æ ‡è®° %4d ç¯‡ ", data->unmark);
+		fprintf(fp, "åˆ é™¤æ–‡ç«  %4d ç¯‡\n", data->delete);
+		fprintf(fp, "å°ç¦ %4d æ¬¡ ", data->deny);
+		fprintf(fp, "æ”¶å…¥ç²¾å %4d ç¯‡ ", data->import);
+		fprintf(fp, "æ•´ç†ç²¾å %4d æ¬¡ ", data->move);
+		fprintf(fp, "ç›¸åŒä¸»é¢˜ %4d æ¬¡\n\n", data->same);
 		/* generate statistics */
 		if ((nrule > 0) && (!data->noread) && !onvac) {
 			struct bm_eva *bmeva = NULL;
@@ -960,7 +960,7 @@ bm_exit()
 					pclose(fp_p);
 					exit(-1);
 				}
-				// ±ØĞëÈ·±£¹æÔòWeekÏÈÓÚScoreÖ´ĞĞ,²ÅÄÜµÃµ½bmeva
+				// å¿…é¡»ç¡®ä¿è§„åˆ™Weekå…ˆäºScoreæ‰§è¡Œ,æ‰èƒ½å¾—åˆ°bmeva
 				if (!strcmp(grp[j].name, "Week")) {
 					int score = make_bm_score(data);
 					bmeva = get_bm_eva(data, tmp, score);
@@ -969,13 +969,13 @@ bm_exit()
 					tmp = 4;
 				}
 				switch (tmp) {
-				case 1:	//´ï±ê
+				case 1:	//è¾¾æ ‡
 					sprintf(result, "%-5s", "Y");
 					break;
-				case 2:	//³¬¶îÍê³É
+				case 2:	//è¶…é¢å®Œæˆ
 					sprintf(result, "%-5s", "y");
 					break;
-				case -1:	//²»´ï±ê
+				case -1:	//ä¸è¾¾æ ‡
 					sprintf(result, "%-5s", "N");
 					break;
 				case 3:	//rule: week
@@ -993,7 +993,7 @@ bm_exit()
 							bmeva->ave_score);
 					break;
 				}
-				//ÏÔÊ¾¶ÔÆë
+				//æ˜¾ç¤ºå¯¹é½
 				k = 45 / (ngrp + 1);
 				for (m = 5; m < k; m++)
 					result[m] = ' ';

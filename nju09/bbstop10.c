@@ -9,7 +9,7 @@ bbstop10_main()
 	MMAP_TRY {
 		if (mmapfile("wwwtmp/ctopten", &mf) < 0) {
 			MMAP_UNTRY;
-			http_fatal("ÎÄ¼þ´íÎó");
+			http_fatal("æ–‡ä»¶é”™è¯¯");
 		}
 		fwrite(mf.ptr, mf.size, 1, stdout);
 	}

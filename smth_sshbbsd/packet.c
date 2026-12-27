@@ -21,8 +21,8 @@ with the other side.  This same code is used both on client and server side.
  * ssh no warning
  *
  * Revision 1.1.1.1  2002/10/01 09:42:05  ylsdd
- * 水木底sshbbsd导入
- * 然后慢慢改吧
+ * 姘存湪搴晄shbbsd瀵煎叆
+ * 鐒跺悗鎱㈡參鏀瑰惂
  *
  * Revision 1.4  2002/08/22 15:42:52  kcn
  * fix bug

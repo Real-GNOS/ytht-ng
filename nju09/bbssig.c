@@ -8,18 +8,18 @@ bbssig_main()
 	char path[256];
 	html_header(1);
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜÉèÖÃÇ©Ãûµµ£¬ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½è®¾ç½®ç­¾åæ¡£ï¼Œè¯·å…ˆç™»å½•");
 	changemode(EDITUFILE);
-	printf("<body><center>%s -- ÉèÖÃÇ©Ãûµµ [Ê¹ÓÃÕß: %s]<hr>\n",
+	printf("<body><center>%s -- è®¾ç½®ç­¾åæ¡£ [ä½¿ç”¨è€…: %s]<hr>\n",
 	       BBSNAME, currentuser->userid);
 	sprintf(path, "home/%c/%s/signatures",
 		mytoupper(currentuser->userid[0]), currentuser->userid);
 	if (!strcasecmp(getparm("type"), "1"))
 		save_sig(path);
 	printf("<form name=form1 method=post action=bbssig?type=1>\n");
-	printf("Ç©ÃûµµÃ¿6ĞĞÎªÒ»¸öµ¥Î», µÚ1ĞĞµ½µÚ6ĞĞÎªµÚÒ»¸ö, µÚ7ĞĞµ½µÚ12ĞĞ¿ªÊ¼ÎªµÚ2¸ö, ÒÀ´ËÀàÍÆ.»Ø³µÎª»»ĞĞ±ê¼Ç<br>"
+	printf("ç­¾åæ¡£æ¯6è¡Œä¸ºä¸€ä¸ªå•ä½, ç¬¬1è¡Œåˆ°ç¬¬6è¡Œä¸ºç¬¬ä¸€ä¸ª, ç¬¬7è¡Œåˆ°ç¬¬12è¡Œå¼€å§‹ä¸ºç¬¬2ä¸ª, ä¾æ­¤ç±»æ¨.å›è½¦ä¸ºæ¢è¡Œæ ‡è®°<br>"
 	       "(<a href=bbscon?B=Announce&F=M.1047666649.A>"
-	       "[ÁÙÊ±¹«¸æ]¹ØÓÚÍ¼Æ¬Ç©ÃûµµµÄ´óĞ¡ÏŞÖÆ</a>)<br>");
+	       "[ä¸´æ—¶å…¬å‘Š]å…³äºå›¾ç‰‡ç­¾åæ¡£çš„å¤§å°é™åˆ¶</a>)<br>");
 	printubb("form1", "text");
 	printf
 	    ("<textarea  onkeydown='if(event.keyCode==87 && event.ctrlKey) {document.form1.submit(); return false;}'  onkeypress='if(event.keyCode==10) return document.form1.submit()' name=text rows=20 cols=80>\n");
@@ -31,8 +31,8 @@ bbssig_main()
 	}
 	MMAP_END mmapfile(NULL, &mf);
 	printf("</textarea><br>\n");
-	printf("<input type=submit value=´æÅÌ> ");
-	printf("<input type=reset value=¸´Ô­>\n");
+	printf("<input type=submit value=å­˜ç›˜> ");
+	printf("<input type=reset value=å¤åŸ>\n");
 	printf("</form><hr></body>\n");
 	http_quit();
 	return 0;
@@ -48,6 +48,6 @@ save_sig(char *path)
 		ubb2ansi(buf, path);
 	else
 		f_write(path, buf);
-	printf("Ç©ÃûµµĞŞ¸Ä³É¹¦¡£");
+	printf("ç­¾åæ¡£ä¿®æ”¹æˆåŠŸã€‚");
 	http_quit();
 }

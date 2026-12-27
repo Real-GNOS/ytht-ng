@@ -42,7 +42,7 @@ showlist_alphabetical(const char *secstr)
 			       getbnumx(data[i]),
 			       data[i]->header.filename,
 			       nohtml(data[i]->header.title));
-			printf("(¼û<i>%s</i>Çø)</td>",
+			printf("(è§<i>%s</i>åŒº)</td>",
 			       nohtml(getsectree(s)->title));
 		} else {
 			printf
@@ -73,7 +73,7 @@ bbsmybrd_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("ÉĞÎ´µÇÂ¼»òÕß³¬Ê±");
+		http_fatal("å°šæœªç™»å½•æˆ–è€…è¶…æ—¶");
 	changemode(ZAP);
 	type = atoi(getparm("type"));
 	if (type != 0) {
@@ -84,10 +84,10 @@ bbsmybrd_main()
 	printf("<style type=text/css>A {color: 000080} </style>\n");
 	printf("<body><center>\n");
 	printf
-	    ("¸öÈËÔ¤¶¨ÌÖÂÛÇø¹ÜÀí(ÄúÄ¿Ç°Ô¤¶¨ÁË%d¸öÌÖÂÛÇø£¬×î¶à¿ÉÔ¤¶¨%d¸ö)<br>\n",
+	    ("ä¸ªäººé¢„å®šè®¨è®ºåŒºç®¡ç†(æ‚¨ç›®å‰é¢„å®šäº†%dä¸ªè®¨è®ºåŒºï¼Œæœ€å¤šå¯é¢„å®š%dä¸ª)<br>\n",
 	     mybrdnum, GOOD_BRC_NUM);
-	printf("<a href=bbsmybrd?mode=0>°´×ÖÄ¸Ë³ĞòÅÅÁĞ</a> &nbsp; "
-	       "<a href=bbsmybrd?mode=1>°´·ÖÀàÅÅÁĞ</a><hr>");
+	printf("<a href=bbsmybrd?mode=0>æŒ‰å­—æ¯é¡ºåºæ’åˆ—</a> &nbsp; "
+	       "<a href=bbsmybrd?mode=1>æŒ‰åˆ†ç±»æ’åˆ—</a><hr>");
 	printf("<form action=bbsmybrd?type=1&confirm1=1 method=post>\n");
 	printf("<input type=hidden name=confirm1 value=1>\n");
 	mode = atoi(getparm("mode"));
@@ -98,11 +98,11 @@ bbsmybrd_main()
 	readuservalue(currentuser->userid, "mybrdmode", buf, sizeof (buf));
 	mybrdmode = atoi(buf);
 	printf
-	    ("<br><input type=radio name=mybrdmode value='0' %s>Ô¤¶¨ÌÖÂÛÇøÏÔÊ¾ÖĞÎÄÃèÊö "
-	     "<input type=radio name=mybrdmode value='1' %s>Ô¤¶¨ÌÖÂÛÇøÏÔÊ¾Ó¢ÎÄÃû³Æ<br>",
+	    ("<br><input type=radio name=mybrdmode value='0' %s>é¢„å®šè®¨è®ºåŒºæ˜¾ç¤ºä¸­æ–‡æè¿° "
+	     "<input type=radio name=mybrdmode value='1' %s>é¢„å®šè®¨è®ºåŒºæ˜¾ç¤ºè‹±æ–‡åç§°<br>",
 	     mybrdmode ? "" : "checked", mybrdmode ? "checked" : "");
 	printf
-	    ("<input type=submit value=È·ÈÏÔ¤¶¨> <input type=reset value=¸´Ô­>\n");
+	    ("<input type=submit value=ç¡®è®¤é¢„å®š> <input type=reset value=å¤åŸ>\n");
 	printf("</form></body>\n");
 	http_quit();
 	return 0;
@@ -155,16 +155,16 @@ read_submit()
 	struct boardmem *x;
 	mybrdnum = 0;
 	if (!strcmp(getparm("confirm1"), ""))
-		http_fatal("²ÎÊı´íÎó");
+		http_fatal("å‚æ•°é”™è¯¯");
 	for (i = 0; i < parm_num; i++) {
 		if (!strcasecmp(parm_val[i], "on")) {
 			if (ismybrd(parm_name[i]))
 				continue;
 			if (mybrdnum >= GOOD_BRC_NUM)
-				http_fatal("ÄúÊÔÍ¼Ô¤¶¨³¬¹ı%d¸öÌÖÂÛÇø",
+				http_fatal("æ‚¨è¯•å›¾é¢„å®šè¶…è¿‡%dä¸ªè®¨è®ºåŒº",
 					   GOOD_BRC_NUM);
 			if (!(x = getboard2(parm_name[i]))) {
-				printf("¾¯¸æ: ÎŞ·¨Ô¤¶¨'%s'ÌÖÂÛÇø<br>\n",
+				printf("è­¦å‘Š: æ— æ³•é¢„å®š'%s'è®¨è®ºåŒº<br>\n",
 				       nohtml(parm_name[i]));
 				continue;
 			}
@@ -180,7 +180,7 @@ read_submit()
 	fclose(fp);
 	saveuservalue(currentuser->userid, "mybrdmode", getparm("mybrdmode"));
 	printf
-	    ("<script>top.f2.location='bbsleft?t=%ld'</script>ĞŞ¸ÄÔ¤¶¨ÌÖÂÛÇø³É¹¦£¬ÄúÏÖÔÚÒ»¹²Ô¤¶¨ÁË%d¸öÌÖÂÛÇø:<hr>\n",
+	    ("<script>top.f2.location='bbsleft?t=%ld'</script>ä¿®æ”¹é¢„å®šè®¨è®ºåŒºæˆåŠŸï¼Œæ‚¨ç°åœ¨ä¸€å…±é¢„å®šäº†%dä¸ªè®¨è®ºåŒº:<hr>\n",
 	     now_t, mybrdnum);
 	for (i = 0; i < mybrdnum; i++) {
 		x = getboard2(mybrd[i]);
@@ -189,6 +189,6 @@ read_submit()
 		printf("<a href=home?B=%d>%s(%s)</a><br>", getbnumx(x), mybrd[i],
 		       void1(nohtml(x->header.title)));
 	}
-	//printf("[<a href='javascript:history.go(-2)'>·µ»Ø</a>]");
+	//printf("[<a href='javascript:history.go(-2)'>è¿”å›</a>]");
 	return 0;
 }

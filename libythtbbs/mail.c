@@ -7,10 +7,10 @@ static const char *const mailsize_nolimit[] = {
 	NULL
 };
 
-/* ´«ÈëµÄfhÀïÃæ°üº¬´óĞ¡
- * ÅĞ¶Ï userid µÄĞÅÏä¼ÓÉÏ´óĞ¡ºóÊÇ·ñ³¬Èİ
- * ³¬¹ı·µ»Ø -1
- * ·ñÔò·µ»Ø 0£¬²¢ÇÒ¸øÏàÓ¦µÄÓÃ»§¼ÓÉÏ´óĞ¡
+/* ä¼ å…¥çš„fhé‡Œé¢åŒ…å«å¤§å°
+ * åˆ¤æ–­ userid çš„ä¿¡ç®±åŠ ä¸Šå¤§å°åæ˜¯å¦è¶…å®¹
+ * è¶…è¿‡è¿”å› -1
+ * å¦åˆ™è¿”å› 0ï¼Œå¹¶ä¸”ç»™ç›¸åº”çš„ç”¨æˆ·åŠ ä¸Šå¤§å°
  */
 int
 update_mailsize_up(struct fileheader *fh, char *userid)
@@ -186,9 +186,9 @@ _mail_buf(char *buf, int size, char *userid, char *title, char *sender,
 	if (!fp) {
 		return -1;
 	}
-	fprintf(fp, "¼ÄĞÅÈË: %s\n", sender);
-	fprintf(fp, "±ê  Ìâ: %s\n", title);
-	fprintf(fp, "·¢ĞÅÕ¾: %s (%s)\n\n", MY_BBS_NAME, Ctime(now));
+	fprintf(fp, "å¯„ä¿¡äºº: %s\n", sender);
+	fprintf(fp, "æ ‡  é¢˜: %s\n", title);
+	fprintf(fp, "å‘ä¿¡ç«™: %s (%s)\n\n", MY_BBS_NAME, Ctime(now));
 	fwrite(buf, size, 1, fp);
 	fclose(fp);
 //      tracelog("%s mail %s", sender, lookupuser->userid);
@@ -355,14 +355,14 @@ check_mailperm(struct userec *lookupuser)
 	static char buf[256];
 	int maxsize, currsize;
 	if (NULL == lookupuser)
-		return "ÓÃ»§²»´æÔÚ\n";
+		return "ç”¨æˆ·ä¸å­˜åœ¨\n";
 	if (USERPERM(lookupuser, PERM_DENYMAIL))
-		return "ÄúÒÑ¾­±»·â½ûÁË·¢ĞÅÈ¨\n";
+		return "æ‚¨å·²ç»è¢«å°ç¦äº†å‘ä¿¡æƒ\n";
 	maxsize = max_mailsize(lookupuser);
 	currsize = get_mailsize(lookupuser);
 	if (currsize < 0 || currsize > maxsize) {
 		snprintf(buf, sizeof (buf),
-			 "ÄúµÄÓÊÏäÒÑ¾­³¬ÈİÁË, Çë¿ØÖÆÓÊ¼şÈİÁ¿ÔÚ %d k ÒÔÏÂ\n",
+			 "æ‚¨çš„é‚®ç®±å·²ç»è¶…å®¹äº†, è¯·æ§åˆ¶é‚®ä»¶å®¹é‡åœ¨ %d k ä»¥ä¸‹\n",
 			 maxsize);
 		return buf;
 	}

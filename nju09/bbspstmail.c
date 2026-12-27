@@ -13,7 +13,7 @@ bbspstmail_main()
 	html_header(1);
 	check_msg();
 	if (!loginok)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜĞ´ĞÅ£¬ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½å†™ä¿¡ï¼Œè¯·å…ˆç™»å½•");
 	sprintf(mymaildir, "mail/%c/%s/.DIR", mytoupper(currentuser->userid[0]),
 		currentuser->userid);
 	if ((ptr = check_mailperm(currentuser)))
@@ -21,12 +21,12 @@ bbspstmail_main()
 	changemode(SMAIL);
 	getparmboard(board, sizeof (board));
 	if (board[0] && !getboard(board))
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	strsncpy(file, getparm("F"), 20);
 	if (!file[0])
 		strsncpy(file, getparm("file"), 20);
 	if (file[0] != 'M' && file[0])
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	filetime = atoi(file + 2);
 	num = atoi(getparm("num")) - 1;
 	if (file[0]) {
@@ -40,10 +40,10 @@ bbspstmail_main()
 				mytoupper(currentuser->userid[0]),
 				currentuser->userid);
 		if ('\0' == buf[0])
-			http_fatal("´íÎóµÄÎÄ¼şÃû");
+			http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 		ret = get_fileheader_records(buf, filetime, num, 1, &dirinfo, &ent, 1);
 		if (ret == -1)
-			http_fatal("´íÎóµÄÎÄ¼şÃû");
+			http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 		num = ent;
 		strsncpy(userid, dirinfo.owner, sizeof (userid));
 		if (strchr(userid, '.')) {
@@ -62,41 +62,41 @@ bbspstmail_main()
 	} else
 		strsncpy(userid, getparm("userid"), 20);
 	if (isguest && strcmp(userid, "SYSOP"))
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜĞ´ĞÅ£¬ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½å†™ä¿¡ï¼Œè¯·å…ˆç™»å½•");
 	if (!USERPERM(currentuser, PERM_LOGINOK) && strcmp(userid, "SYSOP"))
-		http_fatal("Î´Í¨¹ı×¢²áÓÃ»§Ö»ÄÜ¸øSYSOPĞ´ĞÅ!");
+		http_fatal("æœªé€šè¿‡æ³¨å†Œç”¨æˆ·åªèƒ½ç»™SYSOPå†™ä¿¡!");
 	printf("<script language=javascript>function chguserid(){"
 	       "if(document.form1.allfriend.checked==true){"
-	       "document.form1.userid.value='ËùÓĞºÃÓÑ';"
+	       "document.form1.userid.value='æ‰€æœ‰å¥½å‹';"
 	       "document.form1.userid.disabled=true;"
 	       "} else {document.form1.userid.value='';"
 	       "document.form1.userid.disabled=false;"
 	       "document.form1.userid.focus();}}</script>");
 	printf("<body><center>\n");
-	printf("%s -- ¼ÄÓïĞÅ¸ë [Ê¹ÓÃÕß: %s]<hr>\n", BBSNAME,
+	printf("%s -- å¯„è¯­ä¿¡é¸½ [ä½¿ç”¨è€…: %s]<hr>\n", BBSNAME,
 	       currentuser->userid);
 	printf("<table border=1><tr><td>\n");
 	printf("<form name=form1 method=post action=bbssndmail>\n");
 	printf("<input type=hidden name=reply value=%d>", reply);
 	printf("<input type=hidden name=num value=%d>", num + 1);
 	printf
-	    ("ĞÅ¼ş±êÌâ: <input type=text name=title size=40 maxlength=100 value='%s'><br>",
+	    ("ä¿¡ä»¶æ ‡é¢˜: <input type=text name=title size=40 maxlength=100 value='%s'><br>",
 	     void1(nohtml(title)));
-	printf("·¢ĞÅÈË: %s<br>\n", currentuser->userid);
+	printf("å‘ä¿¡äºº: %s<br>\n", currentuser->userid);
 	printf
-	    ("ÊÕĞÅÈË: <input type=text name=userid value='%s'> ·¢ËÍ¸øËùÓĞºÃÓÑ<input type=checkbox name=allfriend onclick=chguserid();>[<a href=bbsfall target=_blank>²é¿´ºÃÓÑÃûµ¥</a>]<br>",
+	    ("æ”¶ä¿¡äºº: <input type=text name=userid value='%s'> å‘é€ç»™æ‰€æœ‰å¥½å‹<input type=checkbox name=allfriend onclick=chguserid();>[<a href=bbsfall target=_blank>æŸ¥çœ‹å¥½å‹åå•</a>]<br>",
 	     nohtml(userid));
 	printselsignature();
 	printuploadattach();
-	printf(" ±¸·İ<input type=checkbox name=backup>&nbsp;\n");
+	printf(" å¤‡ä»½<input type=checkbox name=backup>&nbsp;\n");
 	printubb("form1", "text");
 	if (file[0]) {
-		printf("<br>ÒıÎÄÄ£Ê½: %s ", fullquote ? "ÍêÈ«" : "¾«¼ò");
+		printf("<br>å¼•æ–‡æ¨¡å¼: %s ", fullquote ? "å®Œå…¨" : "ç²¾ç®€");
 		printf
 		    ("[<a target=_self href=bbspstmail?inframe=1&B=%d&file=%s&num=%d",
 		     getbnum(board), file, num + 1);
-		printf("&fullquote=%d>ÇĞ»»Îª%sÄ£Ê½</a> (½«¶ªÆúËù¸ü¸ÄÄÚÈİ)]",
-		       !fullquote, (!fullquote) ? "ÍêÈ«" : "¾«¼ò");
+		printf("&fullquote=%d>åˆ‡æ¢ä¸º%sæ¨¡å¼</a> (å°†ä¸¢å¼ƒæ‰€æ›´æ”¹å†…å®¹)]",
+		       !fullquote, (!fullquote) ? "å®Œå…¨" : "ç²¾ç®€");
 	}
 	printf("<br>\n");
 	printf
@@ -107,10 +107,10 @@ bbspstmail_main()
 		lastcolor = 37;
 		useubb = 1;
 		if (board[0]) {
-			printf("¡¾ ÔÚ %s µÄ´ó×÷ÖĞÌáµ½: ¡¿\n", userid);
+			printf("ã€ åœ¨ %s çš„å¤§ä½œä¸­æåˆ°: ã€‘\n", userid);
 			sprintf(path, "boards/%s/%s", board, file);
 		} else {
-			printf("¡¾ ÔÚ %s µÄÀ´ĞÅÖĞÌáµ½: ¡¿\n", userid);
+			printf("ã€ åœ¨ %s çš„æ¥ä¿¡ä¸­æåˆ°: ã€‘\n", userid);
 			sprintf(path, "mail/%c/%s/%s",
 				mytoupper(currentuser->userid[0]),
 				currentuser->userid, file);
@@ -119,7 +119,7 @@ bbspstmail_main()
 			if (mmapfile(path, &mf) < 0) {
 				MMAP_UNTRY;
 				printf("</textarea>");
-				http_fatal("ÎÄ¼ş´íÎó");
+				http_fatal("æ–‡ä»¶é”™è¯¯");
 			}
 			for (offset = 0, rowlen = 999; rowlen > 1;
 			     offset += rowlen)
@@ -132,7 +132,7 @@ bbspstmail_main()
 						  mf.size - offset)) == 0)
 					break;
 				if ((!strncmp
-				     (mf.ptr + offset, ": ¡¾", min(rowlen, 4))
+				     (mf.ptr + offset, ": ã€", min(rowlen, 4))
 				     && (rowlen >= 4))
 				    ||
 				    (!strncmp
@@ -155,7 +155,7 @@ bbspstmail_main()
 				      min(rowlen, 18)) && (rowlen >= 18)))
 					break;
 				if (!fullquote && lines >= 7) {
-					printf(": (ÒÔÏÂÒıÑÔÊ¡ÂÔ...)\n");
+					printf(": (ä»¥ä¸‹å¼•è¨€çœç•¥...)\n");
 					break;
 				}
 				lines++;
@@ -171,10 +171,10 @@ bbspstmail_main()
 	printf("</textarea><br>");
 	printf
 	    ("<tr><td class=post align=center><table width=100%%><tr><td align=center>"
-	     "<input type=submit value=·¢±í onclick=\"this.value='ĞÅ¼şÌá½»ÖĞ£¬ÇëÉÔºò...';"
+	     "<input type=submit value=å‘è¡¨ onclick=\"this.value='ä¿¡ä»¶æäº¤ä¸­ï¼Œè¯·ç¨å€™...';"
 	     "this.disabled=true;form1.submit();\"> "
 	     "</td><td align=center>"
-	     "<input type=reset value=Çå³ı onclick='return confirm(\"È·¶¨ÒªÈ«²¿Çå³ıÂğ?\")'>"
+	     "<input type=reset value=æ¸…é™¤ onclick='return confirm(\"ç¡®å®šè¦å…¨éƒ¨æ¸…é™¤å—?\")'>"
 	     "</td></tr></table></form></td></tr></table></body>");
 	http_quit();
 	return 0;

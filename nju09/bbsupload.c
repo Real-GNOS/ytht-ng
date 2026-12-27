@@ -26,7 +26,7 @@ upload_getpathsize(char *path, int showlist)
 	char fname[1024];
 	int totalsize = 0, size;
 	if (showlist)
-		printf("ÒÑ¾­ÉÏÔØµÄ¸½¼şÓĞ:<br>");
+		printf("å·²ç»ä¸Šè½½çš„é™„ä»¶æœ‰:<br>");
 	pdir = opendir(path);
 	if (!pdir)
 		return -1;
@@ -40,8 +40,8 @@ upload_getpathsize(char *path, int showlist)
 		sprintf(fname, "%s/%s", path, pdent->d_name);
 		size = file_size(fname);
 		if (showlist) {
-			printf("<li> %s (<i>%d×Ö½Ú</i>) ", pdent->d_name, size);
-			printf("<a href=\"bbsupload?del=%s\">É¾³ı</a>",
+			printf("<li> %s (<i>%då­—èŠ‚</i>) ", pdent->d_name, size);
+			printf("<a href=\"bbsupload?del=%s\">åˆ é™¤</a>",
 			       nohtml(pdent->d_name));
 		}
 		if (size < 0) {
@@ -52,7 +52,7 @@ upload_getpathsize(char *path, int showlist)
 	}
 	closedir(pdir);
 	if (showlist) {
-		printf("<br>ÒÑ¾­ÉÏÔØ %d ×Ö½Ú (×î¶à %d ×Ö½Ú)<br>", totalsize,
+		printf("<br>å·²ç»ä¸Šè½½ %d å­—èŠ‚ (æœ€å¤š %d å­—èŠ‚)<br>", totalsize,
 		       MAXATTACHSIZE);
 	}
 	return totalsize;
@@ -86,11 +86,11 @@ save_attach(char *path, int totalsize)
 		}
 
 		if (fixfilename(filename)) {
-			printf("ÎŞĞ§µÄÎÄ¼şÃû£º%s<br>", nohtml(void1(filename)));
+			printf("æ— æ•ˆçš„æ–‡ä»¶åï¼š%s<br>", nohtml(void1(filename)));
 			continue;
 		}
 		if (parmFile->len + totalsize > MAXATTACHSIZE) {
-			printf("ÎÄ¼ş %s ¹ı´ó£¬ÉÏÔØÊ§°Ü<br>", nohtml(void1(filename)));
+			printf("æ–‡ä»¶ %s è¿‡å¤§ï¼Œä¸Šè½½å¤±è´¥<br>", nohtml(void1(filename)));
 			continue;
 		}
 		sprintf(filepath, "%s/%s", path, filename);
@@ -99,7 +99,7 @@ save_attach(char *path, int totalsize)
 		fp = fopen(filepath, "w");
 		fwrite(parmFile->content, 1, parmFile->len, fp);
 		fclose(fp);
-		printf("ÎÄ¼ş %s (%d×Ö½Ú) ÉÏÔØ³É¹¦<br>", filename,
+		printf("æ–‡ä»¶ %s (%då­—èŠ‚) ä¸Šè½½æˆåŠŸ<br>", filename,
 		       parmFile->len);
 		totalsize += parmFile->len;
 	}
@@ -111,10 +111,10 @@ upload_do_del(char *path, char *filename)
 {
 	char filepath[1024];
 	if (fixfilename(filename))
-		http_fatal("ÎŞĞ§µÄÎÄ¼şÃû£¬ÇëÎğ°üº¬ÌØÊâ×Ö·û(ÎÊºÅÀ¨ºÅ¿Õ¸ñµÈ)");
+		http_fatal("æ— æ•ˆçš„æ–‡ä»¶åï¼Œè¯·å‹¿åŒ…å«ç‰¹æ®Šå­—ç¬¦(é—®å·æ‹¬å·ç©ºæ ¼ç­‰)");
 	snprintf(filepath, sizeof (filepath), "%s/%s", path, filename);
 	if (unlink(filepath) < 0) {
-		printf("É¾³ıÎÄ¼şÊ§°Ü£¬¡°%s¡±<br>\n", filename);
+		printf("åˆ é™¤æ–‡ä»¶å¤±è´¥ï¼Œâ€œ%sâ€<br>\n", filename);
 	}
 }
 
@@ -131,21 +131,21 @@ printuploadform()
 
 	printf("<hr>"
 	       "<form name=frmUpload action=bbsupload enctype='multipart/form-data' method=post>"
-	       "ÉÏÔØ¸½¼ş: <br>"
+	       "ä¸Šè½½é™„ä»¶: <br>"
 	       "<input type=file name=file1><br>"
 	       "<input type=file name=file2><br>"
 	       "<input type=file name=file3><br>"
 	       "<input type=file name=file4><br>"
-	       "<div id='moreupload'><a href=\"javascript:moreupload();\">ÉÏ´«¸ü¶à...</a></div>"
-	       "<input type=submit value=ÉÏÔØ "
-	       "onclick=\"this.value='¸½¼şÉÏÔØÖĞ£¬ÇëÉÔºò...';this.disabled=true;frmUpload.submit();\">"
+	       "<div id='moreupload'><a href=\"javascript:moreupload();\">ä¸Šä¼ æ›´å¤š...</a></div>"
+	       "<input type=submit value=ä¸Šè½½ "
+	       "onclick=\"this.value='é™„ä»¶ä¸Šè½½ä¸­ï¼Œè¯·ç¨å€™...';this.disabled=true;frmUpload.submit();\">"
 	       "</form> "
-	       "ÔÚÕâÀï¿ÉÒÔÎªÎÄÕÂ¸½¼ÓµãĞ¡Í¼Æ¬Ğ¡³ÌĞòÉ¶µÄ, ²»ÒªÌùÌ«´óµÄ¶«Î÷Å¶, "
-	       "ÎÄ¼şÃûÀïÃæÒ²²»ÒªÓĞÀ¨ºÅÎÊºÅÊ²Ã´µÄ, ·ñÔò»áÕ³ÌùÊ§°ÜÅ¶.<br>"
-	       "<b>¿ÉÒÔÔÚÎÄÕÂÖĞÈÎÒâ¶¨Î»¸½¼ş</b>£¬Ö»ĞèÒªÔÚÎÄÕÂ±à¼­¿òÖĞÔ¤ÆÚ"
-	       "Î»ÖÃÉÏ¶¥Í·Ğ´ÉÏ¡°#attach 1.jpg¡±¾Í¿ÉÒÔÁË(±ğÍüÁË½« 1.jpg »»³ÉËùÉÏÔØµÄÎÄ¼şÃû :) )"
-	       "<center><input type=button value='Ë¢ĞÂ' onclick=\"location='bbsupload';\">&nbsp; &nbsp;"
-	       "<input type=button value='Íê³É' onclick='window.close();'></center>");
+	       "åœ¨è¿™é‡Œå¯ä»¥ä¸ºæ–‡ç« é™„åŠ ç‚¹å°å›¾ç‰‡å°ç¨‹åºå•¥çš„, ä¸è¦è´´å¤ªå¤§çš„ä¸œè¥¿å“¦, "
+	       "æ–‡ä»¶åé‡Œé¢ä¹Ÿä¸è¦æœ‰æ‹¬å·é—®å·ä»€ä¹ˆçš„, å¦åˆ™ä¼šç²˜è´´å¤±è´¥å“¦.<br>"
+	       "<b>å¯ä»¥åœ¨æ–‡ç« ä¸­ä»»æ„å®šä½é™„ä»¶</b>ï¼Œåªéœ€è¦åœ¨æ–‡ç« ç¼–è¾‘æ¡†ä¸­é¢„æœŸ"
+	       "ä½ç½®ä¸Šé¡¶å¤´å†™ä¸Šâ€œ#attach 1.jpgâ€å°±å¯ä»¥äº†(åˆ«å¿˜äº†å°† 1.jpg æ¢æˆæ‰€ä¸Šè½½çš„æ–‡ä»¶å :) )"
+	       "<center><input type=button value='åˆ·æ–°' onclick=\"location='bbsupload';\">&nbsp; &nbsp;"
+	       "<input type=button value='å®Œæˆ' onclick='window.close();'></center>");
 }
 
 int
@@ -158,9 +158,9 @@ bbsupload_main()
 	html_header(1);
 	printf("<body><center><div class=swidth style=\"text-align:left\">");
 	if (!loginok || isguest)
-		http_fatal("ÇëÏÈµÇÂ¼");
+		http_fatal("è¯·å…ˆç™»å½•");
 	if (!user_perm(currentuser, PERM_POST))
-		http_fatal("È±·¦ POST È¨ÏŞ");
+		http_fatal("ç¼ºä¹ POST æƒé™");
 
 	snprintf(userattachpath, sizeof (userattachpath), PATHUSERATTACH "/%s",
 		 currentuser->userid);
@@ -178,7 +178,7 @@ bbsupload_main()
 
 	totalsize = upload_getpathsize(userattachpath, 0);
 	if (totalsize < 0)
-		http_fatal("ÎŞ·¨¼ì²âÄ¿Â¼´óĞ¡");
+		http_fatal("æ— æ³•æ£€æµ‹ç›®å½•å¤§å°");
 
 	totalsize = save_attach(userattachpath, totalsize);
 

@@ -39,16 +39,16 @@ bbstopcon_main()
 	getparmboard(board, sizeof(board));
 	strsncpy(file, getparm2("F", "file"), 32);
 	if ((bmem = getboard(board)) == NULL)
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	boardaux = getboardaux(getbnum(board));
 	if (!boardaux)
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	for (i = 0; i < boardaux->ntopfile; i++) {
 		if (!strcmp(file, fh2fname(&boardaux->topfile[i])))
 			break;
 	}
 	if (i >= boardaux->ntopfile)
-		http_fatal("´íÎóµÄ²ÎÊı");
+		http_fatal("é”™è¯¯çš„å‚æ•°");
 	if (checkDIR(board, file) == 0) {
 		bbscon_main();
 		return 0;
@@ -64,10 +64,10 @@ bbstopcon_main()
 	changemode(READING);
 	printf("<body><center>\n");
 	printf
-	    ("%s -- ÌáÊ¾ĞÅÏ¢ [ÌÖÂÛÇø: <a href=\"bbsdoc?B=%d\">%s (%s)</a>]<hr/>",
+	    ("%s -- æç¤ºä¿¡æ¯ [è®¨è®ºåŒº: <a href=\"bbsdoc?B=%d\">%s (%s)</a>]<hr/>",
 	     BBSNAME, getbnumx(bmem), void1(titlestr(bmem->header.title)), board);
 	showcon(filename);
-	printf("[<a href=bbsdoc?B=%d>±¾ÌÖÂÛÇø</a>]", getbnumx(bmem));
+	printf("[<a href=bbsdoc?B=%d>æœ¬è®¨è®ºåŒº</a>]", getbnumx(bmem));
 	printf("</center></body>\n");
 	http_quit();
 	return 0;

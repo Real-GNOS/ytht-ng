@@ -17,10 +17,10 @@
 #define RSS_DESC_LEN     256
 #define RSS_MAX_THREAD	10
 
-/* ÆÀ·ÖµÈ¼¶¡¡*/
+/* è¯„åˆ†ç­‰çº§ã€€*/
 const char *score_str =
     "\xe8\xaf\x84\xe5\x88\x86\xe7\xad\x89\xe7\xba\xa7\x0a\x00";
-/* ×÷Õß¡¡*/
+/* ä½œè€…ã€€*/
 const char *author_str = "\xe4\xbd\x9c\xe8\x80\x85\x0a\x00";
 
 typedef struct _hot_article {
@@ -215,7 +215,7 @@ hot_body(void)
 {
 	int i;
 	hot_article *hot;
-	rss_head(MY_BBS_NAME " - ÈÈÃÅ»°Ìâ", MY_BBS_DOMAIN "/", MY_BBS_NAME " BBS");
+	rss_head(MY_BBS_NAME " - çƒ­é—¨è¯é¢˜", MY_BBS_DOMAIN "/", MY_BBS_NAME " BBS");
 	for (i = 0; i < hot_count; i++) {
 		hot = &hot_table[i];
 		printf(" <item>\n");
@@ -230,7 +230,7 @@ hot_body(void)
 		     hot->author);
 		*/
 		printf
-		    ("  <description>ÆÀ·ÖµÈ¼¶  %d/%d &lt;br&gt; ·¢²¼Õß  %s</description>\n",
+		    ("  <description>è¯„åˆ†ç­‰çº§  %d/%d &lt;br&gt; å‘å¸ƒè€…  %s</description>\n",
 		     hot->score, hot->count, hot->author);
 		printf(" </item>\n");
 	}
@@ -274,7 +274,7 @@ listallchannel(void)
 {
 	struct boardmem *x;
 	int i;
-	rss_head(MY_BBS_NAME " - ¿´°æÁĞ±í", MY_BBS_DOMAIN "/", MY_BBS_NAME " BBS");
+	rss_head(MY_BBS_NAME " - çœ‹ç‰ˆåˆ—è¡¨", MY_BBS_DOMAIN "/", MY_BBS_NAME " BBS");
 	for (i = 0; i < MAXBOARD && i < shm_bcache->number; i++) {
 		x = &(shm_bcache->bcache[i]);
 		if (x->header.filename[0] <= 32 || x->header.filename[0] > 'z')
@@ -405,7 +405,7 @@ listchannel(char *board)
 					  tmp[i].filetime) : 0);
 		printf("<description>\n");
 		printf
-		    ("[·¢±íÊ±¼ä]:%s [Ìù×Ó³¤¶È]:%d×Ö½Ú [¾«²Ê¶È]:%d [ÍÆ¼öÈËÊı]:%d  [ÕıÎÄ]: ",
+		    ("[å‘è¡¨æ—¶é—´]:%s [è´´å­é•¿åº¦]:%då­—èŠ‚ [ç²¾å½©åº¦]:%d [æ¨èäººæ•°]:%d  [æ­£æ–‡]: ",
 		     Ctime(tmp[i].filetime), bytenum(tmp[i].sizebyte),
 		     tmp[i].staravg50 / 50, tmp[i].hasvoted);
 		snprintf(buf, sizeof (buf), "boards/%s/%s", board,
@@ -415,8 +415,8 @@ listchannel(char *board)
 			mmapfile(NULL, &mf);
 		}
 		printf("\n</description>\n");
-		printf("<author>%s</author>\n", fh2owner(tmp + i));	//×÷Õß
-		printf("<source>%s</source>\n", board);	//ËùÊô°æÃæÃû³Æ
+		printf("<author>%s</author>\n", fh2owner(tmp + i));	//ä½œè€…
+		printf("<source>%s</source>\n", board);	//æ‰€å±ç‰ˆé¢åç§°
 		//printf("<guid>%d</guid>\n", tmp[i].filetime);
 		printf("</item>\n");
 	}
@@ -458,9 +458,9 @@ listchannel_thread(char *board, int thread)
 					  tmp[i].filetime) : 0);
 		printf("<description>\n");
 		if (i)
-			printf("[»Ø]");
+			printf("[å›]");
 		printf
-		    ("[·¢±íÊ±¼ä]:%s [Ìù×Ó³¤¶È]:%d×Ö½Ú [¾«²Ê¶È]:%d [ÍÆ¼öÈËÊı]:%d  [ÕıÎÄ]: ",
+		    ("[å‘è¡¨æ—¶é—´]:%s [è´´å­é•¿åº¦]:%då­—èŠ‚ [ç²¾å½©åº¦]:%d [æ¨èäººæ•°]:%d  [æ­£æ–‡]: ",
 		     Ctime(tmp[i].filetime), bytenum(tmp[i].sizebyte),
 		     tmp[i].staravg50 / 50, tmp[i].hasvoted);
 		snprintf(buf, sizeof (buf), "boards/%s/%s", board,
@@ -470,8 +470,8 @@ listchannel_thread(char *board, int thread)
 			mmapfile(NULL, &mf);
 		}
 		printf("\n</description>\n");
-		printf("<author>%s</author>\n", fh2owner(tmp + i));	//×÷Õß
-		printf("<source>%s</source>\n", board);	//ËùÊô°æÃæÃû³Æ
+		printf("<author>%s</author>\n", fh2owner(tmp + i));	//ä½œè€…
+		printf("<source>%s</source>\n", board);	//æ‰€å±ç‰ˆé¢åç§°
 		//printf("<guid>%d</guid>\n", tmp[i].filetime);
 		printf("</item>\n");
 	}

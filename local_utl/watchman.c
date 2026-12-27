@@ -45,11 +45,11 @@ main(int argc, char *argv[])
 	now_t = time(NULL);
 	if (shm_utmp->watchman) {
 		strcpy(buf,
-		       "¡ï¡ï¡ï¡ï¡ï¾¯±¨¡ï¡ï¡ï¡ï¡ïÕşÖÎĞÔ°æÃæËø×¡ÁË¡ï¡ï¡ï¡ï¡ï");
+		       "â˜…â˜…â˜…â˜…â˜…è­¦æŠ¥â˜…â˜…â˜…â˜…â˜…æ”¿æ²»æ€§ç‰ˆé¢é”ä½äº†â˜…â˜…â˜…â˜…â˜…");
 	} else {
 		shm_utmp->watchman = now_t + time_add;
 		getrandomint(&(shm_utmp->unlock));
-		snprintf(buf, sizeof (buf), "À´À´À´,µãÃ®ÁË!ÏÖÔÚÊÇ %s",
+		snprintf(buf, sizeof (buf), "æ¥æ¥æ¥,ç‚¹å¯äº†!ç°åœ¨æ˜¯ %s",
 			 Ctime(now_t));
 	}
 
@@ -64,13 +64,13 @@ main(int argc, char *argv[])
 	fprintf(fp, "#board: deleterequest\n");
 	fprintf(fp, "#title: %s\n", buf);
 	fprintf(fp, "#localpost:\n\n");
-	if (!strncmp(buf, "À´", 2)) {
+	if (!strncmp(buf, "æ¥", 2)) {
 		fprintf(fp,
-			"ÇëÔÚ%d·ÖÖÓÄÚ½øĞĞ½âËø²Ù×÷,·ñÔò±¾BBSËùÓĞºÍÕşÖÎÏà¹ØµÄ°æÃæ½«±»·â°æ\n"
-			"Ö±ÖÁÓĞÈË½øĞĞÁË½âËø²Ù×÷.\n" "½âËøÃÜÂë: %u\n",
+			"è¯·åœ¨%dåˆ†é’Ÿå†…è¿›è¡Œè§£é”æ“ä½œ,å¦åˆ™æœ¬BBSæ‰€æœ‰å’Œæ”¿æ²»ç›¸å…³çš„ç‰ˆé¢å°†è¢«å°ç‰ˆ\n"
+			"ç›´è‡³æœ‰äººè¿›è¡Œäº†è§£é”æ“ä½œ.\n" "è§£é”å¯†ç : %u\n",
 			time_add / 60, shm_utmp->unlock % 10000);
 	}
-	fprintf(fp, "ÒÔÏÂÊÇ¹ØÓÚ½âËø²Ù×÷µÄËµÃ÷:\n");
+	fprintf(fp, "ä»¥ä¸‹æ˜¯å…³äºè§£é”æ“ä½œçš„è¯´æ˜:\n");
 	fr = fopen(CONT, "r");
 	if (fr) {
 		while (fgets(buf, sizeof (buf), fr))

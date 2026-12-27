@@ -95,16 +95,16 @@ void *get_shm(int key, int size);
 #include "compatible.h"
 #include "convcode.h"
 #include "strlib.h"
-#include "htmlfunc.h" //ÏÈ·ÅÕâÀïÃæ£¬Ò²ĞĞÓ¦¸Ã¶ÀÁ¢³öÈ¥£¬ÒòÎªÓĞĞ©staticµÄ×Ö·û´®
+#include "htmlfunc.h" //å…ˆæ”¾è¿™é‡Œé¢ï¼Œä¹Ÿè¡Œåº”è¯¥ç‹¬ç«‹å‡ºå»ï¼Œå› ä¸ºæœ‰äº›staticçš„å­—ç¬¦ä¸²
 #include "szm.h"
 #include "setproctitle.h"
 #include "base64.h"
 #include "mime.h"
-#define BAD_WORD_NOTICE "ÄúµÄÎÄÕÂ¿ÉÄÜº¬ÓĞ°´ÕÕ¹ú¼ÒÓĞ¹Ø¹æ¶¨" \
-                       "²»ÊÊÒËÔÚ¹«¹²³¡ºÏ·¢±íµÄÄÚÈİ\n±¾ÎÄĞë" \
-                       "¾­¹ıÓĞ¹ØÈËÊ¿Éó²éºó·¢±í"
-#define DO1984_NOTICE  "°´ÕÕÓĞ¹Ø²¿ÃÅÒªÇó,±¾°æÎÄÕÂ±ØĞë¾­¹ıÓĞ¹Ø" \
-                       "ÈËÊ¿Éó²éºó·¢±í,ÇëÄÍĞÄµÈºò!"
+#define BAD_WORD_NOTICE "æ‚¨çš„æ–‡ç« å¯èƒ½å«æœ‰æŒ‰ç…§å›½å®¶æœ‰å…³è§„å®š" \
+                       "ä¸é€‚å®œåœ¨å…¬å…±åœºåˆå‘è¡¨çš„å†…å®¹\næœ¬æ–‡é¡»" \
+                       "ç»è¿‡æœ‰å…³äººå£«å®¡æŸ¥åå‘è¡¨"
+#define DO1984_NOTICE  "æŒ‰ç…§æœ‰å…³éƒ¨é—¨è¦æ±‚,æœ¬ç‰ˆæ–‡ç« å¿…é¡»ç»è¿‡æœ‰å…³" \
+                       "äººå£«å®¡æŸ¥åå‘è¡¨,è¯·è€å¿ƒç­‰å€™!"
 
 int reload_badwords(char *wordlistf, char *imgf);
 int filter_file(char *checkfile, struct mmapfile *badword_img);

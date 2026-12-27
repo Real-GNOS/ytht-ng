@@ -84,18 +84,18 @@ print_record ()
     char name[40];
     long money;
 
-    printf ("(1) ÒÔ id ²é¿´ÌØ¶¨Ê¹ÓÃÕß\n");
-    printf ("(2) ÒÔÃû³Æ²é¿´ÌØ¶¨Ê¹ÓÃÕß\n");
-    printf ("(3) ²é¿´ËùÓĞÊ¹ÓÃÕß\n");
-    printf ("(4) ²é¿´´Ë½ğ¶îÒÔÉÏµÄÊ¹ÓÃÕß\n");
-    printf ("(5) ²é¿´´Ë½ğ¶îÒÔÏÂµÄÊ¹ÓÃÕß\n");
-    printf ("\nÇëÊäÈëÄãµÄÑ¡Ôñ:");
+    printf ("(1) ä»¥ id æŸ¥çœ‹ç‰¹å®šä½¿ç”¨è€…\n");
+    printf ("(2) ä»¥åç§°æŸ¥çœ‹ç‰¹å®šä½¿ç”¨è€…\n");
+    printf ("(3) æŸ¥çœ‹æ‰€æœ‰ä½¿ç”¨è€…\n");
+    printf ("(4) æŸ¥çœ‹æ­¤é‡‘é¢ä»¥ä¸Šçš„ä½¿ç”¨è€…\n");
+    printf ("(5) æŸ¥çœ‹æ­¤é‡‘é¢ä»¥ä¸‹çš„ä½¿ç”¨è€…\n");
+    printf ("\nè¯·è¾“å…¥ä½ çš„é€‰æ‹©:");
     scanf ("%d", &i);
 
     switch (i)
     {
     case 1:
-	printf ("ÇëÊäÈëÄãÒª²é¿´µÄ id:");
+	printf ("è¯·è¾“å…¥ä½ è¦æŸ¥çœ‹çš„ id:");
 	scanf ("%d", &id);
 
 	if (id < 0)
@@ -104,7 +104,7 @@ print_record ()
 	break;
 
     case 2:
-	printf ("ÇëÊäÈëÄãÒª²é¿´µÄÃû³Æ:");
+	printf ("è¯·è¾“å…¥ä½ è¦æŸ¥çœ‹çš„åç§°:");
 	gets (name);
 	gets (name);
 	break;
@@ -114,7 +114,7 @@ print_record ()
 
     case 4:
     case 5:
-	printf ("ÇëÊäÈë½ğ¶î:");
+	printf ("è¯·è¾“å…¥é‡‘é¢:");
 	scanf ("%D", &money);
 	break;
 
@@ -168,7 +168,7 @@ print_record ()
     }
     printf ("--------------------------------------------------------------\n");
     if (i == 3)
-	printf ("¹² %d ÈË×¢²á\n", player_num);
+	printf ("å…± %d äººæ³¨å†Œ\n", player_num);
     fclose (fp);
 }
 
@@ -179,7 +179,7 @@ modify_user ()
     char name[40];
     long money;
 
-    printf ("ÇëÊäÈëÊ¹ÓÃÕß´úºÅ:");
+    printf ("è¯·è¾“å…¥ä½¿ç”¨è€…ä»£å·:");
     scanf ("%d", &id);
 
     if (id < 0)
@@ -187,34 +187,34 @@ modify_user ()
 
     read_user_id (id);
     printf ("\n");
-    printf ("(1) ¸ü¸ÄÃû³Æ\n");
-    printf ("(2) ÖØÉèÃÜÂë\n");
-    printf ("(3) ¸ü¸Ä½ğ¶î\n");
-    printf ("(4) È¡Ïû¸ü¸Ä\n");
-    printf ("\nÇëÊäÈëÄãµÄÑ¡Ôñ:");
+    printf ("(1) æ›´æ”¹åç§°\n");
+    printf ("(2) é‡è®¾å¯†ç \n");
+    printf ("(3) æ›´æ”¹é‡‘é¢\n");
+    printf ("(4) å–æ¶ˆæ›´æ”¹\n");
+    printf ("\nè¯·è¾“å…¥ä½ çš„é€‰æ‹©:");
     scanf ("%d", &i);
     printf ("\n");
 
     switch (i)
     {
     case 1:
-	printf ("ÇëÊäÈëÒª¸ü¸ÄµÄÃû³Æ:");
+	printf ("è¯·è¾“å…¥è¦æ›´æ”¹çš„åç§°:");
 	gets (name);
 	gets (name);
 	strcpy (record.name, name);
-	printf ("¸ÄÃûÎª %s\n", name);
+	printf ("æ”¹åä¸º %s\n", name);
 	break;
 
     case 2:
 	record.password[0] = 0;
-	printf ("ÃÜÂëÒÑÖØÉè!\n");
+	printf ("å¯†ç å·²é‡è®¾!\n");
 	break;
 
     case 3:
-	printf ("ÇëÊäÈëÒª¸ü¸ÄµÄ½ğ¶î:");
+	printf ("è¯·è¾“å…¥è¦æ›´æ”¹çš„é‡‘é¢:");
 	scanf ("%D", &money);
 	record.money = money;
-	printf ("½ğ¶î¸ü¸ÄÎª %ld\n", money);
+	printf ("é‡‘é¢æ›´æ”¹ä¸º %ld\n", money);
 	break;
 
     default:
@@ -233,11 +233,11 @@ main (int argc, char **argv)
     while (1)
     {
 	printf ("\n");
-	printf ("(1) ÁĞ³öËùÓĞÊ¹ÓÃÕß×ÊÁÏ\n");
-	printf ("(2) É¾³ıÊ¹ÓÃÕß\n");
-	printf ("(3) ¸ü¸ÄÊ¹ÓÃÕß×ÊÁÏ\n");
-	printf ("(4) Àë¿ª\n\n");
-	printf ("ÇëÊäÈëÄãµÄÑ¡Ôñ:");
+	printf ("(1) åˆ—å‡ºæ‰€æœ‰ä½¿ç”¨è€…èµ„æ–™\n");
+	printf ("(2) åˆ é™¤ä½¿ç”¨è€…\n");
+	printf ("(3) æ›´æ”¹ä½¿ç”¨è€…èµ„æ–™\n");
+	printf ("(4) ç¦»å¼€\n\n");
+	printf ("è¯·è¾“å…¥ä½ çš„é€‰æ‹©:");
 	scanf ("%d", &i);
 
 	switch (i)
@@ -247,7 +247,7 @@ main (int argc, char **argv)
 	    break;
 
 	case 2:
-	    printf ("ÇëÊäÈëÊ¹ÓÃÕß´úºÅ:");
+	    printf ("è¯·è¾“å…¥ä½¿ç”¨è€…ä»£å·:");
 	    scanf ("%d", &id);
 
 	    if (id >= 0)

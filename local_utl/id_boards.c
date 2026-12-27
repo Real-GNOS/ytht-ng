@@ -15,7 +15,7 @@ main(int argn, char *(argv[]))
 	}
 	while (1) {
 		if (!silentmode)
-			printf("ÇëÊäÈëËùÒª²éÑ¯µÄID£º");
+			printf("è¯·è¾“å…¥æ‰€è¦æŸ¥è¯¢çš„IDï¼š");
 		if (fgets(str, 250, stdin) == NULL)
 			break;
 		id = strtok(str, ",: ;|&()\r\n\0");
@@ -33,7 +33,7 @@ id_boards(char *id)
 	struct boardheader rec;
 	int size1 = sizeof (rec), i = 0;
 	if (!silentmode)
-		printf("%sµ£ÈÎ°æÖ÷/°æ¸±µÄ°æÃæ£º", id);
+		printf("%sæ‹…ä»»ç‰ˆä¸»/ç‰ˆå‰¯çš„ç‰ˆé¢ï¼š", id);
 	else
 		printf("%-15s ", id);
 	fd1 = fopen(MY_BBS_HOME "/.BOARDS", "r");
@@ -49,7 +49,7 @@ id_boards(char *id)
 			i++;
 		}
 	}
-	printf(i == 0 ? "Ò»¸ö¶¼Ã»ÓĞ¡£\n" : "\n");
+	printf(i == 0 ? "ä¸€ä¸ªéƒ½æ²¡æœ‰ã€‚\n" : "\n");
 	fclose(fd1);
 	return 0;
 }

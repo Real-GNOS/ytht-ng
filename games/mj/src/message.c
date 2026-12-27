@@ -63,7 +63,7 @@ int msg_type;
             else
             {
               ans_buf[0]=0;
-              ask_question("ÇëÊäÈëÄãµÄÃÜÂë£º",ans_buf,8,0);
+              ask_question("è¯·è¾“å…¥ä½ çš„å¯†ç ï¼š",ans_buf,8,0);
               ans_buf[8]=0;
             }
             sprintf(msg_buf,"102%s",ans_buf);
@@ -73,7 +73,7 @@ int msg_type;
           case 3:
             pass_login=1;
             input_mode=TALK_MODE;
-            display_comment("Çë´ò /HELP ²é¿´¼òµ¥Ö¸ÁîËµÃ÷");
+            display_comment("è¯·æ‰“ /HELP æŸ¥çœ‹ç®€å•æŒ‡ä»¤è¯´æ˜");
             sprintf(msg_buf,"004%s",my_note);
             write_msg(gps_sockfd,msg_buf);
             break;
@@ -85,7 +85,7 @@ int msg_type;
             do
             {
               ans_buf[0]=0;
-              ask_question("ÃÜÂë´íÎó! ÇëÖØĞÂÊäÈëÄãµÄÃû³Æ£º",ans_buf,10,1);
+              ask_question("å¯†ç é”™è¯¯! è¯·é‡æ–°è¾“å…¥ä½ çš„åç§°ï¼š",ans_buf,10,1);
             } while(ans_buf[0]==0);
             ans_buf[10]=0;
             sprintf(msg_buf,"101%s",ans_buf);
@@ -94,13 +94,13 @@ int msg_type;
             break;
           case 5:   /* creat a new account */
             ans_buf[0]=0;
-            ask_question("¿´À´ÄãÊÇ¸öĞÂÅóÓÑ, ÄãÒªÊ¹ÓÃÕâ¸öÃû³ÆÂğ£¿",ans_buf,1,1);
+            ask_question("çœ‹æ¥ä½ æ˜¯ä¸ªæ–°æœ‹å‹, ä½ è¦ä½¿ç”¨è¿™ä¸ªåç§°å—ï¼Ÿ",ans_buf,1,1);
             if(ans_buf[0]=='y' || ans_buf[0]=='Y')
             {
               ans_buf[0]=0; 
-              ask_question("ÇëÊäÈëÄãµÄÃÜÂë£º",ans_buf,8,0);
+              ask_question("è¯·è¾“å…¥ä½ çš„å¯†ç ï¼š",ans_buf,8,0);
               ans_buf1[0]=0;
-              ask_question("ÇëÔÙÊäÈëÒ»´ÎÈ·ÈÏ£º",ans_buf1,8,0);
+              ask_question("è¯·å†è¾“å…¥ä¸€æ¬¡ç¡®è®¤ï¼š",ans_buf1,8,0);
               ans_buf[8]=0;
               ans_buf1[8]=0;
               while(1)
@@ -115,9 +115,9 @@ int msg_type;
                 else
                 {
                   ans_buf[0]=0;
-                  ask_question("Á½´ÎÃÜÂë²»Í¬! ÇëÖØĞÂÊäÈëÄãµÄÃÜÂë£º",ans_buf,8,0);
+                  ask_question("ä¸¤æ¬¡å¯†ç ä¸åŒ! è¯·é‡æ–°è¾“å…¥ä½ çš„å¯†ç ï¼š",ans_buf,8,0);
                   ans_buf1[0]=0;
-                  ask_question("ÇëÔÙÊäÈëÒ»´ÎÈ·ÈÏ£º",ans_buf1,8,0);
+                  ask_question("è¯·å†è¾“å…¥ä¸€æ¬¡ç¡®è®¤ï¼š",ans_buf1,8,0);
                   ans_buf[8]=0;
                   ans_buf1[8]=0;
                 }
@@ -128,7 +128,7 @@ int msg_type;
               do 
               {
                 ans_buf[0]=0;
-                ask_question("ÇëÖØĞÂÊäÈëÄãµÄÃû³Æ£º",ans_buf,10,1);
+                ask_question("è¯·é‡æ–°è¾“å…¥ä½ çš„åç§°ï¼š",ans_buf,10,1);
               } while(ans_buf[0]==0);
               ans_buf[10]=0;
               sprintf(msg_buf,"101%s",ans_buf);
@@ -138,11 +138,11 @@ int msg_type;
             break;
           case 6:
             ans_buf[0]=0;
-            ask_question("ÖØ¸²½øÈë! ÄãÒªÉ±µôÁíÒ»¸öÕÊºÅÂğ?",ans_buf,1,1);
+            ask_question("é‡è¦†è¿›å…¥! ä½ è¦æ€æ‰å¦ä¸€ä¸ªå¸å·å—?",ans_buf,1,1);
             if(ans_buf[0]=='y' || ans_buf[0]=='Y')
             {
               ans_buf[0]=0;
-              ask_question("ÇëÊäÈëÄãµÄÃÜÂë£º",ans_buf,8,0);
+              ask_question("è¯·è¾“å…¥ä½ çš„å¯†ç ï¼š",ans_buf,8,0);
               ans_buf[8]=0;
               sprintf(msg_buf,"102%s",ans_buf);
               write_msg(gps_sockfd,msg_buf);
@@ -151,7 +151,7 @@ int msg_type;
             else
               leave();
             break;
-          case 10:  /* ÀëÏß */
+          case 10:  /* ç¦»çº¿ */
             leave();
             break;
           case 11:
@@ -159,17 +159,17 @@ int msg_type;
             {
               case '0':
                 Tokenize(buf+4,1);
-                sprintf(msg_buf,"Á¬Íù %s port %s",cmd_argv[1],cmd_argv[2]);
+                sprintf(msg_buf,"è¿å¾€ %s port %s",cmd_argv[1],cmd_argv[2]);
                 send_gps_line(msg_buf);
                 init_socket(cmd_argv[1],atoi(cmd_argv[2]),&table_sockfd);
                 FD_SET(table_sockfd,&afds);
                 in_join=1;
                 break;
               case '1':
-                send_gps_line("Ã»ÓĞÕâ¸öÃû×Ö");
+                send_gps_line("æ²¡æœ‰è¿™ä¸ªåå­—");
                 break;
               case '2':
-                send_gps_line("Á¬²»ÉÏÈ¥");
+                send_gps_line("è¿ä¸ä¸Šå»");
                 break;
             }
             break;
@@ -336,7 +336,7 @@ int msg_type;
                   {
                   for(i=0;i<=3;i++)
                     pool[turn].out_card[pool[turn].out_card_index][i]=buf[i+4];
-                  if(buf[4]==3 || buf[4]==11)  /* ¸ÜÅÆ */
+                  if(buf[4]==3 || buf[4]==11)  /* æ ç‰Œ */
                   {
                     pool[turn].out_card[pool[turn].out_card_index][4]=buf[7];
                     pool[turn].out_card[pool[turn].out_card_index][5]=0;
@@ -413,7 +413,7 @@ int msg_type;
               strcpy(player[buf[3]].name,buf+5);
               player[buf[3]].in_table=1;
               player[buf[3]].sit=buf[4];
-              sprintf(msg_buf,"%s ¼ÓÈë´Ë×À",player[buf[3]].name);
+              sprintf(msg_buf,"%s åŠ å…¥æ­¤æ¡Œ",player[buf[3]].name);
               send_gps_line(msg_buf);
               player_in_table++;
               if(player[buf[3]].sit)
@@ -460,7 +460,7 @@ int msg_type;
                 init_global_screen();
                 input_mode=TALK_MODE;
               }
-              sprintf(msg_buf,"%s Àë¿ª´Ë×À",player[buf[3]].name);
+              sprintf(msg_buf,"%s ç¦»å¼€æ­¤æ¡Œ",player[buf[3]].name);
               display_comment(msg_buf);
               player[buf[3]].in_table=0;
               player_in_table--;
@@ -521,7 +521,7 @@ int msg_type;
               show_newcard(buf[3],buf[4]);
               return_cursor();
               break;
-            case 330:  /* º£µ×Á÷¾Ö */
+            case 330:  /* æµ·åº•æµå±€ */
               for(i=1;i<=4;i++)
               {
                 if(table[i] && i!=my_sit)
@@ -532,7 +532,7 @@ int msg_type;
               }
               info.cont_dealer++;
               clear_screen_area(THROW_Y,THROW_X,8,34);
-              wmvaddstr(stdscr,THROW_Y+3,THROW_X+12,"º£ µ× Á÷ ¾Ö");
+              wmvaddstr(stdscr,THROW_Y+3,THROW_X+12,"æµ· åº• æµ å±€");
               return_cursor();
               wait_a_key(PRESS_ANY_KEY_TO_CONTINUE);
               break;

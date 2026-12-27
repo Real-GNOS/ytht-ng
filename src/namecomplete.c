@@ -277,7 +277,7 @@ char *prompt, *data;
 				getyx(&y, &x);
 				continue;
 			}
-			//×Ô¶¯²¹Æë, ´úÂëÌí¼Ó¿ªÊ¼, by ecnegrevid
+			//è‡ªåŠ¨è¡¥é½, ä»£ç æ·»åŠ å¼€å§‹, by ecnegrevid
 			if (MaxCommonStr(str, cwlist, strlen(data)) >
 			    strlen(data)) {
 				struct word *node;
@@ -291,7 +291,7 @@ char *prompt, *data;
 				temp = data + count;
 				getyx(&y, &x);
 			}
-			//×Ô¶¯²¹ÆëÌí¼Ó½áÊø
+			//è‡ªåŠ¨è¡¥é½æ·»åŠ ç»“æŸ
 			clearbot = YEA;
 			col = 0;
 			if (!morelist)
@@ -300,7 +300,7 @@ char *prompt, *data;
 			move(origy + 1, 0);
 			clrtobot();
 //                      standout();
-			printdash(" ÁĞ±í ");
+			printdash(" åˆ—è¡¨ ");
 //                      standend();
 			while (len + col < 80) {
 				int i;
@@ -318,7 +318,7 @@ char *prompt, *data;
 			if (morelist) {
 				move(t_lines - 1, 0);
 				prints
-				    ("\033[1;44m-- »¹ÓĞ --                                                                     \033[m");
+				    ("\033[1;44m-- è¿˜æœ‰ --                                                                     \033[m");
 			}
 			move(y, x);
 			continue;
@@ -458,7 +458,7 @@ char *prompt, *data;
 			len = IDLEN;
 			move(origy + 1, 0);
 			clrtobot();
-			printdash(" ËùÓĞÊ¹ÓÃÕßÁĞ±í ");
+			printdash(" æ‰€æœ‰ä½¿ç”¨è€…åˆ—è¡¨ ");
 			while (len + col < 79) {
 				int i;
 				for (i = 0;
@@ -476,13 +476,13 @@ char *prompt, *data;
 			if (full == 1) {
 				move(t_lines - 2, 0);
 				prints
-				    ("ËÑË÷½á¹û¹ı¶à£¬½öÈ¡Ç° %d ¸ö²Î¿¼£¬Çë¼ÌĞøÊäÈë",
+				    ("æœç´¢ç»“æœè¿‡å¤šï¼Œä»…å–å‰ %d ä¸ªå‚è€ƒï¼Œè¯·ç»§ç»­è¾“å…¥",
 				     cwnum);
 			}
 			if (morenum < cwnum) {
 				move(t_lines - 1, 0);
 				prints
-				    ("\033[1;44m-- »¹ÓĞÊ¹ÓÃÕß --                                                               \033[m");
+				    ("\033[1;44m-- è¿˜æœ‰ä½¿ç”¨è€… --                                                               \033[m");
 			} else {
 				morenum = 0;
 			}

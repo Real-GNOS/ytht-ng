@@ -1,4 +1,4 @@
-/*    ×Ô¶¯É±µµÏµÍ³    churinga 2004.7.11 		  */
+/*    è‡ªåŠ¨æ€æ¡£ç³»ç»Ÿ    churinga 2004.7.11 		  */
 
 #include "bbs.h"
 #include "sysrecord.h"
@@ -20,8 +20,8 @@ char *uident;
 		return;
 	kickoutuserec(lookupuser->userid);
 	
-	sprintf(repbuf, "%s ±»Ö´ĞĞÉ±µµ", uident);
-	sprintf(msgbuf, "Ö´ĞĞÔ­Òò£ºÊ±³½ÒÑµ½!");
+	sprintf(repbuf, "%s è¢«æ‰§è¡Œæ€æ¡£", uident);
+	sprintf(msgbuf, "æ‰§è¡ŒåŸå› ï¼šæ—¶è¾°å·²åˆ°!");
 	securityreport("deliver", msgbuf, repbuf);
 }
 

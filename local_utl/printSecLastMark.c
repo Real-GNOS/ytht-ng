@@ -335,7 +335,7 @@ printlastmarkline(FILE * fp, struct lastmarkl *lm, int i)
 	char *title = lm->title[i];
 	fprintf(fp, "itb('%d','%s',%d,", lm->bnum, scriptstr(lm->boardtitle),
 		lm->thread[i]);
-	if (!strncmp(title, "[в╙ть] ", 7) && strlen(title) > 20)
+	if (!strncmp(title, "[Х╫╛Х╫╫] ", 7) && strlen(title) > 20)
 		title += 7;
 	if (strlen(title) > 45)
 		title[45] = 0;

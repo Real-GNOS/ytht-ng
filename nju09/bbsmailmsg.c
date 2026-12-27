@@ -6,12 +6,12 @@ bbsmailmsg_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜ´¦ÀíÑ¶Ï¢£¬ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½å¤„ç†è®¯æ¯ï¼Œè¯·å…ˆç™»å½•");
 	changemode(SMAIL);
 	mail_msg(currentuser);
 	u_info->unreadmsg = 0;
-	printf("Ñ¶Ï¢±¸·İÒÑ¾­¼Ä»ØÄúµÄĞÅÏä");
-	printf("<a href='javascript:history.go(-2)'>·µ»Ø</a>");
+	printf("è®¯æ¯å¤‡ä»½å·²ç»å¯„å›æ‚¨çš„ä¿¡ç®±");
+	printf("<a href='javascript:history.go(-2)'>è¿”å›</a>");
 	http_quit();
 	return 0;
 }
@@ -40,7 +40,7 @@ mail_msg(struct userec *user)
 	fclose(fn);
 
 	now = time(0);
-	sprintf(title, "[%12.12s] ËùÓĞÑ¶Ï¢±¸·İ", ctime(&now) + 4);
+	sprintf(title, "[%12.12s] æ‰€æœ‰è®¯æ¯å¤‡ä»½", ctime(&now) + 4);
 	if (system_mail_file(fname, user->userid, title, user->userid) >= 0)
 		clear_msg(user->userid);
 	unlink(fname);

@@ -13,9 +13,9 @@
 
 struct ballot
 {
-        char    uid[IDLEN];                   /* Í¶Æ±ÈË       */
-        unsigned int voted;                  /* Í¶Æ±µÄÄÚÈİ   */
-        char    msg[3][STRLEN];         /* ½¨ÒéÊÂÏî     */
+        char    uid[IDLEN];                   /* æŠ•ç¥¨äºº       */
+        unsigned int voted;                  /* æŠ•ç¥¨çš„å†…å®¹   */
+        char    msg[3][STRLEN];         /* å»ºè®®äº‹é¡¹     */
 };
 
 struct votelog

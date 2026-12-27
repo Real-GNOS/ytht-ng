@@ -11,16 +11,16 @@ bbsmnote_main()
 	check_msg();
 	printf("<center>\n");
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í£¬ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ï¼Œè¯·å…ˆç™»å½•");
 	changemode(EDIT);
 	getparmboard(board, sizeof(board));
 	x = getboard(board);
 	if (!has_BM_perm(currentuser, x))
-		http_fatal("ÄãÎŞÈ¨½øĞĞ±¾²Ù×÷");
+		http_fatal("ä½ æ— æƒè¿›è¡Œæœ¬æ“ä½œ");
 	sprintf(path, "vote/%s/notes", board);
 	if (!strcasecmp(getparm("type"), "update"))
 		save_note(path);
-	printf("%s -- ±à¼­±¸ÍüÂ¼ [ÌÖÂÛÇø: %s]<hr>\n", BBSNAME, board);
+	printf("%s -- ç¼–è¾‘å¤‡å¿˜å½• [è®¨è®ºåŒº: %s]<hr>\n", BBSNAME, board);
 	printf
 	    ("<form name=form1 method=post action=bbsmnote?type=update&B=%d>\n",
 	     getbnumx(x));
@@ -36,8 +36,8 @@ bbsmnote_main()
 	if (n > 0)
 		ansi2ubb(buf, n, stdout);
 	printf("</textarea></table>\n");
-	printf("<input type=submit value=´æÅÌ> ");
-	printf("<input type=reset value=¸´Ô­>\n");
+	printf("<input type=submit value=å­˜ç›˜> ");
+	printf("<input type=reset value=å¤åŸ>\n");
 	printf("<hr>\n");
 	http_quit();
 	return 0;
@@ -53,7 +53,7 @@ save_note(char *path)
         ubb2ansi(buf, path);
     else
         f_write(path, buf);
-	printf("±¸ÍüÂ¼ĞŞ¸Ä³É¹¦¡£<br>\n");
-	printf("<a href='javascript:history.go(-2)'>·µ»Ø</a>");
+	printf("å¤‡å¿˜å½•ä¿®æ”¹æˆåŠŸã€‚<br>\n");
+	printf("<a href='javascript:history.go(-2)'>è¿”å›</a>");
 	http_quit();
 }

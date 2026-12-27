@@ -15,7 +15,7 @@ typedef struct {
 	ExtF *f;
 	char *first, *second;
 } ExtStru;
-ExtStru *extstru;
-#define NotWord "≤ª"
+extern ExtStru *extstru;
+#define NotWord "‰∏ç"
 #define Pair( a, b ) a b , a NotWord b
 #endif				/*  */

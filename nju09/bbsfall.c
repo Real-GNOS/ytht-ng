@@ -7,26 +7,26 @@ bbsfall_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("ÄúÉĞÎ´µÇÂ¼, ÇëÏÈµÇÂ¼");
+		http_fatal("æ‚¨å°šæœªç™»å½•, è¯·å…ˆç™»å½•");
 	changemode(GMENU);
 	loadfriend(currentuser->userid);
 	printf("<body><center>\n");
-	printf("%s -- ºÃÓÑÃûµ¥ [Ê¹ÓÃÕß: %s]<hr><br>\n", BBSNAME,
+	printf("%s -- å¥½å‹åå• [ä½¿ç”¨è€…: %s]<hr><br>\n", BBSNAME,
 	       currentuser->userid);
-	printf("Äú¹²Éè¶¨ÁË %d Î»ºÃÓÑ<br>", friendnum);
+	printf("æ‚¨å…±è®¾å®šäº† %d ä½å¥½å‹<br>", friendnum);
 	printf
-	    ("<table border=1><tr><td>ĞòºÅ</td><td>ºÃÓÑ´úºÅ</td><td>ºÃÓÑËµÃ÷</td><td>É¾³ıºÃÓÑ</td></tr>");
+	    ("<table border=1><tr><td>åºå·</td><td>å¥½å‹ä»£å·</td><td>å¥½å‹è¯´æ˜</td><td>åˆ é™¤å¥½å‹</td></tr>");
 	for (i = 0; i < friendnum; i++) {
 		printf("<tr><td>%d</td>", i + 1);
 		printf("<td><a href=bbsqry?userid=%s>%s</a></td>", fff[i].id,
 		       fff[i].id);
 		printf("<td>%s</td>\n", nohtml(fff[i].exp));
 		printf
-		    ("<td>[<a onclick='return confirm(\"È·ÊµÉ¾³ıÂğ?\")' href=bbsfdel?userid=%s>É¾³ı</a>]</td></tr>",
+		    ("<td>[<a onclick='return confirm(\"ç¡®å®åˆ é™¤å—?\")' href=bbsfdel?userid=%s>åˆ é™¤</a>]</td></tr>",
 		     fff[i].id);
 	}
 	printf("</table><hr>\n");
-	printf("[<a href=bbsfadd>Ìí¼ÓĞÂµÄºÃÓÑ</a>]</center></body>\n");
+	printf("[<a href=bbsfadd>æ·»åŠ æ–°çš„å¥½å‹</a>]</center></body>\n");
 	http_quit();
 	return 0;
 }

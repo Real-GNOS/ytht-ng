@@ -28,7 +28,7 @@
 
 extern int page, range;
 extern char IScurrBM;
-static char *const vote_type[] = { "ÊÇ·Ç", "µ¥Ñ¡", "¸´Ñ¡", "Êı×Ö", "ÎÊ´ğ" };
+static char *const vote_type[] = { "æ˜¯é", "å•é€‰", "å¤é€‰", "æ•°å­—", "é—®ç­”" };
 struct votebal currvote;
 extern int numboards;
 char controlfile[STRLEN];
@@ -159,7 +159,7 @@ b_closepolls()
 	bbsinfo.bcacheshm->pollvote = now + 300;	//quick fix for multi user enter this function
 
 	move(t_lines - 1, 0);
-	prints("¶Ô²»Æğ£¬ÏµÍ³¹Ø±ÕÍ¶Æ±ÖĞ£¬ÇëÉÔºò...");
+	prints("å¯¹ä¸èµ·ï¼Œç³»ç»Ÿå…³é—­æŠ•ç¥¨ä¸­ï¼Œè¯·ç¨å€™...");
 	refresh();
 
 	nextpoll = now + 7 * 3600;
@@ -202,10 +202,10 @@ struct ballot *ptr;
 	}
 	if (ptr->msg[0][0] != '\0') {
 		if (currvote.type == VOTE_ASKING) {
-			fprintf(sug, "\033[1m%.12s \033[mµÄ×÷´ğÈçÏÂ£º\n",
+			fprintf(sug, "\033[1m%.12s \033[mçš„ä½œç­”å¦‚ä¸‹ï¼š\n",
 				ptr->uid);
 		} else
-			fprintf(sug, "\033[1m%.12s \033[mµÄ½¨ÒéÈçÏÂ£º\n",
+			fprintf(sug, "\033[1m%.12s \033[mçš„å»ºè®®å¦‚ä¸‹ï¼š\n",
 				ptr->uid);
 		for (i = 0; i < 3; i++)
 			fprintf(sug, "%s\n", ptr->msg[i]);
@@ -247,16 +247,16 @@ static void
 get_result_title(FILE * fp)
 {
 	char buf[STRLEN], *tktDesc[] =
-	    { NULL, NULL, NULL, "¿ÉÍ¶Æ±Êı", "Öµ²»¿É³¬¹ı" };
+	    { NULL, NULL, NULL, "å¯æŠ•ç¥¨æ•°", "å€¼ä¸å¯è¶…è¿‡" };
 
 	fprintf(fp,
-		"¡Ñ Í¶Æ±¿ªÆôÓÚ£º\033[1m%.24s\033[m  Àà±ğ£º\033[1m%s\033[m\n",
+		"âŠ™ æŠ•ç¥¨å¼€å¯äºï¼š\033[1m%.24s\033[m  ç±»åˆ«ï¼š\033[1m%s\033[m\n",
 		ctime(&currvote.opendate), vote_type[currvote.type - 1]);
-	fprintf(fp, "¡Ñ Ö÷Ìâ£º\033[1m%s\033[m\n", currvote.title);
+	fprintf(fp, "âŠ™ ä¸»é¢˜ï¼š\033[1m%s\033[m\n", currvote.title);
 	if (currvote.type == VOTE_VALUE || currvote.type == VOTE_MULTI)
-		fprintf(fp, "¡Ñ ´Ë´ÎÍ¶Æ±µÄ%s£º\033[1m%d\033[m\n\n",
+		fprintf(fp, "âŠ™ æ­¤æ¬¡æŠ•ç¥¨çš„%sï¼š\033[1m%d\033[m\n\n",
 			tktDesc[(int) currvote.type], currvote.maxtkt);
-	fprintf(fp, "¡Ñ Æ±Ñ¡ÌâÄ¿ÃèÊö£º\n\n");
+	fprintf(fp, "âŠ™ ç¥¨é€‰é¢˜ç›®æè¿°ï¼š\n\n");
 	sprintf(buf, "vote/%s/desc.%ld", currboard,
 		(long int) currvote.opendate);
 	b_suckinfile(fp, buf);
@@ -280,7 +280,7 @@ mk_result()
 	int postout = 0;
 	unsigned int total = 0;
 	int j, percent;
-	char *blk[] = { "¨€", "¨", "¨‚", "¨ƒ", "¨„", "¨…", "¨†", "¨‡", " " };
+	char *blk[] = { "â–ˆ", "â–‰", "â–Š", "â–‹", "â–Œ", "â–", "â–", "â–", " " };
 
 	setcontrolfile();
 	sprintf(fname, "vote/%s/flag.%ld", currboard,
@@ -290,7 +290,7 @@ mk_result()
 
 	if ((sug = fopen(sugname, "w")) == NULL) {
 		errlog("open vote tmp file error %d", errno);
-		prints("Error: ½áÊøÍ¶Æ±´íÎó...\n");
+		prints("Error: ç»“æŸæŠ•ç¥¨é”™è¯¯...\n");
 		pressanykey();
 		return;
 	}
@@ -300,24 +300,24 @@ mk_result()
 		errlog("Vote apply flag error");
 	}
 	fprintf(sug,
-		"\033[1;44;36m¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª©ÈÊ¹ÓÃÕß%s©À¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª\033[m\n\n\n",
-		(currvote.type != VOTE_ASKING) ? "½¨Òé»òÒâ¼û" : "´Ë´ÎµÄ×÷´ğ");
+		"\033[1;44;36mâ€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â”¤ä½¿ç”¨è€…%sâ”œâ€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”\033[m\n\n\n",
+		(currvote.type != VOTE_ASKING) ? "å»ºè®®æˆ–æ„è§" : "æ­¤æ¬¡çš„ä½œç­”");
 	fclose(sug);
 	sprintf(nname, "vote/%s/results", currboard);
 	if ((sug = fopen(nname, "w")) == NULL) {
 		errlog("open vote newresult file error %d", errno);
-		prints("Error: ½áÊøÍ¶Æ±´íÎó...\n");
+		prints("Error: ç»“æŸæŠ•ç¥¨é”™è¯¯...\n");
 		return;
 	}
 
 	get_result_title(sug);
 
-	fprintf(sug, "** Í¶Æ±½á¹û:\n\n");
+	fprintf(sug, "** æŠ•ç¥¨ç»“æœ:\n\n");
 	if (currvote.type == VOTE_VALUE) {
 		total = result[32];
 		for (i = 0; i < 10; i++) {
 			fprintf(sug,
-				"\033[1m  %4d\033[m µ½ \033[1m%4d\033[m Ö®¼äÓĞ \033[1m%4d\033[m Æ±  Ô¼Õ¼ ",
+				"\033[1m  %4d\033[m åˆ° \033[1m%4d\033[m ä¹‹é—´æœ‰ \033[1m%4d\033[m ç¥¨  çº¦å  ",
 				(i * currvote.maxtkt) / 10 + ((i == 0) ? 0 : 1),
 				((i + 1) * currvote.maxtkt) / 10, result[i]);
 			percent = 0.5 +
@@ -328,7 +328,7 @@ mk_result()
 				fprintf(sug, "%s", blk[0]);
 			fprintf(sug, "%s\033[m\n", blk[8 - (percent % 16) / 2]);
 		}
-		fprintf(sug, "´Ë´ÎÍ¶Æ±½á¹ûÆ½¾ùÖµÊÇ: \033[1m%d\033[m\n",
+		fprintf(sug, "æ­¤æ¬¡æŠ•ç¥¨ç»“æœå¹³å‡å€¼æ˜¯: \033[1m%d\033[m\n",
 			result[31] / ((total <= 0) ? 1 : total));
 	} else if (currvote.type == VOTE_ASKING) {
 		total = result[32];
@@ -337,7 +337,7 @@ mk_result()
 			total += result[i];
 		}
 		for (i = 0; i < currvote.totalitems; i++) {
-			fprintf(sug, "(%c) %-40s  %4d Æ±  Ô¼Õ¼ ",
+			fprintf(sug, "(%c) %-40s  %4d ç¥¨  çº¦å  ",
 				'A' + i, currvote.items[i], result[i]);
 			percent =
 			    (result[i] * 100) / ((total <= 0) ? 1 : total);
@@ -348,11 +348,11 @@ mk_result()
 			fprintf(sug, "%s\033[m\n", blk[8 - (percent % 16) / 2]);
 		}
 	}
-	fprintf(sug, "\nÍ¶Æ±×ÜÈËÊı = \033[1m%d\033[m ÈË\n", result[32]);
-	fprintf(sug, "Í¶Æ±×ÜÆ±Êı =\033[1m %d\033[m Æ±\n\n", total);
+	fprintf(sug, "\næŠ•ç¥¨æ€»äººæ•° = \033[1m%d\033[m äºº\n", result[32]);
+	fprintf(sug, "æŠ•ç¥¨æ€»ç¥¨æ•° =\033[1m %d\033[m ç¥¨\n\n", total);
 	fprintf(sug,
-		"\033[1;44;36m¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª©ÈÊ¹ÓÃÕß%s©À¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª\033[m\n\n\n",
-		(currvote.type != VOTE_ASKING) ? "½¨Òé»òÒâ¼û" : "´Ë´ÎµÄ×÷´ğ");
+		"\033[1;44;36mâ€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â”¤ä½¿ç”¨è€…%sâ”œâ€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”\033[m\n\n\n",
+		(currvote.type != VOTE_ASKING) ? "å»ºè®®æˆ–æ„è§" : "æ­¤æ¬¡çš„ä½œç­”");
 	b_suckinfile(sug, sugname);
 	unlink(sugname);
 	fclose(sug);
@@ -382,11 +382,11 @@ mk_result()
 		sprintf(logfname, "vote/%s/log", currboard);
 		if ((sug = fopen(logfname, "w")) == NULL) {
 			errlog("open vote tmp file error %d", errno);
-			prints("Error: ½áÊøÍ¶Æ±´íÎó...\n");
+			prints("Error: ç»“æŸæŠ•ç¥¨é”™è¯¯...\n");
 			pressanykey();
 			return;
 		}
-		fprintf(sug, "%12s   %16s   %24s\n", "ID", "IP", "Í¶Æ±Ê±¼ä");
+		fprintf(sug, "%12s   %16s   %24s\n", "ID", "IP", "æŠ•ç¥¨æ—¶é—´");
 		apply_record(fname, (void *) count_log,
 			     sizeof (struct votelog));
 		fclose(sug);
@@ -411,34 +411,34 @@ mk_result()
 		sprintf(sortedlogfname, "vote/%s/slog", currboard);
 		if ((sug = fopen(sortedlogfname, "w")) == NULL) {
 			errlog("open vote tmp file error %d", errno);
-			prints("Error: ½áÊøÍ¶Æ±´íÎó...\n");
+			prints("Error: ç»“æŸæŠ•ç¥¨é”™è¯¯...\n");
 			pressanykey();
 			return;
 		}
-		fprintf(sug, "%12s   %16s   %24s\n", "ID", "IP", "Í¶Æ±Ê±¼ä");
+		fprintf(sug, "%12s   %16s   %24s\n", "ID", "IP", "æŠ•ç¥¨æ—¶é—´");
 		apply_record(fname, (void *) count_log,
 			     sizeof (struct votelog));
 		fclose(sug);
 		sug = NULL;
 	}
 	if (postout) {
-		sprintf(title, "[¹«¸æ] %s °æµÄÍ¶Æ±½á¹û", currboard);
+		sprintf(title, "[å…¬å‘Š] %s ç‰ˆçš„æŠ•ç¥¨ç»“æœ", currboard);
 		postfile(nname, "vote", title, 1);
 		if (currvote.flag & VOTE_FLAG_OPENED) {
-			sprintf(title, "[¹«¸æ] %s °æµÄÍ¶Æ±²ÎÓëÇé¿ö", currboard);
+			sprintf(title, "[å…¬å‘Š] %s ç‰ˆçš„æŠ•ç¥¨å‚ä¸æƒ…å†µ", currboard);
 			postfile(logfname, "vote", title, 1);
-			sprintf(title, "[¹«¸æ] %s °æµÄÍ¶Æ±²ÎÓëÇé¿ö(by IP)",
+			sprintf(title, "[å…¬å‘Š] %s ç‰ˆçš„æŠ•ç¥¨å‚ä¸æƒ…å†µ(by IP)",
 				currboard);
 			postfile(sortedlogfname, "vote", title, 1);
 		}
 	}
 	if (strncmp(currboard, "vote", STRLEN)) {
-		snprintf(title, STRLEN, "[Í¶Æ±½á¹û] %s", currvote.title);
+		snprintf(title, STRLEN, "[æŠ•ç¥¨ç»“æœ] %s", currvote.title);
 		postfile(nname, currboard, title, 1);
 		if (currvote.flag & VOTE_FLAG_OPENED) {
-			sprintf(title, "[¹«¸æ] %s °æµÄÍ¶Æ±²ÎÓëÇé¿ö", currboard);
+			sprintf(title, "[å…¬å‘Š] %s ç‰ˆçš„æŠ•ç¥¨å‚ä¸æƒ…å†µ", currboard);
 			postfile(logfname, currboard, title, 1);
-			sprintf(title, "[¹«¸æ] %s °æµÄÍ¶Æ±²ÎÓëÇé¿ö(by IP)",
+			sprintf(title, "[å…¬å‘Š] %s ç‰ˆçš„æŠ•ç¥¨å‚ä¸æƒ…å†µ(by IP)",
 				currboard);
 			postfile(sortedlogfname, currboard, title, 1);
 		}
@@ -456,7 +456,7 @@ struct votebal *bal;
 	char buf[STRLEN];
 
 	move(3, 0);
-	prints("ÇëÒÀĞòÊäÈë¿ÉÑ¡ÔñÏî, °´ ENTER Íê³ÉÉè¶¨.\n");
+	prints("è¯·ä¾åºè¾“å…¥å¯é€‰æ‹©é¡¹, æŒ‰ ENTER å®Œæˆè®¾å®š.\n");
 	num = 0;
 	for (num = 0; num < 32; num++) {
 		sprintf(buf, "%c) ", num + 'A');
@@ -486,15 +486,15 @@ char *bname;
 		if (!IScurrBM) {
 			return 0;
 		}
-	stand_title("¿ªÆôÍ¶Æ±Ïä");
+	stand_title("å¼€å¯æŠ•ç¥¨ç®±");
 	makevdir(bname);
 	for (;;) {
 		getdata(2, 0,
-			"(1)ÊÇ·Ç, (2)µ¥Ñ¡, (3)¸´Ñ¡, (4)ÊıÖµ (5)ÎÊ´ğ (6)È¡Ïû ? : ",
+			"(1)æ˜¯é, (2)å•é€‰, (3)å¤é€‰, (4)æ•°å€¼ (5)é—®ç­” (6)å–æ¶ˆ ? : ",
 			genbuf, 2, DOECHO, YEA);
 		genbuf[0] -= '0';
 		if (genbuf[0] == 6) {
-			prints("È¡Ïû´Ë´ÎÍ¶Æ±\n");
+			prints("å–æ¶ˆæ­¤æ¬¡æŠ•ç¥¨\n");
 			sleep(1);
 			return FULLUPDATE;
 		}
@@ -503,25 +503,25 @@ char *bname;
 		ball->type = (int) genbuf[0];
 		break;
 	}
-	if (askyn("´Ë´ÎÍ¶Æ±½á¹ûÊÇ·ñ¹«¿ª", NA, NA))
+	if (askyn("æ­¤æ¬¡æŠ•ç¥¨ç»“æœæ˜¯å¦å…¬å¼€", NA, NA))
 		ball->flag |= VOTE_FLAG_OPENED;
 	else
 		ball->flag &= ~VOTE_FLAG_OPENED;
-	if (askyn("´Ë´ÎÍ¶Æ±ÊÇ·ñÏŞÖÆ´©Ëó IP", NA, NA))
+	if (askyn("æ­¤æ¬¡æŠ•ç¥¨æ˜¯å¦é™åˆ¶ç©¿æ¢­ IP", NA, NA))
 		ball->flag |= VOTE_FLAG_LIMITIP;
 	else
 		ball->flag &= ~VOTE_FLAG_LIMITIP;
 	ball->flag &= ~VOTE_FLAG_LIMITED;
 	if (USERPERM(currentuser, PERM_SYSOP)) {
 		if (askyn
-		    ("´Ë´ÎÍ¶Æ±ÊÇ·ñÏŞÖÆÍ¶Æ±ÈË? (ĞèÒªÏÈÓÉÏµÍ³Î¬»¤Éú³ÉÃûµ¥)", NA,
+		    ("æ­¤æ¬¡æŠ•ç¥¨æ˜¯å¦é™åˆ¶æŠ•ç¥¨äºº? (éœ€è¦å…ˆç”±ç³»ç»Ÿç»´æŠ¤ç”Ÿæˆåå•)", NA,
 		     NA))
 			ball->flag |= VOTE_FLAG_LIMITED;
 		else
 			ball->flag &= ~VOTE_FLAG_LIMITED;
 	}
 	ball->opendate = time(NULL);
-	prints("Çë°´ÈÎºÎ¼ü¿ªÊ¼±à¼­´Ë´Î [Í¶Æ±µÄÃèÊö]: \n");
+	prints("è¯·æŒ‰ä»»ä½•é”®å¼€å§‹ç¼–è¾‘æ­¤æ¬¡ [æŠ•ç¥¨çš„æè¿°]: \n");
 	igetkey();
 	setvfile(genbuf, bname, "desc");
 	sprintf(buf, "%s.%ld", genbuf, (long int) ball->opendate);
@@ -529,24 +529,24 @@ char *bname;
 	retv = vedit(buf, NA, YEA);
 	if (retv == -1) {
 		clear();
-		prints("È¡Ïû´Ë´ÎÍ¶Æ±\n");
+		prints("å–æ¶ˆæ­¤æ¬¡æŠ•ç¥¨\n");
 		pressreturn();
 		return FULLUPDATE;
 	}
 
 	clear();
-	getdata(0, 0, "´Ë´ÎÍ¶Æ±ËùĞëÌìÊı (Ä¬ÈÏ1Ìì): ", buf, 4, DOECHO, YEA);
+	getdata(0, 0, "æ­¤æ¬¡æŠ•ç¥¨æ‰€é¡»å¤©æ•° (é»˜è®¤1å¤©): ", buf, 4, DOECHO, YEA);
 
 	if (*buf == '\n' || atoi(buf) == 0 || *buf == '\0')
 		strcpy(buf, "1");
 
 	ball->maxdays = atoi(buf);
 	if (999 == ball->maxdays) {
-		prints("ÕæÊÇ±äÌ¬...\n");
+		prints("çœŸæ˜¯å˜æ€...\n");
 		pressanykey();
 	}
 	for (;;) {
-		getdata(1, 0, "Í¶Æ±ÏäµÄ±êÌâ: ", ball->title, 61, DOECHO, YEA);
+		getdata(1, 0, "æŠ•ç¥¨ç®±çš„æ ‡é¢˜: ", ball->title, 61, DOECHO, YEA);
 		if (strlen(ball->title) > 0)
 			break;
 		bell();
@@ -554,9 +554,9 @@ char *bname;
 	switch (ball->type) {
 	case VOTE_YN:
 		ball->maxtkt = 0;
-		strcpy(ball->items[0], "ÔŞ³É  £¨ÊÇµÄ£©");
-		strcpy(ball->items[1], "²»ÔŞ³É£¨²»ÊÇ£©");
-		strcpy(ball->items[2], "Ã»Òâ¼û£¨²»Çå³ş£©");
+		strcpy(ball->items[0], "èµæˆ  ï¼ˆæ˜¯çš„ï¼‰");
+		strcpy(ball->items[1], "ä¸èµæˆï¼ˆä¸æ˜¯ï¼‰");
+		strcpy(ball->items[2], "æ²¡æ„è§ï¼ˆä¸æ¸…æ¥šï¼‰");
 		ball->maxtkt = 1;
 		ball->totalitems = 3;
 		break;
@@ -567,7 +567,7 @@ char *bname;
 	case VOTE_MULTI:
 		get_vitems(ball);
 		for (;;) {
-			getdata(21, 0, "Ò»¸öÈË×î¶à¼¸Æ±? [2]: ", buf, 5, DOECHO,
+			getdata(21, 0, "ä¸€ä¸ªäººæœ€å¤šå‡ ç¥¨? [2]: ", buf, 5, DOECHO,
 				YEA);
 			ball->maxtkt = atoi(buf);
 			if (ball->maxtkt <= 1)
@@ -579,7 +579,7 @@ char *bname;
 		break;
 	case VOTE_VALUE:
 		for (;;) {
-			getdata(3, 0, "ÊäÈëÊıÖµ×î´ó²»µÃ³¬¹ı [100] : ", buf, 4,
+			getdata(3, 0, "è¾“å…¥æ•°å€¼æœ€å¤§ä¸å¾—è¶…è¿‡ [100] : ", buf, 4,
 				DOECHO, YEA);
 			ball->maxtkt = atoi(buf);
 			if (ball->maxtkt <= 0)
@@ -588,7 +588,7 @@ char *bname;
 		}
 		break;
 	case VOTE_ASKING:
-/*                    getdata(3,0,"´ËÎÊ´ğÌâ×÷´ğĞĞÊıÖ®ÏŞÖÆ :",buf,3,DOECHO,YEA) ;
+/*                    getdata(3,0,"æ­¤é—®ç­”é¢˜ä½œç­”è¡Œæ•°ä¹‹é™åˆ¶ :",buf,3,DOECHO,YEA) ;
                     ball->maxtkt = atof(buf) ;
                     if(ball->maxtkt <= 0) ball->maxtkt = 10;*/
 		ball->maxtkt = 0;
@@ -602,23 +602,23 @@ char *bname;
 	clear();
 	strcpy(ball->userid, currentuser->userid);
 	if (append_record(controlfile, ball, sizeof (*ball)) == -1) {
-		prints("·¢ÉúÑÏÖØµÄ´íÎó£¬ÎŞ·¨¿ªÆôÍ¶Æ±£¬ÇëÍ¨¸æÕ¾³¤");
+		prints("å‘ç”Ÿä¸¥é‡çš„é”™è¯¯ï¼Œæ— æ³•å¼€å¯æŠ•ç¥¨ï¼Œè¯·é€šå‘Šç«™é•¿");
 		errlog("Append Control file Error!! board=%s", currboard);
 	} else {
 		char votename[STRLEN];
 		int i;
 
-		prints("Í¶Æ±Ïä¿ªÆôÁË£¡\n");
+		prints("æŠ•ç¥¨ç®±å¼€å¯äº†ï¼\n");
 		range++;;
 		sprintf(votename, "tmp/votetmp.%s.%05d", currentuser->userid,
 			uinfo.pid);
 		if ((sug = fopen(votename, "w")) != NULL) {
-			sprintf(buf, "[Í¨Öª] %s ¾Ù°ìÍ¶Æ±£º%s", currboard,
+			sprintf(buf, "[é€šçŸ¥] %s ä¸¾åŠæŠ•ç¥¨ï¼š%s", currboard,
 				ball->title);
 			get_result_title(sug);
 			if (ball->type != VOTE_ASKING
 			    && ball->type != VOTE_VALUE) {
-				fprintf(sug, "\n¡¾\033[1mÑ¡ÏîÈçÏÂ\033[m¡¿\n");
+				fprintf(sug, "\nã€\033[1mé€‰é¡¹å¦‚ä¸‹\033[mã€‘\n");
 				for (i = 0; i < ball->totalitems; i++) {
 					fprintf(sug,
 						"(\033[1m%c\033[m) %-40s\n",
@@ -675,13 +675,13 @@ int i, flag;
 			return NA;
 		move(2, 0);
 		clrtoeol();
-		prints("ÄúÒÑ¾­Í¶ÁË \033[1m%d\033[m Æ±¡£\n"
-		       "\033[1;32mĞŞ¸ÄÇ°´ÎÍ¶Æ±£ºÏÈÑ¡ÏàÍ¬Ñ¡ÏîÈ¡ÏûÔ­Í¶Æ±£¬"
-		       "È»ºóÖØĞÂÑ¡ÔñËùÒªµÄÑ¡Ïî¡£\033[m", count);
+		prints("æ‚¨å·²ç»æŠ•äº† \033[1m%d\033[m ç¥¨ã€‚\n"
+		       "\033[1;32mä¿®æ”¹å‰æ¬¡æŠ•ç¥¨ï¼šå…ˆé€‰ç›¸åŒé€‰é¡¹å–æ¶ˆåŸæŠ•ç¥¨ï¼Œ"
+		       "ç„¶åé‡æ–°é€‰æ‹©æ‰€è¦çš„é€‰é¡¹ã€‚\033[m", count);
 	}
 
 	sprintf(buf, "%c.%2.2s%-36.36s", 'A' + i,
-		((pbits >> i) & 1 ? "¡õ" : "  "), currvote.items[i]);
+		((pbits >> i) & 1 ? "â–¡" : "  "), currvote.items[i]);
 	move(i + 6 - ((i > 15) ? 16 : 0), 0 + ((i > 15) ? 40 : 0));
 	prints(buf);
 	return YEA;
@@ -694,14 +694,14 @@ show_voteing_title()
 	char buf[STRLEN];
 
 	if (currvote.type != VOTE_VALUE && currvote.type != VOTE_ASKING)
-		sprintf(buf, "¿ÉÍ¶Æ±Êı: \033[1m%d\033[m Æ±", currvote.maxtkt);
+		sprintf(buf, "å¯æŠ•ç¥¨æ•°: \033[1m%d\033[m ç¥¨", currvote.maxtkt);
 	else
 		buf[0] = '\0';
 	closedate = currvote.opendate + currvote.maxdays * 86400;
-	prints("Í¶Æ±½«½áÊøÓÚ: \033[1m%24s\033[m  %s  %s\n",
+	prints("æŠ•ç¥¨å°†ç»“æŸäº: \033[1m%24s\033[m  %s  %s\n",
 	       ctime(&closedate), buf,
-	       (voted_flag) ? "(\033[5;1mĞŞ¸ÄÇ°´ÎÍ¶Æ±\033[m)" : "");
-	prints("Í¶Æ±Ö÷ÌâÊÇ: \033[1m%-50s\033[mÀàĞÍ: \033[1m%s\033[m \n",
+	       (voted_flag) ? "(\033[5;1mä¿®æ”¹å‰æ¬¡æŠ•ç¥¨\033[m)" : "");
+	prints("æŠ•ç¥¨ä¸»é¢˜æ˜¯: \033[1m%-50s\033[mç±»å‹: \033[1m%s\033[m \n",
 	       currvote.title, vote_type[currvote.type - 1]);
 }
 
@@ -717,10 +717,10 @@ struct ballot *uv;
 	if (currvote.type == VOTE_ASKING) {
 		show_voteing_title();
 		line = 3;
-		prints("ÇëÌîÈëÄúµÄ×÷´ğ(ÈıĞĞ):\n");
+		prints("è¯·å¡«å…¥æ‚¨çš„ä½œç­”(ä¸‰è¡Œ):\n");
 	} else {
 		line = 1;
-		prints("ÇëÌîÈëÄú±¦¹óµÄÒâ¼û(ÈıĞĞ):\n");
+		prints("è¯·å¡«å…¥æ‚¨å®è´µçš„æ„è§(ä¸‰è¡Œ):\n");
 	}
 	move(line, 0);
 	for (i = 0; i < 3; i++) {
@@ -773,10 +773,10 @@ struct ballot *uv;
 	show_voteing_title();
 
 	strollvote(uv, &currvote, multivotestroll);
-	if (vote_check(uv->voted) > currvote.maxtkt)	//ĞŞÕıÏÈÇ°bugµÄ´íÎó½á¹û
+	if (vote_check(uv->voted) > currvote.maxtkt)	//ä¿®æ­£å…ˆå‰bugçš„é”™è¯¯ç»“æœ
 		uv->voted = 0;
 	uv->voted =
-	    setperms(uv->voted, "Ñ¡Æ±", currvote.totalitems, showvoteitems, 1);
+	    setperms(uv->voted, "é€‰ç¥¨", currvote.totalitems, showvoteitems, 1);
 	strollvote(uv, &currvote, -multivotestroll);
 
 	if (uv->voted == i)
@@ -794,13 +794,13 @@ struct ballot *uv;
 	chs = uv->voted;
 	move(0, 0);
 	show_voteing_title();
-	prints("´Ë´Î×÷´ğµÄÖµ²»ÄÜ³¬¹ı \033[1m%d\033[m", currvote.maxtkt);
+	prints("æ­¤æ¬¡ä½œç­”çš„å€¼ä¸èƒ½è¶…è¿‡ \033[1m%d\033[m", currvote.maxtkt);
 	if (uv->voted != 0)
 		sprintf(buf, "%d", uv->voted);
 	else
 		memset(buf, 0, sizeof (buf));
 	do {
-		getdata(3, 0, "ÇëÊäÈëÒ»¸öÖµ? [0]: ", buf, 5, DOECHO, NA);
+		getdata(3, 0, "è¯·è¾“å…¥ä¸€ä¸ªå€¼? [0]: ", buf, 5, DOECHO, NA);
 		uv->voted = abs(atoi(buf));
 	} while (uv->voted > currvote.maxtkt && buf[0] != '\n'
 		 && buf[0] != '\0');
@@ -846,30 +846,30 @@ int num;
 	move(t_lines - 2, 0);
 	get_record(controlfile, &currvote, sizeof (struct votebal), num);
 	if (!(currentuser->userlevel & PERM_LOGINOK)) {
-		prints("¶Ô²»Æğ, Äú»¹Ã»ÓĞÍ¨¹ı×¢²áÄØ\n");
+		prints("å¯¹ä¸èµ·, æ‚¨è¿˜æ²¡æœ‰é€šè¿‡æ³¨å†Œå‘¢\n");
 		pressanykey();
 		return;
 	}
 	if (currentuser->firstlogin >= currvote.opendate - 7 * 86400) {
 		prints
-		    ("¶Ô²»Æğ, ¿ªÕâ¸öÍ¶Æ±Ê±Äú×¢²á»¹Ã»Âú 7 Ìì, Ã»ÓĞ×Ê¸ñ²Î¼ÓÅ¶!\n");
+		    ("å¯¹ä¸èµ·, å¼€è¿™ä¸ªæŠ•ç¥¨æ—¶æ‚¨æ³¨å†Œè¿˜æ²¡æ»¡ 7 å¤©, æ²¡æœ‰èµ„æ ¼å‚åŠ å“¦!\n");
 		pressanykey();
 		return;
 	}
 	if ((currvote.flag & VOTE_FLAG_LIMITIP) && invalid_voteIP(realfromhost)) {
-		prints("¶Ô²»Æğ£¬Äú´Ó´©ËóÕ¾Á¬À´£¬²»ÄÜÍ¶Æ±\n");
+		prints("å¯¹ä¸èµ·ï¼Œæ‚¨ä»ç©¿æ¢­ç«™è¿æ¥ï¼Œä¸èƒ½æŠ•ç¥¨\n");
 		pressanykey();
 		return;
 	}
 	if (currvote.flag & VOTE_FLAG_LIMITED) {
 		if (!valid_voter(currboard, currentuser->userid)) {
-			prints("¶Ô²»Æğ, ÄúÃ»ÓĞÑ¡¾ÙÈ¨\n");
+			prints("å¯¹ä¸èµ·, æ‚¨æ²¡æœ‰é€‰ä¸¾æƒ\n");
 			pressanykey();
 			return;
 		}
 	}
 	if (currvote.flag & VOTE_FLAG_OPENED) {
-		prints("Çë×¢Òâ£¬¸ÃÍ¶Æ±½áÊøºó½«¹«²¼Í¶Æ±ID¡¢IP¡¢Í¶Æ±Ê±¼ä");
+		prints("è¯·æ³¨æ„ï¼Œè¯¥æŠ•ç¥¨ç»“æŸåå°†å…¬å¸ƒæŠ•ç¥¨IDã€IPã€æŠ•ç¥¨æ—¶é—´");
 		pressanykey();
 	}
 
@@ -909,7 +909,7 @@ int num;
 	}
 	clear();
 	if (aborted == YEA) {
-		prints("±£Áô ¡¾\033[1m%s\033[m¡¿Ô­À´µÄµÄÍ¶Æ±¡£\n",
+		prints("ä¿ç•™ ã€\033[1m%s\033[mã€‘åŸæ¥çš„çš„æŠ•ç¥¨ã€‚\n",
 		       currvote.title);
 	} else {
 		if (currvote.type != VOTE_ASKING)
@@ -924,10 +924,10 @@ int num;
 			   -1) {
 			move(2, 0);
 			clrtoeol();
-			prints("Í¶Æ±Ê§°Ü! ÇëÍ¨ÖªÕ¾³¤²Î¼ÓÄÇÒ»¸öÑ¡ÏîÍ¶Æ±\n");
+			prints("æŠ•ç¥¨å¤±è´¥! è¯·é€šçŸ¥ç«™é•¿å‚åŠ é‚£ä¸€ä¸ªé€‰é¡¹æŠ•ç¥¨\n");
 			pressreturn();
 		}
-		prints("\nÒÑ¾­°ïÄúÍ¶ÈëÆ±ÏäÖĞ...\n");
+		prints("\nå·²ç»å¸®æ‚¨æŠ•å…¥ç¥¨ç®±ä¸­...\n");
 		if (currvote.flag & VOTE_FLAG_OPENED) {
 			char votelogfile[STRLEN];
 			struct votelog log;
@@ -957,8 +957,8 @@ voteexp()
 {
 	clrtoeol();
 	prints
-	    ("\033[1;44m±àºÅ ¿ªÆôÍ¶Æ±ÏäÕß ¿ªÆôÈÕ %-37s   Àà±ğ ÌìÊı ÈËÊı\033[m\n",
-	     "Í¶Æ±Ö÷Ìâ");
+	    ("\033[1;44mç¼–å· å¼€å¯æŠ•ç¥¨ç®±è€… å¼€å¯æ—¥ %-37s   ç±»åˆ« å¤©æ•° äººæ•°\033[m\n",
+	     "æŠ•ç¥¨ä¸»é¢˜");
 }
 
 static int
@@ -1012,7 +1012,7 @@ dele_vote()
 		if (currvote.opendate == tmpvote.opendate) {
 			if (delete_record(controlfile, sizeof (currvote), num)
 			    == -1) {
-				prints("·¢Éú´íÎó£¬ÇëÍ¨ÖªÕ¾³¤....");
+				prints("å‘ç”Ÿé”™è¯¯ï¼Œè¯·é€šçŸ¥ç«™é•¿....");
 				pressanykey();
 			}
 			range--;
@@ -1042,7 +1042,7 @@ char *bname;
 	setvfile(buf, bname, "results");
 	if (ansimore(buf, YEA) == -1) {
 		move(3, 0);
-		prints("Ä¿Ç°Ã»ÓĞÈÎºÎÍ¶Æ±µÄ½á¹û¡£\n");
+		prints("ç›®å‰æ²¡æœ‰ä»»ä½•æŠ•ç¥¨çš„ç»“æœã€‚\n");
 		clrtobot();
 		pressreturn();
 	} else
@@ -1060,8 +1060,8 @@ static void
 vote_title()
 {
 
-	docmdtitle("[Í¶Æ±ÏäÁĞ±í]",
-		   "[\033[1;32m¡û\033[m,\033[1;32me\033[m] Àë¿ª [\033[1;32mh\033[m] ÇóÖú [\033[1;32m¡ú\033[m,\033[1;32mr <cr>\033[m] ½øĞĞÍ¶Æ± [\033[1;32m¡ü\033[m,\033[1;32m¡ı\033[m] ÉÏ,ÏÂÑ¡Ôñ \033[1m¸ßÁÁ¶È\033[m±íÊ¾ÉĞÎ´Í¶Æ±");
+	docmdtitle("[æŠ•ç¥¨ç®±åˆ—è¡¨]",
+		   "[\033[1;32mâ†\033[m,\033[1;32me\033[m] ç¦»å¼€ [\033[1;32mh\033[m] æ±‚åŠ© [\033[1;32mâ†’\033[m,\033[1;32mr <cr>\033[m] è¿›è¡ŒæŠ•ç¥¨ [\033[1;32mâ†‘\033[m,\033[1;32mâ†“\033[m] ä¸Š,ä¸‹é€‰æ‹© \033[1mé«˜äº®åº¦\033[mè¡¨ç¤ºå°šæœªæŠ•ç¥¨");
 	update_endline();
 }
 
@@ -1107,19 +1107,19 @@ int allnum, pagenum;
 		deal = 1;
 		get_record(controlfile, &currvote, sizeof (struct votebal),
 			   allnum + 1);
-		prints("\033[5;1;31m¾¯¸æ!!\033[m\n");
-		prints("Í¶Æ±Ïä±êÌâ£º\033[1m%s\033[m\n", currvote.title);
-		ans = askyn("ÄãÈ·¶¨ÒªÌáÔç½áÊøÕâ¸öÍ¶Æ±Âğ", NA, NA);
+		prints("\033[5;1;31mè­¦å‘Š!!\033[m\n");
+		prints("æŠ•ç¥¨ç®±æ ‡é¢˜ï¼š\033[1m%s\033[m\n", currvote.title);
+		ans = askyn("ä½ ç¡®å®šè¦ææ—©ç»“æŸè¿™ä¸ªæŠ•ç¥¨å—", NA, NA);
 
 		if (ans != 1) {
 			move(2, 0);
-			prints("È¡ÏûÉ¾³ıĞĞ¶¯\n");
+			prints("å–æ¶ˆåˆ é™¤è¡ŒåŠ¨\n");
 			pressreturn();
 			clear();
 			break;
 		}
 		mk_result();
-		sprintf(buf, "ÌáÔç½áÊøÍ¶Æ± %s", currvote.title);
+		sprintf(buf, "ææ—©ç»“æŸæŠ•ç¥¨ %s", currvote.title);
 		securityreport(buf, buf);
 		break;
 	case 'D':
@@ -1132,18 +1132,18 @@ int allnum, pagenum;
 		get_record(controlfile, &currvote, sizeof (struct votebal),
 			   allnum + 1);
 		clear();
-		prints("\033[5;1;31m¾¯¸æ!!\033[m\n");
-		prints("Í¶Æ±Ïä±êÌâ£º\033[1m%s\033[m\n", currvote.title);
-		ans = askyn("ÄúÈ·¶¨ÒªÇ¿ÖÆ¹Ø±ÕÕâ¸öÍ¶Æ±Âğ", NA, NA);
+		prints("\033[5;1;31mè­¦å‘Š!!\033[m\n");
+		prints("æŠ•ç¥¨ç®±æ ‡é¢˜ï¼š\033[1m%s\033[m\n", currvote.title);
+		ans = askyn("æ‚¨ç¡®å®šè¦å¼ºåˆ¶å…³é—­è¿™ä¸ªæŠ•ç¥¨å—", NA, NA);
 
 		if (ans != 1) {
 			move(2, 0);
-			prints("È¡ÏûÉ¾³ıĞĞ¶¯\n");
+			prints("å–æ¶ˆåˆ é™¤è¡ŒåŠ¨\n");
 			pressreturn();
 			clear();
 			break;
 		}
-		sprintf(buf, "Ç¿ÖÆ¹Ø±ÕÍ¶Æ± %s", currvote.title);
+		sprintf(buf, "å¼ºåˆ¶å…³é—­æŠ•ç¥¨ %s", currvote.title);
 		securityreport(buf, buf);
 		dele_vote();
 		break;
@@ -1167,7 +1167,7 @@ Show_Votes()
 	setcontrolfile();
 	if (apply_record
 	    (controlfile, (void *) printvote, sizeof (struct votebal)) == -1) {
-		prints("´íÎó£¬Ã»ÓĞÍ¶Æ±Ïä¿ªÆô....");
+		prints("é”™è¯¯ï¼Œæ²¡æœ‰æŠ•ç¥¨ç®±å¼€å¯....");
 		pressreturn();
 		return -1;
 	}
@@ -1203,7 +1203,7 @@ b_vote()
 	if (num_of_vote == 0) {
 		move(3, 0);
 		clrtobot();
-		prints("±§Ç¸, Ä¿Ç°²¢Ã»ÓĞÈÎºÎÍ¶Æ±¾ÙĞĞ¡£\n");
+		prints("æŠ±æ­‰, ç›®å‰å¹¶æ²¡æœ‰ä»»ä½•æŠ•ç¥¨ä¸¾è¡Œã€‚\n");
 		pressreturn();
 		setvoteflag(currboard, 0);
 		return FULLUPDATE;

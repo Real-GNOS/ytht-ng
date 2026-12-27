@@ -72,23 +72,23 @@ bbshome_main()
 			printf("<a href=boa?secstr=%s target=f3>%s</a> --",
 			       x1->header.sec1,
 			       nohtml(getsectree(x1->header.sec1)->title));
-			printf("<a href=home?B=%d target=f3>%s°æ</a> ",
+			printf("<a href=home?B=%d target=f3>%sç‰ˆ</a> ",
 			       getbnumx(x1), board);
-			printf("°æÖ÷[%s] ",
+			printf("ç‰ˆä¸»[%s] ",
 			       userid_str2(bm2str(bmbuf, &(x1->header))));
 			printf
-			    ("<a href=bbsbrdadd?B=%d target=f3>Ô¤¶¨±¾°æ</a> \n",
+			    ("<a href=bbsbrdadd?B=%d target=f3>é¢„å®šæœ¬ç‰ˆ</a> \n",
 			     getbnumx(x1));
-			printf("<a href=doc?B=%d target=f3>ÌÖÂÛÇø</a> ",
+			printf("<a href=doc?B=%d target=f3>è®¨è®ºåŒº</a> ",
 			       getbnumx(x1));
-			printf("<a href=bbsgdoc?B=%d target=f3>ÎÄÕªÇø</a> ",
+			printf("<a href=bbsgdoc?B=%d target=f3>æ–‡æ‘˜åŒº</a> ",
 			       getbnumx(x1));
-			printf("<a href=bbs0an?path=%s target=f3>¾«»ªÇø</a> ",
+			printf("<a href=bbs0an?path=%s target=f3>ç²¾ååŒº</a> ",
 			       anno_path_of(board));
 			sprintf(genbuf, "boards/.backnumbers/%s/.DIR", board);
 			if (!politics(board) && file_exist(genbuf))
 				printf
-				    ("<a href=bbsbknsel?B=%d target=f3>¹ı¿¯Çø</a> ",
+				    ("<a href=bbsbknsel?B=%d target=f3>è¿‡åˆŠåŒº</a> ",
 				     getbnumx(x1));
 		}
 		http_quit();
@@ -96,14 +96,14 @@ bbshome_main()
 	path_info = getsenv("SCRIPT_URL");
 	path_info = strchr(path_info + 1, '/');
 	if (NULL == path_info)
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	path_info = utf8_decode(path_info);
 	if (!strncmp(path_info, "/bbshome/", 9))
 		path_info += 9;
 	else if (!strncmp(path_info, "/home/", 6))
 		path_info += 6;
 	else
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	if (!strncmp(path_info, "boards/", 7)) {
 		if ((ptr = strchr(path_info + 7, '/')) != NULL) {
 			*ptr = 0;
@@ -112,25 +112,25 @@ bbshome_main()
 			ptr = "";
 		strsncpy(board, path_info + 7, 32);
 		if (getboard(board) == NULL)
-			http_fatal("´íÎóµÄÎÄ¼şÃû");
+			http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 		i = strlen(ptr);
 		filename = malloc(i + 100);
 		if (filename == NULL)
-			http_fatal("´íÎóµÄÎÄ¼şÃû");
+			http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 		sprintf(filename, MY_BBS_HOME "/ftphome/root/boards/%s/%s",
 			board, ptr);
 	} else if (!strncmp(path_info, "pub/", 4)) {
 		i = strlen(path_info);
 		filename = malloc(i + 100);
 		if (filename == NULL)
-			http_fatal("´íÎóµÄÎÄ¼şÃû");
+			http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 		sprintf(filename, MY_BBS_HOME "/ftphome/root/%s", path_info);
 	} else
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 
 	if (strstr(filename, "..")) {
 		free(filename);
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	}
 
 	if (file_isdir(filename)) {
@@ -138,7 +138,7 @@ bbshome_main()
 			strcat(filename, "index.htm");
 		else {
 			free(filename);
-			http_fatal("´íÎóµÄÎÄ¼şÃû");
+			http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 			//strcat(filename,"/index.htm");
 		}
 	}
@@ -150,7 +150,7 @@ bbshome_main()
 	
 	if (file_size(filename) > 1024 * 1024 * 2) {
 		free(filename);
-		http_fatal("ÎÄ¼ş¹ı´ó£¬ÇëÓÃ ftp ÏÂÔØ");
+		http_fatal("æ–‡ä»¶è¿‡å¤§ï¼Œè¯·ç”¨ ftp ä¸‹è½½");
 	}
 //      no_outcache();
 	if (cache_header(file_time(filename), 600)) {
@@ -161,7 +161,7 @@ bbshome_main()
 		if (mmapfile(filename, &mf)) {
 			MMAP_UNTRY;
 			free(filename);
-			http_fatal("´íÎóµÄÎÄ¼şÃû");
+			http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 		}
 		printf("Content-type: %s\r\n", get_mime_type(filename));
 		printf("Content-Length: %d\r\n\r\n",mf.size);

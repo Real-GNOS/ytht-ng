@@ -32,145 +32,145 @@ ModeType(int mode)
 	case IDLE:
 		return "";
 	case NEW:
-		return "ĞÂÕ¾ÓÑ×¢²á";
+		return "æ–°ç«™å‹æ³¨å†Œ";
 	case LOGIN:
-		return "½øÈë±¾Õ¾";
+		return "è¿›å…¥æœ¬ç«™";
 	case DIGEST:
-		return "ä¯ÀÀ¾«»ªÇø";
+		return "æµè§ˆç²¾ååŒº";
 	case MMENU:
-		return "Ö÷Ñ¡µ¥";
+		return "ä¸»é€‰å•";
 	case ADMIN:
-		return "¹ÜÀíÕßÑ¡µ¥";
+		return "ç®¡ç†è€…é€‰å•";
 	case SELECT:
-		return "Ñ¡ÔñÌÖÂÛÇø";
+		return "é€‰æ‹©è®¨è®ºåŒº";
 	case READBRD:
-		return "ÀÀ±éÌìÏÂ";
+		return "è§ˆéå¤©ä¸‹";
 	case READNEW:
-		return "ÀÀĞÂÎÄÕÂ";
+		return "è§ˆæ–°æ–‡ç« ";
 	case READING:
-		return "Æ·Î¶ÎÄÕÂ";
+		return "å“å‘³æ–‡ç« ";
 	case POSTING:
-		return "ÎÄºÀ»Ó±Ê";
+		return "æ–‡è±ªæŒ¥ç¬”";
 	case MAIL:
-		return "´¦ÀíĞÅ¼ã";
+		return "å¤„ç†ä¿¡ç¬º";
 	case SMAIL:
-		return "¼ÄÓïĞÅ¸ë";
+		return "å¯„è¯­ä¿¡é¸½";
 	case RMAIL:
-		return "ÔÄÀÀĞÅ¼ã";
+		return "é˜…è§ˆä¿¡ç¬º";
 	case TMENU:
-		return "ÁÄÌìÑ¡µ¥";
+		return "èŠå¤©é€‰å•";
 	case LUSERS:
-		return "»·¹ËËÄ·½";
+		return "ç¯é¡¾å››æ–¹";
 	case FRIEND:
-		return "Ñ°ÕÒºÃÓÑ";
+		return "å¯»æ‰¾å¥½å‹";
 	case MONITOR:
-		return "Ì½ÊÓÃñÇé";
+		return "æ¢è§†æ°‘æƒ…";
 	case QUERY:
-		return "²éÑ¯ÍøÓÑ";
+		return "æŸ¥è¯¢ç½‘å‹";
 	case TALK:
-		return "ÁÄÌì";
+		return "èŠå¤©";
 	case PAGE:
-		return "ºô½Ğ";
+		return "å‘¼å«";
 	case CHAT1:
-		return "ÁÄÌìÊÒÖĞ";
+		return "èŠå¤©å®¤ä¸­";
 	case CHAT2:
-		return "ºıÍ¿ÁÄÌìÊÒ";
+		return "ç³Šæ¶‚èŠå¤©å®¤";
 	case CHAT3:
-		return "°æÖ÷»áÒéÊÒ";
+		return "ç‰ˆä¸»ä¼šè®®å®¤";
 	case CHAT4:
-		return "Õ¾Îñ»áÒéÊÒ";
+		return "ç«™åŠ¡ä¼šè®®å®¤";
 	case IRCCHAT:
-		return "»áÌ¸IRC";
+		return "ä¼šè°ˆIRC";
 	case LAUSERS:
-		return "Ì½ÊÓÍøÓÑ";
+		return "æ¢è§†ç½‘å‹";
 	case XMENU:
-		return "ÏµÍ³×ÊÑ¶";
+		return "ç³»ç»Ÿèµ„è®¯";
 	case VOTING:
-		return "Í¶Æ±";
+		return "æŠ•ç¥¨";
 	case BBSNET:
 		return "BBSNET";
 	case EDITWELC:
-		return "±à¼­Welc";
+		return "ç¼–è¾‘Welc";
 	case EDITUFILE:
-		return "±à¼­¸öÈËµµ";
+		return "ç¼–è¾‘ä¸ªäººæ¡£";
 	case EDITSFILE:
-		return "±àĞŞÏµÍ³µµ";
+		return "ç¼–ä¿®ç³»ç»Ÿæ¡£";
 	case ZAP:
-		return "¶©ÔÄÌÖÂÛÇø";
+		return "è®¢é˜…è®¨è®ºåŒº";
 	case GAME:
-		return "ÄÔÁ¦¼¤µ´";
+		return "è„‘åŠ›æ¿€è¡";
 	case SYSINFO:
-		return "¼ì²éÏµÍ³";
+		return "æ£€æŸ¥ç³»ç»Ÿ";
 	case ARCHIE:
 		return "ARCHIE";
 	case DICT:
-		return "·­²é×Öµä";
+		return "ç¿»æŸ¥å­—å…¸";
 	case LOCKSCREEN:
-		return "Ó«Ä»Ëø¶¨";
+		return "è§å¹•é”å®š";
 	case NOTEPAD:
-		return "ÁôÑÔ°å";
+		return "ç•™è¨€æ¿";
 	case GMENU:
-		return "¹¤¾ßÏä";
+		return "å·¥å…·ç®±";
 	case MSG:
-		return "Ñ¶Ï¢ÖĞ";
+		return "è®¯æ¯ä¸­";
 	case USERDEF:
-		return "×Ô¶©²ÎÊı";
+		return "è‡ªè®¢å‚æ•°";
 	case EDIT:
-		return "ĞŞ¸ÄÎÄÕÂ";
+		return "ä¿®æ”¹æ–‡ç« ";
 	case OFFLINE:
-		return "×ÔÉ±ÖĞ..";
+		return "è‡ªæ€ä¸­..";
 	case EDITANN:
-		return "±àĞŞ¾«»ª";
+		return "ç¼–ä¿®ç²¾å";
 	case WWW:
-		return "ÓÆÓÎ WWW";
+		return "æ‚ æ¸¸ WWW";
 	case HYTELNET:
 		return "Hytelnet";
 	case CCUGOPHER:
-		return "ËûÕ¾¾«»ª";
+		return "ä»–ç«™ç²¾å";
 	case LOOKMSGS:
-		return "²ì¿´Ñ¶Ï¢";
+		return "å¯Ÿçœ‹è®¯æ¯";
 	case WFRIEND:
-		return "Ñ°ÈËÃû²á";
+		return "å¯»äººåå†Œ";
 	case WORKER:
-		return "ÍÆÏä×Ó";
+		return "æ¨ç®±å­";
 	case TETRIS:
-		return "¶íÂŞË¹·½¿é";
+		return "ä¿„ç½—æ–¯æ–¹å—";
 	case WINMINE:
-		return "É¨À×";
+		return "æ‰«é›·";
 	case WINMINE2:
-		return "¸ĞÓ¦Ê½É¨À×";
+		return "æ„Ÿåº”å¼æ‰«é›·";
 	case TT:
-		return "´ò×ÖÁ·Ï°";
+		return "æ‰“å­—ç»ƒä¹ ";
 	case ADDRESSBOOK:
-		return "²ì¿´Í¨Ñ¶Â¼";
+		return "å¯Ÿçœ‹é€šè®¯å½•";
 	case SELBACKNUMBER:
-		return "Ñ¡Ôñ¹ı¿¯";
+		return "é€‰æ‹©è¿‡åˆŠ";
 	case BACKNUMBER:
-		return "ä¯ÀÀ¹ı¿¯";
+		return "æµè§ˆè¿‡åˆŠ";
 	case RECITE:
-		return "±³µ¥´Ê";
+		return "èƒŒå•è¯";
 	case CHESS:
-		return "ÆåÅÆÖĞĞÄ";
+		return "æ£‹ç‰Œä¸­å¿ƒ";
 	case QKMJ:
-		return "´òÂé½«";
+		return "æ‰“éº»å°†";
 	case NCCE:
-		return "¿Æ¼¼´Êµä";
+		return "ç§‘æŠ€è¯å…¸";
 	case M_2NDHAND:
-		return "ÌøÔéÊĞ³¡";
+		return "è·³èš¤å¸‚åœº";
 	case DO1984:
-		return "ÑĞ¾¿ÎÄÕÂ";
+		return "ç ”ç©¶æ–‡ç« ";
 	case MONEY:
-		return "×¨ĞÄÕõÇ®";
+		return "ä¸“å¿ƒæŒ£é’±";
 	case QUICKCALC:
-		return "´¦ÀíÊı×Ö";
+		return "å¤„ç†æ•°å­—";
 	case FREEIP:
-		return "²éÑ¯IP";
+		return "æŸ¥è¯¢IP";
 	case FRIENDTEST:
-		return "ÓÑÒê²âÊÔ";
+		return "å‹è°Šæµ‹è¯•";
 	case KILLER:
-		return "É±ÈËÁËÀ²";
+		return "æ€äººäº†å•¦";
 	default:
-		return "È¥ÁËÄÇÀï!?";
+		return "å»äº†é‚£é‡Œ!?";
 	}
 }
 

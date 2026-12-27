@@ -29,11 +29,12 @@
 #define SCREEN_LINE 4
 #define SCREEN_BLINK 8
 #define SCREEN_BACK 16
+#define SCREENLINE_SAVE_SIZE (LINELEN * (sizeof(uint32_t) + 2) + 4)
 //#define SCREEN_NOTMOD 30
 //#define SCREEN_ALL 31
 
 struct screenline {
-	unsigned char data[LINELEN];
+	uint32_t data[LINELEN];
 	unsigned char mode[LINELEN];
 	unsigned char color[LINELEN];
 	unsigned char changed[LINELEN];

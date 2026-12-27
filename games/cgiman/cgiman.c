@@ -83,7 +83,7 @@ nohtml(char *s)
 void
 printsection()
 {
-	printf("¸÷ÕÂ½Ú½éÉÜ<br>");
+	printf("å„ç« èŠ‚ä»‹ç»<br>");
 	printf("<LI><A HREF='cgiman?1+intro'>USER COMMANDS</A>"
 	       "<LI><A HREF='cgiman?2+intro'>SYSTEM CALLS</A>"
 	       "<LI><A HREF='cgiman?3+intro'>C LIBRARY FUNCTIONS</A>"
@@ -102,9 +102,9 @@ printform()
 {
 	int i;
 	printf
-	    ("<hr><form action=cgiman>Òª²éÑ¯µÄ¹Ø¼ü´Ê: <INPUT NAME=qry SIZE=24>"
-	     " <INPUT TYPE=submit VALUE='²éÕÒ'>"
-	     "<P>Ñ¡ÔñÕÂ½Ú: <SELECT NAME=sec>" "<OPTION VALUE='ANY'> ÈÎÒâ");
+	    ("<hr><form action=cgiman>è¦æŸ¥è¯¢çš„å…³é”®è¯: <INPUT NAME=qry SIZE=24>"
+	     " <INPUT TYPE=submit VALUE='æŸ¥æ‰¾'>"
+	     "<P>é€‰æ‹©ç« èŠ‚: <SELECT NAME=sec>" "<OPTION VALUE='ANY'> ä»»æ„");
 	for (i = 1; i < 9; i++)
 		printf("<OPTION VALUE='%d'> %d", i, i);
 	printf("<OPTION VALUE='n' > n <OPTION VALUE='x' > x  </SELECT></form>");
@@ -118,7 +118,7 @@ printheader()
 		return;
 	printf("Content-type: text/html\n\n<HTML><HEAD>"
 	       "<META HTTP-EQUIV='content-type' CONTENT='text/html; charset=GB2312'>"
-	       "</HEAD><BODY bgcolor=#f0f4f0><br>" MY_BBS_NAME " BBS Linux ÔÚÏßÊÖ²á<hr>");
+	       "</HEAD><BODY bgcolor=#f0f4f0><br>" MY_BBS_NAME " BBS Linux åœ¨çº¿æ‰‹å†Œ<hr>");
 	r = 1;
 }
 
@@ -258,7 +258,7 @@ main(int argn, char **argv)
 		if (retv) {
 			printheader();
 			printf
-			    ("ÕÒ²»µ½Óë<font color=red>%s</font>Ïà¹ØµÄÎÄµµ<br><br>\n",
+			    ("æ‰¾ä¸åˆ°ä¸<font color=red>%s</font>ç›¸å…³çš„æ–‡æ¡£<br><br>\n",
 			     nohtml(qry));
 		}
 	}

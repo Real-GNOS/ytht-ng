@@ -8,79 +8,79 @@ var showMap = 0;
 <!--
 var sFtv = new Array(
 "0101*New Year's Day",
-"0210 ¹ú¼ÊÆøÏó½Ú",
-"0214 ÇéÈË½Ú",
-"0308 ¸¾Å®½Ú",
-"0312 Ö²Ê÷½Ú",
-"0315 Ïû·ÑÕßÈ¨ÒæÈÕ",
-"0317 ¹ú¼Êº½º£ÈÕ",
-"0321 ÊÀ½çÉ­ÁÖÈÕ",
-"0323 ÊÀ½çÆøÏóÈÕ",
-"0401 ÓŞÈË½Ú",
-"0407 ÊÀ½çÎÀÉúÈÕ",
-"0422 ÊÀ½çµØÇòÈÕ",
-"0501 ÀÍ¶¯½Ú",
-"0504 ÇàÄê½Ú",
-"0508 ÊÀ½çºìÊ®×ÖÈÕ",
-"0512 ¹ú¼Ê»¤Ê¿½Ú",
-"0518 ¹ú¼Ê²©Îï¹İÈÕ",
-"0531 ÊÀ½çÎŞÑÌÈÕ",
-"0601 ¶ùÍ¯½Ú",
-"0605 ÊÀ½ç»·¾³ÈÕ",
-"0623 ¹ú¼Ê°ÂÁÖÆ¥¿ËÈÕ",
-"0626 ¹ú¼Ê·´¶¾Æ·ÈÕ",
-"0711 ÊÀ½çÈË¿ÚÈÕ",
-"0910 ½ÌÊ¦½Ú",
-"0918 ¾Å¡¤Ò»°ËÊÂ±ä¼ÍÄîÈÕ",
-"0920 ¹ú¼Ê°®ÑÀÈÕ",
-"0927 ÊÀ½çÂÃÓÎÈÕ",
-"1001*¹úÇì½Ú ÊÀ½çÒôÀÖÈÕ ¹ú¼ÊÀÏÈË½Ú",
-"1001 ¹ú¼ÊÒôÀÖÈÕ",
-"1009 ÊÀ½çÓÊÕşÈÕ Íò¹úÓÊÁªÈÕ",
-"1013 ÊÀ½ç±£½¡ÈÕ ¹ú¼Ê½ÌÊ¦½Ú",
-"1014 ÊÀ½ç±ê×¼ÈÕ",
-"1017 ÊÀ½çÏû³ıÆ¶À§ÈÕ",
-"1024 ÁªºÏ¹úÈÕ ÊÀ½ç·¢Õ¹ĞÅÏ¢ÈÕ",
-"1110 ÊÀ½çÇàÄê½Ú",
-"1112 ËïÖĞÉ½µ®³½¼ÍÄîÈÕ",
-"1117 ¹ú¼Ê´óÑ§Éú½Ú ÊÀ½çÑ§Éú½Ú",
-"1201 ÊÀ½ç°¬×Ì²¡ÈÕ",
-"1203 ÊÀ½ç²Ğ¼²ÈËÈÕ",
-"1205 ¹ú¼Ê¾­¼ÃºÍÉç»á·¢Õ¹Ö¾Ô¸ÈËÔ±ÈÕ",
-"1208 ¹ú¼Ê¶ùÍ¯µçÊÓÈÕ",
-"1213 ÄÏ¾©´óÍÀÉ±(1937Äê)¼ÍÄîÈÕ",
-"1220 °ÄÃÅ»Ø¹é",
-"1221 ¹ú¼ÊÀºÇòÈÕ",
-"1225 Ê¥µ®½Ú",
-"1226 Ã«Ôó¶«µ®³½")
+"0210 å›½é™…æ°”è±¡èŠ‚",
+"0214 æƒ…äººèŠ‚",
+"0308 å¦‡å¥³èŠ‚",
+"0312 æ¤æ ‘èŠ‚",
+"0315 æ¶ˆè´¹è€…æƒç›Šæ—¥",
+"0317 å›½é™…èˆªæµ·æ—¥",
+"0321 ä¸–ç•Œæ£®æ—æ—¥",
+"0323 ä¸–ç•Œæ°”è±¡æ—¥",
+"0401 æ„šäººèŠ‚",
+"0407 ä¸–ç•Œå«ç”Ÿæ—¥",
+"0422 ä¸–ç•Œåœ°çƒæ—¥",
+"0501 åŠ³åŠ¨èŠ‚",
+"0504 é’å¹´èŠ‚",
+"0508 ä¸–ç•Œçº¢åå­—æ—¥",
+"0512 å›½é™…æŠ¤å£«èŠ‚",
+"0518 å›½é™…åšç‰©é¦†æ—¥",
+"0531 ä¸–ç•Œæ— çƒŸæ—¥",
+"0601 å„¿ç«¥èŠ‚",
+"0605 ä¸–ç•Œç¯å¢ƒæ—¥",
+"0623 å›½é™…å¥¥æ—åŒ¹å…‹æ—¥",
+"0626 å›½é™…åæ¯’å“æ—¥",
+"0711 ä¸–ç•Œäººå£æ—¥",
+"0910 æ•™å¸ˆèŠ‚",
+"0918 ä¹Â·ä¸€å…«äº‹å˜çºªå¿µæ—¥",
+"0920 å›½é™…çˆ±ç‰™æ—¥",
+"0927 ä¸–ç•Œæ—…æ¸¸æ—¥",
+"1001*å›½åº†èŠ‚ ä¸–ç•ŒéŸ³ä¹æ—¥ å›½é™…è€äººèŠ‚",
+"1001 å›½é™…éŸ³ä¹æ—¥",
+"1009 ä¸–ç•Œé‚®æ”¿æ—¥ ä¸‡å›½é‚®è”æ—¥",
+"1013 ä¸–ç•Œä¿å¥æ—¥ å›½é™…æ•™å¸ˆèŠ‚",
+"1014 ä¸–ç•Œæ ‡å‡†æ—¥",
+"1017 ä¸–ç•Œæ¶ˆé™¤è´«å›°æ—¥",
+"1024 è”åˆå›½æ—¥ ä¸–ç•Œå‘å±•ä¿¡æ¯æ—¥",
+"1110 ä¸–ç•Œé’å¹´èŠ‚",
+"1112 å­™ä¸­å±±è¯è¾°çºªå¿µæ—¥",
+"1117 å›½é™…å¤§å­¦ç”ŸèŠ‚ ä¸–ç•Œå­¦ç”ŸèŠ‚",
+"1201 ä¸–ç•Œè‰¾æ»‹ç—…æ—¥",
+"1203 ä¸–ç•Œæ®‹ç–¾äººæ—¥",
+"1205 å›½é™…ç»æµå’Œç¤¾ä¼šå‘å±•å¿—æ„¿äººå‘˜æ—¥",
+"1208 å›½é™…å„¿ç«¥ç”µè§†æ—¥",
+"1213 å—äº¬å¤§å± æ€(1937å¹´)çºªå¿µæ—¥",
+"1220 æ¾³é—¨å›å½’",
+"1221 å›½é™…ç¯®çƒæ—¥",
+"1225 åœ£è¯èŠ‚",
+"1226 æ¯›æ³½ä¸œè¯è¾°")
 
-//Å©Àú½ÚÈÕ *±íÊ¾·Å¼ÙÈÕ
+//å†œå†èŠ‚æ—¥ *è¡¨ç¤ºæ”¾å‡æ—¥
 var lFtv = new Array(
-"0101*´º½Ú",
-"0115 ÔªÏü½Ú",
-"0202 ÁúÌ§Í·½Ú",
-"0323 Âè×æÉú³½",
-"0505 ¶ËÎç½Ú",
-"0707 ÆßÏ¦ÇéÈË½Ú",
-"0815 ÖĞÇï½Ú",
-"0909 ÖØÑô½Ú",
-"1208 À°°Ë½Ú",
-"1223 Ôî¾ı(¼ÀÔî)½Ú",
-"1224 Ğ¡Äê",
-"0100*³ıÏ¦")
+"0101*æ˜¥èŠ‚",
+"0115 å…ƒå®µèŠ‚",
+"0202 é¾™æŠ¬å¤´èŠ‚",
+"0323 å¦ˆç¥–ç”Ÿè¾°",
+"0505 ç«¯åˆèŠ‚",
+"0707 ä¸ƒå¤•æƒ…äººèŠ‚",
+"0815 ä¸­ç§‹èŠ‚",
+"0909 é‡é˜³èŠ‚",
+"1208 è…Šå…«èŠ‚",
+"1223 ç¶å›(ç¥­ç¶)èŠ‚",
+"1224 å°å¹´",
+"0100*é™¤å¤•")
 
-//Ä³ÔÂµÄµÚ¼¸¸öĞÇÆÚ¼¸¡£ 5,6,7,8 ±íÊ¾µ½ÊıµÚ 1,2,3,4 ¸öĞÇÆÚ¼¸
+//æŸæœˆçš„ç¬¬å‡ ä¸ªæ˜ŸæœŸå‡ ã€‚ 5,6,7,8 è¡¨ç¤ºåˆ°æ•°ç¬¬ 1,2,3,4 ä¸ªæ˜ŸæœŸå‡ 
 var wFtv = new Array(
-"0110 ºÚÈËÈÕ",
-"0150 ÊÀ½çÂé·çÈÕ", //Ò»ÔÂµÄ×îºóÒ»¸öĞÇÆÚÈÕ£¨ÔÂµ¹ÊıµÚÒ»¸öĞÇÆÚÈÕ£©
-"0520 Ä¸Ç×½Ú",
-"0630 ¸¸Ç×½Ú",
-"0932 ¹ú¼ÊºÍÆ½ÈÕ",
-"0940 ¹ú¼ÊÁûÈË½Ú ÊÀ½ç¶ùÍ¯ÈÕ",
-"1011 ¹ú¼Ê×¡·¿ÈÕ",
-"1144 ¸Ğ¶÷½Ú");
+"0110 é»‘äººæ—¥",
+"0150 ä¸–ç•Œéº»é£æ—¥", //ä¸€æœˆçš„æœ€åä¸€ä¸ªæ˜ŸæœŸæ—¥ï¼ˆæœˆå€’æ•°ç¬¬ä¸€ä¸ªæ˜ŸæœŸæ—¥ï¼‰
+"0520 æ¯äº²èŠ‚",
+"0630 çˆ¶äº²èŠ‚",
+"0932 å›½é™…å’Œå¹³æ—¥",
+"0940 å›½é™…è‹äººèŠ‚ ä¸–ç•Œå„¿ç«¥æ—¥",
+"1011 å›½é™…ä½æˆ¿æ—¥",
+"1144 æ„Ÿæ©èŠ‚");
 
-//Ä³ÔÂµÄµÚ¼¸¸öĞÇÆÚ¼¸¡£ 5,6,7,8 ±íÊ¾µ½ÊıµÚ 1,2,3,4 ¸öĞÇÆÚ¼¸
+//æŸæœˆçš„ç¬¬å‡ ä¸ªæ˜ŸæœŸå‡ ã€‚ 5,6,7,8 è¡¨ç¤ºåˆ°æ•°ç¬¬ 1,2,3,4 ä¸ªæ˜ŸæœŸå‡ 
 var mFtv = new Array(
 );
 //-->
@@ -89,7 +89,7 @@ var mFtv = new Array(
 <SCRIPT language="javascript">
 <!--
 /*****************************************************************************
-                                   ÈÕÆÚ×ÊÁÏ
+                                   æ—¥æœŸèµ„æ–™
 *****************************************************************************/
 
 var lunarInfo=new Array(
@@ -111,14 +111,14 @@ var lunarInfo=new Array(
 0x14b63);
 
 var solarMonth=new Array(31,28,31,30,31,30,31,31,30,31,30,31);
-var Gan=new Array("¼×","ÒÒ","±û","¶¡","Îì","¼º","¸ı","ĞÁ","ÈÉ","¹ï");
-var Zhi=new Array("×Ó","³ó","Òú","Ã®","³½","ËÈ","Îç","Î´","Éê","ÓÏ","Ğç","º¥");
-var Animals=new Array("Êó RAT","Å£ OX","»¢ TIGER","ÍÃ RABBIT","Áú DRAGON","Éß SNAKE","Âí HORSE","Ñò GOAT","ºï MONKEY","¼¦ ROOSTER","¹· DOG","Öí PIG");
-var solarTerm = new Array("Ğ¡º®","´óº®","Á¢´º","ÓêË®","¾ªÕİ","´º·Ö","ÇåÃ÷","¹ÈÓê","Á¢ÏÄ","Ğ¡Âú","Ã¢ÖÖ","ÏÄÖÁ","Ğ¡Êî","´óÊî","Á¢Çï","´¦Êî","°×Â¶","Çï·Ö","º®Â¶","Ëª½µ","Á¢¶¬","Ğ¡Ñ©","´óÑ©","¶¬ÖÁ");
+var Gan=new Array("ç”²","ä¹™","ä¸™","ä¸","æˆŠ","å·±","åºš","è¾›","å£¬","ç™¸");
+var Zhi=new Array("å­","ä¸‘","å¯…","å¯","è¾°","å·³","åˆ","æœª","ç”³","é…‰","æˆŒ","äº¥");
+var Animals=new Array("é¼  RAT","ç‰› OX","è™ TIGER","å…” RABBIT","é¾™ DRAGON","è›‡ SNAKE","é©¬ HORSE","ç¾Š GOAT","çŒ´ MONKEY","é¸¡ ROOSTER","ç‹— DOG","çŒª PIG");
+var solarTerm = new Array("å°å¯’","å¤§å¯’","ç«‹æ˜¥","é›¨æ°´","æƒŠè›°","æ˜¥åˆ†","æ¸…æ˜","è°·é›¨","ç«‹å¤","å°æ»¡","èŠ’ç§","å¤è‡³","å°æš‘","å¤§æš‘","ç«‹ç§‹","å¤„æš‘","ç™½éœ²","ç§‹åˆ†","å¯’éœ²","éœœé™","ç«‹å†¬","å°é›ª","å¤§é›ª","å†¬è‡³");
 var sTermInfo = new Array(0,21208,42467,63836,85337,107014,128867,150921,173149,195551,218072,240693,263343,285989,308563,331033,353350,375494,397447,419210,440795,462224,483532,504758);
-var nStr1 = new Array('ÈÕ','Ò»','¶ş','Èı','ËÄ','Îå','Áù','Æß','°Ë','¾Å','Ê®');
-var nStr2 = new Array('³õ','Ê®','Ø¥','Ø¦','¡¡')
-var monthName = new Array('Ò»','¶ş','Èı','ËÄ','Îå','Áù','Æß','°Ë','¾Å','Ê®','Ê®Ò»','Ê®¶ş');
+var nStr1 = new Array('æ—¥','ä¸€','äºŒ','ä¸‰','å››','äº”','å…­','ä¸ƒ','å…«','ä¹','å');
+var nStr2 = new Array('åˆ','å','å»¿','å…','ã€€')
+var monthName = new Array('ä¸€','äºŒ','ä¸‰','å››','äº”','å…­','ä¸ƒ','å…«','ä¹','å','åä¸€','åäºŒ');
 
 /* For popDetails */
 var nDetailLength = 4;
@@ -138,35 +138,35 @@ var cnt = 0;
 <SCRIPT language="javascript">
 <!--
 /*****************************************************************************
-                                      ÈÕÆÚ¼ÆËã
+                                      æ—¥æœŸè®¡ç®—
 *****************************************************************************/
 
-//====================================== ´«»ØÅ©Àú yÄêµÄ×ÜÌìÊı
+//====================================== ä¼ å›å†œå† yå¹´çš„æ€»å¤©æ•°
 function lYearDays(y) {
    var i, sum = 348;
    for(i=0x8000; i>0x8; i>>=1) sum += (lunarInfo[y-1900] & i)? 1: 0;
    return(sum+leapDays(y));
 }
 
-//====================================== ´«»ØÅ©Àú yÄêÈòÔÂµÄÌìÊı
+//====================================== ä¼ å›å†œå† yå¹´é—°æœˆçš„å¤©æ•°
 function leapDays(y) {
    if(leapMonth(y))  return((lunarInfo[y-1900] & 0x10000)? 30: 29);
    else return(0);
 }
 
-//====================================== ´«»ØÅ©Àú yÄêÈòÄÄ¸öÔÂ 1-12 , Ã»Èò´«»Ø 0
+//====================================== ä¼ å›å†œå† yå¹´é—°å“ªä¸ªæœˆ 1-12 , æ²¡é—°ä¼ å› 0
 function leapMonth(y) {
    return(lunarInfo[y-1900] & 0xf);
 }
 
-//====================================== ´«»ØÅ©Àú yÄêmÔÂµÄ×ÜÌìÊı
+//====================================== ä¼ å›å†œå† yå¹´mæœˆçš„æ€»å¤©æ•°
 function monthDays(y,m) {
    return( (lunarInfo[y-1900] & (0x10000>>m))? 30: 29 );
 }
 
 
-//====================================== Ëã³öÅ©Àú, ´«ÈëÈÕÆÚÎï¼ş, ´«»ØÅ©ÀúÈÕÆÚÎï¼ş
-//                                       ¸ÃÎï¼şÊôĞÔÓĞ .year .month .day .isLeap
+//====================================== ç®—å‡ºå†œå†, ä¼ å…¥æ—¥æœŸç‰©ä»¶, ä¼ å›å†œå†æ—¥æœŸç‰©ä»¶
+//                                       è¯¥ç‰©ä»¶å±æ€§æœ‰ .year .month .day .isLeap
 function Lunar(objDate) {
 
    var i, leap=0, temp=0;
@@ -184,17 +184,17 @@ function Lunar(objDate) {
 
    this.year = i;
 
-   leap = leapMonth(i); //ÈòÄÄ¸öÔÂ
+   leap = leapMonth(i); //é—°å“ªä¸ªæœˆ
    this.isLeap = false;
 
    for(i=1; i<13 && offset>0; i++) {
-      //ÈòÔÂ
+      //é—°æœˆ
       if(leap>0 && i==(leap+1) && this.isLeap==false)
          { --i; this.isLeap = true; temp = leapDays(this.year); }
       else
          { temp = monthDays(this.year, i); }
 
-      //½â³ıÈòÔÂ
+      //è§£é™¤é—°æœˆ
       if(this.isLeap==true && i==(leap+1)) this.isLeap = false;
 
       offset -= temp;
@@ -212,46 +212,46 @@ function Lunar(objDate) {
    this.day = offset + 1;
 }
 
-//==============================´«»Ø¹úÀú yÄêÄ³m+1ÔÂµÄÌìÊı
+//==============================ä¼ å›å›½å† yå¹´æŸm+1æœˆçš„å¤©æ•°
 function solarDays(y,m) {
    if(m==1)
       return(((y%4 == 0) && (y%100 != 0) || (y%400 == 0))? 29: 28);
    else
       return(solarMonth[m]);
 }
-//============================== ´«Èë offset ´«»Ø¸ÉÖ§, 0=¼××Ó
+//============================== ä¼ å…¥ offset ä¼ å›å¹²æ”¯, 0=ç”²å­
 function cyclical(num) {
    return(Gan[num%10]+Zhi[num%12]);
 }
 
-//============================== ÔÂÀúÊôĞÔ
+//============================== æœˆå†å±æ€§
 function calElement(sYear,sMonth,sDay,week,lYear,lMonth,lDay,isLeap,cYear,cMonth,cDay) {
 
       this.isToday    = false;
-      //¹úÀú
-      this.sYear      = sYear;   //Î÷ÔªÄê4Î»Êı×Ö
-      this.sMonth     = sMonth;  //Î÷ÔªÔÂÊı×Ö
-      this.sDay       = sDay;    //Î÷ÔªÈÕÊı×Ö
-      this.week       = week;    //ĞÇÆÚ, 1¸öÖĞÎÄ
-      //Å©Àú
-      this.lYear      = lYear;   //Î÷ÔªÄê4Î»Êı×Ö
-      this.lMonth     = lMonth;  //Å©ÀúÔÂÊı×Ö
-      this.lDay       = lDay;    //Å©ÀúÈÕÊı×Ö
-      this.isLeap     = isLeap;  //ÊÇ·ñÎªÅ©ÀúÈòÔÂ?
-      //¸ÉÖ§
-      this.cYear      = cYear;   //ÄêÖù, 2¸öÖĞÎÄ
-      this.cMonth     = cMonth;  //ÔÂÖù, 2¸öÖĞÎÄ
-      this.cDay       = cDay;    //ÈÕÖù, 2¸öÖĞÎÄ
+      //å›½å†
+      this.sYear      = sYear;   //è¥¿å…ƒå¹´4ä½æ•°å­—
+      this.sMonth     = sMonth;  //è¥¿å…ƒæœˆæ•°å­—
+      this.sDay       = sDay;    //è¥¿å…ƒæ—¥æ•°å­—
+      this.week       = week;    //æ˜ŸæœŸ, 1ä¸ªä¸­æ–‡
+      //å†œå†
+      this.lYear      = lYear;   //è¥¿å…ƒå¹´4ä½æ•°å­—
+      this.lMonth     = lMonth;  //å†œå†æœˆæ•°å­—
+      this.lDay       = lDay;    //å†œå†æ—¥æ•°å­—
+      this.isLeap     = isLeap;  //æ˜¯å¦ä¸ºå†œå†é—°æœˆ?
+      //å¹²æ”¯
+      this.cYear      = cYear;   //å¹´æŸ±, 2ä¸ªä¸­æ–‡
+      this.cMonth     = cMonth;  //æœˆæŸ±, 2ä¸ªä¸­æ–‡
+      this.cDay       = cDay;    //æ—¥æŸ±, 2ä¸ªä¸­æ–‡
 
       this.color      = '';
 
-      this.userFestival = ''; //Ö¸¶¨½ÚÈÕ
-      this.lunarFestival = ''; //Å©Àú½ÚÈÕ
-      this.solarFestival = ''; //¹úÀú½ÚÈÕ
-      this.solarTerms    = ''; //½ÚÆø
+      this.userFestival = ''; //æŒ‡å®šèŠ‚æ—¥
+      this.lunarFestival = ''; //å†œå†èŠ‚æ—¥
+      this.solarFestival = ''; //å›½å†èŠ‚æ—¥
+      this.solarTerms    = ''; //èŠ‚æ°”
 }
 
-//===== Ä³ÄêµÄµÚn¸ö½ÚÆøÎª¼¸ÈÕ(´Ó0Ğ¡º®ÆğËã)
+//===== æŸå¹´çš„ç¬¬nä¸ªèŠ‚æ°”ä¸ºå‡ æ—¥(ä»0å°å¯’èµ·ç®—)
 function sTerm(y,n) {
    var offDate = new Date( ( 31556925974.7*(y-1900) + sTermInfo[n]*60000  ) + Date.UTC(1900,0,6,2,5) );
    return(offDate.getUTCDate());
@@ -262,49 +262,49 @@ function sTerm(y,n) {
 function calendarDay(y,m,d) {
 
    var sDObj, lDObj, lY, lM, lD=1, lL, lX=0, tmp1, tmp2, tmp3;
-   var cY, cM, cD; //ÄêÖù,ÔÂÖù,ÈÕÖù
+   var cY, cM, cD; //å¹´æŸ±,æœˆæŸ±,æ—¥æŸ±
    var lDPOS = new Array(3);
    var n = 0;
    var firstLM = 0;
 
-   sDObj = new Date(y,m,d, 0,0,0);    //µ±ÔÂÒ»ÈÕÈÕÆÚ
+   sDObj = new Date(y,m,d, 0,0,0);    //å½“æœˆä¸€æ—¥æ—¥æœŸ
 
-   this.length    = solarDays(y,m);    //¹úÀúµ±ÔÂÌìÊı
-   this.firstWeek = sDObj.getDay();    //¹úÀúµ±ÔÂ1ÈÕĞÇÆÚ¼¸
+   this.length    = solarDays(y,m);    //å›½å†å½“æœˆå¤©æ•°
+   this.firstWeek = sDObj.getDay();    //å›½å†å½“æœˆ1æ—¥æ˜ŸæœŸå‡ 
 
-   ////////ÄêÖù 1900Äê´º·ÖºóÎª¸ı×ÓÄê(60½øÖÆ36)
+   ////////å¹´æŸ± 1900å¹´æ˜¥åˆ†åä¸ºåºšå­å¹´(60è¿›åˆ¶36)
    if(m<2) cY=cyclical(y-1900+36-1);
    else cY=cyclical(y-1900+36);
-   var term2=sTerm(y,2); //Á¢´ºÈÕÆÚ
+   var term2=sTerm(y,2); //ç«‹æ˜¥æ—¥æœŸ
 
-   ////////ÔÂÖù 1900Äê1ÔÂĞ¡º®ÒÔÇ°Îª ±û×ÓÔÂ(60½øÖÆ12)
-   var firstNode = sTerm(y,m*2) //´«»Øµ±ÔÂ¡¸½Ú¡¹Îª¼¸ÈÕ¿ªÊ¼
+   ////////æœˆæŸ± 1900å¹´1æœˆå°å¯’ä»¥å‰ä¸º ä¸™å­æœˆ(60è¿›åˆ¶12)
+   var firstNode = sTerm(y,m*2) //ä¼ å›å½“æœˆã€ŒèŠ‚ã€ä¸ºå‡ æ—¥å¼€å§‹
    cM = cyclical((y-1900)*12+m+12);
 
-   //µ±ÔÂÒ»ÈÕÓë 1900/1/1 Ïà²îÌìÊı
-   //1900/1/1Óë 1970/1/1 Ïà²î25567ÈÕ, 1900/1/1 ÈÕÖùÎª¼×ĞçÈÕ(60½øÖÆ10)
+   //å½“æœˆä¸€æ—¥ä¸ 1900/1/1 ç›¸å·®å¤©æ•°
+   //1900/1/1ä¸ 1970/1/1 ç›¸å·®25567æ—¥, 1900/1/1 æ—¥æŸ±ä¸ºç”²æˆŒæ—¥(60è¿›åˆ¶10)
    var dayCyclical = Date.UTC(y,m,1,0,0,0,0)/86400000+25567+10;
 
    i = d;
 
       if(lD>lX) {
-         sDObj = new Date(y,m,i+1);    //µ±ÔÂÒ»ÈÕÈÕÆÚ
-         lDObj = new Lunar(sDObj);     //Å©Àú
-         lY    = lDObj.year;           //Å©ÀúÄê
-         lM    = lDObj.month;          //Å©ÀúÔÂ
-         lD    = lDObj.day;            //Å©ÀúÈÕ
-         lL    = lDObj.isLeap;         //Å©ÀúÊÇ·ñÈòÔÂ
-         lX    = lL? leapDays(lY): monthDays(lY,lM); //Å©Àúµ±ÔÂ×îºóÒ»Ìì
+         sDObj = new Date(y,m,i+1);    //å½“æœˆä¸€æ—¥æ—¥æœŸ
+         lDObj = new Lunar(sDObj);     //å†œå†
+         lY    = lDObj.year;           //å†œå†å¹´
+         lM    = lDObj.month;          //å†œå†æœˆ
+         lD    = lDObj.day;            //å†œå†æ—¥
+         lL    = lDObj.isLeap;         //å†œå†æ˜¯å¦é—°æœˆ
+         lX    = lL? leapDays(lY): monthDays(lY,lM); //å†œå†å½“æœˆæœ€åä¸€å¤©
 
          if(n==0) firstLM = lM;
          lDPOS[n++] = i-lD+1;
       }
 
-      //ÒÀ½ÚÆøµ÷Õû¶şÔÂ·ÖµÄÄêÖù, ÒÔ´º·ÖÎª½ç
+      //ä¾èŠ‚æ°”è°ƒæ•´äºŒæœˆåˆ†çš„å¹´æŸ±, ä»¥æ˜¥åˆ†ä¸ºç•Œ
       if(m==1 && (i+1)==term2) cY=cyclical(y-1900+36);
-      //ÒÀ½ÚÆøÔÂÖù, ÒÔ¡¸½Ú¡¹Îª½ç
+      //ä¾èŠ‚æ°”æœˆæŸ±, ä»¥ã€ŒèŠ‚ã€ä¸ºç•Œ
       if((i+1)==firstNode) cM = cyclical((y-1900)*12+m+13);
-      //ÈÕÖù
+      //æ—¥æŸ±
       cD = cyclical(dayCyclical+i);
 
       //sYear,sMonth,sDay,week,
@@ -314,7 +314,7 @@ function calendarDay(y,m,d) {
                                lY, lM, lD++, lL,
                                cY ,cM, cD );
 
-   //½ÚÆø
+   //èŠ‚æ°”
    tmp1=sTerm(y,m*2  )-1;
    tmp2=sTerm(y,m*2+1)-1;
    if(i == tmp1)   this.cld.festival = solarTerm[m*2]+' ';
@@ -322,7 +322,7 @@ function calendarDay(y,m,d) {
 	   this.cld.festival = solarTerm[m*2+1]+' ';
    }
 
-   //¹úÀú½ÚÈÕ
+   //å›½å†èŠ‚æ—¥
    for(ii in sFtv)
       if(sFtv[ii].match(/^(\d{2})(\d{2})([\s\*])(.+)$/))
          if(Number(RegExp.$1)==(m+1)) {
@@ -331,7 +331,7 @@ function calendarDay(y,m,d) {
         	}
          }
 
-   //ÔÂÖÜ½ÚÈÕ
+   //æœˆå‘¨èŠ‚æ—¥
    for(ii in wFtv)
       if(wFtv[ii].match(/^(\d{2})(\d)(\d)([\s\*])(.+)$/))
          if(Number(RegExp.$1)==(m+1)) {
@@ -343,14 +343,14 @@ function calendarDay(y,m,d) {
                	this.cld.festival += RegExp.$5 + ' ';
            }else {
                	tmp1 -= 5;
-               	tmp3 = (this.firstWeek+this.length-1)%7; //µ±ÔÂ×îºóÒ»ÌìĞÇÆÚ?
+               	tmp3 = (this.firstWeek+this.length-1)%7; //å½“æœˆæœ€åä¸€å¤©æ˜ŸæœŸ?
                	dd = this.length - tmp3 - 7*tmp1 + tmp2 - (tmp2>tmp3?7:0) - 1;
                	if(dd ==i)
                	this.cld.festival += RegExp.$5 + ' ';
             }
          }
 
-   //Å©Àú½ÚÈÕ
+   //å†œå†èŠ‚æ—¥
    for(ii in lFtv)
       if(lFtv[ii].match(/^(\d{2})(.{2})([\s\*])(.+)$/)) {
          tmp1=Number(RegExp.$1)-firstLM;
@@ -365,15 +365,15 @@ function calendarDay(y,m,d) {
       }
 
 
-   //¸´»î½ÚÖ»³öÏÖÔÚ3»ò4ÔÂ
+   //å¤æ´»èŠ‚åªå‡ºç°åœ¨3æˆ–4æœˆ
    if(m==2 || m==3) {
       var estDay = new easter(y);
       if(m == estDay.m && estDay.d-1 ==i){
-         	this.cld.festival += '¸´»î½Ú ';
+         	this.cld.festival += 'å¤æ´»èŠ‚ ';
      	}
    }
 
-   //ÔÂÖÜ½ÚÈÕ - user-defined
+   //æœˆå‘¨èŠ‚æ—¥ - user-defined
    for(ii in mFtv)
       if(mFtv[ii].match(/^(\d{2})(\d)(\d)([\s\*])(.+)$/))
          if(Number(RegExp.$1)==(m+1)) {
@@ -386,80 +386,80 @@ function calendarDay(y,m,d) {
             }
             else {
                tmp1 -= 5;
-               tmp3 = (this.firstWeek+this.length-1)%7; //µ±ÔÂ×îºóÒ»ÌìĞÇÆÚ?
+               tmp3 = (this.firstWeek+this.length-1)%7; //å½“æœˆæœ€åä¸€å¤©æ˜ŸæœŸ?
                dd = this.length - tmp3 - 7*tmp1 + tmp2 - (tmp2>tmp3?7:0) - 1 ;
                if(dd==1)
                this.cld.festival += RegExp.$5 + ' ';
             }
          }
 
-   //ºÚÉ«ĞÇÆÚÎå
+   //é»‘è‰²æ˜ŸæœŸäº”
    if((this.firstWeek+12)%7==5 && i==12)
-      this.cld.festival += 'ºÚÉ«ĞÇÆÚÎå ';
+      this.cld.festival += 'é»‘è‰²æ˜ŸæœŸäº” ';
 
 }
 
-//============================== ´«»ØÔÂÀúÎï¼ş (yÄê,m+1ÔÂ)
+//============================== ä¼ å›æœˆå†ç‰©ä»¶ (yå¹´,m+1æœˆ)
 /*
-¹¦ÄÜËµÃ÷: ´«»ØÕû¸öÔÂµÄÈÕÆÚ×ÊÁÏÎï¼ş
+åŠŸèƒ½è¯´æ˜: ä¼ å›æ•´ä¸ªæœˆçš„æ—¥æœŸèµ„æ–™ç‰©ä»¶
 
-Ê¹ÓÃ·½Ê½: OBJ = new calendar(Äê,ÁãÆğËãÔÂ);
+ä½¿ç”¨æ–¹å¼: OBJ = new calendar(å¹´,é›¶èµ·ç®—æœˆ);
 
-  OBJ.length      ´«»Øµ±ÔÂ×î´óÈÕ
-  OBJ.firstWeek   ´«»Øµ±ÔÂÒ»ÈÕĞÇÆÚ
+  OBJ.length      ä¼ å›å½“æœˆæœ€å¤§æ—¥
+  OBJ.firstWeek   ä¼ å›å½“æœˆä¸€æ—¥æ˜ŸæœŸ
 
-  ÓÉ OBJ[ÈÕÆÚ].ÊôĞÔÃû³Æ ¼´¿ÉÈ¡µÃ¸÷ÏîÖµ
+  ç”± OBJ[æ—¥æœŸ].å±æ€§åç§° å³å¯å–å¾—å„é¡¹å€¼
 
-  OBJ[ÈÕÆÚ].isToday  ´«»ØÊÇ·ñÎª½ñÈÕ true »ò false
+  OBJ[æ—¥æœŸ].isToday  ä¼ å›æ˜¯å¦ä¸ºä»Šæ—¥ true æˆ– false
 
-  ÆäËû OBJ[ÈÕÆÚ] ÊôĞÔ²Î¼û calElement() ÖĞµÄ×¢½â
+  å…¶ä»– OBJ[æ—¥æœŸ] å±æ€§å‚è§ calElement() ä¸­çš„æ³¨è§£
 */
 function calendar(y,m) {
 
    var sDObj, lDObj, lY, lM, lD=1, lL, lX=0, tmp1, tmp2, tmp3;
-   var cY, cM, cD; //ÄêÖù,ÔÂÖù,ÈÕÖù
+   var cY, cM, cD; //å¹´æŸ±,æœˆæŸ±,æ—¥æŸ±
    var lDPOS = new Array(3);
    var n = 0;
    var firstLM = 0;
 
-   sDObj = new Date(y,m,1,0,0,0,0);    //µ±ÔÂÒ»ÈÕÈÕÆÚ
+   sDObj = new Date(y,m,1,0,0,0,0);    //å½“æœˆä¸€æ—¥æ—¥æœŸ
 
-   this.length    = solarDays(y,m);    //¹úÀúµ±ÔÂÌìÊı
-   this.firstWeek = sDObj.getDay();    //¹úÀúµ±ÔÂ1ÈÕĞÇÆÚ¼¸
+   this.length    = solarDays(y,m);    //å›½å†å½“æœˆå¤©æ•°
+   this.firstWeek = sDObj.getDay();    //å›½å†å½“æœˆ1æ—¥æ˜ŸæœŸå‡ 
 
-   ////////ÄêÖù 1900Äê´º·ÖºóÎª¸ı×ÓÄê(60½øÖÆ36)
+   ////////å¹´æŸ± 1900å¹´æ˜¥åˆ†åä¸ºåºšå­å¹´(60è¿›åˆ¶36)
    if(m<2) cY=cyclical(y-1900+36-1);
    else cY=cyclical(y-1900+36);
-   var term2=sTerm(y,2); //Á¢´ºÈÕÆÚ
+   var term2=sTerm(y,2); //ç«‹æ˜¥æ—¥æœŸ
 
-   ////////ÔÂÖù 1900Äê1ÔÂĞ¡º®ÒÔÇ°Îª ±û×ÓÔÂ(60½øÖÆ12)
-   var firstNode = sTerm(y,m*2) //´«»Øµ±ÔÂ¡¸½Ú¡¹Îª¼¸ÈÕ¿ªÊ¼
+   ////////æœˆæŸ± 1900å¹´1æœˆå°å¯’ä»¥å‰ä¸º ä¸™å­æœˆ(60è¿›åˆ¶12)
+   var firstNode = sTerm(y,m*2) //ä¼ å›å½“æœˆã€ŒèŠ‚ã€ä¸ºå‡ æ—¥å¼€å§‹
    cM = cyclical((y-1900)*12+m+12);
 
-   //µ±ÔÂÒ»ÈÕÓë 1900/1/1 Ïà²îÌìÊı
-   //1900/1/1Óë 1970/1/1 Ïà²î25567ÈÕ, 1900/1/1 ÈÕÖùÎª¼×ĞçÈÕ(60½øÖÆ10)
+   //å½“æœˆä¸€æ—¥ä¸ 1900/1/1 ç›¸å·®å¤©æ•°
+   //1900/1/1ä¸ 1970/1/1 ç›¸å·®25567æ—¥, 1900/1/1 æ—¥æŸ±ä¸ºç”²æˆŒæ—¥(60è¿›åˆ¶10)
    var dayCyclical = Date.UTC(y,m,1,0,0,0,0)/86400000+25567+10;
 
    for(var i=0;i<this.length;i++) {
 
       if(lD>lX) {
-         sDObj = new Date(y,m,i+1);    //µ±ÔÂÒ»ÈÕÈÕÆÚ
-         lDObj = new Lunar(sDObj);     //Å©Àú
-         lY    = lDObj.year;           //Å©ÀúÄê
-         lM    = lDObj.month;          //Å©ÀúÔÂ
-         lD    = lDObj.day;            //Å©ÀúÈÕ
-         lL    = lDObj.isLeap;         //Å©ÀúÊÇ·ñÈòÔÂ
-         lX    = lL? leapDays(lY): monthDays(lY,lM); //Å©Àúµ±ÔÂ×îºóÒ»Ìì
+         sDObj = new Date(y,m,i+1);    //å½“æœˆä¸€æ—¥æ—¥æœŸ
+         lDObj = new Lunar(sDObj);     //å†œå†
+         lY    = lDObj.year;           //å†œå†å¹´
+         lM    = lDObj.month;          //å†œå†æœˆ
+         lD    = lDObj.day;            //å†œå†æ—¥
+         lL    = lDObj.isLeap;         //å†œå†æ˜¯å¦é—°æœˆ
+         lX    = lL? leapDays(lY): monthDays(lY,lM); //å†œå†å½“æœˆæœ€åä¸€å¤©
 
          if(n==0) firstLM = lM;
          lDPOS[n++] = i-lD+1;
       }
 
-      //ÒÀ½ÚÆøµ÷Õû¶şÔÂ·ÖµÄÄêÖù, ÒÔ´º·ÖÎª½ç
+      //ä¾èŠ‚æ°”è°ƒæ•´äºŒæœˆåˆ†çš„å¹´æŸ±, ä»¥æ˜¥åˆ†ä¸ºç•Œ
       if(m==1 && (i+1)==term2) cY=cyclical(y-1900+36);
-      //ÒÀ½ÚÆøÔÂÖù, ÒÔ¡¸½Ú¡¹Îª½ç
+      //ä¾èŠ‚æ°”æœˆæŸ±, ä»¥ã€ŒèŠ‚ã€ä¸ºç•Œ
       if((i+1)==firstNode) cM = cyclical((y-1900)*12+m+13);
-      //ÈÕÖù
+      //æ—¥æŸ±
       cD = cyclical(dayCyclical+i);
 
       //sYear,sMonth,sDay,week,
@@ -470,14 +470,14 @@ function calendar(y,m) {
                                cY ,cM, cD );
    }
 
-   //½ÚÆø
+   //èŠ‚æ°”
    tmp1=sTerm(y,m*2  )-1;
    tmp2=sTerm(y,m*2+1)-1;
    this[tmp1].solarTerms = solarTerm[m*2];
    this[tmp2].solarTerms = solarTerm[m*2+1];
-   if(m==3) this[tmp1].color = 'red'; //ÇåÃ÷ÑÕÉ«
+   if(m==3) this[tmp1].color = 'red'; //æ¸…æ˜é¢œè‰²
 
-   //¹úÀú½ÚÈÕ
+   //å›½å†èŠ‚æ—¥
    for(i in sFtv)
       if(sFtv[i].match(/^(\d{2})(\d{2})([\s\*])(.+)$/))
          if(Number(RegExp.$1)==(m+1)) {
@@ -485,7 +485,7 @@ function calendar(y,m) {
             if(RegExp.$3=='*') this[Number(RegExp.$2)-1].color = 'red';
          }
 
-   //ÔÂÖÜ½ÚÈÕ
+   //æœˆå‘¨èŠ‚æ—¥
    for(i in wFtv)
       if(wFtv[i].match(/^(\d{2})(\d)(\d)([\s\*])(.+)$/))
          if(Number(RegExp.$1)==(m+1)) {
@@ -495,12 +495,12 @@ function calendar(y,m) {
                this[((this.firstWeek>tmp2)?7:0) + 7*(tmp1-1) + tmp2 - this.firstWeek].solarFestival += RegExp.$5 + ' ';
             else {
                tmp1 -= 5;
-               tmp3 = (this.firstWeek+this.length-1)%7; //µ±ÔÂ×îºóÒ»ÌìĞÇÆÚ?
+               tmp3 = (this.firstWeek+this.length-1)%7; //å½“æœˆæœ€åä¸€å¤©æ˜ŸæœŸ?
                this[this.length - tmp3 - 7*tmp1 + tmp2 - (tmp2>tmp3?7:0) - 1 ].solarFestival += RegExp.$5 + ' ';
             }
          }
 
-   //Å©Àú½ÚÈÕ
+   //å†œå†èŠ‚æ—¥
    for(i in lFtv)
       if(lFtv[i].match(/^(\d{2})(.{2})([\s\*])(.+)$/)) {
          tmp1=Number(RegExp.$1)-firstLM;
@@ -515,14 +515,14 @@ function calendar(y,m) {
       }
 
 
-   //¸´»î½ÚÖ»³öÏÖÔÚ3»ò4ÔÂ
+   //å¤æ´»èŠ‚åªå‡ºç°åœ¨3æˆ–4æœˆ
    if(m==2 || m==3) {
       var estDay = new easter(y);
       if(m == estDay.m)
-         this[estDay.d-1].solarFestival = this[estDay.d-1].solarFestival+' ¸´»î½Ú Easter Sunday';
+         this[estDay.d-1].solarFestival = this[estDay.d-1].solarFestival+' å¤æ´»èŠ‚ Easter Sunday';
    }
 
-   //ÔÂÖÜ½ÚÈÕ - user-defined
+   //æœˆå‘¨èŠ‚æ—¥ - user-defined
    for(i in mFtv)
       if(mFtv[i].match(/^(\d{2})(\d)(\d)([\s\*])(.+)$/))
          if(Number(RegExp.$1)==(m+1)) {
@@ -535,54 +535,54 @@ function calendar(y,m) {
             }
             else {
                tmp1 -= 5;
-               tmp3 = (this.firstWeek+this.length-1)%7; //µ±ÔÂ×îºóÒ»ÌìĞÇÆÚ?
+               tmp3 = (this.firstWeek+this.length-1)%7; //å½“æœˆæœ€åä¸€å¤©æ˜ŸæœŸ?
                this[this.length - tmp3 - 7*tmp1 + tmp2 - (tmp2>tmp3?7:0) - 1 ].userFestival += RegExp.$5 + ' ';
                if(RegExp.$4=='*') this[this.length - tmp3 - 7*tmp1 + tmp2 - (tmp2>tmp3?7:0) - 1].color = 'red';
 //               this[this.length - tmp3 - 7*tmp1 + tmp2 - (tmp2>tmp3?7:0) - 1].color = 'red';
             }
          }
 
-   //ºÚÉ«ĞÇÆÚÎå
+   //é»‘è‰²æ˜ŸæœŸäº”
    if((this.firstWeek+12)%7==5)
-      this[12].solarFestival += 'ºÚÉ«ĞÇÆÚÎå ';
+      this[12].solarFestival += 'é»‘è‰²æ˜ŸæœŸäº” ';
 
-   //½ñÈÕ
+   //ä»Šæ—¥
    if(y==tY && m==tM) this[tD-1].isToday = true;
 }
 
-//======================================= ´«»Ø¸ÃÄêµÄ¸´»î½Ú(´º·ÖºóµÚÒ»´ÎÂúÔÂÖÜºóµÄµÚÒ»Ö÷ÈÕ)
+//======================================= ä¼ å›è¯¥å¹´çš„å¤æ´»èŠ‚(æ˜¥åˆ†åç¬¬ä¸€æ¬¡æ»¡æœˆå‘¨åçš„ç¬¬ä¸€ä¸»æ—¥)
 function easter(y) {
 
-   var term2=sTerm(y,5); //È¡µÃ´º·ÖÈÕÆÚ
-   var dayTerm2 = new Date(Date.UTC(y,2,term2,0,0,0,0)); //È¡µÃ´º·ÖµÄ¹úÀúÈÕÆÚÎï¼ş(´º·ÖÒ»¶¨³öÏÖÔÚ3ÔÂ)
-   var lDayTerm2 = new Lunar(dayTerm2); //È¡µÃÈ¡µÃ´º·ÖÅ©Àú
+   var term2=sTerm(y,5); //å–å¾—æ˜¥åˆ†æ—¥æœŸ
+   var dayTerm2 = new Date(Date.UTC(y,2,term2,0,0,0,0)); //å–å¾—æ˜¥åˆ†çš„å›½å†æ—¥æœŸç‰©ä»¶(æ˜¥åˆ†ä¸€å®šå‡ºç°åœ¨3æœˆ)
+   var lDayTerm2 = new Lunar(dayTerm2); //å–å¾—å–å¾—æ˜¥åˆ†å†œå†
 
-   if(lDayTerm2.day<15) //È¡µÃÏÂ¸öÔÂÔ²µÄÏà²îÌìÊı
+   if(lDayTerm2.day<15) //å–å¾—ä¸‹ä¸ªæœˆåœ†çš„ç›¸å·®å¤©æ•°
       var lMlen= 15-lDayTerm2.day;
    else
       var lMlen= (lDayTerm2.isLeap? leapDays(y): monthDays(y,lDayTerm2.month)) - lDayTerm2.day + 15;
 
-   //Ò»ÌìµÈÓÚ 1000*60*60*24 = 86400000 ºÁÃë
-   var l15 = new Date(dayTerm2.getTime() + 86400000*lMlen ); //Çó³öµÚÒ»´ÎÔÂÔ²Îª¹úÀú¼¸ÈÕ
-   var dayEaster = new Date(l15.getTime() + 86400000*( 7-l15.getUTCDay() ) ); //Çó³öÏÂ¸öÖÜÈÕ
+   //ä¸€å¤©ç­‰äº 1000*60*60*24 = 86400000 æ¯«ç§’
+   var l15 = new Date(dayTerm2.getTime() + 86400000*lMlen ); //æ±‚å‡ºç¬¬ä¸€æ¬¡æœˆåœ†ä¸ºå›½å†å‡ æ—¥
+   var dayEaster = new Date(l15.getTime() + 86400000*( 7-l15.getUTCDay() ) ); //æ±‚å‡ºä¸‹ä¸ªå‘¨æ—¥
 
    this.m = dayEaster.getUTCMonth();
    this.d = dayEaster.getUTCDate();
 
 }
 
-//====================== ÖĞÎÄÈÕÆÚ
+//====================== ä¸­æ–‡æ—¥æœŸ
 function cDay(d){
    var s;
 
    switch (d) {
       case 10:
-         s = '³õÊ®'; break;
+         s = 'åˆå'; break;
       case 20:
-         s = '¶şÊ®'; break;
+         s = 'äºŒå'; break;
          break;
       case 30:
-         s = 'ÈıÊ®'; break;
+         s = 'ä¸‰å'; break;
          break;
       default :
          s = nStr2[Math.floor(d/10)];
@@ -591,7 +591,7 @@ function cDay(d){
    return(s);
 }
 
-//====================== ÖĞÎÄÔÂ·İ
+//====================== ä¸­æ–‡æœˆä»½
 function cMonth(m){
 	var s;
 
@@ -611,7 +611,7 @@ function drawCld(SY,SM) {
    var i,sD,s,size;
    cld = new calendar(SY,SM);
 
-   GZ.innerHTML = '&nbsp;&nbsp;&nbsp;&nbsp;Å©Àú' + cyclical(SY-1900+36) + 'Äê ¡¾'+Animals[(SY-4)%12]+'¡¿';
+   GZ.innerHTML = '&nbsp;&nbsp;&nbsp;&nbsp;å†œå†' + cyclical(SY-1900+36) + 'å¹´ ã€'+Animals[(SY-4)%12]+'ã€‘';
 
    for(i=0;i<42;i++) {
 
@@ -629,38 +629,38 @@ function drawCld(SY,SM) {
       sD = i - cld.firstWeek;
 
 
-      if(sD>-1 && sD<cld.length) { //ÈÕÆÚÄÚ
+      if(sD>-1 && sD<cld.length) { //æ—¥æœŸå†…
          sObj.innerHTML = sD+1;
 
-         if(cld[sD].isToday) sObj.className = 'todyaColor'; //½ñÈÕÑÕÉ«
+         if(cld[sD].isToday) sObj.className = 'todyaColor'; //ä»Šæ—¥é¢œè‰²
 
-         sObj.style.color = cld[sD].color; //¹ú¶¨¼ÙÈÕÑÕÉ«
+         sObj.style.color = cld[sD].color; //å›½å®šå‡æ—¥é¢œè‰²
 
-         if(cld[sD].lDay==1) //ÏÔÊ¾Å©ÀúÔÂ
-            lObj.innerHTML = '<STRONG>'+(cld[sD].isLeap?'Èò':'') + cMonth(cld[sD].lMonth) + 'ÔÂ' + (monthDays(cld[sD].lYear,cld[sD].lMonth)==29?'Ğ¡':'´ó')+'</STRONG>';
-         else //ÏÔÊ¾Å©ÀúÈÕ
+         if(cld[sD].lDay==1) //æ˜¾ç¤ºå†œå†æœˆ
+            lObj.innerHTML = '<STRONG>'+(cld[sD].isLeap?'é—°':'') + cMonth(cld[sD].lMonth) + 'æœˆ' + (monthDays(cld[sD].lYear,cld[sD].lMonth)==29?'å°':'å¤§')+'</STRONG>';
+         else //æ˜¾ç¤ºå†œå†æ—¥
             lObj.innerHTML = cDay(cld[sD].lDay);
 
 
         s=cld[sD].userFestival;
-        if(s.length>0) { //Ö¸¶¨½ÚÈÕ
+        if(s.length>0) { //æŒ‡å®šèŠ‚æ—¥
            if(s.length>nDetailLength) s = s.substr(0, nDetailLength)+'-';
            s = s.fontcolor('red');
         }
         else {
          s=cld[sD].lunarFestival;
-         if(s.length>0) { //Å©Àú½ÚÈÕ
+         if(s.length>0) { //å†œå†èŠ‚æ—¥
             if(s.length>nDetailLength) s = s.substr(0, nDetailLength)+'-';
             s = s.fontcolor('red');
          }
-         else { //¹úÀú½ÚÈÕ
+         else { //å›½å†èŠ‚æ—¥
             s=cld[sD].solarFestival;
             if(s.length>0) {
                size = (s.charCodeAt(0)>0 && s.charCodeAt(0)<128)?8:4;
                if(s.length>nDetailLength) s = s.substr(0, nDetailLength)+'-';
                s = s.fontcolor('#666666');
             }
-            else { //Ø¥ËÄ½ÚÆø
+            else { //å»¿å››èŠ‚æ°”
                s=cld[sD].solarTerms;
                if(s.length>0) s = s.fontcolor('limegreen');
             }
@@ -669,7 +669,7 @@ function drawCld(SY,SM) {
          if(s.length>0) lObj.innerHTML = s;
 
       }
-      else { //·ÇÈÕÆÚ
+      else { //éæ—¥æœŸ
          sObj.innerHTML = '';
          lObj.innerHTML = '';
       }
@@ -681,7 +681,7 @@ function drawCld(SY,SM) {
 var dStyle;
 document.onmousemove = mEvn;
 
-//ÏÔÊ¾ÏêÏ¸ÈÕÆÚ×ÊÁÏ
+//æ˜¾ç¤ºè¯¦ç»†æ—¥æœŸèµ„æ–™
 function mOvr(v) {
 	var s,festival;
 	if(document.all){
@@ -706,9 +706,9 @@ function mOvr(v) {
          festival = '<DIV CLASS="FESTIVAL">'+cld[d].solarTerms + ' ' + cld[d].userFestival + ' ' + cld[d].solarFestival + ' ' + cld[d].lunarFestival+'</DIV>';
 
       s= '<DIV ID="popDETAIL">' +
-         '<DIV CLASS="SOLAR">'+cld[d].sYear+' Äê '+cld[d].sMonth+' ÔÂ '+cld[d].sDay+' ÈÕ<BR />ĞÇÆÚ'+cld[d].week+'</DIV>'+
-         '<DIV CLASS="LUNAR">Å©Àú'+(cld[d].isLeap?'Èò ':' ')+cld[d].lMonth+' ÔÂ '+cld[d].lDay+' ÈÕ</DIV>'+
-         '<DIV CLASS="GANZHI">'+cld[d].cYear+'Äê '+cld[d].cMonth+'ÔÂ '+cld[d].cDay + 'ÈÕ</DIV>'+
+         '<DIV CLASS="SOLAR">'+cld[d].sYear+' å¹´ '+cld[d].sMonth+' æœˆ '+cld[d].sDay+' æ—¥<BR />æ˜ŸæœŸ'+cld[d].week+'</DIV>'+
+         '<DIV CLASS="LUNAR">å†œå†'+(cld[d].isLeap?'é—° ':' ')+cld[d].lMonth+' æœˆ '+cld[d].lDay+' æ—¥</DIV>'+
+         '<DIV CLASS="GANZHI">'+cld[d].cYear+'å¹´ '+cld[d].cMonth+'æœˆ '+cld[d].cDay + 'æ—¥</DIV>'+
          festival +'</DIV>';
 
       //document.all["detail"].innerHTML = s;
@@ -730,14 +730,14 @@ function mOvr(v) {
    }
 }
 
-//Çå³ıÏêÏ¸ÈÕÆÚ×ÊÁÏ
+//æ¸…é™¤è¯¦ç»†æ—¥æœŸèµ„æ–™
 function mOut() {
    if ( cnt >= 1 ) { sw = 0; }
    if ( sw == 0 ) { snow = 0; dStyle.visibility = "hidden";}
    else cnt++;
 }
 
-//È¡µÃÎ»ÖÃ
+//å–å¾—ä½ç½®
 function mEvn(e) {
 	if(document.all){
 		x=event.x;
@@ -814,7 +814,7 @@ function initialize() {
    if(showMap){
 	   initialize_utc();
 	}
-   //ÔÂÀú
+   //æœˆå†
 	if(document.all){
 	}
 	else{
@@ -835,33 +835,33 @@ function terminate() {
 }
 //-->
 </SCRIPT>
-<title>ÍòÄêÀú</title>
+<title>ä¸‡å¹´å†</title>
 <link rel="stylesheet" href="wnlstyle.css">
 
 </head>
 <BODY onload="initialize()" onunload="terminate()">
-<span class='title'><a href="./">ÍòÄêÀú</a><hr /></span>
+<span class='title'><a href="./">ä¸‡å¹´å†</a><hr /></span>
 
 <TABLE align="center">
   <TR>
-<!------------------------------ ÍòÄêÀú ----------------------------------->
+<!------------------------------ ä¸‡å¹´å† ----------------------------------->
     <TD id="Calendar">
     <FORM name="CLD">
 		<TABLE>
 	    <TR CLASS="HEADER1">
-        	<TD colSpan=7>¹«Ôª          	<SELECT onchange="JAVASCRIPT:changeCld()" name="SY">
+        	<TD colSpan=7>å…¬å…ƒ          	<SELECT onchange="JAVASCRIPT:changeCld()" name="SY">
               	<SCRIPT>
             	for(i=1900;i<2051;i++) document.write('<option>'+i+'</option>')
             	</SCRIPT>
-            </SELECT>Äê            <SELECT onchange="javascript:changeCld()" name="SM">
+            </SELECT>å¹´            <SELECT onchange="javascript:changeCld()" name="SM">
              	<SCRIPT>
             		for(i=1;i<13;i++) document.write('<option>'+i+'</option>')
             	</SCRIPT>
-            </SELECT>ÔÂ            <SPAN id="GZ">&nbsp;</SPAN><BR />
+            </SELECT>æœˆ            <SPAN id="GZ">&nbsp;</SPAN><BR />
             </TD>
        	</TR>
         <TR CLASS="HEADER2">
-        <td CLASS='WEEKDAY'>ÈÕ</td><td CLASS='WEEKDAY'>Ò»</td><td CLASS='WEEKDAY'>¶ş</td><td CLASS='WEEKDAY'>Èı</td><td CLASS='WEEKDAY'>ËÄ</td><td CLASS='WEEKDAY'>Îå</td><td CLASS='WEEKDAY'>Áù</td>       	</TR>
+        <td CLASS='WEEKDAY'>æ—¥</td><td CLASS='WEEKDAY'>ä¸€</td><td CLASS='WEEKDAY'>äºŒ</td><td CLASS='WEEKDAY'>ä¸‰</td><td CLASS='WEEKDAY'>å››</td><td CLASS='WEEKDAY'>äº”</td><td CLASS='WEEKDAY'>å…­</td>       	</TR>
         <SCRIPT>
             var gNum;
             for(i=0;i<6;i++) {
@@ -879,13 +879,13 @@ function terminate() {
         </TABLE>
   	</TD>
    	<TD id="button"><BR /><BR /><BR />
-   		Äê<BR />
-   		<SPAN CLASS="BUTTON"><a href="#" onclick="JAVASCRIPT:pushBtm('YU')">¡ø</a><BR />
-   		<a href="#" onclick="JAVASCRIPT:pushBtm('YD')">¨‹</a><BR /><BR />
-      	ÔÂ<BR />
-      	<a href="#" onclick="JAVASCRIPT:pushBtm('MU')">¡ø</a><BR />
-      	<a href="#" onclick="JAVASCRIPT:pushBtm('MD')">¨‹</a></SPAN><BR /><BR />
-      	<BUTTON onclick="JAVASCRIPT:pushBtm('')">µ±<BR />ÔÂ</BUTTON>
+   		å¹´<BR />
+   		<SPAN CLASS="BUTTON"><a href="#" onclick="JAVASCRIPT:pushBtm('YU')">â–²</a><BR />
+   		<a href="#" onclick="JAVASCRIPT:pushBtm('YD')">â–¼</a><BR /><BR />
+      	æœˆ<BR />
+      	<a href="#" onclick="JAVASCRIPT:pushBtm('MU')">â–²</a><BR />
+      	<a href="#" onclick="JAVASCRIPT:pushBtm('MD')">â–¼</a></SPAN><BR /><BR />
+      	<BUTTON onclick="JAVASCRIPT:pushBtm('')">å½“<BR />æœˆ</BUTTON>
 	</FORM>
 	</TD></TR>
 </TABLE>

@@ -139,7 +139,7 @@ char qry_mail_dir[STRLEN];
 	}
 	lseek(fd, (st.st_size - (sizeof (struct fileheader) - offset)),
 	      SEEK_SET);
-/*ÀëÏß²éÑ¯ĞÂĞÅÖ»Òª²éÑ¯×îºóÒ»·âÊÇ·ñÎªĞÂĞÅ£¬ÆäËû²¢²»ÖØÒª*/
+/*ç¦»çº¿æŸ¥è¯¢æ–°ä¿¡åªè¦æŸ¥è¯¢æœ€åä¸€å°æ˜¯å¦ä¸ºæ–°ä¿¡ï¼Œå…¶ä»–å¹¶ä¸é‡è¦*/
 /*Modify by SmallPig*/
 	read(fd, &accessed, sizeof (accessed));
 	if (!(accessed & FH_READ)) {
@@ -159,28 +159,28 @@ mailall()
 	int hour;
 	int save_in_mail;
 
-	strcpy(title, "Ã»Ö÷Ìâ");
+	strcpy(title, "æ²¡ä¸»é¢˜");
 	modify_user_mode(SMAIL);
 	clear();
 	move(0, 0);
 	sprintf(fname, "tmp/mailall.%s", currentuser->userid);
-	prints("ÄãÒª¼Ä¸øËùÓĞµÄ£º\n");
-	prints("(0) ·ÅÆú\n");
-	strcpy(doc[0], "(1) ÉĞÎ´Í¨¹ıÉí·İÈ·ÈÏµÄÊ¹ÓÃÕß");
-	strcpy(doc[1], "(2) ËùÓĞÍ¨¹ıÉí·İÈ·ÈÏµÄÊ¹ÓÃÕß");
-	strcpy(doc[2], "(3) ËùÓĞµÄ°æÖ÷");
-	strcpy(doc[3], "(4) ±¾Õ¾ÖÇÄÒÍÅ");
-	strcpy(doc[4], "(5) ËùÓĞ±¾×éÖ¯»áÔ±");
-	strcpy(doc[5], "(6) ËùÓĞSYSOP");
+	prints("ä½ è¦å¯„ç»™æ‰€æœ‰çš„ï¼š\n");
+	prints("(0) æ”¾å¼ƒ\n");
+	strcpy(doc[0], "(1) å°šæœªé€šè¿‡èº«ä»½ç¡®è®¤çš„ä½¿ç”¨è€…");
+	strcpy(doc[1], "(2) æ‰€æœ‰é€šè¿‡èº«ä»½ç¡®è®¤çš„ä½¿ç”¨è€…");
+	strcpy(doc[2], "(3) æ‰€æœ‰çš„ç‰ˆä¸»");
+	strcpy(doc[3], "(4) æœ¬ç«™æ™ºå›Šå›¢");
+	strcpy(doc[4], "(5) æ‰€æœ‰æœ¬ç»„ç»‡ä¼šå‘˜");
+	strcpy(doc[5], "(6) æ‰€æœ‰SYSOP");
 	for (i = 0; i < 6; i++)
 		prints("%s\n", doc[i]);
-	getdata(9, 0, "ÇëÊäÈëÄ£Ê½ (0~6)? [0]: ", ans, 2, DOECHO, YEA);
+	getdata(9, 0, "è¯·è¾“å…¥æ¨¡å¼ (0~6)? [0]: ", ans, 2, DOECHO, YEA);
 	if (ans[0] - '0' < 1 || ans[0] - '0' > 6) {
 		return NA;
 	}
-	getdata(10, 0, "ÇëÊäÈëÉÏÕ¾Ê±¼äÏÂÏŞ(°´Ğ¡Ê±)[0]: ", str, 5, DOECHO, YEA);
+	getdata(10, 0, "è¯·è¾“å…¥ä¸Šç«™æ—¶é—´ä¸‹é™(æŒ‰å°æ—¶)[0]: ", str, 5, DOECHO, YEA);
 	hour = atoi(str);
-	sprintf(buf, "ÊÇ·ñÈ·¶¨¼Ä¸ø%s ²¢ÇÒÉÏÕ¾Ê±¼ä²»Ğ¡ÓÚ%dĞ¡Ê±?",
+	sprintf(buf, "æ˜¯å¦ç¡®å®šå¯„ç»™%s å¹¶ä¸”ä¸Šç«™æ—¶é—´ä¸å°äº%då°æ—¶?",
 		doc[ans[0] - '0' - 1], hour);
 	move(11, 0);
 	if (askyn(buf, NA, NA) == NA)
@@ -188,11 +188,11 @@ mailall()
 	save_in_mail = in_mail;
 	in_mail = YEA;
 	header.reply_mode = NA;
-	strcpy(header.title, "Ã»Ö÷Ìâ");
+	strcpy(header.title, "æ²¡ä¸»é¢˜");
 	strcpy(header.ds, doc[ans[0] - '0' - 1]);
 	header.postboard = NA;
 	if (post_header(&header))
-		sprintf(save_title, "[Type %c ¹«¸æ] %.60s", ans[0],
+		sprintf(save_title, "[Type %c å…¬å‘Š] %.60s", ans[0],
 			header.title);
 	setquotefile("");
 	do_quote(fname, header.include_mode);
@@ -206,7 +206,7 @@ mailall()
 	move(t_lines - 1, 0);
 	clrtoeol();
 	prints
-	    ("\033[5;1;32;44mÕıÔÚ¼Ä¼şÖĞ£¬ÇëÉÔºò.....                                                        \033[m");
+	    ("\033[5;1;32;44mæ­£åœ¨å¯„ä»¶ä¸­ï¼Œè¯·ç¨å€™.....                                                        \033[m");
 	refresh();
 	mailtoall(ans[0] - '0', hour);
 	move(t_lines - 1, 0);
@@ -244,18 +244,18 @@ int mailsecbm() {
 	
 	modify_user_mode(SMAIL);
 	clear();
-	stand_title("¼ÄĞÅ¸øÇøÄÚ°æÖ÷");
-	getdata(1, 0, "ÇëÊäÈëÇø´úºÅ:", secbuf, 4, DOECHO, YEA);
+	stand_title("å¯„ä¿¡ç»™åŒºå†…ç‰ˆä¸»");
+	getdata(1, 0, "è¯·è¾“å…¥åŒºä»£å·:", secbuf, 4, DOECHO, YEA);
 	if (secbuf[0] == '\0')
 		return -1;
 	move(2, 0);
 	if ((sec  = getsectree(secbuf)) == &sectree) {
-		prints("´íÎóµÄ·ÖÇø!");
+		prints("é”™è¯¯çš„åˆ†åŒº!");
 		pressanykey();
 		return -1;
 	}
 	if (!USERPERM(currentuser, PERM_SYSOP) && !issecm(secbuf, currentuser->userid)) {
-		prints("ÄúÎŞÈ¨ÔÚ¸ÃÇø¼Ä³ö°æÖ÷ÈºÌåĞÅ¼ş.");
+		prints("æ‚¨æ— æƒåœ¨è¯¥åŒºå¯„å‡ºç‰ˆä¸»ç¾¤ä½“ä¿¡ä»¶.");
 		pressanykey();
 		return -1;
 	}
@@ -264,12 +264,12 @@ int mailsecbm() {
 		return -1;
 	if ((cnt = listfilecontent(bmfile)) <= 0)
 		return 0;
-	sprintf(buf, "È·ÊµÒª¸ø%sÇøµÄËùÓĞ°æÖ÷¼Ä³öÈºÌåĞÅ¼şÂğ", secbuf);
+	sprintf(buf, "ç¡®å®è¦ç»™%såŒºçš„æ‰€æœ‰ç‰ˆä¸»å¯„å‡ºç¾¤ä½“ä¿¡ä»¶å—", secbuf);
 	move(2, 0);
 	if (askyn(buf, YEA, NA) == NA)
 		return -2;
 	do_gsend(NULL, NULL, cnt, bmfile);
-	sprintf(buf, "%sÇø°æÖ÷Ãûµ¥", secbuf);
+	sprintf(buf, "%såŒºç‰ˆä¸»åå•", secbuf);
 	system_mail_file(bmfile, currentuser->userid, buf, currentuser->userid);
 	unlink(bmfile);
 	return 0;
@@ -288,12 +288,12 @@ m_internet()
 	}
 	modify_user_mode(SMAIL);
 
-	getdata(1, 0, "ÊÕĞÅÈËE-mail£º", receiver, 65, DOECHO, YEA);
+	getdata(1, 0, "æ”¶ä¿¡äººE-mailï¼š", receiver, 65, DOECHO, YEA);
 	sprintf(genbuf, ".bbs@%s", email_domain());
 	if (strstr(receiver, genbuf)
 	    || strstr(receiver, ".bbs@localhost")) {
 		move(3, 0);
-		prints("Õ¾ÄÚĞÅ¼ş, ÇëÓÃ (S)end Ö¸ÁîÀ´¼Ä\n");
+		prints("ç«™å†…ä¿¡ä»¶, è¯·ç”¨ (S)end æŒ‡ä»¤æ¥å¯„\n");
 		pressreturn();
 	} else if (!invalidaddr(receiver)) {
 		*quote_file = '\0';
@@ -301,7 +301,7 @@ m_internet()
 		do_send(receiver, NULL);
 	} else {
 		move(3, 0);
-		prints("ÊÕĞÅÈË²»ÕıÈ·, ÇëÖØĞÂÑ¡È¡Ö¸Áî\n");
+		prints("æ”¶ä¿¡äººä¸æ­£ç¡®, è¯·é‡æ–°é€‰å–æŒ‡ä»¤\n");
 		pressreturn();
 	}
 	clear();
@@ -356,7 +356,7 @@ char *userid, *title;
       edit_mail_file:
 	if (title == NULL) {
 		header.reply_mode = NA;
-		strcpy(header.title, "Ã»Ö÷Ìâ");
+		strcpy(header.title, "æ²¡ä¸»é¢˜");
 	} else {
 		header.reply_mode = YEA;
 		strcpy(header.title, title);
@@ -385,16 +385,16 @@ char *userid, *title;
 		}
 		add_loginfo(filepath);
 		clear();
-		prints("ĞÅ¼ş¼´½«¼Ä¸ø %s \n", uid);
-		prints("±êÌâÎª£º %s \n", header.title);
-		if (askyn("È·¶¨Òª¼Ä³öÂğ", YEA, NA) == NA) {
-			prints("\nĞÅ¼şÒÑÈ¡Ïû...\n");
+		prints("ä¿¡ä»¶å³å°†å¯„ç»™ %s \n", uid);
+		prints("æ ‡é¢˜ä¸ºï¼š %s \n", header.title);
+		if (askyn("ç¡®å®šè¦å¯„å‡ºå—", YEA, NA) == NA) {
+			prints("\nä¿¡ä»¶å·²å–æ¶ˆ...\n");
 			res = -2;
 		} else {
-			if (askyn("ÊÇ·ñ±¸·İ¸ø×Ô¼º", NA, NA) == YEA)
+			if (askyn("æ˜¯å¦å¤‡ä»½ç»™è‡ªå·±", NA, NA) == YEA)
 				mail_file(filepath, currentuser->userid,
 					  save_title2, currentuser->userid);
-			prints("ÇëÉÔºò, ĞÅ¼ş´«µİÖĞ...\n");
+			prints("è¯·ç¨å€™, ä¿¡ä»¶ä¼ é€’ä¸­...\n");
 			refresh();
 			res = bbs_sendmail(filepath, header.title, uid, currentuser->userid, 0);
 		}
@@ -411,7 +411,7 @@ char *userid, *title;
 		}
 		add_loginfo(filepath);
 		clear();
-		if (askyn("ÊÇ·ñ±¸·İ¸ø×Ô¼º", NA, NA) == YEA)
+		if (askyn("æ˜¯å¦å¤‡ä»½ç»™è‡ªå·±", NA, NA) == YEA)
 			mail_file(filepath, currentuser->userid, save_title2,
 				  currentuser->userid);
 		setmailfile(genbuf, uid, DOT_DIR);
@@ -432,7 +432,7 @@ m_send(userid)
 char userid[];
 {
 	char uident[STRLEN];
-	// ÓÀÔ¶¿ÉÒÔ¸ø SYSOP ·¢ĞÅ
+	// æ°¸è¿œå¯ä»¥ç»™ SYSOP å‘ä¿¡
 	if (userid == NULL || strcmp(userid, "SYSOP")) {
 		if (check_mail_perm()) {
 			pressreturn();
@@ -445,7 +445,7 @@ char userid[];
 				   || */ userid == NULL) {
 		move(1, 0);
 		clrtoeol();
-		usercomplete("ÊÕĞÅÈË£º ", uident);
+		usercomplete("æ”¶ä¿¡äººï¼š ", uident);
 		if (uident[0] == '\0') {
 			return FULLUPDATE;
 		}
@@ -455,16 +455,16 @@ char userid[];
 	*quote_file = '\0';
 	switch (do_send(uident, NULL)) {
 	case -1:
-		prints("ÊÕĞÅÕß²»ÕıÈ·\n");
+		prints("æ”¶ä¿¡è€…ä¸æ­£ç¡®\n");
 		break;
 	case -2:
-		prints("È¡Ïû\n");
+		prints("å–æ¶ˆ\n");
 		break;
 	case -3:
-		prints("[%s] ÎŞ·¨ÊÕĞÅ\n", uident);
+		prints("[%s] æ— æ³•æ”¶ä¿¡\n", uident);
 		break;
 	default:
-		prints("ĞÅ¼şÒÑ¼Ä³ö\n");
+		prints("ä¿¡ä»¶å·²å¯„å‡º\n");
 	}
 	pressreturn();
 	return FULLUPDATE;
@@ -504,8 +504,8 @@ struct fileheader *fptr;
 	idc++;
 	if ((fptr->accessed & FH_READ))
 		return 0;
-	prints("¶ÁÈ¡ %s ¼ÄÀ´µÄ '%s' ?\n", fptr->owner, fptr->title);
-	getdata(1, 0, "(Y)¶ÁÈ¡ (N)²»¶Á (Q)Àë¿ª [Y]: ", genbuf, 2, DOECHO, YEA);
+	prints("è¯»å– %s å¯„æ¥çš„ '%s' ?\n", fptr->owner, fptr->title);
+	getdata(1, 0, "(Y)è¯»å– (N)ä¸è¯» (Q)ç¦»å¼€ [Y]: ", genbuf, 2, DOECHO, YEA);
 	if (genbuf[0] == 'q' || genbuf[0] == 'Q') {
 		clear();
 		return QUIT;
@@ -519,7 +519,7 @@ struct fileheader *fptr;
 	delete_it = NA;
 	while (!done) {
 		move(t_lines - 1, 0);
-		prints("(R)»ØĞÅ, (D)É¾³ı, (G)¼ÌĞø ? [G]: ");
+		prints("(R)å›ä¿¡, (D)åˆ é™¤, (G)ç»§ç»­ ? [G]: ");
 		switch (egetch()) {
 		case 'R':
 		case 'r':
@@ -539,8 +539,8 @@ struct fileheader *fptr;
 	}
 	if (delete_it) {
 		clear();
-		prints("É¾³ıĞÅ¼ş '%s' ", fptr->title);
-		getdata(1, 0, "(Y)È·¶¨ ,(N)È¡Ïû [N]: ", genbuf, 2, DOECHO, YEA);
+		prints("åˆ é™¤ä¿¡ä»¶ '%s' ", fptr->title);
+		getdata(1, 0, "(Y)ç¡®å®š ,(N)å–æ¶ˆ [N]: ", genbuf, 2, DOECHO, YEA);
 		if (genbuf[0] == 'Y' || genbuf[0] == 'y') {	/* if not yes quit */
 			fptr->accessed |= FH_DEL;
 		}
@@ -578,13 +578,13 @@ m_new()
 static int
 mailtitle()
 {
-	showtitle("ÓÊ¼şÑ¡µ¥    ", MY_BBS_NAME);
+	showtitle("é‚®ä»¶é€‰å•    ", MY_BBS_NAME);
 
 	prints
-	    ("Àë¿ª[\033[1;32m¡û\033[m,\033[1;32me\033[m]  Ñ¡Ôñ[\033[1;32m¡ü\033[m,\033[1;32m¡ı\033[m]  ÔÄ¶ÁĞÅ¼ş[\033[1;32m¡ú\033[m,\033[1;32mRtn\033[m]  »ØĞÅ[\033[1;32mR\033[m]  ¿³ĞÅ£¯Çå³ı¾ÉĞÅ[\033[1;32md\033[m,\033[1;32mD\033[m]  ÇóÖú[\033[1;32mh\033[m]\033[m\n");
-	prints("\033[1;44m±àºÅ   %-12s %6s  %-28s %d %s %d %s\033[m\n",
-	       "·¢ĞÅÕß", "ÈÕ  ÆÚ", "±ê  Ìâ          µ±Ç°ĞÅÏäÈİÁ¿",
-	       max_mailsize(currentuser), "k,ÒÑÓÃ¿Õ¼ä",
+	    ("ç¦»å¼€[\033[1;32mâ†\033[m,\033[1;32me\033[m]  é€‰æ‹©[\033[1;32mâ†‘\033[m,\033[1;32mâ†“\033[m]  é˜…è¯»ä¿¡ä»¶[\033[1;32mâ†’\033[m,\033[1;32mRtn\033[m]  å›ä¿¡[\033[1;32mR\033[m]  ç ä¿¡ï¼æ¸…é™¤æ—§ä¿¡[\033[1;32md\033[m,\033[1;32mD\033[m]  æ±‚åŠ©[\033[1;32mh\033[m]\033[m\n");
+	prints("\033[1;44mç¼–å·   %-12s %6s  %-28s %d %s %d %s\033[m\n",
+	       "å‘ä¿¡è€…", "æ—¥  æœŸ", "æ ‡  é¢˜          å½“å‰ä¿¡ç®±å®¹é‡",
+	       max_mailsize(currentuser), "k,å·²ç”¨ç©ºé—´",
 	       get_mailsize(currentuser), "k");
 	clrtobot();
 	return 0;
@@ -623,8 +623,8 @@ char buf[512];
 	strsncpy(b2, ent->owner, sizeof (b2));
 
 	//add by gluon
-	/* Added by deardragon 1999.11.15 ¸øÒÑ»ØĞÅ¼ş¼ÓÉÏ "»ØĞÅ" ±ê¼Ç ('R') */
-	if (ent->accessed & FH_REPLIED)	/* ÓÊ¼şÒÑ»Ø¸´ */
+	/* Added by deardragon 1999.11.15 ç»™å·²å›ä¿¡ä»¶åŠ ä¸Š "å›ä¿¡" æ ‡è®° ('R') */
+	if (ent->accessed & FH_REPLIED)	/* é‚®ä»¶å·²å›å¤ */
 		replymark = 'R';
 	else
 		replymark = ' ';
@@ -654,7 +654,7 @@ char buf[512];
 			same ? c1 : "", ent->title);
 	} else {
 		sprintf(buf,
-			" %s%3d\033[m%c%c%c %-12.12s %6.6s %c¡ï %s%.47s\033[m",
+			" %s%3d\033[m%c%c%c %-12.12s %6.6s %câ˜… %s%.47s\033[m",
 			same ? c2 : "", num, delmark, replymark, status, b2,
 			date, ent->accessed & FH_ATTACHED ? '@' : ' ',
 			same ? c2 : "", ent->title);
@@ -680,7 +680,7 @@ char *direct;
 	while (!done) {
 		ansimore(notgenbuf, NA);
 		move(t_lines - 1, 0);
-		prints("(R)»ØĞÅ, (D)É¾³ı, (G)¼ÌĞø? [G]: ");
+		prints("(R)å›ä¿¡, (D)åˆ é™¤, (G)ç»§ç»­? [G]: ");
 		switch (egetch()) {
 		case 'R':
 		case 'r':
@@ -742,7 +742,7 @@ char *direct;
 		char filename[STRLEN];
 		directfile(filename, direct, fh2fname(fileinfo));
 		if (!getdocauthor(filename, uid, sizeof (uid))) {
-			prints("ÎŞ·¨Í¶µİ\n");
+			prints("æ— æ³•æŠ•é€’\n");
 			pressreturn();
 			return FULLUPDATE;
 		}
@@ -761,17 +761,17 @@ char *direct;
 	strcpy(quote_user, fileinfo->owner);
 	switch (do_send(uid, title)) {
 	case -1:
-		prints("ÎŞ·¨Í¶µİ\n");
+		prints("æ— æ³•æŠ•é€’\n");
 		break;
 	case -2:
-		prints("È¡Ïû»ØĞÅ\n");
+		prints("å–æ¶ˆå›ä¿¡\n");
 		break;
 	case -3:
-		prints("[%s] ÎŞ·¨ÊÕĞÅ\n", uid);
+		prints("[%s] æ— æ³•æ”¶ä¿¡\n", uid);
 		break;
 	default:
 		//add by gluon
-		/* Added bye deardragon 1999.11.15 ¸øÒÑ»ØĞÅ¼ş¼ÓÉÏ "»ØĞÅ" ±ê¼Ç ('R') */
+		/* Added bye deardragon 1999.11.15 ç»™å·²å›ä¿¡ä»¶åŠ ä¸Š "å›ä¿¡" æ ‡è®° ('R') */
 		if (ent >= 0) {
 			fileinfo->accessed |= FH_REPLIED;
 			substitute_record(direct, fileinfo, sizeof (*fileinfo),
@@ -779,7 +779,7 @@ char *direct;
 		}
 		/* Added End. */
 		//end
-		prints("ĞÅ¼şÒÑ¼Ä³ö\n");
+		prints("ä¿¡ä»¶å·²å¯„å‡º\n");
 	}
 	pressreturn();
 	return FULLUPDATE;
@@ -796,13 +796,13 @@ char *direct;
 	clear();
 	if (-2 == get_mailsize(currentuser)) {
 		errlog("strange user %s", currentuser->userid);
-		prints("ÓÊÏäÄÚ²¿´íÎó,ÇëÁªÏµÏµÍ³Î¬»¤");
+		prints("é‚®ç®±å†…éƒ¨é”™è¯¯,è¯·è”ç³»ç³»ç»Ÿç»´æŠ¤");
 		pressreturn();
 		clear();
 		return FULLUPDATE;
 	}
-	prints("Èç¹ûÕâÊÇÒ»·âÕ¾ÍâµÄÀ¬»øÓÊ¼ş£¬ÇëÄúÊ¹ÓÃ b ¼üÀ´½øĞĞÉ¾³ı£¬ÒÔ±ãÎÒÃÇ¸Ä½øÏµÍ³¡£\n");
-	prints("É¾³ıĞÅ¼ş [%s] ", fileinfo->title);
+	prints("å¦‚æœè¿™æ˜¯ä¸€å°ç«™å¤–çš„åƒåœ¾é‚®ä»¶ï¼Œè¯·æ‚¨ä½¿ç”¨ b é”®æ¥è¿›è¡Œåˆ é™¤ï¼Œä»¥ä¾¿æˆ‘ä»¬æ”¹è¿›ç³»ç»Ÿã€‚\n");
+	prints("åˆ é™¤ä¿¡ä»¶ [%s] ", fileinfo->title);
 	getdata(2, 0, "(Yes, or No) [N]: ", genbuf, 2, DOECHO, YEA);
 	if (genbuf[0] != 'Y' && genbuf[0] != 'y') {	/* if not yes quit */
 		move(3, 0);
@@ -841,16 +841,16 @@ char *direct;
 	directfile(buf, direct, fh2fname(fileinfo));
 	switch (doforward(buf, fileinfo->title, 0)) {
 	case 0:
-		prints("ÎÄÕÂ×ª¼ÄÍê³É!\n");
+		prints("æ–‡ç« è½¬å¯„å®Œæˆ!\n");
 		break;
 	case -1:
-		prints("×ª¼ÄÊ§°Ü: ÏµÍ³·¢Éú´íÎó.\n");
+		prints("è½¬å¯„å¤±è´¥: ç³»ç»Ÿå‘ç”Ÿé”™è¯¯.\n");
 		break;
 	case -2:
-		prints("×ª¼ÄÊ§°Ü: ²»ÕıÈ·µÄÊÕĞÅµØÖ·.\n");
+		prints("è½¬å¯„å¤±è´¥: ä¸æ­£ç¡®çš„æ”¶ä¿¡åœ°å€.\n");
 		break;
 	default:
-		prints("È¡Ïû×ª¼Ä...\n");
+		prints("å–æ¶ˆè½¬å¯„...\n");
 	}
 	do_delay(1);
 	pressreturn();
@@ -871,16 +871,16 @@ char *direct;
 	directfile(buf, direct, fh2fname(fileinfo));
 	switch (doforward(buf, fileinfo->title, 1)) {
 	case 0:
-		prints("ÎÄÕÂ×ª¼ÄÍê³É!\n");
+		prints("æ–‡ç« è½¬å¯„å®Œæˆ!\n");
 		break;
 	case -1:
-		prints("×ª¼ÄÊ§°Ü: ÏµÍ³·¢Éú´íÎó.\n");
+		prints("è½¬å¯„å¤±è´¥: ç³»ç»Ÿå‘ç”Ÿé”™è¯¯.\n");
 		break;
 	case -2:
-		prints("×ª¼ÄÊ§°Ü: ²»ÕıÈ·µÄÊÕĞÅµØÖ·.\n");
+		prints("è½¬å¯„å¤±è´¥: ä¸æ­£ç¡®çš„æ”¶ä¿¡åœ°å€.\n");
 		break;
 	default:
-		prints("È¡Ïû×ª¼Ä...\n");
+		prints("å–æ¶ˆè½¬å¯„...\n");
 	}
 	do_delay(1);
 	pressreturn();
@@ -898,7 +898,7 @@ char *direct;
 {
 	if (-2 == get_mailsize(currentuser)) {
 		errlog("strange user %s", currentuser->userid);
-		prints("ÓÊÏäÄÚ²¿´íÎó,ÇëÁªÏµÏµÍ³Î¬»¤");
+		prints("é‚®ç®±å†…éƒ¨é”™è¯¯,è¯·è”ç³»ç³»ç»Ÿç»´æŠ¤");
 		pressreturn();
 		clear();
 		return FULLUPDATE;
@@ -935,46 +935,46 @@ char *direct;
 }
 
 struct one_key mail_comms[] = {
-	{'d', mail_del, "É¾³ıĞÅ¼ş"},
-	{'D', mail_del_range, "Çø¶ÎÉ¾³ı"},
-	{Ctrl('P'), M_send, "·¢ËÍĞÅ¼ş"},
-	{'E', edit_post, "±à¼­ĞÅ¼ş"},
-	{'r', mail_read, "ÔÄ¶ÁĞÅ¼ş"},
-	{'R', mail_reply, "»Ø¸´ĞÅ¼ş"},
-	{'m', mail_mark, "markĞÅ¼ş"},
-	{'i', Save_post, "½«ÎÄÕÂ´æÈëÔİ´æµµ"},
-	{'I', Import_post, "½«ĞÅ¼ş·ÅÈë¾«»ªÇø"},
-	{'x', into_announce, "½øÈë¾«»ªÇø"},
-	{KEY_TAB, show_user_notes, "²é¿´ÓÃ»§±¸ÍüÂ¼"},
+	{'d', mail_del, "åˆ é™¤ä¿¡ä»¶"},
+	{'D', mail_del_range, "åŒºæ®µåˆ é™¤"},
+	{Ctrl('P'), M_send, "å‘é€ä¿¡ä»¶"},
+	{'E', edit_post, "ç¼–è¾‘ä¿¡ä»¶"},
+	{'r', mail_read, "é˜…è¯»ä¿¡ä»¶"},
+	{'R', mail_reply, "å›å¤ä¿¡ä»¶"},
+	{'m', mail_mark, "markä¿¡ä»¶"},
+	{'i', Save_post, "å°†æ–‡ç« å­˜å…¥æš‚å­˜æ¡£"},
+	{'I', Import_post, "å°†ä¿¡ä»¶æ”¾å…¥ç²¾ååŒº"},
+	{'x', into_announce, "è¿›å…¥ç²¾ååŒº"},
+	{KEY_TAB, show_user_notes, "æŸ¥çœ‹ç”¨æˆ·å¤‡å¿˜å½•"},
 #ifdef INTERNET_EMAIL
-	{'F', mail_forward, "×ª¼ÄĞÅ¼ş"},
-	{'U', mail_u_forward, "uuencode ×ª¼Ä"},
+	{'F', mail_forward, "è½¬å¯„ä¿¡ä»¶"},
+	{'U', mail_u_forward, "uuencode è½¬å¯„"},
 #endif
-	{'a', auth_search_down, "ÏòºóËÑË÷×÷Õß"},
-	{'A', auth_search_up, "ÏòÇ°ËÑË÷×÷Õß"},
-	{'/', t_search_down, "ÏòºóËÑË÷±êÌâ"},
-	{'?', t_search_up, "ÏòÇ°ËÑË÷±êÌâ"},
-	{'\'', post_search_down, "ÏòºóËÑË÷ÄÚÈİ"},
-	{'\"', post_search_up, "ÏòÇ°ËÑË÷ÄÚÈİ"},
-	{']', thread_down, "ÏòºóÍ¬Ö÷Ìâ"},
-	{'[', thread_up, "ÏòÇ°Í¬Ö÷Ìâ"},
-	{Ctrl('A'), show_author, "×÷Õß¼ò½é"},
-	{'\\', SR_last, "×îºóÒ»ÆªÍ¬Ö÷ÌâÎÄÕÂ"},
-	{'=', SR_first, "µÚÒ»ÆªÍ¬Ö÷ÌâÎÄÕÂ"},
-	{'L', show_allmsgs, "²é¿´ÏûÏ¢"},
-	{Ctrl('C'), do_cross, "×ªÌùÎÄÕÂ"},
-	{'n', SR_first_new, "Ö÷ÌâÎ´¶ÁµÄµÚÒ»Æª"},
-	{'p', SR_read, "ÏàÍ¬Ö÷ÌâµÄÔÄ¶Á"},
-	{Ctrl('U'), SR_author, "ÏàÍ¬×÷ÕßÔÄ¶Á"},
-	{'h', mailreadhelp, "²é¿´°ïÖú"},
-	{'!', Q_Goodbye, "¿ìËÙÀëÕ¾"},
-	{'S', s_msg, "´«ËÍÑ¶Ï¢"},
-	{'c', t_friends, "²é¿´ºÃÓÑ"},
-	{'C', friend_author, "Ôö¼Ó×÷ÕßÎªºÃÓÑ"},
-	{Ctrl('E'), mail_rjunk, "·­¼ğÀ¬»ø"},
-	{'t', mail_markdel, "±ê¼ÇÉ¾³ıĞÅ¼ş"},
-	{Ctrl('Y'), zmodem_sendfile, "ZMODEM ÏÂÔØ"},
-	{'b', mail_spam, "À¬»øĞÅ¼ş"}, 
+	{'a', auth_search_down, "å‘åæœç´¢ä½œè€…"},
+	{'A', auth_search_up, "å‘å‰æœç´¢ä½œè€…"},
+	{'/', t_search_down, "å‘åæœç´¢æ ‡é¢˜"},
+	{'?', t_search_up, "å‘å‰æœç´¢æ ‡é¢˜"},
+	{'\'', post_search_down, "å‘åæœç´¢å†…å®¹"},
+	{'\"', post_search_up, "å‘å‰æœç´¢å†…å®¹"},
+	{']', thread_down, "å‘ååŒä¸»é¢˜"},
+	{'[', thread_up, "å‘å‰åŒä¸»é¢˜"},
+	{Ctrl('A'), show_author, "ä½œè€…ç®€ä»‹"},
+	{'\\', SR_last, "æœ€åä¸€ç¯‡åŒä¸»é¢˜æ–‡ç« "},
+	{'=', SR_first, "ç¬¬ä¸€ç¯‡åŒä¸»é¢˜æ–‡ç« "},
+	{'L', show_allmsgs, "æŸ¥çœ‹æ¶ˆæ¯"},
+	{Ctrl('C'), do_cross, "è½¬è´´æ–‡ç« "},
+	{'n', SR_first_new, "ä¸»é¢˜æœªè¯»çš„ç¬¬ä¸€ç¯‡"},
+	{'p', SR_read, "ç›¸åŒä¸»é¢˜çš„é˜…è¯»"},
+	{Ctrl('U'), SR_author, "ç›¸åŒä½œè€…é˜…è¯»"},
+	{'h', mailreadhelp, "æŸ¥çœ‹å¸®åŠ©"},
+	{'!', Q_Goodbye, "å¿«é€Ÿç¦»ç«™"},
+	{'S', s_msg, "ä¼ é€è®¯æ¯"},
+	{'c', t_friends, "æŸ¥çœ‹å¥½å‹"},
+	{'C', friend_author, "å¢åŠ ä½œè€…ä¸ºå¥½å‹"},
+	{Ctrl('E'), mail_rjunk, "ç¿»æ‹£åƒåœ¾"},
+	{'t', mail_markdel, "æ ‡è®°åˆ é™¤ä¿¡ä»¶"},
+	{Ctrl('Y'), zmodem_sendfile, "ZMODEM ä¸‹è½½"},
+	{'b', mail_spam, "åƒåœ¾ä¿¡ä»¶"}, 
 	{'\0', NULL, ""}
 };
 
@@ -1022,11 +1022,11 @@ g_send()
 	while (1) {
 		if (cnt > maxrecp - 10) {
 			move(2, 0);
-			prints("Ä¿Ç°ÏŞÖÆ¼ÄĞÅ¸ø \033[1m%d\033[m ÈË", maxrecp);
+			prints("ç›®å‰é™åˆ¶å¯„ä¿¡ç»™ \033[1m%d\033[m äºº", maxrecp);
 		}
 		if (!keepgoing) {
 			getdata(0, 0,
-				"(A)Ôö¼Ó (D)É¾³ı (I)ÒıÈëºÃÓÑ (C)Çå³ıÄ¿Ç°Ãûµ¥ (E)·ÅÆú (S)¼Ä³ö? [S]£º ",
+				"(A)å¢åŠ  (D)åˆ é™¤ (I)å¼•å…¥å¥½å‹ (C)æ¸…é™¤ç›®å‰åå• (E)æ”¾å¼ƒ (S)å¯„å‡º? [S]ï¼š ",
 				tmp, 2, DOECHO, YEA);
 		}
 		if (tmp[0] == '\n' || tmp[0] == '\0' || tmp[0] == 's'
@@ -1038,11 +1038,11 @@ g_send()
 			move(1, 0);
 			if (tmp[0] == 'a' || tmp[0] == 'A')
 				usercomplete
-				    ("ÇëÒÀ´ÎÊäÈëÒªÌí¼ÓµÄÊ¹ÓÃÕß´úºÅ(Ö»°´ ENTER ½áÊøÊäÈë): ",
+				    ("è¯·ä¾æ¬¡è¾“å…¥è¦æ·»åŠ çš„ä½¿ç”¨è€…ä»£å·(åªæŒ‰ ENTER ç»“æŸè¾“å…¥): ",
 				     uident);
 			else
 				namecomplete
-				    ("ÇëÒÀ´ÎÊäÈëÒªÉ¾³ıµÄÊ¹ÓÃÕß´úºÅ(Ö»°´ ENTER ½áÊøÊäÈë): ",
+				    ("è¯·ä¾æ¬¡è¾“å…¥è¦åˆ é™¤çš„ä½¿ç”¨è€…ä»£å·(åªæŒ‰ ENTER ç»“æŸè¾“å…¥): ",
 				     uident);
 			move(1, 0);
 			clrtoeol();
@@ -1054,7 +1054,7 @@ g_send()
 			if (!getuser(uident, &lookupuser)) {
 				lookupuser = NULL;
 				move(2, 0);
-				prints("Õâ¸öÊ¹ÓÃÕß´úºÅÊÇ´íÎóµÄ.\n");
+				prints("è¿™ä¸ªä½¿ç”¨è€…ä»£å·æ˜¯é”™è¯¯çš„.\n");
 				continue;
 			}
 		}
@@ -1064,12 +1064,12 @@ g_send()
 			if (!lookupuser
 			    || !(lookupuser->userlevel & PERM_READMAIL)) {
 				move(2, 0);
-				prints("ÎŞ·¨ËÍĞÅ¸ø: \033[1m%s\033[m\n",
+				prints("æ— æ³•é€ä¿¡ç»™: \033[1m%s\033[m\n",
 				       lookupuser->userid);
 				break;
 			} else if (seek_in_file(maillist, uident)) {
 				move(2, 0);
-				prints("ÒÑ¾­ÁĞÎªÊÕ¼şÈËÖ®Ò» \n");
+				prints("å·²ç»åˆ—ä¸ºæ”¶ä»¶äººä¹‹ä¸€ \n");
 				break;
 			}
 			addtofile(maillist, uident);
@@ -1104,7 +1104,7 @@ g_send()
 				move(3, 0);
 				n++;
 				prints
-				    ("(A)È«²¿¼ÓÈë (Y)¼ÓÈë (N)²»¼ÓÈë (Q)½áÊø? [Y]:");
+				    ("(A)å…¨éƒ¨åŠ å…¥ (Y)åŠ å…¥ (N)ä¸åŠ å…¥ (Q)ç»“æŸ? [Y]:");
 				if (!fmode)
 					key = igetkey();
 				else
@@ -1121,7 +1121,7 @@ g_send()
 					    (lookupuser->userid, &lookupuser)) {
 						move(4, 0);
 						prints
-						    ("Õâ¸öÊ¹ÓÃÕß´úºÅÊÇ´íÎóµÄ.\n");
+						    ("è¿™ä¸ªä½¿ç”¨è€…ä»£å·æ˜¯é”™è¯¯çš„.\n");
 						i--;
 						continue;
 					} else
@@ -1130,7 +1130,7 @@ g_send()
 						 PERM_READMAIL)) {
 						move(4, 0);
 						prints
-						    ("ÎŞ·¨ËÍĞÅ¸ø: \033[1m%s\033[m\n",
+						    ("æ— æ³•é€ä¿¡ç»™: \033[1m%s\033[m\n",
 						     lookupuser->userid);
 						i--;
 						continue;
@@ -1172,13 +1172,13 @@ g_send()
 	if (cnt > 0) {
 		switch (do_gsend(NULL, NULL, cnt, maillist)) {
 		case -1:
-			prints("ĞÅ¼şÄ¿Â¼´íÎó\n");
+			prints("ä¿¡ä»¶ç›®å½•é”™è¯¯\n");
 			break;
 		case -2:
-			prints("È¡Ïû\n");
+			prints("å–æ¶ˆ\n");
 			break;
 		default:
-			prints("ĞÅ¼şÒÑ¼Ä³ö\n");
+			prints("ä¿¡ä»¶å·²å¯„å‡º\n");
 		}
 		pressreturn();
 	}
@@ -1201,12 +1201,12 @@ int num;
 	in_mail = YEA;
 	sprintf(genbuf, "%s (%s)", currentuser->userid, currentuser->username);
 	header.reply_mode = NA;
-	strcpy(header.title, "Ã»Ö÷Ìâ");
-	strcpy(header.ds, "¼ÄĞÅ¸øÒ»ÈºÈË");
+	strcpy(header.title, "æ²¡ä¸»é¢˜");
+	strcpy(header.ds, "å¯„ä¿¡ç»™ä¸€ç¾¤äºº");
 	header.postboard = NA;
 	sprintf(tmpfile, MY_BBS_HOME "/bbstmpfs/tmp/gsend.%s.%05d", currentuser->userid, uinfo.pid);
 	if (post_header(&header)) {
-		sprintf(save_title, "[ÈºÌåĞÅ¼ş] %.60s", header.title);
+		sprintf(save_title, "[ç¾¤ä½“ä¿¡ä»¶] %.60s", header.title);
 	}
 	setquotefile("");
 	do_quote(tmpfile, header.include_mode);
@@ -1218,7 +1218,7 @@ int num;
 	}
 	add_loginfo(tmpfile);
 	clear();
-	prints("\033[5;1;32mÕıÔÚ¼Ä¼şÖĞ£¬ÇëÉÔºò...\033[m");
+	prints("\033[5;1;32mæ­£åœ¨å¯„ä»¶ä¸­ï¼Œè¯·ç¨å€™...\033[m");
 	if (maillist != NULL) {
 		if ((mp = fopen(maillist, "r")) == NULL) {
 			in_mail = save_in_mail;
@@ -1270,15 +1270,15 @@ ov_send()
 	clrtobot();
 	move(2, 0);
 	prints
-	    ("¼ÄĞÅ¸øºÃÓÑÃûµ¥ÖĞµÄÈË£¬Ä¿Ç°±¾Õ¾ÏŞÖÆ½ö¿ÉÒÔ¼Ä¸ø \033[1m%d\033[m Î»¡£\n",
+	    ("å¯„ä¿¡ç»™å¥½å‹åå•ä¸­çš„äººï¼Œç›®å‰æœ¬ç«™é™åˆ¶ä»…å¯ä»¥å¯„ç»™ \033[1m%d\033[m ä½ã€‚\n",
 	     maxrecp);
 	if (uinfo.fnum <= 0) {
-		prints("Äã²¢Ã»ÓĞÉè¶¨ºÃÓÑ¡£\n");
+		prints("ä½ å¹¶æ²¡æœ‰è®¾å®šå¥½å‹ã€‚\n");
 		pressanykey();
 		clear();
 		return 0;
 	} else {
-		prints("Ãûµ¥ÈçÏÂ£º\n");
+		prints("åå•å¦‚ä¸‹ï¼š\n");
 	}
 	all = (uinfo.fnum >= maxrecp) ? maxrecp : uinfo.fnum;
 	for (i = 0; i < all; i++) {
@@ -1291,13 +1291,13 @@ ov_send()
 	pressanykey();
 	switch (do_gsend(NULL, NULL, all, NULL)) {
 	case -1:
-		prints("ĞÅ¼şÄ¿Â¼´íÎó\n");
+		prints("ä¿¡ä»¶ç›®å½•é”™è¯¯\n");
 		break;
 	case -2:
-		prints("ĞÅ¼şÈ¡Ïû\n");
+		prints("ä¿¡ä»¶å–æ¶ˆ\n");
 		break;
 	default:
-		prints("ĞÅ¼şÒÑ¼Ä³ö\n");
+		prints("ä¿¡ä»¶å·²å¯„å‡º\n");
 	}
 	pressreturn();
 	return 0;
@@ -1321,13 +1321,13 @@ club_send()
 	FreeNameList();
 	switch (do_gsend(NULL, NULL, all, maillist)) {
 	case -1:
-		prints("ĞÅ¼şÄ¿Â¼´íÎó\n");
+		prints("ä¿¡ä»¶ç›®å½•é”™è¯¯\n");
 		break;
 	case -2:
-		prints("ĞÅ¼şÈ¡Ïû\n");
+		prints("ä¿¡ä»¶å–æ¶ˆ\n");
 		break;
 	default:
-		prints("ĞÅ¼şÒÑ¼Ä³ö\n");
+		prints("ä¿¡ä»¶å·²å¯„å‡º\n");
 	}
 	pressreturn();
 	modify_user_mode(READING);
@@ -1358,8 +1358,8 @@ int mode;
 	}
 	if (USERPERM(currentuser, PERM_SETADDR)) {
 		prints
-		    ("ÇëÖ±½Ó°´ Enter ½ÓÊÜÀ¨ºÅÄÚÌáÊ¾µÄµØÖ·, »òÕßÊäÈëÆäËûµØÖ·\n");
-		prints("°ÑĞÅ¼ş×ª¼Ä¸ø [%s]\n", address);
+		    ("è¯·ç›´æ¥æŒ‰ Enter æ¥å—æ‹¬å·å†…æç¤ºçš„åœ°å€, æˆ–è€…è¾“å…¥å…¶ä»–åœ°å€\n");
+		prints("æŠŠä¿¡ä»¶è½¬å¯„ç»™ [%s]\n", address);
 		getdata(2, 0, "==> ", receiver, 70, DOECHO, YEA);
 		if (receiver[0] != '\0') {
 			strncpy(address, receiver, STRLEN);
@@ -1376,7 +1376,7 @@ int mode;
 		pressreturn();
 		return -1;
 	}
-	sprintf(genbuf, "È·¶¨½«ÎÄÕÂ¼Ä¸ø %s Âğ", address);
+	sprintf(genbuf, "ç¡®å®šå°†æ–‡ç« å¯„ç»™ %s å—", address);
 	if (askyn(genbuf, YEA, NA) == 0)
 		return 1;
 	if (invalidaddr(address)) {
@@ -1390,9 +1390,9 @@ int mode;
 	sprintf(tmpfname, "tmp/forward.%s.%05d", currentuser->userid,
 		uinfo.pid);
 	copyfile(filepath, tmpfname);
-	if (askyn("ÊÇ·ñĞŞ¸ÄÎÄÕÂÄÚÈİ", NA, NA) == 1) {
+	if (askyn("æ˜¯å¦ä¿®æ”¹æ–‡ç« å†…å®¹", NA, NA) == 1) {
 		if (vedit(tmpfname, NA, NA) == -1) {
-			if (askyn("ÊÇ·ñ¼Ä³öÎ´ĞŞ¸ÄµÄÎÄÕÂ", YEA, NA) == 0) {
+			if (askyn("æ˜¯å¦å¯„å‡ºæœªä¿®æ”¹çš„æ–‡ç« ", YEA, NA) == 0) {
 				unlink(tmpfname);
 				clear();
 				return 1;
@@ -1405,7 +1405,7 @@ int mode;
 		clear();
 	}
 	add_crossinfo(tmpfname, 2);
-	prints("×ª¼ÄĞÅ¼ş¸ø %s, ÇëÉÔºò....\n", address);
+	prints("è½¬å¯„ä¿¡ä»¶ç»™ %s, è¯·ç¨å€™....\n", address);
 	refresh();
 
 	if (mode == 0)
@@ -1432,7 +1432,7 @@ int mode;
 		fclose(fw);
 		fclose(fr);
 	}
-	sprintf(title, "[×ª¼Ä] %.70s", oldtitle);
+	sprintf(title, "[è½¬å¯„] %.70s", oldtitle);
 	if (!strpbrk(address, "@.")) {
 		return_no =
 		    mail_file(fname, lookupuser->userid, title,
@@ -1440,7 +1440,7 @@ int mode;
 		if (return_no != -1)
 			return_no = 0;
 	} else {
-		filter_ansi = askyn("¹ıÂË ANSI ¿ØÖÆÂë", NA, NA);
+		filter_ansi = askyn("è¿‡æ»¤ ANSI æ§åˆ¶ç ", NA, NA);
 		return_no = bbs_sendmail(fname, title, address, currentuser->userid, filter_ansi);
 	}
 	if (mode == 1) {
@@ -1458,16 +1458,16 @@ getmailinfo(char *path, struct fileheader *rst)
 	FILE *fp;
 	char *p, buf1[256], buf2[256];
 	rst->sizebyte = numbyte(file_size(path));
-	strcpy(rst->title, "ÎŞÌâ");
+	strcpy(rst->title, "æ— é¢˜");
 	strcpy(rst->owner, "deliver");
 	if ((fp = fopen(path, "r")) == NULL)
 		return;
 	buf1[0] = 0;
 	while (fgets(buf2, sizeof (buf2), fp) != NULL) {
-		if ((strncmp(buf1, "¼ÄĞÅÈË: ", 8)
-		     && strncmp(buf1, "·¢ĞÅÈË: ", 8))
-		    || (strncmp(buf2, "±ê  Ìâ: ", 8)
-			&& strncmp(buf2, "±ê¡¡Ìâ: ", 8))) {
+		if ((strncmp(buf1, "å¯„ä¿¡äºº: ", 8)
+		     && strncmp(buf1, "å‘ä¿¡äºº: ", 8))
+		    || (strncmp(buf2, "æ ‡  é¢˜: ", 8)
+			&& strncmp(buf2, "æ ‡ã€€é¢˜: ", 8))) {
 			strcpy(buf1, buf2);
 			continue;
 		}
@@ -1500,10 +1500,10 @@ mail_rjunk()
 	struct fileheader rstmsg;
 
 	clear();
-	getdata(1, 0, "Òª¼ğÀ¬»øÂğ?(Yes, or No) [N]: ", genbuf, 2, DOECHO, YEA);
+	getdata(1, 0, "è¦æ‹£åƒåœ¾å—?(Yes, or No) [N]: ", genbuf, 2, DOECHO, YEA);
 	if (genbuf[0] != 'Y' && genbuf[0] != 'y') {
 		move(2, 0);
-		prints("Å¶~~~~~,ÅÂÔà°¡...\n");
+		prints("å“¦~~~~~,æ€•è„å•Š...\n");
 		pressreturn();
 		clear();
 		return FULLUPDATE;
@@ -1533,9 +1533,9 @@ mail_rjunk()
 	}
 	closedir(dirp);
 	if (count) {
-		prints("Å¶,¼ğÁË %d ¼şÀ¬»ø»ØÀ´.\n", count);
+		prints("å“¦,æ‹£äº† %d ä»¶åƒåœ¾å›æ¥.\n", count);
 	} else
-		prints("°¥Ñ½,ÕâÄêÍ·À¬»øÒ²ÄÑÕÒ...\n");
+		prints("å“å‘€,è¿™å¹´å¤´åƒåœ¾ä¹Ÿéš¾æ‰¾...\n");
 	pressreturn();
 	return FULLUPDATE;
 }
@@ -1549,19 +1549,19 @@ m_cancel_1(struct fileheader *fh, char *receiver)
 	if (strncmp(currentuser->userid, fh2owner(fh), IDLEN + 1)
 	    || (fh->accessed & FH_READ))
 		return 0;
-	snprintf(buf, sizeof (buf), "ÄúÒª³·»ØÓÊ¼ş<%.50s>Âğ?", fh->title);
+	snprintf(buf, sizeof (buf), "æ‚¨è¦æ’¤å›é‚®ä»¶<%.50s>å—?", fh->title);
 	if (YEA == askyn(buf, NA, NA)) {
 		setmailfile(buf, receiver, fh2fname(fh));
 		system_mail_file(buf, currentuser->userid,
-				 "[ÏµÍ³]³·»ØµÄÓÊ¼ş±¸·İ", currentuser->userid);
+				 "[ç³»ç»Ÿ]æ’¤å›çš„é‚®ä»¶å¤‡ä»½", currentuser->userid);
 		fp = fopen(buf, "r+");
 		if (NULL == fp) {
-			prints("²»ÄÜ´ò¿ªÎÄ¼şĞ´,ÇëÁªÏµÏµÍ³Î¬»¤!");
+			prints("ä¸èƒ½æ‰“å¼€æ–‡ä»¶å†™,è¯·è”ç³»ç³»ç»Ÿç»´æŠ¤!");
 			return 2;
 		}
 		keepoldheader(fp, SKIPHEADER);
 		now = time(0);
-		fprintf(fp, "±¾ÎÄÒÑ¾­ÓÚ %s ±» %s ³·»Ø\n", Ctime(now),
+		fprintf(fp, "æœ¬æ–‡å·²ç»äº %s è¢« %s æ’¤å›\n", Ctime(now),
 			currentuser->userid);
 		ftruncate(fileno(fp), ftell(fp));
 		fclose(fp);
@@ -1586,11 +1586,11 @@ char userid[];
 		move(1, 0);
 		clrtoeol();
 		modify_user_mode(SMAIL);
-		usercomplete("³·»Ø¸øË­µÄĞÅ¼ş£º ", uident);
+		usercomplete("æ’¤å›ç»™è°çš„ä¿¡ä»¶ï¼š ", uident);
 		if (uident[0] == '\0') {
 			return FULLUPDATE;
 		} else if (!strcmp(currentuser->userid, uident)) {
-			prints("×Ô¼º¸ø×Ô¼ºĞ´ĞÅ¾Í¹»±äÌ¬ÁË,¾ÓÈ»»¹Òª×Ô¼º³·»Ø°¡?");
+			prints("è‡ªå·±ç»™è‡ªå·±å†™ä¿¡å°±å¤Ÿå˜æ€äº†,å±…ç„¶è¿˜è¦è‡ªå·±æ’¤å›å•Š?");
 			pressreturn();
 			return FULLUPDATE;
 		}
@@ -1600,7 +1600,7 @@ char userid[];
 	setmailfile(buf, uident, ".DIR");
 	if (!new_apply_record
 	    (buf, sizeof (struct fileheader), (void *) m_cancel_1, uident))
-		prints("Ã»ÓĞÕÒµ½¿ÉÒÔ³·»ØµÄĞÅ¼ş\n");
+		prints("æ²¡æœ‰æ‰¾åˆ°å¯ä»¥æ’¤å›çš„ä¿¡ä»¶\n");
 	pressreturn();
 	return FULLUPDATE;
 }
@@ -1649,16 +1649,16 @@ char *direct;
 /* edit, then send the mail */
 	switch (do_send(uid, title)) {
 	case -1:
-		prints("ÏµÍ³ÎŞ·¨ËÍĞÅ\n");
+		prints("ç³»ç»Ÿæ— æ³•é€ä¿¡\n");
 		break;
 	case -2:
-		prints("ËÍĞÅ¶¯×÷ÒÑ¾­ÖĞÖ¹\n");
+		prints("é€ä¿¡åŠ¨ä½œå·²ç»ä¸­æ­¢\n");
 		break;
 	case -3:
-		prints("Ê¹ÓÃÕß '%s' ÎŞ·¨ÊÕĞÅ\n", uid);
+		prints("ä½¿ç”¨è€… '%s' æ— æ³•æ”¶ä¿¡\n", uid);
 		break;
 	default:
-		prints("ĞÅ¼şÒÑ³É¹¦µØ¼Ä¸øÔ­×÷Õß %s\n", uid);
+		prints("ä¿¡ä»¶å·²æˆåŠŸåœ°å¯„ç»™åŸä½œè€… %s\n", uid);
 	}
 	pressreturn();
 	return FULLUPDATE;
@@ -1675,7 +1675,7 @@ show_user_notes()
 	}
 	clear();
 	move(10, 15);
-	prints("ÄúÉĞÎ´ÔÚ InfoEdit->WriteFile ±à¼­¸öÈË±¸ÍüÂ¼¡£\n");
+	prints("æ‚¨å°šæœªåœ¨ InfoEdit->WriteFile ç¼–è¾‘ä¸ªäººå¤‡å¿˜å½•ã€‚\n");
 	pressanykey();
 	return FULLUPDATE;
 }
@@ -1718,7 +1718,7 @@ int mode, hour;
 	    system_mail_file(filename, "SYSOP", save_title,
 			     currentuser->userid);
 	if (mailallmode == -1) {
-		prints("SYSOP ĞÅÏä¹ÊÕÏ£¬ÇëÁªÏµÏµÍ³Î¬»¤ÈËÔ±¡£");
+		prints("SYSOP ä¿¡ç®±æ•…éšœï¼Œè¯·è”ç³»ç³»ç»Ÿç»´æŠ¤äººå‘˜ã€‚");
 		pressreturn();
 		return -1;
 	}
@@ -1737,7 +1737,7 @@ bogomail()
 	modify_user_mode(RMAIL);
 	clear();
 	move(10,0);
-	prints("Ïë²é¿´À¬»øÓÊ¼şÏä£¬Çë·ÃÎÊ£º\n");
+	prints("æƒ³æŸ¥çœ‹åƒåœ¾é‚®ä»¶ç®±ï¼Œè¯·è®¿é—®ï¼š\n");
 	prints("http://%s/" SMAGIC "%s/bbsspam\n", MY_BBS_DOMAIN, temp_sessionid);
 	pressreturn();
 	return 0;
@@ -1754,12 +1754,12 @@ char *direct;
 	clear();
 	if(-2==get_mailsize(currentuser)){
 		errlog("strange user %s", currentuser->userid);
-		prints("ÓÊÏäÄÚ²¿´íÎó,ÇëÁªÏµÏµÍ³Î¬»¤");
+		prints("é‚®ç®±å†…éƒ¨é”™è¯¯,è¯·è”ç³»ç³»ç»Ÿç»´æŠ¤");
 		pressreturn();
 		clear();
 		return FULLUPDATE;
 	}
-	prints("ÕâÕæµÄÊÇÒ»·âÀ¬»øÓÊ¼ş [%s] ", fileinfo->title);
+	prints("è¿™çœŸçš„æ˜¯ä¸€å°åƒåœ¾é‚®ä»¶ [%s] ", fileinfo->title);
 	getdata(1, 0, "(Yes, or No) [N]: ", genbuf, 2, DOECHO, YEA);
 	if (genbuf[0] != 'Y' && genbuf[0] != 'y') {	/* if not yes quit */
 		move(2, 0);
@@ -1775,7 +1775,7 @@ char *direct;
 		yspam_fini(yctx);
 		clear();
 		move(2, 0);
-		prints("·´À¡Ê§°Ü£¬¿ÉÄÜ²»ÊÇÕ¾ÍâĞÅ¼ş£¬ÇëÊ¹ÓÃÉ¾³ı¹¦ÄÜ");
+		prints("åé¦ˆå¤±è´¥ï¼Œå¯èƒ½ä¸æ˜¯ç«™å¤–ä¿¡ä»¶ï¼Œè¯·ä½¿ç”¨åˆ é™¤åŠŸèƒ½");
 		pressreturn();
 		clear();
 		return FULLUPDATE;

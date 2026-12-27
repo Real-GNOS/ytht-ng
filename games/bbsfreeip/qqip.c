@@ -1,7 +1,7 @@
 /***********************************************
 
-QQWry.Dat ==> ip_arrange.txt ×ª»»¹¤¾ß
- ²Î¿¼ mok@smthµÄ´ó×÷ ¡¶telnetÏÂÊµÏÖÀûÓÃQQwry.dat½øĞĞip²éÑ¯¡·
+QQWry.Dat ==> ip_arrange.txt è½¬æ¢å·¥å…·
+ å‚è€ƒ mok@smthçš„å¤§ä½œ ã€Štelnetä¸‹å®ç°åˆ©ç”¨QQwry.datè¿›è¡ŒipæŸ¥è¯¢ã€‹
 
 ***********************************************/
 
@@ -49,20 +49,20 @@ void getData(unsigned char* str, FILE* fp, int max)
 	fread(&headpos,sizeof(headpos),1,fp);
 	fread(&tailpos,sizeof(tailpos),1,fp);
 	amount = (tailpos - headpos)/sizeof(struct INDEXITEM);
-//	printf("¹²ÓĞ%dÌõ¼ÇÂ¼.\n",amount+1);
+//	printf("å…±æœ‰%dæ¡è®°å½•.\n",amount+1);
 	for(offset=0;offset<=amount;offset++){
 		fseek(fp,headpos+offset*sizeof(tmp),SEEK_SET);
 		fread(&tmp,sizeof(tmp),1,fp);
-		//ipµØÖ·¶Î¿ªÊ¼
+		//ipåœ°å€æ®µå¼€å§‹
 		fprintf(fpout,"%03u.%03u.%03u.%03u ",tmp.ip[3],tmp.ip[2],tmp.ip[1],tmp.ip[0]);
 		pos = BYTE3INT(tmp.offset);
 		fseek(fp, pos, SEEK_SET);
 		fread(buf, 4, 1, fp);
-		//ipµØÖ·¶Î½áÊø
+		//ipåœ°å€æ®µç»“æŸ
 		fprintf(fpout, "%03u.%03u.%03u.%03u ", buf[3], buf[2], buf[1],
 		buf[0]);
 		fread(buf, 1, 1, fp);
-		if ( buf[0] == 0x01 ) { // ¹ú¼ÒµØÇø¾ùÖØ¸´, Ìø×ªÖÁĞÂµØÖ·
+		if ( buf[0] == 0x01 ) { // å›½å®¶åœ°åŒºå‡é‡å¤, è·³è½¬è‡³æ–°åœ°å€
 			fread(buf, 3, 1, fp);
 			pos = BYTE3INT(buf);
 			fseek(fp, pos, SEEK_SET);
@@ -70,11 +70,11 @@ void getData(unsigned char* str, FILE* fp, int max)
 		}
 		curpos=0;
 
-		// »ñÈ¡¹ú¼Ò
+		// è·å–å›½å®¶
 		if ( buf[0] == 0x02 ) {
-			// »ñÈ¡¹ú¼ÒÆ«ÒÆ
+			// è·å–å›½å®¶åç§»
 			fread(buf, 3, 1, fp);
-			// ±£´æµØÇøĞÅÏ¢
+			// ä¿å­˜åœ°åŒºä¿¡æ¯
 			curpos = ftell(fp);
 			pos = BYTE3INT(buf);
 			fseek(fp, pos, SEEK_SET);
@@ -87,14 +87,14 @@ void getData(unsigned char* str, FILE* fp, int max)
 
 		if ( buf[0] )
 			getData(buf+1, fp, 60);
-		sprintf(content, "%s",strcmp(buf," CZ88.NET")?buf:"Î´ÖªµØÖ·");
+		sprintf(content, "%s",strcmp(buf," CZ88.NET")?buf:"æœªçŸ¥åœ°å€");
 
-		// »ñÈ¡µØÇø
+		// è·å–åœ°åŒº
 		if ( curpos )
 			fseek(fp, curpos, SEEK_SET);
 		fread(buf, 1, 1, fp);
 		while ( buf[0] == 0x02 ) {
-			// »ñÈ¡µØÇøÆ«ÒÆ
+			// è·å–åœ°åŒºåç§»
 			fread(buf, 3, 1, fp);
 			pos = BYTE3INT(buf);
 			fseek(fp, pos, SEEK_SET);
@@ -106,12 +106,12 @@ void getData(unsigned char* str, FILE* fp, int max)
 		}
 		if ( buf[0] )
 			getData(buf+1, fp, 80);
-		//È¥µôÕâ¸öCZ88.NET
+		//å»æ‰è¿™ä¸ªCZ88.NET
 		if(strcmp(buf," CZ88.NET"))
 			strcat(content,buf);
 		//else
-		//	strcat(content,"Î´È·¶¨µÄµØÖ·");
-		//ipµÄÎ»ÖÃ
+		//	strcat(content,"æœªç¡®å®šçš„åœ°å€");
+		//ipçš„ä½ç½®
 		fprintf(fpout,"%s\n",content);
 	}
 	fclose(fp);

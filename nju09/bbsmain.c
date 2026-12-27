@@ -314,7 +314,7 @@ end_outcache()
 		return;
 	ptr = strstr(myoutbuf, "\r\n\r\n");
 	if (!ptr) {
-		printf("\r\n\r\nfaint! ³öÃ«²¡ÁË...");
+		printf("\r\n\r\nfaint! å‡ºæ¯›ç—…äº†...");
 		goto END;
 	}
 	if ((ptr2 = strnstr(myoutbuf, "Content-type: ", ptr - myoutbuf))) {
@@ -529,7 +529,7 @@ main(int argc, char *argv[])
 		}
 		http_parm_init();
 		if (url_parse())
-			http_fatal("%s Ã»ÓÐÊµÏÖµÄ¹¦ÄÜ1!",
+			http_fatal("%s æ²¡æœ‰å®žçŽ°çš„åŠŸèƒ½1!",
 				   getsenv("SCRIPT_URL"));
 		brc_expired();
 		a = get_cgi_applet(needcgi);
@@ -544,7 +544,7 @@ main(int argc, char *argv[])
 			cgi_time(a);
 			continue;
 		}
-		http_fatal("%s Ã»ÓÐÊµÏÖµÄ¹¦ÄÜ2!", getsenv("SCRIPT_URL"));
+		http_fatal("%s æ²¡æœ‰å®žçŽ°çš„åŠŸèƒ½2!", getsenv("SCRIPT_URL"));
 //              end_outcache();
 	}
 	logtimeused();

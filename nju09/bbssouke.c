@@ -32,7 +32,7 @@ printSoukeForm()
 		       "<input type=hidden name=Site value=1>"
 		       "<input type=hidden name=Region value=0>\n"
 		       "<input type=hidden name=SVR value=0>"
-		       "<br><input class=btn name=button type=submit value=搜客搜索 onClick='this.form.SVR.value=\"0\"; this.form.submit();' width=80>\n"
-		       "<input class=btn name=button1 type=button value='海外通道' onClick='this.form.SVR.value=\"1\"; this.form.submit();' width=80>\n</form>");
+		       "<br><input class=btn name=button type=submit value=鎼滃鎼滅储 onClick='this.form.SVR.value=\"0\"; this.form.submit();' width=80>\n"
+		       "<input class=btn name=button1 type=button value='娴峰閫氶亾' onClick='this.form.SVR.value=\"1\"; this.form.submit();' width=80>\n</form>");
 	}
 }

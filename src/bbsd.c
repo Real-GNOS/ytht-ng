@@ -183,7 +183,7 @@ main_signals()
 {
 	struct sigaction act;
 
-	/* act.sa_mask = 0; *//* Thor.981105: ±ê×¼ÓÃ·¨ */
+	/* act.sa_mask = 0; *//* Thor.981105: æ ‡å‡†ç”¨æ³• */
 	sigemptyset(&act.sa_mask);
 	act.sa_flags = 0;
 
@@ -216,10 +216,10 @@ struct proc_entry {
 #define SENSOR_P "/proc/sys/dev/sensors/lm87-i2c-0-2e/"
 
 struct proc_entry my_proc[5] = {
-	{SENSOR_P "temp1", "CPU1ÎÂ¶È", "%*s %*s %20s"},
-	{SENSOR_P "temp2", "CPU2ÎÂ¶È", "%*s %*s %20s"},
-	{SENSOR_P "fan1", "FAN1×ªËÙ", "%*s %20s"},
-	{SENSOR_P "fan2", "FAN2×ªËÙ", "%*s %20s"},
+	{SENSOR_P "temp1", "CPU1æ¸©åº¦", "%*s %*s %20s"},
+	{SENSOR_P "temp2", "CPU2æ¸©åº¦", "%*s %*s %20s"},
+	{SENSOR_P "fan1", "FAN1è½¬é€Ÿ", "%*s %20s"},
+	{SENSOR_P "fan2", "FAN2è½¬é€Ÿ", "%*s %20s"},
 	{0, 0, 0}
 };
 
@@ -229,7 +229,7 @@ show_proc_info(void)
 	int i;
 	FILE *fp;
 	char buf[256];
-	prints("\033[1;32m½¡¿µ×´Ì¬\033[36m");
+	prints("\033[1;32må¥åº·çŠ¶æ€\033[36m");
 	for (i = 0; my_proc[i].path; i++) {
 		fp = fopen(my_proc[i].path, "r");
 		if (NULL == fp)
@@ -250,7 +250,7 @@ show_bandwidth_info(void)
 	fp = fopen("bbstmpfs/dynamic/ubar.txt", "r");
 	if (NULL == fp)
 		return;
-	prints("\033[1;32mÍøÂçÁ÷Á¿¼à²â");
+	prints("\033[1;32mç½‘ç»œæµé‡ç›‘æµ‹");
 	if (fgets(buf, 256, fp)
 	    && strlen(buf) > sizeof ("Current bandwidth utilization"))
 		prints("%s", buf + sizeof ("Current bandwidth utilization"));
@@ -277,18 +277,18 @@ char *hid;
 	load = cpu_load[0];
 	if (big5)
 		prints
-		    ("\033[1;36mBBS ³Ìªñ \033[33m(1,5,15)\033[36m ¤ÀÄÁªº¥­§¡­t²ü¤À§O¬°\033[33m %.2f, %.2f, %.2f \033[36m(¥Ø«e¤W­­ = %d).\033[0m\n\r\n\r",
+		    ("\033[1;36mBBS ç¨‹î \033[33m(1,5,15)\033[36m ã ç‰§î€™ã‚­Ğç’½é¢¤ã îœ•îƒ‹\033[33m %.2f, %.2f, %.2f \033[36m(ãƒ˜ç¡î—½î„¦ = %d).\033[0m\n\r\n\r",
 		     cpu_load[0], cpu_load[1], cpu_load[2], max_load);
 	else
 		prints
-		    ("\033[1;36mBBS ×î½ü \033[33m(1,5,15)\033[36m ·ÖÖÓµÄÆ½¾ù¸ººÉ·Ö±ğÎª\033[33m %.2f, %.2f, %.2f \033[36m(Ä¿Ç°ÉÏÏŞ = %d).\033[0m\n\r",
+		    ("\033[1;36mBBS æœ€è¿‘ \033[33m(1,5,15)\033[36m åˆ†é’Ÿçš„å¹³å‡è´Ÿè·åˆ†åˆ«ä¸º\033[33m %.2f, %.2f, %.2f \033[36m(ç›®å‰ä¸Šé™ = %d).\033[0m\n\r",
 		     cpu_load[0], cpu_load[1], cpu_load[2], max_load);
 
 	if (load < 0 || load > max_load) {
 		if (big5)
-			prints("«Ü©êºp,¥Ø«e¨t²Î­t²ü¹L­«, ½Ğµy«á¦A¨Ó\n\r");
+			prints("î‚™â•†ç°†,ãƒ˜ç¡â•°å‚ç’½é¢¤ç­î„¤, å«ç¥”î‚îš§ã„“\n\r");
 		else
-			prints("ºÜ±§Ç¸,Ä¿Ç°ÏµÍ³¸ººÉ¹ıÖØ, ÇëÉÔºóÔÙÀ´\n\r");
+			prints("å¾ˆæŠ±æ­‰,ç›®å‰ç³»ç»Ÿè´Ÿè·è¿‡é‡, è¯·ç¨åå†æ¥\n\r");
 		close(csock);
 		exit(-1);
 	}
@@ -308,9 +308,9 @@ char *hid;
 
 	if (checkbansite(hid)) {
 		if (big5)
-			prints("¥»¯¸¥Ø«e¤£Åwªï¨Ó¦Û %s ³X°İ!\r\n", hid);
+			prints("ã‚»î‡­ãƒ˜ç¡ãƒèˆ§îã„“î %s ç æ‹œ!\r\n", hid);
 		else
-			prints("±¾Õ¾Ä¿Ç°²»»¶Ó­À´×Ô %s ·ÃÎÊ!\r\n", hid);
+			prints("æœ¬ç«™ç›®å‰ä¸æ¬¢è¿æ¥è‡ª %s è®¿é—®!\r\n", hid);
 		shutdown(csock, 2);
 		close(csock);
 		exit(-1);
@@ -320,9 +320,9 @@ char *hid;
 
 	if (big5) {
 		if (!runtest)
-			execl(bbs_prog_path, "bbs", "e", hid, NULL);	/*µ÷ÓÃBBS */
+			execl(bbs_prog_path, "bbs", "e", hid, NULL);	/*è°ƒç”¨BBS */
 		else
-			execl(bbstest_prog_path, "bbstest", "e", hid, NULL);	/*µ÷ÓÃBBS */
+			execl(bbstest_prog_path, "bbstest", "e", hid, NULL);	/*è°ƒç”¨BBS */
 	} else {
 #ifdef LINUX
 		show_proc_info();
@@ -331,10 +331,10 @@ char *hid;
 		//sleep(1);
 #endif
 		if (!runtest)
-			execl(bbs_prog_path, "bbs", "d", hid, NULL);	/*µ÷ÓÃBBS */
+			execl(bbs_prog_path, "bbs", "d", hid, NULL);	/*è°ƒç”¨BBS */
 		else {
 #if 1
-			execl(bbstest_prog_path, "bbstest", "d", hid, NULL);	/*µ÷ÓÃBBS */
+			execl(bbstest_prog_path, "bbstest", "d", hid, NULL);	/*è°ƒç”¨BBS */
 #else
 			execl("/usr/bin/valgrind", "valgrind",
 			      "--log-file=" MY_BBS_HOME "/memlog.txt",
@@ -426,7 +426,7 @@ char *argv[];
 				reaper();
 				continue;
 			}
-//add by ylsdd, ¶Ô¿¹ÉÏÕ¾»ú
+//add by ylsdd, å¯¹æŠ—ä¸Šç«™æœº
 			if (checkaddr(sin.sin_addr, csock) < 0) {
 				close(csock);
 				continue;
@@ -479,7 +479,7 @@ char *argv[];
 	return 0;
 }
 
-//checkaddr(...), add by ylsdd, ¶Ô¿¹ÉÏÕ¾»ú
+//checkaddr(...), add by ylsdd, å¯¹æŠ—ä¸Šç«™æœº
 #define NADDRCHECK 500
 struct {
 	struct in_addr addr;
@@ -545,9 +545,9 @@ checkaddr(struct in_addr addr, int csock)
 							ctime(&timenow));
 						write(fd, str, strlen(str));
 						write(csock,
-						      "¶Ô²»Æğ, Á¬½Ó½«·â±Õ5·ÖÖÓ¡£Çë²»Òª²»¶ÏÁ¬½Ó³å»÷±¾Õ¾\n",
+						      "å¯¹ä¸èµ·, è¿æ¥å°†å°é—­5åˆ†é’Ÿã€‚è¯·ä¸è¦ä¸æ–­è¿æ¥å†²å‡»æœ¬ç«™\n",
 						      strlen
-						      ("¶Ô²»Æğ, Á¬½Ó½«·â±Õ5·ÖÖÓ¡£Çë²»Òª²»¶ÏÁ¬½Ó³å»÷±¾Õ¾\n"));
+						      ("å¯¹ä¸èµ·, è¿æ¥å°†å°é—­5åˆ†é’Ÿã€‚è¯·ä¸è¦ä¸æ–­è¿æ¥å†²å‡»æœ¬ç«™\n"));
 						sleep(5);
 						exit(0);
 					}
@@ -557,7 +557,7 @@ checkaddr(struct in_addr addr, int csock)
 			return 0;
 		}
 	}
-	//Èç¹ûÔÚaddrcheckÖĞÃ»ÓĞ¸ÃµØÖ·, Ôò¼ÓÈë.
+	//å¦‚æœåœ¨addrcheckä¸­æ²¡æœ‰è¯¥åœ°å€, åˆ™åŠ å…¥.
 	for (i = 0, j = -1, ttemp = timenow + 1; i < NADDRCHECK; i++) {
 		if (addrcheck[i].t < ttemp
 		    && (addrcheck[i].x <= 100 || addrcheck[i].n <= 7)) {

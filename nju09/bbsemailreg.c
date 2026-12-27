@@ -13,55 +13,55 @@ bbsemailreg_main()
 	printf("<script language=\"JavaScript\"><!--\n"
 	       "function show(userid) {"
 	       "document.images['myImage'].src = \"/cgi-bin/regimage?userid=\"+userid;\n"
-	       "document.regform.g.value=\"¿´²»µ½Êý×ÖÇëµãÎÒ\";"
+	       "document.regform.g.value=\"çœ‹ä¸åˆ°æ•°å­—è¯·ç‚¹æˆ‘\";"
 	       "document.regform.g.disabled=false;}\n" "//--></script>\n");
 	printf("<body>");
-	printf("<center>%s -- ÐÂÓÃ»§×¢²á<hr>\n", BBSNAME);
-	printf("»¶Ó­¼ÓÈë±¾Õ¾£¬ÒÔÏÂ×ÊÁÏÇëÈçÊµÌîÐ´¡£´ø * ºÅµÄÏîÄ¿Îª±ØÌîÄÚÈÝ¡£<br>"
-	       "Ìá½»×¢²áµ¥Ö®ºó£¬ÏµÍ³½«»á¸øÄúµÄ email µØÖ··¢ËÍÒ»·âÈ·ÈÏÐÅ¡£»Ø¸´<br>"
-	       "¸ÃÈ·ÈÏÐÅÖ®ºó£¬Äú¾Í¿ÉÒÔÔÚ±¾Õ¾·¢±íÎÄÕÂ¡¢²ÎÓëÌÖÂÛÁË¡£<br>");
+	printf("<center>%s -- æ–°ç”¨æˆ·æ³¨å†Œ<hr>\n", BBSNAME);
+	printf("æ¬¢è¿ŽåŠ å…¥æœ¬ç«™ï¼Œä»¥ä¸‹èµ„æ–™è¯·å¦‚å®žå¡«å†™ã€‚å¸¦ * å·çš„é¡¹ç›®ä¸ºå¿…å¡«å†…å®¹ã€‚<br>"
+	       "æäº¤æ³¨å†Œå•ä¹‹åŽï¼Œç³»ç»Ÿå°†ä¼šç»™æ‚¨çš„ email åœ°å€å‘é€ä¸€å°ç¡®è®¤ä¿¡ã€‚å›žå¤<br>"
+	       "è¯¥ç¡®è®¤ä¿¡ä¹‹åŽï¼Œæ‚¨å°±å¯ä»¥åœ¨æœ¬ç«™å‘è¡¨æ–‡ç« ã€å‚ä¸Žè®¨è®ºäº†ã€‚<br>");
 	printf
-	    ("<i>ÎªÃâÓè¾À·×Æð¼û£¬Çë²»Òª×¢²á²»ÎÄÃ÷¡¢²»½¡¿µÖ®´úºÅ¡¢ÒýÆðÆçÒåµÄÕÊºÅ£»<br>"
-	     "ÈçÎÞÌØ±ðÐèÒª£¬Ò²Çë±ÜÃâÊ¹ÓÃÖªÃûÈËÊ¿µÄÐÕÃû¡£<br><br></i>");
-	printf("<b><font color=red>Èç¹ûÎÞ·¨Ìá¹© email£¬Çë"
-	       "<a href=bbsreg>ÌîÐ´×¢²áµ¥</a>ÒÔÊÖ¹¤×¢²á</font></b><br><br>");
+	    ("<i>ä¸ºå…äºˆçº çº·èµ·è§ï¼Œè¯·ä¸è¦æ³¨å†Œä¸æ–‡æ˜Žã€ä¸å¥åº·ä¹‹ä»£å·ã€å¼•èµ·æ­§ä¹‰çš„å¸å·ï¼›<br>"
+	     "å¦‚æ— ç‰¹åˆ«éœ€è¦ï¼Œä¹Ÿè¯·é¿å…ä½¿ç”¨çŸ¥åäººå£«çš„å§“åã€‚<br><br></i>");
+	printf("<b><font color=red>å¦‚æžœæ— æ³•æä¾› emailï¼Œè¯·"
+	       "<a href=bbsreg>å¡«å†™æ³¨å†Œå•</a>ä»¥æ‰‹å·¥æ³¨å†Œ</font></b><br><br>");
 	printf("<form name=regform method=post action=bbsdoreg?useemail=on>\n");
 	printf("<table>\n");
-	printf("<tr><td align=right>*ÇëÊäÈë´úºÅ:<td align=left>"
+	printf("<tr><td align=right>*è¯·è¾“å…¥ä»£å·:<td align=left>"
 	       "<input name=userid size=%d maxlength=%d "
 	       "onBlur=show(document.regform.userid.value);return false> "
-	       "(2-12×Ö·û, ±ØÐëÈ«ÎªÓ¢ÎÄ×ÖÄ¸»ò±ê×¼ºº×Ö)\n", IDLEN, IDLEN);
-	printf("<tr><td align=right>*ÇëÊäÈëÃÜÂë:<td align=left>"
-	       "<input type=password name=pass1 size=%d maxlength=%d> (ÓÐÐ§³¤¶È31Î»)\n",
+	       "(2-12å­—ç¬¦, å¿…é¡»å…¨ä¸ºè‹±æ–‡å­—æ¯æˆ–æ ‡å‡†æ±‰å­—)\n", IDLEN, IDLEN);
+	printf("<tr><td align=right>*è¯·è¾“å…¥å¯†ç :<td align=left>"
+	       "<input type=password name=pass1 size=%d maxlength=%d> (æœ‰æ•ˆé•¿åº¦31ä½)\n",
 	       PASSLEN - 1, PASSLEN - 1);
-	printf("<tr><td align=right>*ÇëÈ·ÈÏÃÜÂë:<td align=left>"
-	       "<input type=password name=pass2 size=%d maxlength=%d> (ÓÐÐ§³¤¶È31Î»)\n",
+	printf("<tr><td align=right>*è¯·ç¡®è®¤å¯†ç :<td align=left>"
+	       "<input type=password name=pass2 size=%d maxlength=%d> (æœ‰æ•ˆé•¿åº¦31ä½)\n",
 	       PASSLEN - 1, PASSLEN - 1);
-	printf("<tr><td align=right>*ÇëÊäÈëêÇ³Æ:<td align=left>"
-	       "<input name=username size=20 maxlength=%d> (2-30×Ö·û, ÖÐÓ¢ÎÄ²»ÏÞ)\n",
+	printf("<tr><td align=right>*è¯·è¾“å…¥æ˜µç§°:<td align=left>"
+	       "<input name=username size=20 maxlength=%d> (2-30å­—ç¬¦, ä¸­è‹±æ–‡ä¸é™)\n",
 	       NAMELEN - 1);
-	printf("<tr><td align=right>*ÇëÊäÈëÄúµÄÐÕÃû:</td><td align=left>"
-	       "<input name=realname size=20> (ÇëÓÃÖÐÎÄ, ÖÁÉÙ2¸öºº×Ö)</td></tr>\n");
-	printf("<tr><td align=right>*EmailµØÖ·:</td><td align=left>"
-	       "<input name=email size=40> (Ã¿¸ö email ×î¶àÈÏÖ¤Ò»¸ö ID)</td></tr>\n");
-	printf("<tr><td align=right>*ÇëÈ·ÈÏEmailµØÖ·:</td><td align=left>"
-	       "<input name=email2 size=40> (ÒªÓÃ email µØÖ·ÑéÖ¤Ñ½£¬±ðÊä´íÁË)</td></tr>\n");
-	printf("<tr><td align=right>ÉÏÕ¾ÁôÑÔ(¿ÉÑ¡):</td><td align=left>");
+	printf("<tr><td align=right>*è¯·è¾“å…¥æ‚¨çš„å§“å:</td><td align=left>"
+	       "<input name=realname size=20> (è¯·ç”¨ä¸­æ–‡, è‡³å°‘2ä¸ªæ±‰å­—)</td></tr>\n");
+	printf("<tr><td align=right>*Emailåœ°å€:</td><td align=left>"
+	       "<input name=email size=40> (æ¯ä¸ª email æœ€å¤šè®¤è¯ä¸€ä¸ª ID)</td></tr>\n");
+	printf("<tr><td align=right>*è¯·ç¡®è®¤Emailåœ°å€:</td><td align=left>"
+	       "<input name=email2 size=40> (è¦ç”¨ email åœ°å€éªŒè¯å‘€ï¼Œåˆ«è¾“é”™äº†)</td></tr>\n");
+	printf("<tr><td align=right>ä¸Šç«™ç•™è¨€(å¯é€‰):</td><td align=left>");
 	printf
 	    ("<textarea name=words rows=3 cols=40 wrap=virutal></textarea></td></tr>");
 	printf("<tr><td align=right>"
-	       "<input type=\"button\" name=g value=\"ÇëÏÈÌîÐ´´úºÅ\" disabled=true "
+	       "<input type=\"button\" name=g value=\"è¯·å…ˆå¡«å†™ä»£å·\" disabled=true "
 	       "onClick=show(document.regform.userid.value);return false><br>");
 	printf
 	    ("<td align=left><img src=\"/cgi-bin/regimage\" name=\"myImage\">");
-	printf("<tr><td align=right>*ÇëÊäÈëÉÏÃæµÄÊý×Ö:<td align=left>"
+	printf("<tr><td align=right>*è¯·è¾“å…¥ä¸Šé¢çš„æ•°å­—:<td align=left>"
 	       "<input name=regpass size=10 maxlength=10>\n");
 	printf("</table><br><hr>\n");
 	printf
-	    ("<input type=button value=Ìá½»±í¸ñ "
-	     "onclick=\"this.value='×¢²áµ¥Ìá½»ÖÐ£¬ÇëÉÔºò...';this.disabled=true;regform.submit();\" >"
-	     " <input type=reset value=ÖØÐÂÌîÐ´>"
-	     " <input type=button value=²é¿´°ïÖú onclick=\"javascript:{open('/reghelp.html','winreghelp','width=600,height=460,resizeable=yes,scrollbars=yes');return false;}\"\n");
+	    ("<input type=button value=æäº¤è¡¨æ ¼ "
+	     "onclick=\"this.value='æ³¨å†Œå•æäº¤ä¸­ï¼Œè¯·ç¨å€™...';this.disabled=true;regform.submit();\" >"
+	     " <input type=reset value=é‡æ–°å¡«å†™>"
+	     " <input type=button value=æŸ¥çœ‹å¸®åŠ© onclick=\"javascript:{open('/reghelp.html','winreghelp','width=600,height=460,resizeable=yes,scrollbars=yes');return false;}\"\n");
 	printf("</form></center>");
 	http_quit();
 	return 0;

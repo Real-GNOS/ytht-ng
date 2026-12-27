@@ -106,7 +106,7 @@ char *filename;
 	    || fprintf(fhfd, "%s%s\n", PathTxt, PATH) == EOF) FAILED;
 
 	if (POSTHOST != NULL) {
-		if (fprintf(fhfd, "≥ˆ  ¥¶: %.70s\n", POSTHOST) == EOF)
+		if (fprintf(fhfd, "Âá∫  Â§Ñ: %.70s\n", POSTHOST) == EOF)
 			FAILED;
 	}
 	if (fprintf(fhfd, "\n") == EOF)
@@ -158,7 +158,7 @@ char *board, *filename;
 			FAILED;
 	}
 	if (POSTHOST != NULL) {
-		if (fprintf(fhfd, "≥ˆ  ¥¶: %s\n", POSTHOST) == EOF)
+		if (fprintf(fhfd, "Âá∫  Â§Ñ: %s\n", POSTHOST) == EOF)
 			FAILED;
 	}
 	if (fprintf(fhfd, "\n") == EOF)
@@ -174,7 +174,7 @@ char *board, *filename;
 	if (fputs(fptr, fhfd) == EOF)
 		FAILED;
 	/*if (POSTHOST != NULL) {
-	   fprintf(fhfd, "\n * Origin: °Ò %.26s °Ò From: %.40s\n",SITE,POSTHOST);
+	   fprintf(fhfd, "\n * Origin: ‚óè %.26s ‚óè From: %.40s\n",SITE,POSTHOST);
 	   }
 	 */
 	if (fprintf(fhfd, "\n---------------------\n") == EOF)
@@ -204,7 +204,7 @@ char *board, *filename;
 		fprintf(fp, "%s%.43s (%s)\n", OrganizationTxt, SITE, DATE);
 		fprintf(fp, "%s%.70s\n", PathTxt, PATH);
 		if (POSTHOST != NULL) {
-			fprintf(fp, "≥ˆ  ¥¶: %s\n", POSTHOST);
+			fprintf(fp, "Âá∫  Â§Ñ: %s\n", POSTHOST);
 		}
 		/*
 		   if (HEADER[CONTROL_H] != NULL) {
@@ -220,7 +220,7 @@ char *board, *filename;
 		}
 		fputs(fptr, fp);
 		/*if (POSTHOST != NULL) {
-		   fprintf(fp, "\n * Origin: °Ò %.26s °Ò From: %.40s\n",SITE,POSTHOST);
+		   fprintf(fp, "\n * Origin: ‚óè %.26s ‚óè From: %.40s\n",SITE,POSTHOST);
 		   }
 		 */
 		fclose(fp);

@@ -130,12 +130,12 @@ doprint(char *filename, int num, int addhead, int doublecol)
 		return -1;
 	if (addhead)
 		fprintf(fp,
-			"<br><center><FONT class=f3><b>--== ×îĞÂ¸üĞÂ ==--</b></FONT><br><br>");
+			"<br><center><FONT class=f3><b>--== æœ€æ–°æ›´æ–° ==--</b></FONT><br><br>");
 	if (doublecol)
 		fprintf(fp, "<table><tr><td valign=top>");
       HALF:
 	fprintf(fp,
-		"<table border=1><tr><td>±êÌâ</td><td>°æÃæ</td><td><nobr>·ÖÀà</nobr></td></tr>\n");
+		"<table border=1><tr><td>æ ‡é¢˜</td><td>ç‰ˆé¢</td><td><nobr>åˆ†ç±»</nobr></td></tr>\n");
 	for (i = 0, count = 0; i < MAXUPDATE && count < num; i++) {
 		if (!doublecol || testsubsec(i) == col) {
 			printitem(fp, i);
@@ -179,12 +179,12 @@ main()
 		sprintf(path, MY_BBS_HOME "/boards/%s/.DIR", x.header.filename);
 		if (mmapfile(path, &mf) < 0)
 			continue;
-		total = mf.size / sizeof (struct fileheader);	//¹² 0 - total ÌõÄ¿
+		total = mf.size / sizeof (struct fileheader);	//å…± 0 - total æ¡ç›®
 		start = Search_Bin((struct fileheader *)mf.ptr, now_t - 500000, 0, total - 1);
 		if (start < 0) {
 			start = -(start + 1);
 		}
-		if (start >= total) {	//Ã»ÓĞĞÂÎÄÕÂ
+		if (start >= total) {	//æ²¡æœ‰æ–°æ–‡ç« 
 			mmapfile(NULL, &mf);
 			continue;
 		}

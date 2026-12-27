@@ -10,24 +10,24 @@ bbspwd_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("ÄúÉĞÎ´µÇÂ¼, ÇëÏÈµÇÂ¼");
+		http_fatal("æ‚¨å°šæœªç™»å½•, è¯·å…ˆç™»å½•");
 	changemode(GMENU);
 	printf("<body>");
 	type = atoi(getparm("type"));
 	if (type == 0) {
-		printf("%s -- ĞŞ¸ÄÃÜÂë [ÓÃ»§: %s]<hr>\n",
+		printf("%s -- ä¿®æ”¹å¯†ç  [ç”¨æˆ·: %s]<hr>\n",
 		       BBSNAME, currentuser->userid);
 		printf("<form action=bbspwd?type=1 method=post>\n");
 		printf
-		    ("ÄãµÄ¾ÉÃÜÂë: <input maxlength=%d size=%d type=password name=pw1><br>\n",
+		    ("ä½ çš„æ—§å¯†ç : <input maxlength=%d size=%d type=password name=pw1><br>\n",
 		     PASSLEN - 1, PASSLEN - 1);
 		printf
-		    ("ÄãµÄĞÂÃÜÂë: <input maxlength=%d size=%d type=password name=pw2><br>\n",
+		    ("ä½ çš„æ–°å¯†ç : <input maxlength=%d size=%d type=password name=pw2><br>\n",
 		     PASSLEN - 1, PASSLEN - 1);
 		printf
-		    ("ÔÙÊäÈëÒ»´Î: <input maxlength=%d size=%d type=password name=pw3><br><br>\n",
+		    ("å†è¾“å…¥ä¸€æ¬¡: <input maxlength=%d size=%d type=password name=pw3><br><br>\n",
 		     PASSLEN - 1, PASSLEN - 1);
-		printf("<input type=submit value=È·¶¨ĞŞ¸Ä>\n");
+		printf("<input type=submit value=ç¡®å®šä¿®æ”¹>\n");
 		printf("</body>");
 		http_quit();
 	}
@@ -35,16 +35,16 @@ bbspwd_main()
 	strsncpy(pw2, getparm("pw2"), PASSLEN);
 	strsncpy(pw3, getparm("pw3"), PASSLEN);
 	if (strcmp(pw2, pw3))
-		http_fatal("Á½´ÎÃÜÂë²»ÏàÍ¬");
+		http_fatal("ä¸¤æ¬¡å¯†ç ä¸ç›¸åŒ");
 	if (strlen(pw2) < 2)
-		http_fatal("ĞÂÃÜÂëÌ«¶Ì");
+		http_fatal("æ–°å¯†ç å¤ªçŸ­");
 	if (!checkpasswd(currentuser->passwd, currentuser->salt, pw1))
-		http_fatal("ÃÜÂë²»ÕıÈ·");
+		http_fatal("å¯†ç ä¸æ­£ç¡®");
 	memcpy(&tmp, currentuser, sizeof (tmp));
 	tmp.salt = getsalt_md5();
 	genpasswd(md5pass, tmp.salt, pw2);
 	memcpy(tmp.passwd, md5pass, MD5LEN);
 	updateuserec(&tmp, 0);
-	printf("[%s] ÃÜÂëĞŞ¸Ä³É¹¦.", currentuser->userid);
+	printf("[%s] å¯†ç ä¿®æ”¹æˆåŠŸ.", currentuser->userid);
 	return 0;
 }

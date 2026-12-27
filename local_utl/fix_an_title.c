@@ -8,7 +8,7 @@ char * gettitle(FILE *fp)
 		return NULL;
 	if(!fgets(buf,sizeof(buf),fp))
 		return NULL;
-	if(strncmp(buf,"±Í  Ã‚: ",8))
+	if(strncmp(buf,"Ê†á  È¢ò: ",8))
 		return NULL;
 	return (buf+8);
 }

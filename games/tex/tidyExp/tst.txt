@@ -5,7 +5,7 @@
 "HTML Tidy for Linux/x86 (vers 1st January 2003), see www.w3.org"
 name="generator">
 <meta http-equiv="content-type" content="text/html; charset=raw">
-<title>½â¶Áº£ÄÏÇíÖÝ´óÇÅ ½¨Éè¹¤³ÌÊ¦½éÉÜÈý´ó°ÂÃØ(Í¼)</title>
+<title>è§£è¯»æµ·å—ç¼å·žå¤§æ¡¥ å»ºè®¾å·¥ç¨‹å¸ˆä»‹ç»ä¸‰å¤§å¥¥ç§˜(å›¾)</title>
 <style type="text/css">
  div.c6 {text-align: center}
  div.c5 {font-weight: bold; text-align: center}
@@ -20,22 +20,22 @@ name="generator">
 <table width="750" border="0" cellspacing="0" cellpadding="0">
 <tr align="center">
 <td align="right"><a href="http://www.sina.com.cn" class=
-"a01">Ê×Ò³</a> <span class="h3">¡ñ</span> <a href=
-"http://news.sina.com.cn" class="a01">ÐÂÎÅ</a> <span class=
-"h3">¡ñ</span> <a href="http://sports.sina.com.cn" class=
-"a01">ÌåÓý</a> <span class="h3">¡ñ</span> <a href=
-"http://mail.sina.com.cn" class="a01">ÓÊÏä</a> <span class=
-"h3">¡ñ</span> <a href="http://search.sina.com.cn" class=
-"a01">ËÑË÷</a> <span class="h3">¡ñ</span> <a href=
-"http://sms.sina.com.cn" class="a01">¶ÌÐÅ</a> <span class=
-"h3">¡ñ</span> <a href="http://newchat.sina.com.cn" class=
-"a01">ÁÄÌì</a> <span class="h3">¡ñ</span> <a href=
-"http://weather.sina.com.cn/" class="a01">ÌìÆø</a>
-      <span class="h3">¡ñ</span> <a href=
+"a01">é¦–é¡µ</a> <span class="h3">â—</span> <a href=
+"http://news.sina.com.cn" class="a01">æ–°é—»</a> <span class=
+"h3">â—</span> <a href="http://sports.sina.com.cn" class=
+"a01">ä½“è‚²</a> <span class="h3">â—</span> <a href=
+"http://mail.sina.com.cn" class="a01">é‚®ç®±</a> <span class=
+"h3">â—</span> <a href="http://search.sina.com.cn" class=
+"a01">æœç´¢</a> <span class="h3">â—</span> <a href=
+"http://sms.sina.com.cn" class="a01">çŸ­ä¿¡</a> <span class=
+"h3">â—</span> <a href="http://newchat.sina.com.cn" class=
+"a01">èŠå¤©</a> <span class="h3">â—</span> <a href=
+"http://weather.sina.com.cn/" class="a01">å¤©æ°”</a>
+      <span class="h3">â—</span> <a href=
       "http://tech.sina.com.cn/focus/sinahelp.shtml" class=
-      "a01">´ðÒÉ</a> <span class="h3">¡ñ</span> <a href=
+      "a01">ç­”ç–‘</a> <span class="h3">â—</span> <a href=
       "http://news.sina.com.cn/guide/" class=
-      "a01_c1">µ¼º½</a></td></tr></table>
+      "a01_c1">å¯¼èˆª</a></td></tr></table>
 <table width="750" border="0" cellspacing="0" cellpadding="0">
 <tr>
 <td height="9"></td></tr>
@@ -48,10 +48,10 @@ name="generator">
 "http://image2.sina.com.cn/ent/images/sina_xwzx.gif" width="144"
 height="34" border="0"></a></td>
 <td class="c2" width="440" valign="bottom"><a href=
-"http://home.sina.com.cn/" class="a02">ÐÂÀËÊ×Ò³</a> &gt;
-   <a href="http://news.sina.com.cn/" class="a02">ÐÂÎÅÖÐÐÄ</a> &gt;
+"http://home.sina.com.cn/" class="a02">æ–°æµªé¦–é¡µ</a> &gt;
+   <a href="http://news.sina.com.cn/" class="a02">æ–°é—»ä¸­å¿ƒ</a> &gt;
    <a href="http://news.sina.com.cn/china/" class=
-   "a02">¹úÄÚÐÂÎÅ</a> &gt; ÕýÎÄ</td>
+   "a02">å›½å†…æ–°é—»</a> &gt; æ­£æ–‡</td>
 <td align="right" valign="bottom" height="28"><a href=
 "http://www.xinhuanet.com/"><img src=
 "http://image2.sina.com.cn/dy/2000-08-23/31/1_1-31-479_20021122103922.gif"
@@ -71,14 +71,14 @@ height="34" border="0"></a></td>
  
 <table width="560" border="0" cellspacing="0" cellpadding="0">
 <tr>
-<th class="f24_c3">½â¶Áº£ÄÏÇíÖÝ´óÇÅ
-½¨Éè¹¤³ÌÊ¦½éÉÜÈý´ó°ÂÃØ(Í¼)</th></tr>
+<th class="f24_c3">è§£è¯»æµ·å—ç¼å·žå¤§æ¡¥
+å»ºè®¾å·¥ç¨‹å¸ˆä»‹ç»ä¸‰å¤§å¥¥ç§˜(å›¾)</th></tr>
 <tr>
 <td height="">
 <hr size="1" bgcolor="#D9D9D9"></td></tr>
 <tr>
 <td height="20" align="center">http://www.sina.com.cn
-2003Äê05ÔÂ14ÈÕ07:38 <span class="c4">ÐÂ»ªÍø</span></td></tr>
+2003å¹´05æœˆ14æ—¥07:38 <span class="c4">æ–°åŽç½‘</span></td></tr>
 <tr>
 <td height="15"></td></tr>
 <tr>
@@ -88,71 +88,71 @@ height="34" border="0"></a></td>
      border="1"><br>
 <img src="http://image2.sina.com.cn/home/c.gif" height="5"
      width="1"><br>
-<span>£¨Í¼Æ¬×ÊÁÏ£©<br></span></span>
+<span>ï¼ˆå›¾ç‰‡èµ„æ–™ï¼‰<br></span></span>
 <div class="f14 f12_c5"><a href=
-"http://news.sina.com.cn/photo/">µã»÷´Ë´¦²é¿´ÆäËüÍ¼Æ¬</a></div></div>
+"http://news.sina.com.cn/photo/">ç‚¹å‡»æ­¤å¤„æŸ¥çœ‹å…¶å®ƒå›¾ç‰‡</a></div></div>
 <br>
 <div class="c6"><img src=
 "http://image2.sina.com.cn/dy/c/2003-05-14/1_1-1-23-50_2003051473826.jpg"
      border="1"></div>
 <br>
-<div class="f12_c6">£¨Í¼Æ¬×ÊÁÏ£©</div>
+<div class="f12_c6">ï¼ˆå›¾ç‰‡èµ„æ–™ï¼‰</div>
 <br>
  
-<p>¡¡¡¡ÐÂ»ªÍøº£ÄÏÆµµÀ5ÔÂ13ÈÕÏûÏ¢
-5ÔÂ12ÈÕÉÏÎç£¬ÇíÖÝ´óÇÅÍ¨³µÒÇÊ½½áÊøºó£¬¹¤³Ì½¨ÉèÕß¡¢ÇíÖÝ´óÇÅ½¨Éè¹¤³ÌÖ¸»Ó²¿³£Îñ¸±Ö¸»Ó³¤ÖÜÃ÷Ïò¼ÇÕß½éÉÜÁËÇíÖÝ´óÇÅµÄÈý¸ö¡°°ÂÃØ¡±¡£</p>
-<p>¡¡¡¡120¶Ö´ó¹Ò³µÒ²ÄÜ¹ýÇÅ</p>
+<p>ã€€ã€€æ–°åŽç½‘æµ·å—é¢‘é“5æœˆ13æ—¥æ¶ˆæ¯
+5æœˆ12æ—¥ä¸Šåˆï¼Œç¼å·žå¤§æ¡¥é€šè½¦ä»ªå¼ç»“æŸåŽï¼Œå·¥ç¨‹å»ºè®¾è€…ã€ç¼å·žå¤§æ¡¥å»ºè®¾å·¥ç¨‹æŒ‡æŒ¥éƒ¨å¸¸åŠ¡å‰¯æŒ‡æŒ¥é•¿å‘¨æ˜Žå‘è®°è€…ä»‹ç»äº†ç¼å·žå¤§æ¡¥çš„ä¸‰ä¸ªâ€œå¥¥ç§˜â€ã€‚</p>
+<p>ã€€ã€€120å¨å¤§æŒ‚è½¦ä¹Ÿèƒ½è¿‡æ¡¥</p>
 <p>
-¡¡¡¡ÇíÖÝ´óÇÅÊÇ¹úÄÚµÚÒ»×ùÎå¿×ÏÂ³ÐÊ½¸Ö¹Ü»ìÄýÍÁÏµ¸Ë¹°ÇÅ¡£Ö÷ÇÅÎª5¿çÎÞÍÆÁ¦µÄ¡¢Íâ²¿¾²</p>
+ã€€ã€€ç¼å·žå¤§æ¡¥æ˜¯å›½å†…ç¬¬ä¸€åº§äº”å­”ä¸‹æ‰¿å¼é’¢ç®¡æ··å‡åœŸç³»æ†æ‹±æ¡¥ã€‚ä¸»æ¡¥ä¸º5è·¨æ— æŽ¨åŠ›çš„ã€å¤–éƒ¨é™</p>
 <table border="0" cellspacing="0" cellpadding="0" align="left">
 <tr>
 <td></td></tr></table>
-¶¨¸Ö¹Ü»ìÄýÍÁÏµ¸Ë¹°ÇÅ£¬ÖÐÖ÷¿×µÄ¿ç¾¶´ïµ½ÁË108Ã×£¬¸÷¿×¿ç¾¶ËäÈ»²»Í¬£¬µ«½á¹¹ÌåÏµÍêÈ«Ò»ÖÂ£¬¹¹ÔìÒ²»ù±¾ÏàÍ¬¡£<br>
+å®šé’¢ç®¡æ··å‡åœŸç³»æ†æ‹±æ¡¥ï¼Œä¸­ä¸»å­”çš„è·¨å¾„è¾¾åˆ°äº†108ç±³ï¼Œå„å­”è·¨å¾„è™½ç„¶ä¸åŒï¼Œä½†ç»“æž„ä½“ç³»å®Œå…¨ä¸€è‡´ï¼Œæž„é€ ä¹ŸåŸºæœ¬ç›¸åŒã€‚<br>
 
 <br>
  
 <p>
-¡¡¡¡¡°ÔÚ×é³ÉÎåµÀ²ÊºçµÄÕâÐ©¸Ö¹ÜÀïÃæ£¬È«²¿ÊÇ»ìÄýÍÁ¡£µ±³µÁ¾Í¨¹ý´óÇÅÊ±£¬ÇÅÖ÷ÒªÒÀ¿¿¸Ö¹ÜºÍ»ìÄýÍÁ¹²Í¬ÊÜÁ¦£¬ÀûÓÃ¸ÖË÷µõ¸Ëµõ×¡ÇÅÃæÏµ£¬ÈÃ³µÁ¾Ë³ÀûÍ¨¹ý¡£¡±ÖÜÃ÷Ëµ¶øÇíÖÝ´óÇÅÉè¼ÆºÉÔØ¸÷±íÃ÷£¬120¶Ö´ó¹Ò³µÒ²ÄÜ¹ýÇÅ¡£</p>
+ã€€ã€€â€œåœ¨ç»„æˆäº”é“å½©è™¹çš„è¿™äº›é’¢ç®¡é‡Œé¢ï¼Œå…¨éƒ¨æ˜¯æ··å‡åœŸã€‚å½“è½¦è¾†é€šè¿‡å¤§æ¡¥æ—¶ï¼Œæ¡¥ä¸»è¦ä¾é é’¢ç®¡å’Œæ··å‡åœŸå…±åŒå—åŠ›ï¼Œåˆ©ç”¨é’¢ç´¢åŠæ†åŠä½æ¡¥é¢ç³»ï¼Œè®©è½¦è¾†é¡ºåˆ©é€šè¿‡ã€‚â€å‘¨æ˜Žè¯´è€Œç¼å·žå¤§æ¡¥è®¾è®¡è·è½½å„è¡¨æ˜Žï¼Œ120å¨å¤§æŒ‚è½¦ä¹Ÿèƒ½è¿‡æ¡¥ã€‚</p>
 <p>
-¡¡¡¡¾ÝÁË½â£¬Ã¿¸ö¹°ÓÉ7½Ú¸Ö¹ÜÁ¬½Ó¶ø³É£¬¹°¸ß22Ã×£¬¸Ö¹ÜÖ±¾¶1.2Ã×¡£¾Ý½éÉÜ£¬ÕâÐ©ÓÖÖØÓÖ´óµÄ¸Ö¹ÜÒª×¼È·¶Ô½ÓÄÑ¶È×î´ó£¬¿ÕÖÐ×÷ÒµÀ§ÄÑ£¬Ê©¹¤ÖÐ²ÉÓÃÀÂË÷µõ×°¡£</p>
-<p>¡¡¡¡ºìÍâÏß¸øÇÅÁº¡°ÅÄÆ¬¡±</p>
+ã€€ã€€æ®äº†è§£ï¼Œæ¯ä¸ªæ‹±ç”±7èŠ‚é’¢ç®¡è¿žæŽ¥è€Œæˆï¼Œæ‹±é«˜22ç±³ï¼Œé’¢ç®¡ç›´å¾„1.2ç±³ã€‚æ®ä»‹ç»ï¼Œè¿™äº›åˆé‡åˆå¤§çš„é’¢ç®¡è¦å‡†ç¡®å¯¹æŽ¥éš¾åº¦æœ€å¤§ï¼Œç©ºä¸­ä½œä¸šå›°éš¾ï¼Œæ–½å·¥ä¸­é‡‡ç”¨ç¼†ç´¢åŠè£…ã€‚</p>
+<p>ã€€ã€€çº¢å¤–çº¿ç»™æ¡¥æ¢â€œæ‹ç‰‡â€</p>
 <p>
-¡¡¡¡ÀàËÆÓÚ¸øÈËÌåÅÄX¹âÆ¬µÄ»úÆ÷£¬Ò²ÔÚ´óÇÅ½¨ÉèÖÐÂ¶Ãæ¡£¾ÝÍ³¼Æ£¬ÇíÖÝ´óÇÅ¹¤³Ì×Ü¹²Ê¹ÓÃÁË1253¶Ö¸Ö¹Ü¡£Îª¼ì²éÕâÐ©¸Ö¹Üº¸½ÓÊÇ·ñÎÞ·ì£¬¹¤³ÌÊ©¹¤ÖÐ²ÉÓÃÁËºìÍâÏß½øÐÐÌ½ÉË£¬ÒÔ´ïµ½×¼È·²âÁ¿¸Ö¹Üº¸·ìÖÊÁ¿µÄÄ¿µÄ¡£</p>
-<p>¡¡¡¡³¬Éù²¨²é×®»ù</p>
+ã€€ã€€ç±»ä¼¼äºŽç»™äººä½“æ‹Xå…‰ç‰‡çš„æœºå™¨ï¼Œä¹Ÿåœ¨å¤§æ¡¥å»ºè®¾ä¸­éœ²é¢ã€‚æ®ç»Ÿè®¡ï¼Œç¼å·žå¤§æ¡¥å·¥ç¨‹æ€»å…±ä½¿ç”¨äº†1253å¨é’¢ç®¡ã€‚ä¸ºæ£€æŸ¥è¿™äº›é’¢ç®¡ç„ŠæŽ¥æ˜¯å¦æ— ç¼ï¼Œå·¥ç¨‹æ–½å·¥ä¸­é‡‡ç”¨äº†çº¢å¤–çº¿è¿›è¡ŒæŽ¢ä¼¤ï¼Œä»¥è¾¾åˆ°å‡†ç¡®æµ‹é‡é’¢ç®¡ç„Šç¼è´¨é‡çš„ç›®çš„ã€‚</p>
+<p>ã€€ã€€è¶…å£°æ³¢æŸ¥æ¡©åŸº</p>
 <p>
-¡¡¡¡Îª±£Ö¤´óÇÅ¹¤³ÌÖÊÁ¿£¬ÔÚ½¨Éè¹ý³ÌÖÐ£¬ÓÃ³¬Éù²¨¶Ô´òÈëµØÏÂµÄ344¸ù×®»ù½øÐÐ¼ì²é¡£½«×°ÓÐ3ÌõÌ½Í·µÄ3ÌõÎÞ·ì¸Ö¹ÜÖÃÈëÒª¼ì²éµÄ×®»ùºó£¬Õâ3ÌõÌ½Í·¿ªÊ¼»¥Ïà·¢Éä³¬Éù²¨¡£Èç¹û×®»ùÀïÃæ´æÔÚÁÑ·ì£¬»ò¼ÐÓÐÄà°ÍµÈÆäËûÔÓÎï£¬»áÂíÉÏ±»ÏÔÊ¾³öÀ´¡£</p>
+ã€€ã€€ä¸ºä¿è¯å¤§æ¡¥å·¥ç¨‹è´¨é‡ï¼Œåœ¨å»ºè®¾è¿‡ç¨‹ä¸­ï¼Œç”¨è¶…å£°æ³¢å¯¹æ‰“å…¥åœ°ä¸‹çš„344æ ¹æ¡©åŸºè¿›è¡Œæ£€æŸ¥ã€‚å°†è£…æœ‰3æ¡æŽ¢å¤´çš„3æ¡æ— ç¼é’¢ç®¡ç½®å…¥è¦æ£€æŸ¥çš„æ¡©åŸºåŽï¼Œè¿™3æ¡æŽ¢å¤´å¼€å§‹äº’ç›¸å‘å°„è¶…å£°æ³¢ã€‚å¦‚æžœæ¡©åŸºé‡Œé¢å­˜åœ¨è£‚ç¼ï¼Œæˆ–å¤¹æœ‰æ³¥å·´ç­‰å…¶ä»–æ‚ç‰©ï¼Œä¼šé©¬ä¸Šè¢«æ˜¾ç¤ºå‡ºæ¥ã€‚</p>
 <p>
-¡¡¡¡¾ÝÁË½â£¬ÔÚÇÅÁº½¨ÉèÖÐ£¬ÓÃ³¬Éù²¨¼ì²é×®»ùµÄÍêÕûÐÔ£¬ÊÇÄ¿Ç°±È½ÏÏÈ½øµÄ¼¼Êõ¡£¼ì²âÖÐ£¬¼´Ê¹×®»ùÀï¼ÐÔÓ×ÅÒ»°Ñ´¸×Ó£¬Ò²ÌÓ²»³ö³¬Éù²¨µÄ¡°Ã÷ÑÛ¡±¡£(Íê)</p>
+ã€€ã€€æ®äº†è§£ï¼Œåœ¨æ¡¥æ¢å»ºè®¾ä¸­ï¼Œç”¨è¶…å£°æ³¢æ£€æŸ¥æ¡©åŸºçš„å®Œæ•´æ€§ï¼Œæ˜¯ç›®å‰æ¯”è¾ƒå…ˆè¿›çš„æŠ€æœ¯ã€‚æ£€æµ‹ä¸­ï¼Œå³ä½¿æ¡©åŸºé‡Œå¤¹æ‚ç€ä¸€æŠŠé”¤å­ï¼Œä¹Ÿé€ƒä¸å‡ºè¶…å£°æ³¢çš„â€œæ˜Žçœ¼â€ã€‚(å®Œ)</p>
 <br clear="all">
  
 <table width="565" border="0" cellspacing="0" cellpadding="0">
 <tr>
-<td align="right">¡¾<a href=
+<td align="right">ã€<a href=
 "http://comment.sina.com.cn/cgi-bin/comment/comment.cgi?channel=gn&amp;newsid=1055935">
-ÆÀÂÛ</a>¡¿¡¾<a href=
+è¯„è®º</a>ã€‘ã€<a href=
 "http://stat.sina.com.cn/cgi-bin/sms/edit_sms.cgi?title=%BD%E2%B6%C1%BA%A3%C4%CF%C7%ED%D6%DD%B4%F3%C7%C5%20%BD%A8%C9%E8%B9%A4%B3%CC%CA%A6%BD%E9%C9%DC%C8%FD%B4%F3%B0%C2%C3%D8%28%CD%BC%29&amp;url=news.sina.com.cn/c/2003-05-14/07381055935.shtml">
-ÍÆ¼ö</a>¡¿¡¾<a href="javascript:doZoom(16)">´ó</a> <a href=
-"javascript:doZoom(14)">ÖÐ</a> <a href=
-"javascript:doZoom(12)">Ð¡</a>¡¿¡¾<a href=
-"javascript:doPrint()">´òÓ¡</a>¡¿¡¾<a href=
-"javascript:window.close()">¹Ø±Õ</a>¡¿<br></td></tr></table>
-<p class="f14">¡¡¡¡<a href=
+æŽ¨è</a>ã€‘ã€<a href="javascript:doZoom(16)">å¤§</a> <a href=
+"javascript:doZoom(14)">ä¸­</a> <a href=
+"javascript:doZoom(12)">å°</a>ã€‘ã€<a href=
+"javascript:doPrint()">æ‰“å°</a>ã€‘ã€<a href=
+"javascript:window.close()">å…³é—­</a>ã€‘<br></td></tr></table>
+<p class="f14">ã€€ã€€<a href=
 "http://sms.sina.com.cn/docs/c/100176.html" target=
-"_blank">¶©¶ÌÐÅÍ·ÌõÐÂÎÅ ÈÃÄúµÚÒ»Ê±¼äÕÆÎÕ·Çµä×îÐÂÒßÇé£¡</a><br>
-¡¡¡¡<a href=
+"_blank">è®¢çŸ­ä¿¡å¤´æ¡æ–°é—» è®©æ‚¨ç¬¬ä¸€æ—¶é—´æŽŒæ¡éžå…¸æœ€æ–°ç–«æƒ…ï¼</a><br>
+ã€€ã€€<a href=
 "http://tech.sina.com.cn/i/c/2003-04-28/0904181529.shtml"
-   target="_blank">ÐÂÀËÓÊÏäÐÛ¾áÊÐ³¡µÚÒ»
-   Õæ³Ï»ØÀ¡ÓÃ»§È«ÃæÀ©ÈÝ</a><br>
-¡¡¡¡<a href=
+   target="_blank">æ–°æµªé‚®ç®±é›„è¸žå¸‚åœºç¬¬ä¸€
+   çœŸè¯šå›žé¦ˆç”¨æˆ·å…¨é¢æ‰©å®¹</a><br>
+ã€€ã€€<a href=
 "http://click.tol24.com/cooperate/sinaedu-tol24-www.htm" target=
-"_blank">ÔÚ¼ÒÑ§ÐÂ¶«·½Ó¢Óï</a> <a href=
+"_blank">åœ¨å®¶å­¦æ–°ä¸œæ–¹è‹±è¯­</a> <a href=
 "http://click.tol24.com/cooperate/sinaedu-tol24-kj.htm" target=
-"_blank">×¢»á×¢²áÆÀ¹ÀÊ¦</a> <a href=
+"_blank">æ³¨ä¼šæ³¨å†Œè¯„ä¼°å¸ˆ</a> <a href=
 "http://click.tol24.com/cooperate/sinaedu-tol24-kaoyanzz.htm"
-target="_blank">¿¼ÑÐÓ¢Óï</a><br>
-¡¡¡¡<a href="http://www.lineage.com.cn/" target=
-"_blank">ÓÃÖÜ½ÜÂ×µÄGD88´ò¸ømm ^O^
-¿ñ³éÃÍËÍ£¬¹ûÈ»ÌìÌÃ!!!</a></p></td></tr>
+target="_blank">è€ƒç ”è‹±è¯­</a><br>
+ã€€ã€€<a href="http://www.lineage.com.cn/" target=
+"_blank">ç”¨å‘¨æ°ä¼¦çš„GD88æ‰“ç»™mm ^O^
+ç‹‚æŠ½çŒ›é€ï¼Œæžœç„¶å¤©å ‚!!!</a></p></td></tr>
 <tr height="10">
 <td></td></tr></table></td>
 <td width="1" bgcolor="#747474" rowspan="2"></td>
@@ -165,6 +165,6 @@ target="_blank">¿¼ÑÐÓ¢Óï</a><br>
 <td colspan="2"></td></tr>
 <tr>
 <td width="120" height="23" align="center" bgcolor="#FDC903"
-colspan="2">ÐÂ ÎÅ ²é Ñ¯</td></tr></table></td></tr></table></div>
+colspan="2">æ–° é—» æŸ¥ è¯¢</td></tr></table></td></tr></table></div>
 </body>
 </html>

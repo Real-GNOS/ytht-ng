@@ -14,44 +14,44 @@ bbsdenyadd_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("ÄúÉĞÎ´µÇÂ¼, ÇëÏÈµÇÂ¼");
+		http_fatal("æ‚¨å°šæœªç™»å½•, è¯·å…ˆç™»å½•");
 	changemode(READING);
 	getparmboard(board, sizeof(board));
 	strsncpy(exp, getparm("exp"), 30);
 	dt = atoi(getparm("dt"));
 	if (!(x1 = getboard(board)))
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	if (!has_BM_perm(currentuser, x1))
-		http_fatal("ÄãÎŞÈ¨½øĞĞ±¾²Ù×÷");
+		http_fatal("ä½ æ— æƒè¿›è¡Œæœ¬æ“ä½œ");
 	loaddenyuser(board);
 	userid = getparm("userid");
 	if (userid[0] == 0)
 		return show_form(board);
 	if (getuser(userid, &x) <= 0)
-		http_fatal("´íÎóµÄÊ¹ÓÃÕßÕÊºÅ");
+		http_fatal("é”™è¯¯çš„ä½¿ç”¨è€…å¸å·");
 	if (!has_post_perm(x, x1))
-		http_fatal("Õâ¸öÈË±¾À´¾ÍÃ»ÓĞpostÈ¨");
+		http_fatal("è¿™ä¸ªäººæœ¬æ¥å°±æ²¡æœ‰postæƒ");
 	strcpy(userid, x->userid);
 	if (!(currentuser->userlevel & PERM_SYSOP) && (dt > 14))
-		http_fatal("·â½ûÊ±¼ä´óÓÚ14Ìì,³¬¹ıÁËÈ¨ÏŞ,ÈôĞèÒª,ÇëÁªÏµÕ¾³¤");
+		http_fatal("å°ç¦æ—¶é—´å¤§äº14å¤©,è¶…è¿‡äº†æƒé™,è‹¥éœ€è¦,è¯·è”ç³»ç«™é•¿");
 	if (dt < 1 || dt > 99)
-		http_fatal("ÇëÊäÈë±»·âÌìÊı(1-99)");
+		http_fatal("è¯·è¾“å…¥è¢«å°å¤©æ•°(1-99)");
 	if (exp[0] == 0)
-		http_fatal("ÇëÊäÈë·âÈËÔ­Òò");
+		http_fatal("è¯·è¾“å…¥å°äººåŸå› ");
 	for (i = 0; i < denynum; i++)
 		if (!strcasecmp(denyuser[i].id, userid))
-			http_fatal("´ËÓÃ»§ÒÑ¾­±»·â");
+			http_fatal("æ­¤ç”¨æˆ·å·²ç»è¢«å°");
 	if (denynum > 40)
-		http_fatal("Ì«¶àÈË±»·âÁË");
+		http_fatal("å¤ªå¤šäººè¢«å°äº†");
 	strsncpy(denyuser[denynum].id, userid, 13);
 	strsncpy(denyuser[denynum].exp, exp, 30);
 	denyuser[denynum].free_time = now_t + dt * 86400;
 	denynum++;
 	savedenyuser(board);
-	printf("·â½û %s ³É¹¦<br>\n", userid);
+	printf("å°ç¦ %s æˆåŠŸ<br>\n", userid);
 	tracelog("%s deny %s %s", currentuser->userid, board, userid);
 	inform(board, userid, exp, dt);
-	printf("[<a href=bbsdenyall?B=%d>·µ»Ø±»·âÕÊºÅÃûµ¥</a>]", getbnumx(x1));
+	printf("[<a href=bbsdenyall?B=%d>è¿”å›è¢«å°å¸å·åå•</a>]", getbnumx(x1));
 	http_quit();
 	return 0;
 }
@@ -59,13 +59,13 @@ bbsdenyadd_main()
 static int
 show_form(char *board)
 {
-	printf("<center>%s -- °æÎñ¹ÜÀí [ÌÖÂÛÇø: %s]<hr>\n", BBSNAME, board);
+	printf("<center>%s -- ç‰ˆåŠ¡ç®¡ç† [è®¨è®ºåŒº: %s]<hr>\n", BBSNAME, board);
 	printf
 	    ("<form action=bbsdenyadd><input type=hidden name=board value='%s'>",
 	     board);
 	printf
-	    ("·â½ûÊ¹ÓÃÕß<input name=userid size=12> ±¾°æPOSTÈ¨ <input name=dt size=2> Ìì, Ô­Òò<input name=exp size=20>\n");
-	printf("<input type=submit value=È·ÈÏ></form>");
+	    ("å°ç¦ä½¿ç”¨è€…<input name=userid size=12> æœ¬ç‰ˆPOSTæƒ <input name=dt size=2> å¤©, åŸå› <input name=exp size=20>\n");
+	printf("<input type=submit value=ç¡®è®¤></form>");
 	return 0;
 }
 
@@ -77,29 +77,29 @@ inform(char *board, char *user, char *exp, int dt)
 	struct tm *tmtime;
 	time_t daytime = now_t + (dt + 1) * 86400;
 	tmtime = gmtime(&daytime);
-	sprintf(title, "%s ±» %s È¡ÏûÔÚ%sµÄPOSTÈ¨", user, currentuser->userid, board);
+	sprintf(title, "%s è¢« %s å–æ¶ˆåœ¨%sçš„POSTæƒ", user, currentuser->userid, board);
 	sprintf(path, "bbstmpfs/tmp/%d.tmp", thispid);
 	fp = fopen(path, "w");
-	fprintf(fp, "¡¾´ËÆªÎÄÕÂÊÇÓÉ×Ô¶¯·¢ĞÅÏµÍ³ËùÕÅÌù¡¿\n\n");
+	fprintf(fp, "ã€æ­¤ç¯‡æ–‡ç« æ˜¯ç”±è‡ªåŠ¨å‘ä¿¡ç³»ç»Ÿæ‰€å¼ è´´ã€‘\n\n");
 	snprintf(buf, sizeof (buf),
-		"±»·âÔ­Òò: %s\n"
-		"±»·âÌìÊı: %d\n"
-		"½â·âÈÕÆÚ: %dÔÂ%dÈÕ\n"
-		"¹ÜÀíÈËÔ±: %s\n"
-		"½â·â°ì·¨: ÁªÏµ°æÖ÷ÌáÇ°½â·â»òÓÉÏµÍ³×Ô¶¯½â·â\n"
-		"ÈçÓĞÒìÒé£¬¿ÉÏò¹ÜÀíÈËÔ±Ìá³ö£¬»òµ½Arbitration°æÍ¶Ëß\n\n\n",
+		"è¢«å°åŸå› : %s\n"
+		"è¢«å°å¤©æ•°: %d\n"
+		"è§£å°æ—¥æœŸ: %dæœˆ%dæ—¥\n"
+		"ç®¡ç†äººå‘˜: %s\n"
+		"è§£å°åŠæ³•: è”ç³»ç‰ˆä¸»æå‰è§£å°æˆ–ç”±ç³»ç»Ÿè‡ªåŠ¨è§£å°\n"
+		"å¦‚æœ‰å¼‚è®®ï¼Œå¯å‘ç®¡ç†äººå‘˜æå‡ºï¼Œæˆ–åˆ°Arbitrationç‰ˆæŠ•è¯‰\n\n\n",
 		 exp, dt, tmtime->tm_mon + 1, tmtime->tm_mday,
 		currentuser->userid);
 	fputs(buf, fp);
 	fclose(fp);
 	securityreport(title, buf);
-	post_article(board, title, path, "deliver", "×Ô¶¯·¢ĞÅÏµÍ³",
-		     "×Ô¶¯·¢ĞÅÏµÍ³", -1, 0, 0, "deliver", -1);
+	post_article(board, title, path, "deliver", "è‡ªåŠ¨å‘ä¿¡ç³»ç»Ÿ",
+		     "è‡ªåŠ¨å‘ä¿¡ç³»ç»Ÿ", -1, 0, 0, "deliver", -1);
 	if (!hideboard(board))
-		post_article("Penalty", title, path, "deliver", "×Ô¶¯·¢ĞÅÏµÍ³",
-			     "×Ô¶¯·¢ĞÅÏµÍ³", -1, 0, 0, "deliver", -1);
+		post_article("Penalty", title, path, "deliver", "è‡ªåŠ¨å‘ä¿¡ç³»ç»Ÿ",
+			     "è‡ªåŠ¨å‘ä¿¡ç³»ç»Ÿ", -1, 0, 0, "deliver", -1);
 	mail_file(path, user, title, "deliver");
 	unlink(path);
-	printf("ÏµÍ³ÒÑ¾­·¢ĞÅÍ¨ÖªÁË%s.<br>\n", user);
+	printf("ç³»ç»Ÿå·²ç»å‘ä¿¡é€šçŸ¥äº†%s.<br>\n", user);
 	return 0;
 }

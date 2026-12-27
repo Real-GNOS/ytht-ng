@@ -2,14 +2,16 @@
 #include <string.h>
 #include "regular.h"
 
+ExtStru *extstru = NULL;
+
 ///////////////////////////////////////////////////////////////////////////////
 //Interface
 ///////////////////////////////////////////////////////////////////////////////
 
 //"not" inserted in identifier
-const char *And = "«“";
-const char *Or = "ªÚ";
-const char *Not = "∑«";
+const char *And = "‰∏î";
+const char *Or = "Êàñ";
+const char *Not = "Èùû";
 const char LeftBracket = '(';
 const char RightBracket = ')';
 const char Separator[] = { ' ', '\t' };	//seperator, you can add ',', ';' to it, etc

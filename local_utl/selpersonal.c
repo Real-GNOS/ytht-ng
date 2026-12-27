@@ -27,7 +27,7 @@ gettitle(char ch, char *author)
 	sprintf(buf,
 		MY_BBS_HOME
 		"/0Announce/groups/GROUP_0/Personal_Corpus/%c/.Names", ch);
-	sprintf(retstr, "%sÎÄ¼¯", author);
+	sprintf(retstr, "%sæ–‡é›†", author);
 	fp = fopen(buf, "r");
 	if (!fp) {
 		return retstr;

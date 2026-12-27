@@ -1,4 +1,4 @@
-//≤È’“∫Õ…æ≥˝∂™ ßµΩboardƒø¬ºœ¬µƒŒƒ’¬     ylsdd   2001/6/16
+//Êü•ÊâæÂíåÂà†Èô§‰∏¢Â§±Âà∞boardÁõÆÂΩï‰∏ãÁöÑÊñáÁ´†     ylsdd   2001/6/16
 
 #include "bbs.h"
 #include "ythtbbs.h"
@@ -85,7 +85,7 @@ getallpost(char *path)
 		if (ispostfilename(direntp->d_name)) {
 			h = hash(direntp->d_name);
 			if (nfile[h] >= MAXFILE) {
-				printf("∞°?!");
+				printf("Âïä?!");
 				exit(0);
 			}
 			refcount[h][nfile[h]] = 0;
@@ -195,12 +195,12 @@ makefileheader(char *filepath, char *filename, struct fileheader *fh)
 		fh->thread = fh->filetime;
 	strsncpy(fh->title, buf2 + 8, sizeof (fh->title));
 	found = 1;
-	if (strncmp(buf1, "∑¢–≈’æ", 6)
-	    && strncmp(buf1, "ºƒ–≈»À: ", 8)
-	    && strncmp(buf1, "∑¢–≈»À: ", 8))
+	if (strncmp(buf1, "Âèë‰ø°Á´ô", 6)
+	    && strncmp(buf1, "ÂØÑ‰ø°‰∫∫: ", 8)
+	    && strncmp(buf1, "Âèë‰ø°‰∫∫: ", 8))
 		found = 0;
-	if ((strncmp(buf2, "±Í  Ã‚: ", 8))
-	    && (strncmp(buf2, "±Í°°Ã‚: ", 8)))
+	if ((strncmp(buf2, "Ê†á  È¢ò: ", 8))
+	    && (strncmp(buf2, "Ê†á„ÄÄÈ¢ò: ", 8)))
 		found = 0;
       FAIL:
 	fclose(art);

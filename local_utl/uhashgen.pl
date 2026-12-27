@@ -1,9 +1,9 @@
 #!/usr/bin/perl
 #perl uhashgen.pl < userlist.txt > uhashgen.dat
-#userlist.txtÊÇÓÃ»§ÃûÁĞ±í£¬Ò»ĞĞÒ»¸ö
-#Êä³öÎªuhashgen.dat, ²¢²úÉúÍ·ÎÄ¼şuhashgen.h
-#uhashgen.h´ó¸ÅÓ¦¸Ã¿½±´µ½libythtbbs/
-#uhashgen.datÓ¦¸Ã¿½±´µ½~bbsÏÂ£¬Ö®ºóĞèÒªÖØÆô¶¯£¬ÒÔ±ãshminit¿ÉÒÔÖØ½¨¹²ÏíÄÚ´æ
+#userlist.txtæ˜¯ç”¨æˆ·ååˆ—è¡¨ï¼Œä¸€è¡Œä¸€ä¸ª
+#è¾“å‡ºä¸ºuhashgen.dat, å¹¶äº§ç”Ÿå¤´æ–‡ä»¶uhashgen.h
+#uhashgen.hå¤§æ¦‚åº”è¯¥æ‹·è´åˆ°libythtbbs/
+#uhashgen.datåº”è¯¥æ‹·è´åˆ°~bbsä¸‹ï¼Œä¹‹åéœ€è¦é‡å¯åŠ¨ï¼Œä»¥ä¾¿shminitå¯ä»¥é‡å»ºå…±äº«å†…å­˜
 sub mytoupper
 {
 	($c) = @_;

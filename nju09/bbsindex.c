@@ -62,7 +62,7 @@ loadoneface()
 		return -3;
 	sprintf(figure, ONEFACEPATH "/%s", oneface.figure);
 	oneface.figure = figure;
-	if (checkfile(figure, 40000))	//»ØÍ·¼õĞ¡µ½15K£¬²»Òª°ÑÕâ¸öÊı×Ö¸Ä´ó£¡
+	if (checkfile(figure, 40000))	//å›å¤´å‡å°åˆ°15Kï¼Œä¸è¦æŠŠè¿™ä¸ªæ•°å­—æ”¹å¤§ï¼
 		return -4;
 	if (!strcasecmp(oneface.stamp, "NULL"))
 		oneface.stamp = NULL;
@@ -93,7 +93,7 @@ showannounce()
 	if (mmapfile("0Announce/announce", &mf) < 0 || mf.size <= 10)
 		return -1;
 	printf("<br><br><fieldset style=\"width: 740px;\">"
-	       "<legend align=\"center\"><font size=4 color=%s>:: ¹«¸æ ::</font></legend>"
+	       "<legend align=\"center\"><font size=4 color=%s>:: å…¬å‘Š ::</font></legend>"
 	       "<div align=\"left\" style=\"margin-top:8px; margin-left:15px; margin-right:15px;margin-bottom:10px;font-color:%s;font-size:9pt\">",
 	       pface->color, pface->color);
 	fwrite(mf.ptr, mf.size, 1, stdout);
@@ -144,13 +144,13 @@ loginwindow()
 		if (strchr(pface->board, '.')) {
 			printf("<a href=%s target=_blank>", pface->board);
 			printf
-			    ("<IMG src=%s border=0 alt='½øÈë %s'>\n",
+			    ("<IMG src=%s border=0 alt='è¿›å…¥ %s'>\n",
 			     pface->figure, pface->board);
 		} else {
 			printf("<a href=http://%s." MY_BBS_DOMAIN ">",
 			       pface->board);
 			printf
-			    ("<IMG src=%s border=0 alt='½øÈë %s ÌÖÂÛÇø'>\n",
+			    ("<IMG src=%s border=0 alt='è¿›å…¥ %s è®¨è®ºåŒº'>\n",
 			     pface->figure, pface->board);
 		}
 		printf("</a>");
@@ -181,18 +181,18 @@ loginwindow()
 	else
 		printf("<b><font size=4px>" MY_BBS_NAME "</font></b>");
 	printf
-	    ("<td> ÓÃ»§ <input class=\"inputbox\" maxLength=%d size=8 name=id>"
-	     " ÃÜÂë <input class=\"inputbox\" type=password maxLength=%d size=8 name=pw>"
-	     "<input type=submit value=µÇÂ¼ class=\"button\">"
+	    ("<td> ç”¨æˆ· <input class=\"inputbox\" maxLength=%d size=8 name=id>"
+	     " å¯†ç  <input class=\"inputbox\" type=password maxLength=%d size=8 name=pw>"
+	     "<input type=submit value=ç™»å½• class=\"button\">"
 	     "<input type=hidden name=t value=''>"
 	     "<input type=hidden name=lastip1 value=''>"
 	     "<input type=hidden name=lastip2 value=''></td><td>&nbsp;"
 #ifndef USEBIG5
-	     "<a href=/ipmask.html target=_blank>ÑéÖ¤·¶Î§</a></td><td><select name=ipmask class=\"inputbox\">"
+	     "<a href=/ipmask.html target=_blank>éªŒè¯èŒƒå›´</a></td><td><select name=ipmask class=\"inputbox\">"
 #else
-	     "<a href=/big5ipmask.html target=_blank>ÑéÖ¤·¶Î§</a></td><td><select name=ipmask class=\"inputbox\">"
+	     "<a href=/big5ipmask.html target=_blank>éªŒè¯èŒƒå›´</a></td><td><select name=ipmask class=\"inputbox\">"
 #endif
-	     "<option value=0 selected>µ¥IP</option>"
+	     "<option value=0 selected>å•IP</option>"
 	     "<option value=3>8 IP</option>"
 	     "<option value=6>64 IP</option>"
 	     "<option value=8>256 IP</option>"
@@ -200,8 +200,8 @@ loginwindow()
 	     "</select></td><td>", IDLEN, PASSLEN - 1);
 	if (strcmp(MY_BBS_ID, "YTHT"))
 		printf("&nbsp;<a href=/" SMAGIC
-		       "/bbsemailreg>×Ô¶¯×¢²á</a>&nbsp;"
-		       "<a href='javascript:lg();'>ÓÎ¿ÍÇë½ø</a>"
+		       "/bbsemailreg>è‡ªåŠ¨æ³¨å†Œ</a>&nbsp;"
+		       "<a href='javascript:lg();'>æ¸¸å®¢è¯·è¿›</a>"
 		       "</td></tr></table></form>");
 	printf("</td></tr></table>\n" "<script>sf();st();</script>");
 	printf("<br><div class=\"textstyle\"><center>");
@@ -211,19 +211,19 @@ loginwindow()
 	       "document.cookie='uselang='+lan+';path=/;expires=' + exDate.toGMTString();"
 	       "self.location.replace('/" BASESMAGIC
 	       "'+p+'/bbsindex');}</script>");
-	printf("<a href=\"javascript:langpage('GB');\">¼òÌå°æ[GB]</a>¡¡"
-	       "<a href=\"javascript:langpage('BIG5');\">·±Ìå°æ[BIG5]</a>¡¡");
+	printf("<a href=\"javascript:langpage('GB');\">ç®€ä½“ç‰ˆ[GB]</a>ã€€"
+	       "<a href=\"javascript:langpage('BIG5');\">ç¹ä½“ç‰ˆ[BIG5]</a>ã€€");
 #ifdef HTTPS_DOMAIN
-	printf("<a href=\"https://" HTTPS_DOMAIN "/\">°²È«´«Êä[HTTPS]</a>¡¡");
+	printf("<a href=\"https://" HTTPS_DOMAIN "/\">å®‰å…¨ä¼ è¾“[HTTPS]</a>ã€€");
 #endif
-	printf("<!--a href='telnet://" MY_BBS_DOMAIN "'>TelnetµÇÂ¼" MY_BBS_ID
-	       "</a>¡¡"
+	printf("<!--a href='telnet://" MY_BBS_DOMAIN "'>Telnetç™»å½•" MY_BBS_ID
+	       "</a>ã€€"
 	       "<a href=\"javascript:window.external.AddFavorite('http://"
-	       MY_BBS_DOMAIN "/','¡ô" MY_BBS_LOC MY_BBS_NAME "¡ô')\">"
-	       "½«±¾Õ¾¼ÓÈëÊÕ²Ø¼Ğ</a>¡¡<a href=\"mailto:" ADMIN_EMAIL
-	       "\">ÁªÏµÕ¾Îñ×é</a-->");
+	       MY_BBS_DOMAIN "/','â—†" MY_BBS_LOC MY_BBS_NAME "â—†')\">"
+	       "å°†æœ¬ç«™åŠ å…¥æ”¶è—å¤¹</a>ã€€<a href=\"mailto:" ADMIN_EMAIL
+	       "\">è”ç³»ç«™åŠ¡ç»„</a-->");
 	//if (!strcmp(MY_BBS_ID, "YTHT"))
-	//      printf("¡¡<a href=/ythtsearch.htm target=_blank>ËÑË÷±¾Õ¾</a>");
+	//      printf("ã€€<a href=/ythtsearch.htm target=_blank>æœç´¢æœ¬ç«™</a>");
 	showannounce();
 	printf("</center></div>");
 	setlastip();
@@ -252,7 +252,7 @@ shownologin()
 	     "<CENTER>", bbsface[n].bgcolor);
 	printf("<IMG src=%s border=0 alt='' width=70%%><BR>",
 	       bbsface[n].figure);
-	printf("<b>Í£Õ¾Í¨Öª</b><br>");
+	printf("<b>åœç«™é€šçŸ¥</b><br>");
 	if (!mmapfile("NOLOGIN", &mf))
 		fwrite(mf.ptr, mf.size, 1, stdout);
 	printf("</CENTER></BODY></HTML>");
@@ -283,7 +283,7 @@ checklanguage()
 	}
 	if (!tobig)
 		return;
-	//errlog("Å¶£¬ÓĞ·±ÌåÊ¹ÓÃ·±ÌåµÄ£¿%s", realfromhost);
+	//errlog("å“¦ï¼Œæœ‰ç¹ä½“ä½¿ç”¨ç¹ä½“çš„ï¼Ÿ%s", realfromhost);
 	html_header(3);
 	redirect(BIG5FIRSTPAGE);
 	http_quit();
@@ -393,7 +393,7 @@ bbsindex_main()
 	       "<body style=\"overflow:hidden;margin:0px;height:100%%;width:100%%;\""
 	       " onresize=\"doResize();\" onload=\"doResize();\""
 	       " onmouseover=\"doBodyMouseIn();\">\n");
-	printf("<span id=\"mw\" style=\"font-size:100pt;\">¡¡</span>");
+	printf("<span id=\"mw\" style=\"font-size:100pt;\">ã€€</span>");
 
 	if (strstr(agent, "Opera")) {
 		printf

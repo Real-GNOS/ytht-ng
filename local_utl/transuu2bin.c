@@ -2,7 +2,7 @@
 #include "ythtbbs.h"
 
 int
-attachuu2bin(char *filename)	//½«ÀÏ¸ñÊ½µÄuuencode¸½¼ş±ä³Ébin¸ñÊ½µÄ¸½¼ş
+attachuu2bin(char *filename)	//å°†è€æ ¼å¼çš„uuencodeé™„ä»¶å˜æˆbinæ ¼å¼çš„é™„ä»¶
 {
 	FILE *fr, *fw;
 	char tofile[PATH_MAX + 1], *attachfile, *ptr, buf[512], tmpattach[512];

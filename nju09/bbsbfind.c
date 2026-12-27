@@ -13,12 +13,12 @@ bbsbfind_main()
 	html_header(1);
 	changemode(READING);
 	check_msg();
-	printf("</head><body><center>%s -- °æÄÚÎÄÕÂËÑË÷<hr><br>\n", BBSNAME);
+	printf("</head><body><center>%s -- ç‰ˆå†…æ–‡ç« æœç´¢<hr><br>\n", BBSNAME);
 	type = atoi(getparm("type"));
 	getparmboard(board, sizeof (board));
 	brd = getboard(board);
 	if (brd == 0)
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	if (type == 0)
 		return show_form(board);
 	strsncpy(title, getparm("title"), 60);
@@ -41,17 +41,17 @@ bbsbfind_main()
 	sprintf(dir, "boards/%s/.DIR", board);
 	fp = fopen(dir, "r");
 	if (fp == 0)
-		http_fatal("ÌÖÂÛÇø´íÎó»òÃ»ÓĞÄ¿Ç°ÎÄÕÂ");
-	printf("²éÕÒÌÖÂÛÇø'%s'ÄÚ, ±êÌâº¬: '%s' ", board, nohtml(title));
+		http_fatal("è®¨è®ºåŒºé”™è¯¯æˆ–æ²¡æœ‰ç›®å‰æ–‡ç« ");
+	printf("æŸ¥æ‰¾è®¨è®ºåŒº'%s'å†…, æ ‡é¢˜å«: '%s' ", board, nohtml(title));
 	if (title2[0])
-		printf("ºÍ '%s' ", nohtml(title2));
+		printf("å’Œ '%s' ", nohtml(title2));
 	if (title3[0])
-		printf("²»º¬ '%s' ", nohtml(title3));
-	printf("×÷ÕßÎª: '%s', '%d'ÌìÒÔÄÚµÄ%s%sÎÄÕÂ.<br>\n",
-	       userid[0] ? userid_str(userid) : "ËùÓĞ×÷Õß", dt,
-	       mg ? "±»±ê¼Ç" : "ËùÓĞ", at ? "ÓĞ¸½¼ş" : "");
+		printf("ä¸å« '%s' ", nohtml(title3));
+	printf("ä½œè€…ä¸º: '%s', '%d'å¤©ä»¥å†…çš„%s%sæ–‡ç« .<br>\n",
+	       userid[0] ? userid_str(userid) : "æ‰€æœ‰ä½œè€…", dt,
+	       mg ? "è¢«æ ‡è®°" : "æ‰€æœ‰", at ? "æœ‰é™„ä»¶" : "");
 	printf("<table>\n");
-	printf("<tr><td>±àºÅ<td>±ê¼Ç<td>×÷Õß<td>ÈÕÆÚ<td>±êÌâ\n");
+	printf("<tr><td>ç¼–å·<td>æ ‡è®°<td>ä½œè€…<td>æ—¥æœŸ<td>æ ‡é¢˜\n");
 	if (search_filter(title, title2, title3))
 		goto E;
 	while (1) {
@@ -90,12 +90,12 @@ bbsbfind_main()
       E:
 	fclose(fp);
 	printf("</table>\n");
-	printf("<br>¹²ÕÒµ½ %d ÆªÎÄÕÂ·ûºÏÌõ¼ş", total);
+	printf("<br>å…±æ‰¾åˆ° %d ç¯‡æ–‡ç« ç¬¦åˆæ¡ä»¶", total);
 	if (total > 999)
-		printf("(Æ¥Åä½á¹û¹ı¶à, Ê¡ÂÔµÚ1000ÒÔºóµÄ²éÑ¯½á¹û)");
+		printf("(åŒ¹é…ç»“æœè¿‡å¤š, çœç•¥ç¬¬1000ä»¥åçš„æŸ¥è¯¢ç»“æœ)");
 	printf("<br>\n");
 	printf
-	    ("[<a href=bbsdoc?B=%d>·µ»Ø±¾ÌÖÂÛÇø</a>] [<a href='javascript:history.go(-1)'>·µ»ØÉÏÒ»Ò³</a>]</body>",
+	    ("[<a href=bbsdoc?B=%d>è¿”å›æœ¬è®¨è®ºåŒº</a>] [<a href='javascript:history.go(-1)'>è¿”å›ä¸Šä¸€é¡µ</a>]</body>",
 	     getbnumx(brd));
 	http_quit();
 	return 0;
@@ -107,21 +107,21 @@ show_form(char *board)
 	printf("<table><form action=bbsbfind>\n");
 	printf("<input type=hidden name=type value=1>");
 	printf
-	    ("<tr><td>°æÃæÃû³Æ: <input type=text maxlength=24 size=24 name=board value='%s'><br>\n",
+	    ("<tr><td>ç‰ˆé¢åç§°: <input type=text maxlength=24 size=24 name=board value='%s'><br>\n",
 	     board);
 	printf
-	    ("<tr><td>±êÌâº¬ÓĞ: <input type=text maxlength=50 size=20 name=title> ºÍ ");
+	    ("<tr><td>æ ‡é¢˜å«æœ‰: <input type=text maxlength=50 size=20 name=title> å’Œ ");
 	printf("<input type=text maxlength=50 size=20 name=title2>\n");
 	printf
-	    ("<tr><td>±êÌâ²»º¬: <input type=text maxlength=50 size=20 name=title3>\n");
+	    ("<tr><td>æ ‡é¢˜ä¸å«: <input type=text maxlength=50 size=20 name=title3>\n");
 	printf
-	    ("<tr><td>×÷ÕßÕÊºÅ: <input type=text maxlength=12 size=12 name=userid><br>\n");
+	    ("<tr><td>ä½œè€…å¸å·: <input type=text maxlength=12 size=12 name=userid><br>\n");
 	printf
-	    ("<tr><td>Ê±¼ä·¶Î§: <input type=text maxlength=4  size=4  name=dt value=7> ÌìÒÔÄÚ<br>\n");
-	printf("<tr><td>¾«»ªÎÄÕÂ: <input type=checkbox name=mg><br>");
-	printf("º¬ÓĞ¸½¼ş: <input type=checkbox name=at><br>");
-	printf("²»º¬¸úÌù: <input type=checkbox name=og><br><br>\n");
-	printf("<tr><td><input type=submit value=µİ½»²éÑ¯½á¹û>\n");
+	    ("<tr><td>æ—¶é—´èŒƒå›´: <input type=text maxlength=4  size=4  name=dt value=7> å¤©ä»¥å†…<br>\n");
+	printf("<tr><td>ç²¾åæ–‡ç« : <input type=checkbox name=mg><br>");
+	printf("å«æœ‰é™„ä»¶: <input type=checkbox name=at><br>");
+	printf("ä¸å«è·Ÿè´´: <input type=checkbox name=og><br><br>\n");
+	printf("<tr><td><input type=submit value=é€’äº¤æŸ¥è¯¢ç»“æœ>\n");
 	printf("</form></table>");
 
 	if (!strcmp(MY_BBS_DOMAIN, "tttan.com")) {
@@ -129,10 +129,10 @@ show_form(char *board)
 		printf("<br><hr>"
 		       "<form action=/cgi-bin/estseek.cgi method=get accept-charset=utf-8>"
 		       "<table><tr><td>"
-		       "È«ÎÄ¼ìË÷£º<br>"
+		       "å…¨æ–‡æ£€ç´¢ï¼š<br>"
 		       "<input type=text name=phrase value='' size=75 />"
-		       "<input type=submit value='ËÑ£¡' /><br>"
-		       "Ã¿Ò³<select name=perpage>"
+		       "<input type=submit value='æœï¼' /><br>"
+		       "æ¯é¡µ<select name=perpage>"
 		       "<option value=10 selected=selected>10</option>"
 		       "<option value=20>20</option>"
 		       "<option value=30>30</option>"
@@ -140,25 +140,25 @@ show_form(char *board)
 		       "<option value=50>50</option>"
 		       "<option value=100>100</option>"
 		       "</select><br>"
-		       "ÒªÇó<select name=attr id=attr>"
+		       "è¦æ±‚<select name=attr id=attr>"
 		       "<option value=''>--</option>"
-		       "<option value='@title ISTRINC'>±êÌâ°üº¬</option>"
-		       "<option value='@author ISTREQ'>×÷ÕßÎª</option>"
-		       "<option value='@board ISTREQ' selected=selected>ËùÔÚ°æÃæ</option>"
+		       "<option value='@title ISTRINC'>æ ‡é¢˜åŒ…å«</option>"
+		       "<option value='@author ISTREQ'>ä½œè€…ä¸º</option>"
+		       "<option value='@board ISTREQ' selected=selected>æ‰€åœ¨ç‰ˆé¢</option>"
 		       "</select>"
 		       "<input type=text name=attrval value='%s' size=12 /><br>"
-		       "²¢ÇÒ<select name=attr2>"
+		       "å¹¶ä¸”<select name=attr2>"
 		       "<option value=''>--</option>"
-		       "<option value='@title ISTRINC'>±êÌâ°üº¬</option>"
-		       "<option value='@author ISTREQ'>×÷ÕßÎª</option>"
-		       "<option value='@board ISTREQ'>°æÃæ</option>"
+		       "<option value='@title ISTRINC'>æ ‡é¢˜åŒ…å«</option>"
+		       "<option value='@author ISTREQ'>ä½œè€…ä¸º</option>"
+		       "<option value='@board ISTREQ'>ç‰ˆé¢</option>"
 		       "</select>"
 		       "<input type=text name=attrval2 value='' size=12 />"
 		       "</td></tr></table></form><hr>", board);
 	}
 
 	printf
-	    ("[<a href='bbsdoc?B=%d'>·µ»ØÉÏÒ»Ò³</a>] [<a href=bbsfind>È«Õ¾ÎÄÕÂ²éÑ¯</a>]",
+	    ("[<a href='bbsdoc?B=%d'>è¿”å›ä¸Šä¸€é¡µ</a>] [<a href=bbsfind>å…¨ç«™æ–‡ç« æŸ¥è¯¢</a>]",
 	     getbnum(board));
 	http_quit();
 	return 0;

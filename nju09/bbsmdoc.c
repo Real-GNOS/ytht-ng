@@ -10,7 +10,7 @@ bbsmdoc_main()
 	int i, start, total;
 	char bmbuf[(IDLEN + 1) * 4];
 	if (!loginok || isguest)
-		http_fatal("ÇëÏÈµÇÂ¼");
+		http_fatal("è¯·å…ˆç™»å½•");
 	changemode(READING);
 	getparmboard(board, sizeof(board));
 	x1 = getboard(board);
@@ -21,7 +21,7 @@ bbsmdoc_main()
 	updateinboard(x1);
 	strcpy(board, x1->header.filename);
 	if (!has_BM_perm(currentuser, x1))
-		http_fatal("ÄúÃ»ÓĞÈ¨ÏŞ·ÃÎÊ±¾Ò³");
+		http_fatal("æ‚¨æ²¡æœ‰æƒé™è®¿é—®æœ¬é¡µ");
 	sprintf(dir, "boards/%s/.DIR", board);
 	if (cache_header(file_time(dir), 10))
 		return 0;
@@ -30,7 +30,7 @@ bbsmdoc_main()
 	check_msg();
 	fp = fopen(dir, "r");
 	if (fp == 0)
-		http_fatal("´íÎóµÄÌÖÂÛÇøÄ¿Â¼");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒºç›®å½•");
 	total = file_size(dir) / sizeof (struct fileheader);
 	start = atoi(getparm("start"));
 	if (strlen(getparm("start")) == 0 || start > total - 20)
@@ -38,15 +38,15 @@ bbsmdoc_main()
 	if (start < 0)
 		start = 0;
 	printf("<nobr><center>\n");
-	printf("%s -- [ÌÖÂÛÇø: %s] °æÖ÷[%s] ÎÄÕÂÊı[%d]<hr>\n",
+	printf("%s -- [è®¨è®ºåŒº: %s] ç‰ˆä¸»[%s] æ–‡ç« æ•°[%d]<hr>\n",
 	       BBSNAME, board, userid_str(bm2str(bmbuf, &(x1->header))), total);
 	if (total <= 0) {
 		fclose(fp);
-		http_fatal("±¾ÌÖÂÛÇøÄ¿Ç°Ã»ÓĞÎÄÕÂ");
+		http_fatal("æœ¬è®¨è®ºåŒºç›®å‰æ²¡æœ‰æ–‡ç« ");
 	}
 	printf("<form name=form1 method=post action=bbsman>\n");
 	printf("<table>\n");
-	printf("<tr><td>ĞòºÅ<td>¹ÜÀí<td>×´Ì¬<td>×÷Õß<td>ÈÕÆÚ<td>±êÌâ\n");
+	printf("<tr><td>åºå·<td>ç®¡ç†<td>çŠ¶æ€<td>ä½œè€…<td>æ—¥æœŸ<td>æ ‡é¢˜\n");
 	fseek(fp, start * sizeof (struct fileheader), SEEK_SET);
 	for (i = 0; i < 20; i++) {
 		char filename[80];
@@ -63,7 +63,7 @@ bbsmdoc_main()
 		x.title[40] = 0;
 		printf("<td><a href=con?B=%d&F=%s&N=%d&T=%d>%s%s </a>\n",
 		       getbnumx(x1), fh2fname(&x), start + i + 1, feditmark(&x),
-		       strncmp(x.title, "Re: ", 4) ? "¡ğ " : "",
+		       strncmp(x.title, "Re: ", 4) ? "â—‹ " : "",
 		       void1(titlestr(x.title)));
 	}
 	fclose(fp);
@@ -71,28 +71,28 @@ bbsmdoc_main()
 	printf("<input type=hidden name=mode value=''>\n");
 	printf("<input type=hidden name=board value='%s'>\n", board);
 	printf
-	    ("<input type=button value=¼ÓÉ¾³ı±ê¼Ç onclick="
-	     "'if(confirm(\"ÇëÊ¹ÓÃtelnet·½Ê½½øĞĞÇø¶ÎÉ¾³ı£¬ÕâÀï½öÔö¼ÓÉ¾³ı±ê¼Ç£¬ÄãÕæµÄÒª¼Ó±ê¼ÇÂğ?\")) {document.form1.mode.value=1; document.form1.submit();}'>&nbsp;&nbsp;\n");
+	    ("<input type=button value=åŠ åˆ é™¤æ ‡è®° onclick="
+	     "'if(confirm(\"è¯·ä½¿ç”¨telnetæ–¹å¼è¿›è¡ŒåŒºæ®µåˆ é™¤ï¼Œè¿™é‡Œä»…å¢åŠ åˆ é™¤æ ‡è®°ï¼Œä½ çœŸçš„è¦åŠ æ ‡è®°å—?\")) {document.form1.mode.value=1; document.form1.submit();}'>&nbsp;&nbsp;\n");
 	printf
-	    ("<input type=button value=¼ÓM onclick='document.form1.mode.value=2; document.form1.submit();'>\n");
+	    ("<input type=button value=åŠ M onclick='document.form1.mode.value=2; document.form1.submit();'>\n");
 	printf
-	    ("<input type=button value=¼ÓG onclick='document.form1.mode.value=3; document.form1.submit();'>\n");
+	    ("<input type=button value=åŠ G onclick='document.form1.mode.value=3; document.form1.submit();'>\n");
 	printf
-	    ("<input type=button value=²»¿ÉRe onclick='document.form1.mode.value=4; document.form1.submit();'>\n");
+	    ("<input type=button value=ä¸å¯Re onclick='document.form1.mode.value=4; document.form1.submit();'>\n");
 	printf
-	    ("<input type=button value=Çå³ıMG onclick='document.form1.mode.value=5; document.form1.submit();'>\n");
+	    ("<input type=button value=æ¸…é™¤MG onclick='document.form1.mode.value=5; document.form1.submit();'>\n");
 	printf("</form>\n");
 	if (start > 0) {
-		printf("<a href=bbsmdoc?B=%d&start=%d>ÉÏÒ»Ò³</a> ",
+		printf("<a href=bbsmdoc?B=%d&start=%d>ä¸Šä¸€é¡µ</a> ",
 		       getbnumx(x1), start < 20 ? 0 : start - 20);
 	}
 	if (start < total - 20) {
-		printf("<a href=bbsmdoc?B=%d&start=%d>ÏÂÒ»Ò³</a> ",
+		printf("<a href=bbsmdoc?B=%d&start=%d>ä¸‹ä¸€é¡µ</a> ",
 		       getbnumx(x1), start + 20);
 	}
-	printf("<a href=bbsdoc?B=%d>Ò»°ãÄ£Ê½</a> ", getbnumx(x1));
-	printf("<a href=bbsdenyall?B=%d>·âÈËÃûµ¥</a> ", getbnumx(x1));
-	printf("<a href=bbsmnote?B=%d>±à¼­±¸ÍüÂ¼</a> ", getbnumx(x1));
+	printf("<a href=bbsdoc?B=%d>ä¸€èˆ¬æ¨¡å¼</a> ", getbnumx(x1));
+	printf("<a href=bbsdenyall?B=%d>å°äººåå•</a> ", getbnumx(x1));
+	printf("<a href=bbsmnote?B=%d>ç¼–è¾‘å¤‡å¿˜å½•</a> ", getbnumx(x1));
 	printdocform("bbsmdoc", getbnumx(x1));
 	http_quit();
 	return 0;

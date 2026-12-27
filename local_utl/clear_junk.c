@@ -43,7 +43,7 @@ clear_junk(char *junk, char *junk2)
 			continue;
 		if (lstat(direntp->d_name, &sbuf))
 			continue;
-		//À¬»øÖ»±£Áô75Ð¡Ê±,±È3Ìì¶àÒ»µã.
+		//åžƒåœ¾åªä¿ç•™75å°æ—¶,æ¯”3å¤©å¤šä¸€ç‚¹.
 		if (n - sbuf.st_ctime > 75 * 3600) {
 			if (S_ISREG(sbuf.st_mode))
 				unlink(direntp->d_name);

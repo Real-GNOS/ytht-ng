@@ -49,14 +49,14 @@ check_systempasswd()
 		fgets(prepass, STRLEN, pass);
 		fclose(pass);
 		prepass[strlen(prepass) - 1] = '\0';
-		getdata(1, 0, "ÇëÊäÈëÏµÍ³ÃÜÂë: ", passbuf, 19, NOECHO, YEA);
+		getdata(1, 0, "è¯·è¾“å…¥ç³»ç»Ÿå¯†ç : ", passbuf, 19, NOECHO, YEA);
 		if (passbuf[0] == '\0' || passbuf[0] == '\n')
 			return NA;
 		if (!checkpasswd_des(prepass, passbuf)) {
 			move(2, 0);
-			prints("´íÎóµÄÏµÍ³ÃÜÂë...");
-			securityreport("ÏµÍ³ÃÜÂëÊäÈë´íÎó...",
-				       "ÏµÍ³ÃÜÂëÊäÈë´íÎó...");
+			prints("é”™è¯¯çš„ç³»ç»Ÿå¯†ç ...");
+			securityreport("ç³»ç»Ÿå¯†ç è¾“å…¥é”™è¯¯...",
+				       "ç³»ç»Ÿå¯†ç è¾“å…¥é”™è¯¯...");
 			pressanykey();
 			return NA;
 		}
@@ -100,22 +100,22 @@ setsystempasswd()
 		return -1;
 	if (!check_systempasswd())
 		return -1;
-	getdata(2, 0, "ÇëÊäÈëĞÂµÄÏµÍ³ÃÜÂë: ", passbuf, 19, NOECHO, YEA);
-	getdata(3, 0, "È·ÈÏĞÂµÄÏµÍ³ÃÜÂë: ", prepass, 19, NOECHO, YEA);
+	getdata(2, 0, "è¯·è¾“å…¥æ–°çš„ç³»ç»Ÿå¯†ç : ", passbuf, 19, NOECHO, YEA);
+	getdata(3, 0, "ç¡®è®¤æ–°çš„ç³»ç»Ÿå¯†ç : ", prepass, 19, NOECHO, YEA);
 	if (strcmp(passbuf, prepass))
 		return -1;
 	if (passbuf[0] == '\0' || passbuf[0] == '\n')
 		return NA;
 	if ((pass = fopen("etc/.syspasswd", "w")) == NULL) {
 		move(4, 0);
-		prints("ÏµÍ³ÃÜÂëÎŞ·¨Éè¶¨....");
+		prints("ç³»ç»Ÿå¯†ç æ— æ³•è®¾å®š....");
 		pressanykey();
 		return -1;
 	}
 	fprintf(pass, "%s\n", genpasswd_des(passbuf));
 	fclose(pass);
 	move(4, 0);
-	prints("ÏµÍ³ÃÜÂëÉè¶¨Íê³É....");
+	prints("ç³»ç»Ÿå¯†ç è®¾å®šå®Œæˆ....");
 	pressanykey();
 	return 0;
 }
@@ -179,9 +179,9 @@ char *content;
 	sprintf(fname, "bbstmpfs/tmp/security.%s.%05d", currentuser->userid,
 		uinfo.pid);
 	if ((se = fopen(fname, "w")) != NULL) {
-		fprintf(se, "ÏµÍ³°²È«¼ÇÂ¼ÏµÍ³\nÔ­Òò£º\n%s\n", content);
-		fprintf(se, "ÒÔÏÂÊÇ²¿·Ö¸öÈË×ÊÁÏ\n");
-		fprintf(se, "µÇÂ¼×Ô: %s", realfromhost);
+		fprintf(se, "ç³»ç»Ÿå®‰å…¨è®°å½•ç³»ç»Ÿ\nåŸå› ï¼š\n%s\n", content);
+		fprintf(se, "ä»¥ä¸‹æ˜¯éƒ¨åˆ†ä¸ªäººèµ„æ–™\n");
+		fprintf(se, "ç™»å½•è‡ª: %s", realfromhost);
 		fclose(se);
 		postfile(fname, "syssecurity", str, 2);
 		unlink(fname);
@@ -238,9 +238,9 @@ m_info()
 		return -1;
 	}
 	clear();
-	stand_title("ĞŞ¸ÄÊ¹ÓÃÕß´úºÅ");
+	stand_title("ä¿®æ”¹ä½¿ç”¨è€…ä»£å·");
 	move(1, 0);
-	usercomplete("ÇëÊäÈëÊ¹ÓÃÕß´úºÅ: ", genbuf);
+	usercomplete("è¯·è¾“å…¥ä½¿ç”¨è€…ä»£å·: ", genbuf);
 	if (*genbuf == '\0') {
 		clear();
 		return -1;
@@ -248,14 +248,14 @@ m_info()
 
 	if (!(id = getuser(genbuf, &lookupuser))) {
 		move(3, 0);
-		prints("´íÎóµÄÊ¹ÓÃÕß´úºÅ");
+		prints("é”™è¯¯çš„ä½¿ç”¨è€…ä»£å·");
 		clrtoeol();
 		pressreturn();
 		clear();
 		return -1;
 	}
 	memcpy(&urec, lookupuser, sizeof (urec));
-	sprintf(genbuf, "ĞŞ¸Ä %s µÄ×ÊÁÏ", lookupuser->userid);
+	sprintf(genbuf, "ä¿®æ”¹ %s çš„èµ„æ–™", lookupuser->userid);
 	securityreport(genbuf, genbuf);
 
 	move(1, 0);
@@ -290,13 +290,13 @@ chgrp()
 
 	clear();
 	move(2, 0);
-	prints("Ñ¡Ôñ¾«»ªÇøµÄÄ¿Â¼\n\n");
+	prints("é€‰æ‹©ç²¾ååŒºçš„ç›®å½•\n\n");
 	for (i = 0; i < sectree.nsubsec; i++) {
 		prints("\033[1;32m%2d\033[m. %-20s                GROUP_%c\n",
 		       i, sectree.subsec[i]->title,
 		       sectree.subsec[i]->basestr[0]);
 	}
-	sprintf(buf, "ÇëÊäÈëÄãµÄÑ¡Ôñ(0~%d): ", --i);
+	sprintf(buf, "è¯·è¾“å…¥ä½ çš„é€‰æ‹©(0~%d): ", --i);
 	while (1) {
 		getdata(i + 6, 0, buf, ans, 4, DOECHO, YEA);
 		if (!isdigit(ans[0]))
@@ -348,14 +348,14 @@ setsecstr(char *buf, int ln)
 	clrtobot();
 	while (1) {
 		prints
-		    ("=======µ±Ç°·ÖÇøÑ¡Ôñ: \033[31m%s\033[0;1m %s\033[m =======\n",
+		    ("=======å½“å‰åˆ†åŒºé€‰æ‹©: \033[31m%s\033[0;1m %s\033[m =======\n",
 		     sec->basestr, sec->title);
 		if (sec->parent) {
-			prints(" (\033[4;33m#\033[0m) »ØÉÏ¼¶·ÖÇø\n");
-			prints(" (\033[4;33m%%\033[0m) ¾Í·ÅÔÚÕâÀï\n");
+			prints(" (\033[4;33m#\033[0m) å›ä¸Šçº§åˆ†åŒº\n");
+			prints(" (\033[4;33m%%\033[0m) å°±æ”¾åœ¨è¿™é‡Œ\n");
 		}
 		prints
-		    (" (\033[4;33m*\033[0m) ±£³ÖÔ­À´Éè¶¨(¿ÉÓÃ»Ø³µÑ¡¶¨±¾Ïî)\n");
+		    (" (\033[4;33m*\033[0m) ä¿æŒåŸæ¥è®¾å®š(å¯ç”¨å›è½¦é€‰å®šæœ¬é¡¹)\n");
 		len = strlen(sec->basestr);
 		for (i = 0; i < sec->nsubsec; i++) {
 			if (i && !(i % 3))
@@ -365,7 +365,7 @@ setsecstr(char *buf, int ln)
 			    (" (\033[4;33m%c\033[0m) \033[31;1m %s\033[0m",
 			     ch, sec->subsec[i]->title);
 		}
-		prints("\nÇë°´À¨ºÅÄÚµÄ×ÖÄ¸Ñ¡Ôñ");
+		prints("\nè¯·æŒ‰æ‹¬å·å†…çš„å­—æ¯é€‰æ‹©");
 		while (1) {
 			ch = igetkey();
 			if (ch == '\n' || ch == '\r')
@@ -417,19 +417,19 @@ m_newbrd()
 		return -1;
 	}
 	clear();
-	stand_title("¿ªÆôĞÂÌÖÂÛÇø");
+	stand_title("å¼€å¯æ–°è®¨è®ºåŒº");
 	move(1, 0);
-	prints("Èç¹ûÊÇ¾ãÀÖ²¿°æÃæ,Çë½«·ÖÇøÁ¬½ÓÉèÖÃÎªC");
+	prints("å¦‚æœæ˜¯ä¿±ä¹éƒ¨ç‰ˆé¢,è¯·å°†åˆ†åŒºè¿æ¥è®¾ç½®ä¸ºC");
 	memset(&newboard, 0, sizeof (newboard));
 	while (1) {
-		getdata(2, 0, "¡ô ÌÖÂÛÇøÃû³Æ: ", newboard.filename, 18, DOECHO,
+		getdata(2, 0, "â—† è®¨è®ºåŒºåç§°: ", newboard.filename, 18, DOECHO,
 			YEA);
 		if (newboard.filename[0] != 0) {
 			struct boardheader dh;
 			if (new_search_record
 			    (BOARDS, &dh, sizeof (dh), (void *) cmpbnames,
 			     newboard.filename)) {
-				prints("\n´íÎó! ´ËÌÖÂÛÇøÒÑ¾­´æÔÚ!!");
+				prints("\né”™è¯¯! æ­¤è®¨è®ºåŒºå·²ç»å­˜åœ¨!!");
 				pressanykey();
 				return -1;
 			}
@@ -437,9 +437,9 @@ m_newbrd()
 			return -1;
 		if (valid_brdname(newboard.filename))
 			break;
-		prints("\n²»ºÏ·¨Ãû³Æ!!");
+		prints("\nä¸åˆæ³•åç§°!!");
 	}
-	getdata(3, 0, "¡ô ÌÖÂÛÇøÖĞÎÄÃû: ", newboard.title,
+	getdata(3, 0, "â—† è®¨è®ºåŒºä¸­æ–‡å: ", newboard.title,
 		sizeof (newboard.title), DOECHO, YEA);
 	if (newboard.title[0] == '\0')
 		return -1;
@@ -448,7 +448,7 @@ m_newbrd()
 	setbpath(genbuf, newboard.filename);
 	if (getbnum(newboard.filename) > 0 || mkdir(genbuf, 0777) == -1
 	    || mkdir(vbuf, 0777) == -1) {
-		prints("\n´íÎóµÄÌÖÂÛÇøÃû³Æ!!\n");
+		prints("\né”™è¯¯çš„è®¨è®ºåŒºåç§°!!\n");
 		pressreturn();
 		rmdir(vbuf);
 		rmdir(genbuf);
@@ -458,7 +458,7 @@ m_newbrd()
 	sprintf(genbuf, "ftphome/root/boards/%s", newboard.filename);
 	mkdir(genbuf, 0777);
 	move(4, 0);
-	prints("¡ô Ñ¡ÔñÖ÷·ÖÇø: ");
+	prints("â—† é€‰æ‹©ä¸»åˆ†åŒº: ");
 	while (1) {
 		genbuf[0] = 0;
 		setsecstr(genbuf, 10);
@@ -466,44 +466,44 @@ m_newbrd()
 			break;
 	}
 	move(4, 0);
-	prints("¡ô Ö÷·ÖÇøÉè¶¨: %s", genbuf);
+	prints("â—† ä¸»åˆ†åŒºè®¾å®š: %s", genbuf);
 	newboard.secnumber1 = genbuf[0];
 	strsncpy(newboard.sec1, genbuf, sizeof (newboard.sec1));
 	move(5, 0);
-	prints("¡ô Ñ¡Ôñ·ÖÇøÁ´½Ó: ");
+	prints("â—† é€‰æ‹©åˆ†åŒºé“¾æ¥: ");
 	genbuf[0] = 0;
 	setsecstr(genbuf, 10);
 	move(5, 0);
-	prints("¡ô ·ÖÇøÁ´½ÓÉè¶¨: %s", genbuf);
+	prints("â—† åˆ†åŒºé“¾æ¥è®¾å®š: %s", genbuf);
 	newboard.secnumber2 = genbuf[0];
 	strsncpy(newboard.sec2, genbuf, sizeof (newboard.sec2));
 	ansimore2("etc/boardref", NA, 8, 11);
 	while (1) {
-		getdata(6, 0, "¡ô ÌÖÂÛÇø·ÖÀà(4×Ö):", newboard.type,
+		getdata(6, 0, "â—† è®¨è®ºåŒºåˆ†ç±»(4å­—):", newboard.type,
 			sizeof (newboard.type), DOECHO, YEA);
 		if (strlen(newboard.type) == 4)
 			break;
 	}
-	getdata(7, 0, "¡ô 3Ìì¾ÉÎÄÕÂÊıÉÏÏŞ(0ÔòÄ¬ÈÏ3000): ", genbuf, 5,
+	getdata(7, 0, "â—† 3å¤©æ—§æ–‡ç« æ•°ä¸Šé™(0åˆ™é»˜è®¤3000): ", genbuf, 5,
 		DOECHO, YEA);
 	newboard.limitchar = atoi(genbuf) / 100;
 	move(7, 0);
-	prints("¡ô 3Ìì¾ÉÎÄÕÂÊıÉÏÏŞ(0ÔòÄ¬ÈÏ3000): %d\n",
+	prints("â—† 3å¤©æ—§æ–‡ç« æ•°ä¸Šé™(0åˆ™é»˜è®¤3000): %d\n",
 	       newboard.limitchar * 100);
 	move(8, 0);
 	clrtobot();
 	if (newboard.secnumber2 == 'C') {
 		newboard.flag &= ~ANONY_FLAG;
 		newboard.level = 0;
-		if (askyn("¡ô ÊÇ·ñÊÇ¿ª·ÅÊ½¾ãÀÖ²¿", YEA, NA) == YEA) {
+		if (askyn("â—† æ˜¯å¦æ˜¯å¼€æ”¾å¼ä¿±ä¹éƒ¨", YEA, NA) == YEA) {
 			newboard.flag |= CLUB_FLAG;
 			newboard.flag &= ~CLOSECLUB_FLAG;
 			newboard.clubnum = 0;
 		} else {
 			move(9, 0);
-			if (askyn("¡ô ÊÇ·ñÊÇÍêÈ«close¾ãÀÖ²¿", YEA, NA) == YEA) {
+			if (askyn("â—† æ˜¯å¦æ˜¯å®Œå…¨closeä¿±ä¹éƒ¨", YEA, NA) == YEA) {
 				if ((newboard.clubnum = freeclubnum()) == -1) {
-					prints("Ã»ÓĞ¿ÕµÄ¾ãÀÖ²¿Î»ÖÃÁË");
+					prints("æ²¡æœ‰ç©ºçš„ä¿±ä¹éƒ¨ä½ç½®äº†");
 					pressreturn();
 					clear();
 					return -1;
@@ -517,8 +517,8 @@ m_newbrd()
 			}
 		}
 	} else {
-		if (askyn("¡ô ÊÇ·ñÏŞÖÆ´æÈ¡È¨Àû", NA, NA) == YEA) {
-			getdata(9, 0, "¡ô ÏŞÖÆ Read/Post? [R]: ", ans, 2,
+		if (askyn("â—† æ˜¯å¦é™åˆ¶å­˜å–æƒåˆ©", NA, NA) == YEA) {
+			getdata(9, 0, "â—† é™åˆ¶ Read/Post? [R]: ", ans, 2,
 				DOECHO, YEA);
 			if (*ans == 'P' || *ans == 'p')
 				newboard.level = PERM_POSTMASK;
@@ -527,43 +527,43 @@ m_newbrd()
 			move(1, 0);
 			clrtobot();
 			move(2, 0);
-			prints("¡ô Éè¶¨ %s È¨Àû. ÌÖÂÛÇø: '%s'\n",
+			prints("â—† è®¾å®š %s æƒåˆ©. è®¨è®ºåŒº: '%s'\n",
 			       (newboard.level & PERM_POSTMASK ? "POST" :
 				"READ"), newboard.filename);
 			newboard.level =
-			    setperms(newboard.level, "È¨ÏŞ", NUMPERMS,
+			    setperms(newboard.level, "æƒé™", NUMPERMS,
 				     showperminfo, 0);
 			clear();
 		} else
 			newboard.level = 0;
 
 		move(9, 0);
-		if (askyn("¡ô ÊÇ·ñ¼ÓÈëÄäÃû°æ", NA, NA) == YEA)
+		if (askyn("â—† æ˜¯å¦åŠ å…¥åŒ¿åç‰ˆ", NA, NA) == YEA)
 			newboard.flag |= ANONY_FLAG;
 		else
 			newboard.flag &= ~ANONY_FLAG;
 	}
 	move(10, 0);
-	if (askyn("¡ô ÊÇ·ñÊÇcn.bbs×ªĞÅ°æÃæ", NA, NA) == YEA)
+	if (askyn("â—† æ˜¯å¦æ˜¯cn.bbsè½¬ä¿¡ç‰ˆé¢", NA, NA) == YEA)
 		newboard.flag |= INNBBSD_FLAG;
 	else
 		newboard.flag &= ~INNBBSD_FLAG;
 
-	if (askyn("¡ô ÊÇ·ñÊÇµã¶Ôµã×ªĞÅ°æÃæ", NA, NA) == YEA)
+	if (askyn("â—† æ˜¯å¦æ˜¯ç‚¹å¯¹ç‚¹è½¬ä¿¡ç‰ˆé¢", NA, NA) == YEA)
 		newboard.flag2 |= NJUINN_FLAG;
 	else
 		newboard.flag2 &= ~NJUINN_FLAG;
 
-	if (askyn("¡ô ÊÇ·ñÊÇÓĞÈË¶¢×ÅµÄ°æÃæ", NA, NA) == YEA)
+	if (askyn("â—† æ˜¯å¦æ˜¯æœ‰äººç›¯ç€çš„ç‰ˆé¢", NA, NA) == YEA)
 		newboard.flag2 |= WATCH_FLAG;
 	else
 		newboard.flag2 &= ~WATCH_FLAG;
 
-	if (askyn("¡ô ÊÇ·ñÊÇĞèÒª½øĞĞÄÚÈİ¼ì²éµÄ°æÃæ", NA, NA) == YEA)
+	if (askyn("â—† æ˜¯å¦æ˜¯éœ€è¦è¿›è¡Œå†…å®¹æ£€æŸ¥çš„ç‰ˆé¢", NA, NA) == YEA)
 		newboard.flag |= IS1984_FLAG;
 	else
 		newboard.flag &= ~IS1984_FLAG;
-	if (askyn("¡ô °æÃæÄÚÈİÊÇ·ñ¿ÉÄÜºÍÕşÖÎÏà¹Ø", NA, NA) == YEA)
+	if (askyn("â—† ç‰ˆé¢å†…å®¹æ˜¯å¦å¯èƒ½å’Œæ”¿æ²»ç›¸å…³", NA, NA) == YEA)
 		newboard.flag |= POLITICAL_FLAG;
 	else
 		newboard.flag &= ~POLITICAL_FLAG;
@@ -586,15 +586,15 @@ m_newbrd()
 	sprintf(vbuf, "%-38.38s", newboard.title);
 	if (group != NULL) {
 		if (add_grp(group, cexplain, newboard.filename, vbuf) == -1)
-			prints("\n³ÉÁ¢¾«»ªÇøÊ§°Ü....\n");
+			prints("\næˆç«‹ç²¾ååŒºå¤±è´¥....\n");
 		else
-			prints("ÒÑ¾­ÖÃÈë¾«»ªÇø...\n");
+			prints("å·²ç»ç½®å…¥ç²¾ååŒº...\n");
 	}
 
-	prints("\nĞÂÌÖÂÛÇø³ÉÁ¢\n");
+	prints("\næ–°è®¨è®ºåŒºæˆç«‹\n");
 	{
 		char secu[STRLEN];
-		sprintf(secu, "³ÉÁ¢ĞÂ°æ£º%s", newboard.filename);
+		sprintf(secu, "æˆç«‹æ–°ç‰ˆï¼š%s", newboard.filename);
 		securityreport(secu, secu);
 	}
 	pressreturn();
@@ -607,12 +607,12 @@ anno_title(buf, bh)
 char *buf;
 struct boardheader *bh;
 {
-	char bm[IDLEN * 4 + 4];	//·ÅËÄ¸ö°æÎñ
+	char bm[IDLEN * 4 + 4];	//æ”¾å››ä¸ªç‰ˆåŠ¡
 	sprintf(buf, "%-38.38s", bh->title);
 	if (bh->bm[0][0] == 0)
 		return;
 	else {
-		//fixme, ÕâÀïµÄsizeof¿´²»³öÈÎºÎÒâÒå
+		//fixme, è¿™é‡Œçš„sizeofçœ‹ä¸å‡ºä»»ä½•æ„ä¹‰
 		strncat(buf, "(BM: ", STRLEN - sizeof (buf) - 2);
 		bm2str(bm, bh);
 		strncat(buf, bm, STRLEN - sizeof (buf) - 2);
@@ -635,14 +635,14 @@ m_editbrd()
 		return -1;
 	}
 	clear();
-	stand_title("ĞŞ¸ÄÌÖÂÛÇø×ÊÑ¶");
+	stand_title("ä¿®æ”¹è®¨è®ºåŒºèµ„è®¯");
 	move(1, 0);
 	make_blist_full();
-	namecomplete("ÊäÈëÌÖÂÛÇøÃû³Æ: ", bname);
+	namecomplete("è¾“å…¥è®¨è®ºåŒºåç§°: ", bname);
 	FreeNameList();
 	if (*bname == '\0') {
 		move(2, 0);
-		prints("´íÎóµÄÌÖÂÛÇøÃû³Æ");
+		prints("é”™è¯¯çš„è®¨è®ºåŒºåç§°");
 		pressreturn();
 		clear();
 		return -1;
@@ -652,7 +652,7 @@ m_editbrd()
 			      bname);
 	if (!pos) {
 		move(2, 0);
-		prints("´íÎóµÄÌÖÂÛÇøÃû³Æ");
+		prints("é”™è¯¯çš„è®¨è®ºåŒºåç§°");
 		pressreturn();
 		clear();
 		return -1;
@@ -666,38 +666,38 @@ m_editbrd()
 	political = fh.flag & POLITICAL_FLAG;
 	move(2, 0);
 	memcpy(&newfh, &fh, sizeof (newfh));
-	prints("ÌÖÂÛÇøÃû³Æ: %s", fh.filename);
+	prints("è®¨è®ºåŒºåç§°: %s", fh.filename);
 	move(2, 40);
-	prints("ÌÖÂÛÇøËµÃ÷: %s\n", fh.title);
+	prints("è®¨è®ºåŒºè¯´æ˜: %s\n", fh.title);
 	prints
-	    ("ÄäÃûÌÖÂÛÇø: %s  ¾ãÀÖ²¿°æÃæ: %s  cn.bbs×ªĞÅÌÖÂÛÇø: %s µã¶Ôµã×ªĞÅÌÖÂÛÇø: %s ÎÄÕÂÊıÉÏÏŞ: %d%s\n %sÈË¶¢",
+	    ("åŒ¿åè®¨è®ºåŒº: %s  ä¿±ä¹éƒ¨ç‰ˆé¢: %s  cn.bbsè½¬ä¿¡è®¨è®ºåŒº: %s ç‚¹å¯¹ç‚¹è½¬ä¿¡è®¨è®ºåŒº: %s æ–‡ç« æ•°ä¸Šé™: %d%s\n %säººç›¯",
 	     (noidboard) ? "Yes" : "No", (isclub) ? "Yes" : "No",
 	     (innboard) ? "Yes" : "No", (njuinn) ? "Yes" : "No",
-	     fh.limitchar * 100, fh.limitchar ? "" : "(Ä¬ÈÏÖµ)",
-	     watched ? "ÓĞ" : "ÎŞ");
+	     fh.limitchar * 100, fh.limitchar ? "" : "(é»˜è®¤å€¼)",
+	     watched ? "æœ‰" : "æ— ");
 	strcpy(oldtitle, fh.title);
-	prints("ÏŞÖÆ %s È¨Àû: %s",
+	prints("é™åˆ¶ %s æƒåˆ©: %s",
 	       (fh.level & PERM_POSTMASK) ? "POST" :
 	       (fh.level & PERM_NOZAP) ? "ZAP" : "READ",
-	       (fh.level & ~PERM_POSTMASK) == 0 ? "²»ÉèÏŞ" : "ÓĞÉèÏŞ");
-	prints(" %s½øĞĞÈË¹¤ÎÄÕÂÉó²é", is1984 ? "Òª" : "²»");
+	       (fh.level & ~PERM_POSTMASK) == 0 ? "ä¸è®¾é™" : "æœ‰è®¾é™");
+	prints(" %sè¿›è¡Œäººå·¥æ–‡ç« å®¡æŸ¥", is1984 ? "è¦" : "ä¸");
 	if (political)
-		prints(" ÄÚÈİ¿ÉÄÜºÍÕşÖÎÏà¹Ø");
+		prints(" å†…å®¹å¯èƒ½å’Œæ”¿æ²»ç›¸å…³");
 	move(5, 0);
-	if (askyn("¡ô ÊÇ·ñ¸ü¸ÄÒÔÉÏ×ÊÑ¶", NA, NA) == NA) {
+	if (askyn("â—† æ˜¯å¦æ›´æ”¹ä»¥ä¸Šèµ„è®¯", NA, NA) == NA) {
 		clear();
 		return 0;
 	}
 
 	move(6, 0);
-	prints("Ö±½Ó°´ <Return> ²»ĞŞ¸Ä´ËÀ¸×ÊÑ¶...");
+	prints("ç›´æ¥æŒ‰ <Return> ä¸ä¿®æ”¹æ­¤æ èµ„è®¯...");
       enterbname:
-	getdata(7, 0, "¡ô ĞÂÌÖÂÛÇøÃû³Æ: ", genbuf, 18, DOECHO, YEA);
+	getdata(7, 0, "â—† æ–°è®¨è®ºåŒºåç§°: ", genbuf, 18, DOECHO, YEA);
 	if (genbuf[0] != 0) {
 		struct boardheader dh;
 		if (new_search_record
 		    (BOARDS, &dh, sizeof (dh), (void *) cmpbnames, genbuf)) {
-			prints("´íÎó! ´ËÌÖÂÛÇøÒÑ¾­´æÔÚ!!");
+			prints("é”™è¯¯! æ­¤è®¨è®ºåŒºå·²ç»å­˜åœ¨!!");
 			goto enterbname;
 		}
 		if (valid_brdname(genbuf)) {
@@ -705,76 +705,76 @@ m_editbrd()
 				 sizeof (newfh.filename));
 			strcpy(bname, genbuf);
 		} else {
-			prints("²»ºÏ·¨µÄÌÖÂÛÇøÃû³Æ!");
+			prints("ä¸åˆæ³•çš„è®¨è®ºåŒºåç§°!");
 			goto enterbname;
 		}
 	}
-	getdata(8, 0, "¡ô ĞÂÌÖÂÛÇøÖĞÎÄÃû: ", genbuf, 24, DOECHO, YEA);
+	getdata(8, 0, "â—† æ–°è®¨è®ºåŒºä¸­æ–‡å: ", genbuf, 24, DOECHO, YEA);
 	if (genbuf[0] != 0)
 		strsncpy(newfh.title, genbuf, sizeof (newfh.title));
 	strcpy(genbuf, newfh.sec1);
 	move(9, 0);
-	prints("¡ô Ñ¡ÔñĞÂ·ÖÇø: %s", genbuf);
+	prints("â—† é€‰æ‹©æ–°åˆ†åŒº: %s", genbuf);
 	setsecstr(genbuf, 12);
 	if (genbuf[0] != 0) {
 		newfh.secnumber1 = genbuf[0];
 		strsncpy(newfh.sec1, genbuf, sizeof (newfh.sec1));
 	}
 	move(9, 0);
-	prints("ĞÂ·ÖÇøÉè¶¨: %s", newfh.sec1);
+	prints("æ–°åˆ†åŒºè®¾å®š: %s", newfh.sec1);
 	clrtoeol();
 	move(10, 0);
 	strcpy(genbuf, newfh.sec2);
-	prints("¡ô Ñ¡ÔñĞÂ·ÖÇøÁ´½Ó: %s", genbuf);
+	prints("â—† é€‰æ‹©æ–°åˆ†åŒºé“¾æ¥: %s", genbuf);
 	setsecstr(genbuf, 12);
 	newfh.secnumber2 = genbuf[0];
 	strsncpy(newfh.sec2, genbuf, sizeof (newfh.sec2));
 	move(10, 0);
-	prints("ĞÂ·ÖÇøÁ´½ÓÉè¶¨: %s", newfh.sec2);
+	prints("æ–°åˆ†åŒºé“¾æ¥è®¾å®š: %s", newfh.sec2);
 	clrtoeol();
 	ansimore2("etc/boardref", NA, 13, 7);
-	getdata(11, 0, "¡ô ĞÂÌÖÂÛÇø·ÖÀà(4×Ö): ", genbuf, 5, DOECHO, YEA);
+	getdata(11, 0, "â—† æ–°è®¨è®ºåŒºåˆ†ç±»(4å­—): ", genbuf, 5, DOECHO, YEA);
 	if (genbuf[0] != 0)
 		strsncpy(newfh.type, genbuf, sizeof (newfh.type));
 	clrtobot();
 	sprintf(genbuf, "%d", newfh.limitchar * 100);
-	getdata(12, 0, "¡ô 3Ìì¾ÉÎÄÕÂÊıÉÏÏŞ(0ÔòÄ¬ÈÏ3000): ", genbuf, 5,
+	getdata(12, 0, "â—† 3å¤©æ—§æ–‡ç« æ•°ä¸Šé™(0åˆ™é»˜è®¤3000): ", genbuf, 5,
 		DOECHO, NA);
 	newfh.limitchar = atoi(genbuf) / 100;
 	move(12, 0);
-	prints("¡ô 3Ìì¾ÉÎÄÕÂÊıÉÏÏŞ(0ÔòÄ¬ÈÏ3000): %d\n", newfh.limitchar * 100);
+	prints("â—† 3å¤©æ—§æ–‡ç« æ•°ä¸Šé™(0åˆ™é»˜è®¤3000): %d\n", newfh.limitchar * 100);
 	move(13, 0);
-	if (askyn("¡ô ÊÇ·ñÊÇcn.bbs×ªĞÅ°æÃæ", innboard, NA) == YEA)
+	if (askyn("â—† æ˜¯å¦æ˜¯cn.bbsè½¬ä¿¡ç‰ˆé¢", innboard, NA) == YEA)
 		newfh.flag |= INNBBSD_FLAG;
 	else
 		newfh.flag &= ~INNBBSD_FLAG;
-	if (askyn("¡ô ÊÇ·ñÊÇµã¶Ôµã×ªĞÅ°æÃæ", njuinn, NA) == YEA)
+	if (askyn("â—† æ˜¯å¦æ˜¯ç‚¹å¯¹ç‚¹è½¬ä¿¡ç‰ˆé¢", njuinn, NA) == YEA)
 		newfh.flag2 |= NJUINN_FLAG;
 	else
 		newfh.flag2 &= ~NJUINN_FLAG;
-	if (askyn("¡ô ÊÇ·ñÊÇÓĞÈË¶¢°æÃæ", watched, NA) == YEA)
+	if (askyn("â—† æ˜¯å¦æ˜¯æœ‰äººç›¯ç‰ˆé¢", watched, NA) == YEA)
 		newfh.flag2 |= WATCH_FLAG;
 	else
 		newfh.flag2 &= ~WATCH_FLAG;
-	if (askyn("¡ô ÊÇ·ñÊÇĞèÒª½øĞĞÄÚÈİ¼ì²éµÄ°æÃæ", is1984, NA) == YEA)
+	if (askyn("â—† æ˜¯å¦æ˜¯éœ€è¦è¿›è¡Œå†…å®¹æ£€æŸ¥çš„ç‰ˆé¢", is1984, NA) == YEA)
 		newfh.flag |= IS1984_FLAG;
 	else
 		newfh.flag &= ~IS1984_FLAG;
-	if (askyn("¡ô °æÃæÄÚÈİÊÇ·ñ¿ÉÄÜºÍÕşÖÎÏà¹Ø", political, NA) == YEA)
+	if (askyn("â—† ç‰ˆé¢å†…å®¹æ˜¯å¦å¯èƒ½å’Œæ”¿æ²»ç›¸å…³", political, NA) == YEA)
 		newfh.flag |= POLITICAL_FLAG;
 	else
 		newfh.flag &= ~POLITICAL_FLAG;
 
 	genbuf[0] = 0;
-	if (askyn("¡ô ÊÇ·ñÒÆ¶¯¾«»ªÇøµÄÎ»ÖÃ", NA, NA) == YEA)
+	if (askyn("â—† æ˜¯å¦ç§»åŠ¨ç²¾ååŒºçš„ä½ç½®", NA, NA) == YEA)
 		a_mv = 2;
 	else
 		a_mv = 0;
 	move(17, 0);
-	if (newfh.secnumber2 == 'C')	//ÊÇ¾ãÀÖ²¿°æÃæ
+	if (newfh.secnumber2 == 'C')	//æ˜¯ä¿±ä¹éƒ¨ç‰ˆé¢
 	{
 		if (askyn
-		    ("¡ô ÊÇ·ñÊÇ¿ª·ÅÊ½¾ãÀÖ²¿", !(newfh.flag & CLOSECLUB_FLAG),
+		    ("â—† æ˜¯å¦æ˜¯å¼€æ”¾å¼ä¿±ä¹éƒ¨", !(newfh.flag & CLOSECLUB_FLAG),
 		     newfh.flag & CLOSECLUB_FLAG) == YEA) {
 			newfh.flag |= CLUB_FLAG;
 			newfh.flag &= ~CLOSECLUB_FLAG;
@@ -782,14 +782,14 @@ m_editbrd()
 		} else {
 			move(18, 0);
 			if (askyn
-			    ("¡ô ÊÇ·ñÊÇÍêÈ«close¾ãÀÖ²¿", newfh.clubnum != 0,
+			    ("â—† æ˜¯å¦æ˜¯å®Œå…¨closeä¿±ä¹éƒ¨", newfh.clubnum != 0,
 			     newfh.clubnum == 0) == YEA) {
 				if (fh.clubnum)
 					newfh.clubnum = fh.clubnum;
 				else {
 					if ((newfh.clubnum =
 					     freeclubnum()) == -1) {
-						prints("Ã»ÓĞ¿ÕµÄ¾ãÀÖ²¿Î»ÖÃÁË");
+						prints("æ²¡æœ‰ç©ºçš„ä¿±ä¹éƒ¨ä½ç½®äº†");
 						pressreturn();
 						clear();
 						return -1;
@@ -806,7 +806,7 @@ m_editbrd()
 		if (fh.clubnum != 0 && newfh.clubnum == 0) {
 			if (clubmember_num(fh.filename) != 0) {
 				move(22, 0);
-				prints("ÇëÏÈÇå¿Õ¾ãÀÖ²¿³ÉÔ±");
+				prints("è¯·å…ˆæ¸…ç©ºä¿±ä¹éƒ¨æˆå‘˜");
 				pressreturn();
 				clear();
 				return -1;
@@ -815,7 +815,7 @@ m_editbrd()
 		}
 		newfh.flag &= ~ANONY_FLAG;
 		newfh.level = 0;
-		getdata(19, 0, "¡ô È·¶¨Òª¸ü¸ÄÂğ? (Y/N) [N]: ", genbuf, 4,
+		getdata(19, 0, "â—† ç¡®å®šè¦æ›´æ”¹å—? (Y/N) [N]: ", genbuf, 4,
 			DOECHO, YEA);
 	} else {
 		newfh.clubnum = 0;
@@ -824,14 +824,14 @@ m_editbrd()
 		if (fh.clubnum != 0 && newfh.clubnum == 0) {
 			if (clubmember_num(fh.filename) != 0) {
 				move(22, 0);
-				prints("ÇëÏÈÇå¿Õ¾ãÀÖ²¿³ÉÔ±");
+				prints("è¯·å…ˆæ¸…ç©ºä¿±ä¹éƒ¨æˆå‘˜");
 				pressreturn();
 				clear();
 				return -1;
 			}
 
 		}
-		sprintf(buf, "¡ô ÄäÃû°æ (Y/N)? [%c]: ",
+		sprintf(buf, "â—† åŒ¿åç‰ˆ (Y/N)? [%c]: ",
 			(noidboard) ? 'Y' : 'N');
 		getdata(17, 0, buf, genbuf, 4, DOECHO, YEA);
 		if (*genbuf == 'y' || *genbuf == 'Y' || *genbuf == 'N'
@@ -841,10 +841,10 @@ m_editbrd()
 			else
 				newfh.flag &= ~ANONY_FLAG;
 		}
-		if (askyn("¡ô ÊÇ·ñ¸ü¸Ä´æÈ¡È¨ÏŞ", NA, NA) == YEA) {
+		if (askyn("â—† æ˜¯å¦æ›´æ”¹å­˜å–æƒé™", NA, NA) == YEA) {
 			char ans[4];
 			sprintf(genbuf,
-				"¡ô ÏŞÖÆ (R)ÔÄ¶Á »ò (P)ÕÅÌù ÎÄÕÂ [%c]: ",
+				"â—† é™åˆ¶ (R)é˜…è¯» æˆ– (P)å¼ è´´ æ–‡ç«  [%c]: ",
 				(newfh.level & PERM_POSTMASK ? 'P' : 'R'));
 			getdata(19, 0, genbuf, ans, 2, DOECHO, YEA);
 			if ((newfh.level & PERM_POSTMASK)
@@ -855,17 +855,17 @@ m_editbrd()
 				newfh.level |= PERM_POSTMASK;
 			clear();
 			move(2, 0);
-			prints("¡ô Éè¶¨ %s '%s' ÌÖÂÛÇøµÄÈ¨ÏŞ\n",
-			       newfh.level & PERM_POSTMASK ? "ÕÅÌù" :
-			       "ÔÄ¶Á", newfh.filename);
+			prints("â—† è®¾å®š %s '%s' è®¨è®ºåŒºçš„æƒé™\n",
+			       newfh.level & PERM_POSTMASK ? "å¼ è´´" :
+			       "é˜…è¯»", newfh.filename);
 			newfh.level =
-			    setperms(newfh.level, "È¨ÏŞ", NUMPERMS,
+			    setperms(newfh.level, "æƒé™", NUMPERMS,
 				     showperminfo, 0);
 			clear();
-			getdata(0, 0, "¡ô È·¶¨Òª¸ü¸ÄÂğ? (Y/N) [N]: ",
+			getdata(0, 0, "â—† ç¡®å®šè¦æ›´æ”¹å—? (Y/N) [N]: ",
 				genbuf, 4, DOECHO, YEA);
 		} else {
-			getdata(19, 0, "¡ô È·¶¨Òª¸ü¸ÄÂğ? (Y/N) [N]: ",
+			getdata(19, 0, "â—† ç¡®å®šè¦æ›´æ”¹å—? (Y/N) [N]: ",
 				genbuf, 4, DOECHO, YEA);
 		}
 	}
@@ -873,7 +873,7 @@ m_editbrd()
 	if (*genbuf == 'Y' || *genbuf == 'y') {
 		{
 			char secu[STRLEN];
-			sprintf(secu, "ĞŞ¸ÄÌÖÂÛÇø: %s(%s)", fh.filename,
+			sprintf(secu, "ä¿®æ”¹è®¨è®ºåŒº: %s(%s)", fh.filename,
 				newfh.filename);
 			securityreport(secu, secu);
 		}
@@ -909,9 +909,9 @@ m_editbrd()
 					    (group, cexplain,
 					     newfh.filename, vbuf) == -1)
 						prints
-						    ("\n³ÉÁ¢¾«»ªÇøÊ§°Ü....\n");
+						    ("\næˆç«‹ç²¾ååŒºå¤±è´¥....\n");
 					else
-						prints("ÒÑ¾­ÖÃÈë¾«»ªÇø...\n");
+						prints("å·²ç»ç½®å…¥ç²¾ååŒº...\n");
 					sprintf(newpath,
 						"0Announce/groups/%s/%s",
 						group, newfh.filename);
@@ -952,7 +952,7 @@ char *name;
 	} else {
 		strcpy(buf, "OFF");
 	}
-	prints("%s¼ÇÂ¼ %s\n", name, buf);
+	prints("%sè®°å½• %s\n", name, buf);
 }
 
 static int
@@ -985,31 +985,31 @@ m_trace()
 		move(2, 0);
 		otflag = stat("trace", &ostatb);
 		ctflag = stat("trace.chatd", &cstatb);
-		prints("Ä¿Ç°Éè¶¨:\n");
-		trace_state(otflag, "Ò»°ã", ostatb.st_size);
-		trace_state(ctflag, "ÁÄÌì", cstatb.st_size);
+		prints("ç›®å‰è®¾å®š:\n");
+		trace_state(otflag, "ä¸€èˆ¬", ostatb.st_size);
+		trace_state(ctflag, "èŠå¤©", cstatb.st_size);
 		move(9, 0);
-		prints("<1> ÇĞ»»Ò»°ã¼ÇÂ¼\n");
-		prints("<2> ÇĞ»»ÁÄÌì¼ÇÂ¼\n");
-		getdata(12, 0, "ÇëÑ¡Ôñ (1/2/Exit) [E]: ", ans, 2, DOECHO, YEA);
+		prints("<1> åˆ‡æ¢ä¸€èˆ¬è®°å½•\n");
+		prints("<2> åˆ‡æ¢èŠå¤©è®°å½•\n");
+		getdata(12, 0, "è¯·é€‰æ‹© (1/2/Exit) [E]: ", ans, 2, DOECHO, YEA);
 
 		switch (ans[0]) {
 		case '1':
 			if (otflag) {
 				touchfile("trace");
-				msg = "Ò»°ã¼ÇÂ¼ ON";
+				msg = "ä¸€èˆ¬è®°å½• ON";
 			} else {
 				rename("trace", "trace.old");
-				msg = "Ò»°ã¼ÇÂ¼ OFF";
+				msg = "ä¸€èˆ¬è®°å½• OFF";
 			}
 			break;
 		case '2':
 			if (ctflag) {
 				touchfile("trace.chatd");
-				msg = "ÁÄÌì¼ÇÂ¼ ON";
+				msg = "èŠå¤©è®°å½• ON";
 			} else {
 				rename("trace.chatd", "trace.chatd.old");
-				msg = "ÁÄÌì¼ÇÂ¼ OFF";
+				msg = "èŠå¤©è®°å½• OFF";
 			}
 			break;
 		default:
@@ -1034,16 +1034,16 @@ char *regfile;
 		"addr", "phone", "assoc", "rereg", NULL
 	};
 	static char *const finfo[] =
-	    { "ÕÊºÅÎ»ÖÃ", "ÉêÇëÕÊºÅ", "ÕæÊµĞÕÃû", "Ñ§Ğ£Ïµ¼¶",
-		"Ä¿Ç°×¡Ö·", "Á¬Âçµç»°", "±ÏÒµÑ§Ğ£", "·ÇÊ×´ÎÌîĞ´", NULL
+	    { "å¸å·ä½ç½®", "ç”³è¯·å¸å·", "çœŸå®å§“å", "å­¦æ ¡ç³»çº§",
+		"ç›®å‰ä½å€", "è¿ç»œç”µè¯", "æ¯•ä¸šå­¦æ ¡", "éé¦–æ¬¡å¡«å†™", NULL
 	};
-	static char *const reason[] = { "ÇëÖØĞÂÌîĞ´ÄúµÄÖĞÎÄÕæÊµĞÕÃû¡£",
-		"ÇëÖØĞÂÌîĞ´Ñ§Ğ£Ïµ¼¶»ò¹¤×÷²¿ÃÅ¡£",
-		"ÇëÖØĞÂÌîĞ´ÍêÕû¾Ó×¡µØÖ·¡£",
-		"×ÊÁÏ¶àÏî²»ºÏ¸ñ£¬ÇëÖØĞÂÌîĞ´¡£",
-		"ËõĞ´»ò¼òĞ´Ãû´Ê²»ÄÜËãÏêÏ¸",
-		"ĞÅÏä»òemail²»ÄÜ×÷ÎªÓĞĞ§µØÖ·¡£",
-		"ÇëÎğÓÃÆ´Òô»òÓ¢ÎÄÌîĞ´×¢²áµ¥¡£", NULL
+	static char *const reason[] = { "è¯·é‡æ–°å¡«å†™æ‚¨çš„ä¸­æ–‡çœŸå®å§“åã€‚",
+		"è¯·é‡æ–°å¡«å†™å­¦æ ¡ç³»çº§æˆ–å·¥ä½œéƒ¨é—¨ã€‚",
+		"è¯·é‡æ–°å¡«å†™å®Œæ•´å±…ä½åœ°å€ã€‚",
+		"èµ„æ–™å¤šé¡¹ä¸åˆæ ¼ï¼Œè¯·é‡æ–°å¡«å†™ã€‚",
+		"ç¼©å†™æˆ–ç®€å†™åè¯ä¸èƒ½ç®—è¯¦ç»†",
+		"ä¿¡ç®±æˆ–emailä¸èƒ½ä½œä¸ºæœ‰æ•ˆåœ°å€ã€‚",
+		"è¯·å‹¿ç”¨æ‹¼éŸ³æˆ–è‹±æ–‡å¡«å†™æ³¨å†Œå•ã€‚", NULL
 	};
 	struct userec urec;
 	struct userdata udata;
@@ -1058,12 +1058,12 @@ char *regfile;
 	time_t now;
 	int npass = 0, nreject = 0, nskip = 0, ndel = 0, nresult = 0;
 	const char *blk[] = {
-		"¨€", "¨", "¨‚", "¨ƒ", "¨„", "¨…", "¨†", "¨‡", " "
+		"â–ˆ", "â–‰", "â–Š", "â–‹", "â–Œ", "â–", "â–", "â–", " "
 	};
 	struct userec *lookupuser;
 
 	uid = currentuser->userid;
-	stand_title("ÒÀĞòÉè¶¨ËùÓĞĞÂ×¢²á×ÊÁÏ");
+	stand_title("ä¾åºè®¾å®šæ‰€æœ‰æ–°æ³¨å†Œèµ„æ–™");
 	sprintf(fname, "%s.tmp", regfile);
 	move(2, 0);
 	lockfd = openlockfile(".lock_new_register", O_RDONLY, LOCK_EX);
@@ -1071,12 +1071,12 @@ char *regfile;
 		close(lockfd);
 		if (stat(fname, &st) != -1 && st.st_atime > time(0) - 86400) {
 			prints
-			    ("ÆäËû SYSOP ÕıÔÚ²é¿´×¢²áÉêÇëµ¥, Çë¼ì²éÊ¹ÓÃÕß×´Ì¬.\n");
+			    ("å…¶ä»– SYSOP æ­£åœ¨æŸ¥çœ‹æ³¨å†Œç”³è¯·å•, è¯·æ£€æŸ¥ä½¿ç”¨è€…çŠ¶æ€.\n");
 			pressreturn();
 			return -1;
 		} else {
 			prints
-			    ("ÆäËû SYSOP ÕıÔÚ²é¿´×¢²áÉêÇëµ¥, Çë¼ì²éÊ¹ÓÃÕß×´Ì¬.\n");
+			    ("å…¶ä»– SYSOP æ­£åœ¨æŸ¥çœ‹æ³¨å†Œç”³è¯·å•, è¯·æ£€æŸ¥ä½¿ç”¨è€…çŠ¶æ€.\n");
 			pressreturn();
 			return -1;
 		}
@@ -1086,7 +1086,7 @@ char *regfile;
 	}
 	if ((fn = fopen(fname, "r")) == NULL) {
 		move(2, 0);
-		prints("ÏµÍ³´íÎó, ÎŞ·¨¶ÁÈ¡×¢²á×ÊÁÏµµ, ÇëÁªÏµÏµÍ³Î¬»¤\n");
+		prints("ç³»ç»Ÿé”™è¯¯, æ— æ³•è¯»å–æ³¨å†Œèµ„æ–™æ¡£, è¯·è”ç³»ç³»ç»Ÿç»´æŠ¤\n");
 		pressreturn();
 		return -1;
 	}
@@ -1094,7 +1094,7 @@ char *regfile;
 	sprintf(logname, "bbstmpfs/tmp/telnetscanreglog.%d.%s", uinfo.pid,
 		currentuser->userid);
 	if ((scanreglog = fopen(logname, "w")) != NULL) {
-		fprintf(scanreglog, "É¾³ıºÍÌø¹ıµÄÓĞ£º\n");
+		fprintf(scanreglog, "åˆ é™¤å’Œè·³è¿‡çš„æœ‰ï¼š\n");
 	} else {
 		errlog("open scanreg tmpfile error.");
 	}
@@ -1121,7 +1121,7 @@ char *regfile;
 		if ((unum = getuser(fdata[1], &lookupuser)) == 0) {
 			move(2, 0);
 			clrtobot();
-			prints("ÏµÍ³´íÎó, ²éÎŞ´ËÕÊºÅ.\n\n");
+			prints("ç³»ç»Ÿé”™è¯¯, æŸ¥æ— æ­¤å¸å·.\n\n");
 			for (n = 0; field[n] != NULL; n++)
 				prints("%s     : %s\n", finfo[n], fdata[n]);
 			pressreturn();
@@ -1131,12 +1131,12 @@ char *regfile;
 		memcpy(&urec, lookupuser, sizeof (urec));
 		loaduserdata(urec.userid, &udata);
 		move(1, 0);
-		prints("ÕÊºÅÎ»ÖÃ     : %d\n", unum);
+		prints("å¸å·ä½ç½®     : %d\n", unum);
 		disply_userinfo(&urec, 1);
 		move(15, 0);
 		printdash(NULL);
 		clrtobot();
-		sprintf(dellog, "×¢²áĞÅÏ¢ÈçÏÂ: \n");
+		sprintf(dellog, "æ³¨å†Œä¿¡æ¯å¦‚ä¸‹: \n");
 		loglength = 0;
 		for (n = 0; field[n] != NULL; n++) {
 			if (loglength >= sizeof (dellog))
@@ -1148,12 +1148,12 @@ char *regfile;
 		}
 		if (urec.userlevel & PERM_LOGINOK) {
 			move(t_lines - 1, 0);
-			prints("´ËÕÊºÅ²»ĞèÔÙÌîĞ´×¢²áµ¥.\n");
+			prints("æ­¤å¸å·ä¸éœ€å†å¡«å†™æ³¨å†Œå•.\n");
 			igetkey();
 			ans[0] = 0;
 		} else {
 			getdata(t_lines - 1, 0,
-				"ÊÇ·ñ½ÓÊÜ´Ë×ÊÁÏ (Y/N/Q/Del/Skip)? [S]: ", ans,
+				"æ˜¯å¦æ¥å—æ­¤èµ„æ–™ (Y/N/Q/Del/Skip)? [S]: ", ans,
 				3, DOECHO, YEA);
 		}
 		move(1, 0);
@@ -1164,10 +1164,10 @@ char *regfile;
 		case 'D':
 		case 'd':
 			prints
-			    ("²»ÔÙ½ÓÊÜÀ´×Ô´ËÓÃ»§ÃûµÄ×¢²á,´ËÓÃ»§½«±»·â½ûÉÏÕ¾È¨ÏŞ.\n");
+			    ("ä¸å†æ¥å—æ¥è‡ªæ­¤ç”¨æˆ·åçš„æ³¨å†Œ,æ­¤ç”¨æˆ·å°†è¢«å°ç¦ä¸Šç«™æƒé™.\n");
 			urec.userlevel &= ~PERM_DEFAULT;
 			updateuserec(&urec, 0);
-			sprintf(genbuf, "%s É¾³ı %s µÄ×¢²áµ¥",
+			sprintf(genbuf, "%s åˆ é™¤ %s çš„æ³¨å†Œå•",
 				currentuser->userid, urec.userid);
 			securityreport(genbuf, dellog);
 			sprintf(buf, "bbstmpfs/tmp/scanregdellog.%d.%s",
@@ -1184,7 +1184,7 @@ char *regfile;
 			break;
 		case 'Y':
 		case 'y':
-			prints("ÒÔÏÂÊ¹ÓÃÕß×ÊÁÏÒÑ¾­¸üĞÂ:\n");
+			prints("ä»¥ä¸‹ä½¿ç”¨è€…èµ„æ–™å·²ç»æ›´æ–°:\n");
 			n = strlen(fdata[5]);
 			if (n + strlen(fdata[3]) > 60) {
 				if (n > 40)
@@ -1224,13 +1224,13 @@ char *regfile;
 				fclose(fout);
 			}
 			system_mail_file("etc/s_fill", urec.userid,
-				  "¹§Ï²ÄúÍ¨¹ıÉí·İÑéÖ¤", currentuser->userid);
+				  "æ­å–œæ‚¨é€šè¿‡èº«ä»½éªŒè¯", currentuser->userid);
 
 			system_mail_file("etc/s_fill2", urec.userid,
-				  "»¶Ó­¼ÓÈë" MY_BBS_NAME "´ó¼ÒÍ¥", currentuser->userid);
+				  "æ¬¢è¿åŠ å…¥" MY_BBS_NAME "å¤§å®¶åº­", currentuser->userid);
 			sethomefile(buf, urec.userid, "mailcheck");
 			unlink(buf);
-			sprintf(genbuf, "ÈÃ %s Í¨¹ıÉí·ÖÈ·ÈÏ.", urec.userid);
+			sprintf(genbuf, "è®© %s é€šè¿‡èº«åˆ†ç¡®è®¤.", urec.userid);
 			securityreport(genbuf, genbuf);
 			npass++;
 			break;
@@ -1253,22 +1253,22 @@ char *regfile;
 			printdash(NULL);
 			move(9, 0);
 			prints
-			    ("ÇëÑ¡Ôñ/ÊäÈëÍË»ØÉêÇë±íÔ­Òò, °´ <enter> È¡Ïû.\n\n");
+			    ("è¯·é€‰æ‹©/è¾“å…¥é€€å›ç”³è¯·è¡¨åŸå› , æŒ‰ <enter> å–æ¶ˆ.\n\n");
 			for (n = 0; reason[n] != NULL; n++)
 				prints("%d) %s\n", n + 1, reason[n]);
-			getdata(12 + n, 0, "ÍË»ØÔ­Òò: ", buf, 60, DOECHO, YEA);
+			getdata(12 + n, 0, "é€€å›åŸå› : ", buf, 60, DOECHO, YEA);
 			if (buf[0] != '\0') {
 				if (buf[0] >= '1' && buf[0] < '1' + n) {
 					strcpy(buf, reason[buf[0] - '1']);
 				}
-				sprintf(genbuf, "<×¢²áÊ§°Ü>%s", buf);
+				sprintf(genbuf, "<æ³¨å†Œå¤±è´¥>%s", buf);
 				system_mail_file("etc/f_fill", urec.userid, genbuf, currentuser->userid);
 				nreject++;
 				break;
 			}
 			move(10, 0);
 			clrtobot();
-			prints("È¡ÏûÍË»Ø´Ë×¢²áÉêÇë±í.\n");
+			prints("å–æ¶ˆé€€å›æ­¤æ³¨å†Œç”³è¯·è¡¨.\n");
 			nskip++;
 			if (scanreglog != NULL)
 				fprintf(scanreglog, "SKIP %s\n", urec.userid);
@@ -1290,26 +1290,26 @@ char *regfile;
 	}
 	if (scanreglog != NULL) {
 		nresult = npass + nreject + nskip + ndel;
-		fprintf(scanreglog, "\n¹²´¦Àí %3d ·İ×¢²áµ¥\n\n", nresult);
-		fprintf(scanreglog, "\033[32mÍ¨¹ı\033[0m %3d¸ö Ô¼Õ¼", npass);
+		fprintf(scanreglog, "\nå…±å¤„ç† %3d ä»½æ³¨å†Œå•\n\n", nresult);
+		fprintf(scanreglog, "\033[32mé€šè¿‡\033[0m %3dä¸ª çº¦å ", npass);
 		percent = (npass * 100) / ((nresult <= 0) ? 1 : nresult);
 		for (j = percent / 16; j; j--)
 			fprintf(scanreglog, "%s", blk[0]);
 		fprintf(scanreglog, "%s%d%%\n", blk[8 - (percent % 16) / 2],
 			percent);
-		fprintf(scanreglog, "\033[33mÍË»Ø\033[0m %3d¸ö Ô¼Õ¼", nreject);
+		fprintf(scanreglog, "\033[33mé€€å›\033[0m %3dä¸ª çº¦å ", nreject);
 		percent = (nreject * 100) / ((nresult <= 0) ? 1 : nresult);
 		for (j = percent / 16; j; j--)
 			fprintf(scanreglog, "%s", blk[0]);
 		fprintf(scanreglog, "%s%d%%\n", blk[8 - (percent % 16) / 2],
 			percent);
-		fprintf(scanreglog, "Ìø¹ı %3d¸ö Ô¼Õ¼", nskip);
+		fprintf(scanreglog, "è·³è¿‡ %3dä¸ª çº¦å ", nskip);
 		percent = (nskip * 100) / ((nresult <= 0) ? 1 : nresult);
 		for (j = percent / 16; j; j--)
 			fprintf(scanreglog, "%s", blk[0]);
 		fprintf(scanreglog, "%s%d%%\n", blk[8 - (percent % 16) / 2],
 			percent);
-		fprintf(scanreglog, "\033[31mÉ¾³ı\033[0m %3d¸ö Ô¼Õ¼", ndel);
+		fprintf(scanreglog, "\033[31måˆ é™¤\033[0m %3dä¸ª çº¦å ", ndel);
 		percent = (ndel * 100) / ((nresult <= 0) ? 1 : nresult);
 		for (j = percent / 16; j; j--)
 			fprintf(scanreglog, "%s", blk[0]);
@@ -1319,7 +1319,7 @@ char *regfile;
 		time(&dtime);
 		t = localtime(&dtime);
 		sprintf(genbuf,
-			"Telnet ÕÊºÅÉóÅú¼ÇÂ¼-%d-%02d-%02d-%02d:%02d:%02d",
+			"Telnet å¸å·å®¡æ‰¹è®°å½•-%d-%02d-%02d-%02d:%02d:%02d",
 			1900 + t->tm_year, 1 + t->tm_mon, t->tm_mday,
 			t->tm_hour, t->tm_min, t->tm_sec);
 		postfile(logname, "IDScanRecord", genbuf, 2);
@@ -1346,20 +1346,20 @@ m_register()
 	if (!check_systempasswd()) {
 		return -1;
 	}
-	getdata(1, 0, "ÇëÊäÈëÄãµÄÃÜÂë: ", buf, PASSLEN, NOECHO, YEA);
+	getdata(1, 0, "è¯·è¾“å…¥ä½ çš„å¯†ç : ", buf, PASSLEN, NOECHO, YEA);
 	if (*buf == '\0'
 	    || !checkpasswd(currentuser->passwd, currentuser->salt, buf)) {
-		prints("\n\n°µºÅ²»ÕıÈ·, ²»ÄÜÖ´ĞĞ¡£\n");
+		prints("\n\næš—å·ä¸æ­£ç¡®, ä¸èƒ½æ‰§è¡Œã€‚\n");
 		pressreturn();
 		clear();
 		return -1;
 	}
 	clear();
 
-	stand_title("Éè¶¨Ê¹ÓÃÕß×¢²á×ÊÁÏ");
+	stand_title("è®¾å®šä½¿ç”¨è€…æ³¨å†Œèµ„æ–™");
 	for (;;) {
 		getdata(1, 0,
-			"(0)Àë¿ª  (1)Éó²éĞÂ×¢²á×ÊÁÏ  (2)²éÑ¯Ê¹ÓÃÕß×¢²á×ÊÁÏ ? : ",
+			"(0)ç¦»å¼€  (1)å®¡æŸ¥æ–°æ³¨å†Œèµ„æ–™  (2)æŸ¥è¯¢ä½¿ç”¨è€…æ³¨å†Œèµ„æ–™ ? : ",
 			ans, 2, DOECHO, YEA);
 		if (ans[0] == '0' || ans[0] == '\n' || ans[0] == '\0')
 			return 0;
@@ -1370,7 +1370,7 @@ m_register()
 	if (ans[0] == '1') {
 		fname = "new_register";
 		if ((fn = fopen(fname, "r")) == NULL) {
-			prints("\n\nÄ¿Ç°²¢ÎŞĞÂ×¢²á×ÊÁÏ.");
+			prints("\n\nç›®å‰å¹¶æ— æ–°æ³¨å†Œèµ„æ–™.");
 			pressreturn();
 		} else {
 			y = 3, x = wid = 0;
@@ -1388,29 +1388,29 @@ m_register()
 				}
 			}
 			fclose(fn);
-			if (askyn("Éè¶¨×ÊÁÏÂğ", NA, YEA) == YEA) {
-				securityreport("¿ªÊ¼TelnetÉè¶¨Ê¹ÓÃÕß×¢²á×ÊÁÏ",
-					       "¿ªÊ¼TelnetÉè¶¨Ê¹ÓÃÕß×¢²á×ÊÁÏ");
+			if (askyn("è®¾å®šèµ„æ–™å—", NA, YEA) == YEA) {
+				securityreport("å¼€å§‹Telnetè®¾å®šä½¿ç”¨è€…æ³¨å†Œèµ„æ–™",
+					       "å¼€å§‹Telnetè®¾å®šä½¿ç”¨è€…æ³¨å†Œèµ„æ–™");
 				scan_register_form(fname);
 			}
 		}
 	} else {
 		move(1, 0);
-		usercomplete("ÇëÊäÈëÒª²éÑ¯µÄ´úºÅ: ", uident);
+		usercomplete("è¯·è¾“å…¥è¦æŸ¥è¯¢çš„ä»£å·: ", uident);
 		if (uident[0] != '\0') {
 			if (!getuser(uident, &lookupuser)) {
 				move(2, 0);
-				prints("´íÎóµÄÊ¹ÓÃÕß´úºÅ...");
+				prints("é”™è¯¯çš„ä½¿ç”¨è€…ä»£å·...");
 			} else {
 				sprintf(genbuf, "home/%c/%s/register",
 					mytoupper(lookupuser->userid[0]),
 					lookupuser->userid);
 				if ((fn = fopen(genbuf, "r")) != NULL) {
-					sprintf(genbuf, "²éÑ¯ %s µÄ×¢²áĞÅÏ¢.",
+					sprintf(genbuf, "æŸ¥è¯¢ %s çš„æ³¨å†Œä¿¡æ¯.",
 						lookupuser->userid);
 					securityreport(genbuf, genbuf);
 
-					prints("\n×¢²á×ÊÁÏÈçÏÂ:\n\n");
+					prints("\næ³¨å†Œèµ„æ–™å¦‚ä¸‹:\n\n");
 					for (x = 1; x <= 15; x++) {
 						if (fgets(genbuf, STRLEN, fn))
 							prints("%s", genbuf);
@@ -1419,15 +1419,15 @@ m_register()
 					}
 					fclose(fn);
 				} else
-					prints("\n\nÕÒ²»µ½Ëû/ËıµÄ×¢²á×ÊÁÏ!!\n");
-				printdash("¸ÃÓÃ»§µÄÆäËüĞÅÏ¢");
-				prints("ÕÊºÅ½¨Á¢ÈÕÆÚ : %s",
+					prints("\n\næ‰¾ä¸åˆ°ä»–/å¥¹çš„æ³¨å†Œèµ„æ–™!!\n");
+				printdash("è¯¥ç”¨æˆ·çš„å…¶å®ƒä¿¡æ¯");
+				prints("å¸å·å»ºç«‹æ—¥æœŸ : %s",
 				       ctime(&lookupuser->firstlogin));
-				prints("×î½ü¹âÁÙÈÕÆÚ : %s",
+				prints("æœ€è¿‘å…‰ä¸´æ—¥æœŸ : %s",
 				       ctime(&lookupuser->lastlogin));
-				prints("ÔøµÇÂ¼µÄÌìÊı : %d\n",
+				prints("æ›¾ç™»å½•çš„å¤©æ•° : %d\n",
 				       lookupuser->numdays);
-				prints("ÉÏÕ¾×ÜÊ±Êı   : %d Ğ¡Ê± %d ·ÖÖÓ\n",
+				prints("ä¸Šç«™æ€»æ—¶æ•°   : %d å°æ—¶ %d åˆ†é’Ÿ\n",
 				       (int) lookupuser->stay / 3600,
 				       (int) (lookupuser->stay / 60) % 60);
 			}
@@ -1458,20 +1458,20 @@ do_ordainBM(const char *userid, const char *abname)
 		return -1;
 	}
 	clear();
-	stand_title("ÈÎÃü°æÖ÷\n");
+	stand_title("ä»»å‘½ç‰ˆä¸»\n");
 	clrtoeol();
 	move(2, 0);
 	if (userid)
 		strsncpy(genbuf, userid, sizeof (genbuf));
 	else
-		usercomplete("ÊäÈëÓûÈÎÃüµÄÊ¹ÓÃÕßÕÊºÅ: ", genbuf);
+		usercomplete("è¾“å…¥æ¬²ä»»å‘½çš„ä½¿ç”¨è€…å¸å·: ", genbuf);
 	if (genbuf[0] == '\0') {
 		clear();
 		return 0;
 	}
 	if (!(id = getuser(genbuf, &lookupuser))) {
 		move(4, 0);
-		prints("ÎŞĞ§µÄÊ¹ÓÃÕßÕÊºÅ");
+		prints("æ— æ•ˆçš„ä½¿ç”¨è€…å¸å·");
 		clrtoeol();
 		pressreturn();
 		clear();
@@ -1481,12 +1481,12 @@ do_ordainBM(const char *userid, const char *abname)
 		strsncpy(bname, abname, sizeof (bname));
 	else {
 		make_blist_full();
-		namecomplete("ÊäÈë¸ÃÊ¹ÓÃÕß½«¹ÜÀíµÄÌÖÂÛÇøÃû³Æ: ", bname);
+		namecomplete("è¾“å…¥è¯¥ä½¿ç”¨è€…å°†ç®¡ç†çš„è®¨è®ºåŒºåç§°: ", bname);
 		FreeNameList();
 	}
 	if (*bname == '\0') {
 		move(5, 0);
-		prints("´íÎóµÄÌÖÂÛÇøÃû³Æ");
+		prints("é”™è¯¯çš„è®¨è®ºåŒºåç§°");
 		pressreturn();
 		clear();
 		return -1;
@@ -1496,7 +1496,7 @@ do_ordainBM(const char *userid, const char *abname)
 			      bname);
 	if (!pos) {
 		move(5, 0);
-		prints("´íÎóµÄÌÖÂÛÇøÃû³Æ");
+		prints("é”™è¯¯çš„è®¨è®ºåŒºåç§°");
 		pressreturn();
 		clear();
 		return -1;
@@ -1505,12 +1505,12 @@ do_ordainBM(const char *userid, const char *abname)
 	if (oldbm >= 3 && strcmp(lookupuser->userid, "SYSOP")
 	    && normal_board(bname)) {
 		move(5, 0);
-		prints(" %s ÒÑ¾­ÊÇÈı¸ö°æµÄ°æÖ÷ÁË", lookupuser->userid);
+		prints(" %s å·²ç»æ˜¯ä¸‰ä¸ªç‰ˆçš„ç‰ˆä¸»äº†", lookupuser->userid);
 		pressanykey();
 		clear();
 		return -1;
 	}
-	if (askyn("ÈÎÃüÎª´ó°æÖ÷Ã´? (¿ÉÒÔÕûÀí¾«»ªÇø)", NA, NA) == YEA) {
+	if (askyn("ä»»å‘½ä¸ºå¤§ç‰ˆä¸»ä¹ˆ? (å¯ä»¥æ•´ç†ç²¾ååŒº)", NA, NA) == YEA) {
 		bigbm = 1;
 		minpos = 0;
 		maxpos = 3;
@@ -1526,21 +1526,21 @@ do_ordainBM(const char *userid, const char *abname)
 			bmpos = i;
 		}
 		if (!strncmp(fh.bm[i], lookupuser->userid, IDLEN)) {
-			prints(" %s ÒÑ¾­ÊÇ¸Ã°æ°æÖ÷", lookupuser->userid);
+			prints(" %s å·²ç»æ˜¯è¯¥ç‰ˆç‰ˆä¸»", lookupuser->userid);
 			pressanykey();
 			clear();
 			return -1;
 		}
 	}
 	if (bmpos == -1) {
-		prints(" %s Ã»ÓĞ¿ÕÓà°æÖ÷Î»ÖÃ", bname);
+		prints(" %s æ²¡æœ‰ç©ºä½™ç‰ˆä¸»ä½ç½®", bname);
 		pressanykey();
 		clear();
 		return -1;
 	}
-	prints("\nÄã½«ÈÎÃü %s Îª %s °æ°æÖ÷.\n", lookupuser->userid, bname);
-	if (askyn("ÄãÈ·¶¨ÒªÈÎÃüÂğ?", NA, NA) == NA) {
-		prints("È¡ÏûÈÎÃü°æÖ÷");
+	prints("\nä½ å°†ä»»å‘½ %s ä¸º %s ç‰ˆç‰ˆä¸».\n", lookupuser->userid, bname);
+	if (askyn("ä½ ç¡®å®šè¦ä»»å‘½å—?", NA, NA) == NA) {
+		prints("å–æ¶ˆä»»å‘½ç‰ˆä¸»");
 		pressanykey();
 		clear();
 		return -1;
@@ -1548,7 +1548,7 @@ do_ordainBM(const char *userid, const char *abname)
 	for (i = 0; i < 5; i++)
 		buf[i][0] = '\0';
 	move(8, 0);
-	prints("ÇëÊäÈëÈÎÃü¸½ÑÔ(×î¶àÎåĞĞ£¬°´ Enter ½áÊø)");
+	prints("è¯·è¾“å…¥ä»»å‘½é™„è¨€(æœ€å¤šäº”è¡Œï¼ŒæŒ‰ Enter ç»“æŸ)");
 	for (i = 0; i < 5; i++) {
 		getdata(i + 9, 0, ": ", buf[i], STRLEN - 5, DOECHO, YEA);
 		if (buf[i][0] == '\0')
@@ -1561,11 +1561,11 @@ do_ordainBM(const char *userid, const char *abname)
 		memcpy(&tmpu, lookupuser, sizeof (tmpu));
 		tmpu.userlevel |= PERM_BOARDS;
 		updateuserec(&tmpu, 0);
-		sprintf(secu, "°æÖ÷ÈÎÃü, ¸øÓè %s µÄ°æÖ÷È¨ÏŞ",
+		sprintf(secu, "ç‰ˆä¸»ä»»å‘½, ç»™äºˆ %s çš„ç‰ˆä¸»æƒé™",
 			lookupuser->userid);
 		securityreport(secu, secu);
 		move(14, 0);
-		system_mail_file("etc/bmhelp", lookupuser->userid, "°æÎñ²Ù×÷ÊÖ²á", currentuser->userid);
+		system_mail_file("etc/bmhelp", lookupuser->userid, "ç‰ˆåŠ¡æ“ä½œæ‰‹å†Œ", currentuser->userid);
 		prints("%s", secu);
 	}
 	strncpy(fh.bm[bmpos], lookupuser->userid, IDLEN);
@@ -1582,21 +1582,21 @@ do_ordainBM(const char *userid, const char *abname)
 		setclubmember(fh.filename, lookupuser->userid, 1);
 	}
 	reload_boards();
-	sprintf(genbuf, "ÈÎÃü %s Îª %s ÌÖÂÛÇø°æÖ÷", lookupuser->userid,
+	sprintf(genbuf, "ä»»å‘½ %s ä¸º %s è®¨è®ºåŒºç‰ˆä¸»", lookupuser->userid,
 		fh.filename);
 	securityreport(genbuf, genbuf);
 	move(15, 0);
 	prints("%s", genbuf);
-	sprintf(title, "[¹«¸æ]ÈÎÃü%s °æ%s %s ", bname, (!bm) ? "°æÖ÷" : "°æ¸±",
+	sprintf(title, "[å…¬å‘Š]ä»»å‘½%s ç‰ˆ%s %s ", bname, (!bm) ? "ç‰ˆä¸»" : "ç‰ˆå‰¯",
 		lookupuser->userid);
 	sprintf(content,
-		"\n\t\t\t¡¾ ¹«¸æ ¡¿\n\n\tÈÎÃü %s Îª %s °æ%s£¡\n",
-		lookupuser->userid, bname, (!bm) ? "°æÖ÷" : "°æ¸±");
+		"\n\t\t\tã€ å…¬å‘Š ã€‘\n\n\tä»»å‘½ %s ä¸º %s ç‰ˆ%sï¼\n",
+		lookupuser->userid, bname, (!bm) ? "ç‰ˆä¸»" : "ç‰ˆå‰¯");
 	for (i = 0; i < 5; i++) {
 		if (buf[i][0] == '\0')
 			break;
 		if (i == 0)
-			strcat(content, "\n\nÈÎÃü¸½ÑÔ£º\n");
+			strcat(content, "\n\nä»»å‘½é™„è¨€ï¼š\n");
 		strcat(content, buf[i]);
 		strcat(content, "\n");
 	}
@@ -1628,19 +1628,19 @@ do_retireBM(const char *userid, const char *abname)
 		return -1;
 
 	clear();
-	stand_title("°æÖ÷ÀëÖ°\n");
+	stand_title("ç‰ˆä¸»ç¦»èŒ\n");
 	clrtoeol();
 	if (userid)
 		strsncpy(genbuf, userid, sizeof (genbuf));
 	else
-		usercomplete("ÊäÈëÓûÀëÈÎµÄÊ¹ÓÃÕßÕÊºÅ: ", genbuf);
+		usercomplete("è¾“å…¥æ¬²ç¦»ä»»çš„ä½¿ç”¨è€…å¸å·: ", genbuf);
 	if (genbuf[0] == '\0') {
 		clear();
 		return 0;
 	}
 	if (!(id = getuser(genbuf, &lookupuser))) {
 		move(4, 0);
-		prints("ÎŞĞ§µÄÊ¹ÓÃÕßÕÊºÅ");
+		prints("æ— æ•ˆçš„ä½¿ç”¨è€…å¸å·");
 		clrtoeol();
 		pressreturn();
 		clear();
@@ -1650,12 +1650,12 @@ do_retireBM(const char *userid, const char *abname)
 		strsncpy(bname, abname, sizeof (bname));
 	else {
 		make_blist_full();
-		namecomplete("ÊäÈë¸ÃÊ¹ÓÃÕß½«¹ÜÀíµÄÌÖÂÛÇøÃû³Æ: ", bname);
+		namecomplete("è¾“å…¥è¯¥ä½¿ç”¨è€…å°†ç®¡ç†çš„è®¨è®ºåŒºåç§°: ", bname);
 		FreeNameList();
 	}
 	if (*bname == '\0') {
 		move(5, 0);
-		prints("´íÎóµÄÌÖÂÛÇøÃû³Æ");
+		prints("é”™è¯¯çš„è®¨è®ºåŒºåç§°");
 		pressreturn();
 		clear();
 		return -1;
@@ -1665,7 +1665,7 @@ do_retireBM(const char *userid, const char *abname)
 			      bname);
 	if (!pos) {
 		move(5, 0);
-		prints("´íÎóµÄÌÖÂÛÇøÃû³Æ");
+		prints("é”™è¯¯çš„è®¨è®ºåŒºåç§°");
 		pressreturn();
 		clear();
 		return -1;
@@ -1684,26 +1684,26 @@ do_retireBM(const char *userid, const char *abname)
 	oldbm = getbmnum(lookupuser->userid);
 	if (bmpos == -1) {
 		move(5, 0);
-		prints(" °æÖ÷Ãûµ¥ÖĞÃ»ÓĞ%s£¬ÈçÓĞ´íÎó£¬ÇëÍ¨ÖªÏµÍ³Î¬»¤¡£",
+		prints(" ç‰ˆä¸»åå•ä¸­æ²¡æœ‰%sï¼Œå¦‚æœ‰é”™è¯¯ï¼Œè¯·é€šçŸ¥ç³»ç»Ÿç»´æŠ¤ã€‚",
 		       lookupuser->userid);
 		pressanykey();
 		clear();
 		return -1;
 	}
-	prints("\nÄã½«È¡Ïû %s µÄ %s °æ%s°æÖ÷Ö°Îñ.\n",
-	       lookupuser->userid, bname, bm ? "´ó" : "");
-	if (askyn("ÄãÈ·¶¨ÒªÈ¡ÏûËûµÄ¸Ã°æ°æÖ÷Ö°ÎñÂğ?", NA, NA) == NA) {
-		prints("\nºÇºÇ£¬Äã¸Ä±äĞÄÒâÁË£¿ %s ¼ÌĞøÁôÈÎ %s °æ°æÖ÷Ö°Îñ£¡",
+	prints("\nä½ å°†å–æ¶ˆ %s çš„ %s ç‰ˆ%sç‰ˆä¸»èŒåŠ¡.\n",
+	       lookupuser->userid, bname, bm ? "å¤§" : "");
+	if (askyn("ä½ ç¡®å®šè¦å–æ¶ˆä»–çš„è¯¥ç‰ˆç‰ˆä¸»èŒåŠ¡å—?", NA, NA) == NA) {
+		prints("\nå‘µå‘µï¼Œä½ æ”¹å˜å¿ƒæ„äº†ï¼Ÿ %s ç»§ç»­ç•™ä»» %s ç‰ˆç‰ˆä¸»èŒåŠ¡ï¼",
 		       lookupuser->userid, bname);
 		pressanykey();
 		clear();
 		return -1;
 	}
 	anno_title(title, &fh);
-	fh.bm[bmpos][0] = 0;	//ÏÈÇåÀíµô, ÃâµÄÓĞÎÊÌâ
+	fh.bm[bmpos][0] = 0;	//å…ˆæ¸…ç†æ‰, å…çš„æœ‰é—®é¢˜
 	fh.hiretime[bmpos] = 0;
 	for (i = bmpos; i < (bm ? 4 : BMNUM); i++) {
-		if (i == (bm ? 3 : BMNUM - 1)) {	//×îºóÒ»¸öBM
+		if (i == (bm ? 3 : BMNUM - 1)) {	//æœ€åä¸€ä¸ªBM
 			fh.bm[i][0] = 0;
 			fh.hiretime[i] = 0;
 		} else {
@@ -1720,7 +1720,7 @@ do_retireBM(const char *userid, const char *abname)
 	bbsinfo.utmpshm->syncbmonline = 1;
 	substitute_record(BOARDS, &fh, sizeof (fh), pos);
 	reload_boards();
-	sprintf(genbuf, "È¡Ïû %s µÄ %s ÌÖÂÛÇø°æÖ÷Ö°Îñ", lookupuser->userid,
+	sprintf(genbuf, "å–æ¶ˆ %s çš„ %s è®¨è®ºåŒºç‰ˆä¸»èŒåŠ¡", lookupuser->userid,
 		fh.filename);
 	securityreport(genbuf, genbuf);
 	move(8, 0);
@@ -1733,7 +1733,7 @@ do_retireBM(const char *userid, const char *abname)
 			memcpy(&tmpu, lookupuser, sizeof (tmpu));
 			tmpu.userlevel &= ~PERM_BOARDS;
 			updateuserec(&tmpu, 0);
-			sprintf(secu, "°æÖ÷Ğ¶Ö°, È¡Ïû %s µÄ°æÖ÷È¨ÏŞ",
+			sprintf(secu, "ç‰ˆä¸»å¸èŒ, å–æ¶ˆ %s çš„ç‰ˆä¸»æƒé™",
 				lookupuser->userid);
 			securityreport(secu, secu);
 			move(9, 0);
@@ -1741,55 +1741,55 @@ do_retireBM(const char *userid, const char *abname)
 		}
 	}
 	prints("\n\n");
-	if (askyn("ĞèÒªÔÚÏà¹Ø°æÃæ·¢ËÍÍ¨¸æÂğ?", YEA, NA) == NA) {
+	if (askyn("éœ€è¦åœ¨ç›¸å…³ç‰ˆé¢å‘é€é€šå‘Šå—?", YEA, NA) == NA) {
 		pressanykey();
 		return 0;
 	}
 	prints("\n");
-	if (askyn("Õı³£ÀëÈÎÇë°´ Enter ¼üÈ·ÈÏ£¬³·Ö°³Í·£°´ N ¼ü", YEA, NA) == YEA)
+	if (askyn("æ­£å¸¸ç¦»ä»»è¯·æŒ‰ Enter é”®ç¡®è®¤ï¼Œæ’¤èŒæƒ©ç½šæŒ‰ N é”®", YEA, NA) == YEA)
 		right = 1;
 	else
 		right = 0;
 	if (right)
-		sprintf(title, "[¹«¸æ]%s °æ%s %s ÀëÈÎ", bname,
-			bm ? "´ó°æÖ÷" : "°æÖ÷", lookupuser->userid);
+		sprintf(title, "[å…¬å‘Š]%s ç‰ˆ%s %s ç¦»ä»»", bname,
+			bm ? "å¤§ç‰ˆä¸»" : "ç‰ˆä¸»", lookupuser->userid);
 	else
-		sprintf(title, "[¹«¸æ]³·³ı %s °æ%s %s ", bname,
-			bm ? "´ó°æÖ÷" : "°æÖ÷", lookupuser->userid);
+		sprintf(title, "[å…¬å‘Š]æ’¤é™¤ %s ç‰ˆ%s %s ", bname,
+			bm ? "å¤§ç‰ˆä¸»" : "ç‰ˆä¸»", lookupuser->userid);
 	strcpy(currboard, bname);
 	if (right) {
-		sprintf(content, "\n\t\t\t¡¾ ¹«¸æ ¡¿\n\n"
-			"\t¾­Õ¾Îñ×éÌÖÂÛ£º\n"
-			"\tÍ¬Òâ %s ´ÇÈ¥ %s °æµÄ%sÖ°Îñ¡£\n"
-			"\tÔÚ´Ë£¬¶ÔËûÔø¾­ÔÚ %s °æµÄĞÁ¿àÀÍ×÷±íÊ¾¸ĞĞ»¡£\n\n"
-			"\tÏ£Íû½ñºóÒ²ÄÜÖ§³Ö±¾°æµÄ¹¤×÷.",
-			lookupuser->userid, bname, bm ? "´ó°æÖ÷" : "°æÖ÷",
+		sprintf(content, "\n\t\t\tã€ å…¬å‘Š ã€‘\n\n"
+			"\tç»ç«™åŠ¡ç»„è®¨è®ºï¼š\n"
+			"\tåŒæ„ %s è¾å» %s ç‰ˆçš„%sèŒåŠ¡ã€‚\n"
+			"\tåœ¨æ­¤ï¼Œå¯¹ä»–æ›¾ç»åœ¨ %s ç‰ˆçš„è¾›è‹¦åŠ³ä½œè¡¨ç¤ºæ„Ÿè°¢ã€‚\n\n"
+			"\tå¸Œæœ›ä»Šåä¹Ÿèƒ½æ”¯æŒæœ¬ç‰ˆçš„å·¥ä½œ.",
+			lookupuser->userid, bname, bm ? "å¤§ç‰ˆä¸»" : "ç‰ˆä¸»",
 			bname);
 	} else {
-		sprintf(content, "\n\t\t\t¡¾³·Ö°¹«¸æ¡¿\n\n"
-			"\t¾­Õ¾Îñ×éÌÖÂÛ¾ö¶¨£º\n"
-			"\t³·³ı %s °æ%s %s µÄ%sÖ°Îñ¡£\n",
-			bname, bm ? "´ó°æÖ÷" : "°æÖ÷", lookupuser->userid,
-			bm ? "´ó°æÖ÷" : "°æÖ÷");
+		sprintf(content, "\n\t\t\tã€æ’¤èŒå…¬å‘Šã€‘\n\n"
+			"\tç»ç«™åŠ¡ç»„è®¨è®ºå†³å®šï¼š\n"
+			"\tæ’¤é™¤ %s ç‰ˆ%s %s çš„%sèŒåŠ¡ã€‚\n",
+			bname, bm ? "å¤§ç‰ˆä¸»" : "ç‰ˆä¸»", lookupuser->userid,
+			bm ? "å¤§ç‰ˆä¸»" : "ç‰ˆä¸»");
 	}
 	for (i = 0; i < 5; i++)
 		buf[i][0] = '\0';
 	move(14, 0);
-	prints("ÇëÊäÈë%s¸½ÑÔ(×î¶àÎåĞĞ£¬°´ Enter ½áÊø)",
-	       right ? "°æÖ÷ÀëÈÎ" : "°æÖ÷³·Ö°");
+	prints("è¯·è¾“å…¥%sé™„è¨€(æœ€å¤šäº”è¡Œï¼ŒæŒ‰ Enter ç»“æŸ)",
+	       right ? "ç‰ˆä¸»ç¦»ä»»" : "ç‰ˆä¸»æ’¤èŒ");
 	for (i = 0; i < 5; i++) {
 		getdata(i + 15, 0, ": ", buf[i], STRLEN - 5, DOECHO, YEA);
 		if (buf[i][0] == '\0')
 			break;
 		if (i == 0)
 			strcat(content,
-			       right ? "\n\nÀëÈÎ¸½ÑÔ£º\n" : "\n\n³·Ö°ËµÃ÷£º\n");
+			       right ? "\n\nç¦»ä»»é™„è¨€ï¼š\n" : "\n\næ’¤èŒè¯´æ˜ï¼š\n");
 		strcat(content, buf[i]);
 		strcat(content, "\n");
 	}
 	admin_b_report(title, content, &fh);
 	mail_buf(content, strlen(content), lookupuser->userid, title, "deliver");
-	prints("\nÖ´ĞĞÍê±Ï£¡");
+	prints("\næ‰§è¡Œå®Œæ¯•ï¼");
 	pressanykey();
 	return 0;
 }
@@ -1824,10 +1824,10 @@ char *bname;
 	if (bmpos == -1)
 		return -3;
 	anno_title(title, &fh);
-	fh.bm[bmpos][0] = 0;	//ÏÈÇåÀíµô, ÃâµÄÓĞÎÊÌâ
+	fh.bm[bmpos][0] = 0;	//å…ˆæ¸…ç†æ‰, å…çš„æœ‰é—®é¢˜
 	fh.hiretime[bmpos] = 0;
 	for (i = bmpos; i < (bm ? 4 : BMNUM); i++) {
-		if (i == bm ? 3 : BMNUM - 1) {	//×îºóÒ»¸öBM
+		if (i == bm ? 3 : BMNUM - 1) {	//æœ€åä¸€ä¸ªBM
 			fh.bm[i][0] = 0;
 			fh.hiretime[i] = 0;
 		} else {
@@ -1845,7 +1845,7 @@ char *bname;
 	substitute_record(BOARDS, &fh, sizeof (fh), pos);
 	reload_boards();
 
-	sprintf(genbuf, "È¡Ïû %s µÄ %s ÌÖÂÛÇø°æÖ÷Ö°Îñ", lookupuser->userid,
+	sprintf(genbuf, "å–æ¶ˆ %s çš„ %s è®¨è®ºåŒºç‰ˆä¸»èŒåŠ¡", lookupuser->userid,
 		fh.filename);
 	securityreport(genbuf, genbuf);
 	if (!(oldbm - 1)) {
@@ -1856,19 +1856,19 @@ char *bname;
 			memcpy(&tmpu, lookupuser, sizeof (tmpu));
 			tmpu.userlevel &= ~PERM_BOARDS;
 			updateuserec(&tmpu, 0);
-			sprintf(secu, "°æÖ÷Ğ¶Ö°, È¡Ïû %s µÄ°æÖ÷È¨ÏŞ",
+			sprintf(secu, "ç‰ˆä¸»å¸èŒ, å–æ¶ˆ %s çš„ç‰ˆä¸»æƒé™",
 				lookupuser->userid);
 			securityreport(secu, secu);
 		}
 	}
-	sprintf(title, "[¹«¸æ]³·³ı %s °æ%s %s ", bname,
-		bm ? "°æÖ÷" : "°æ¸±", lookupuser->userid);
+	sprintf(title, "[å…¬å‘Š]æ’¤é™¤ %s ç‰ˆ%s %s ", bname,
+		bm ? "ç‰ˆä¸»" : "ç‰ˆå‰¯", lookupuser->userid);
 	strcpy(currboard, bname);
-	sprintf(content, "\n\t\t\t¡¾³·Ö°¹«¸æ¡¿\n\n"
-		"\tÏµÍ³³·Ö°£º\n"
-		"\tÓÉÓÚIDËÀÍö£¬³·³ı %s °æ%s %s µÄ%sÖ°Îñ¡£\n",
-		bname, bm ? "°æÖ÷" : "°æ¸±", lookupuser->userid,
-		bm ? "°æÖ÷" : "°æ¸±");
+	sprintf(content, "\n\t\t\tã€æ’¤èŒå…¬å‘Šã€‘\n\n"
+		"\tç³»ç»Ÿæ’¤èŒï¼š\n"
+		"\tç”±äºIDæ­»äº¡ï¼Œæ’¤é™¤ %s ç‰ˆ%s %s çš„%sèŒåŠ¡ã€‚\n",
+		bname, bm ? "ç‰ˆä¸»" : "ç‰ˆå‰¯", lookupuser->userid,
+		bm ? "ç‰ˆä¸»" : "ç‰ˆå‰¯");
 	deliverreport(title, content);
 	if (normal_board(currboard)) {
 		strcpy(currboard, "Board");
@@ -1908,20 +1908,20 @@ m_addpersonal()
 	}
 	clear();
 	if (!file_isdir(digestpath)) {
-		prints("ÇëÏÈ½¨Á¢¸öÈËÎÄ¼¯ÌÖÂÛÇø£ºPersonal_Corpus");
+		prints("è¯·å…ˆå»ºç«‹ä¸ªäººæ–‡é›†è®¨è®ºåŒºï¼šPersonal_Corpus");
 		pressanykey();
 		return 1;
 	}
-	stand_title("´´½¨¸öÈËÎÄ¼¯");
+	stand_title("åˆ›å»ºä¸ªäººæ–‡é›†");
 	clrtoeol();
 	move(2, 0);
-	usercomplete("ÇëÊäÈëÊ¹ÓÃÕß´úºÅ: ", genbuf);
+	usercomplete("è¯·è¾“å…¥ä½¿ç”¨è€…ä»£å·: ", genbuf);
 	if (*genbuf == '\0') {
 		clear();
 		return 1;
 	}
 	if (!(id = getuser(genbuf, &lookupuser))) {
-		prints("´íÎóµÄÊ¹ÓÃÕß´úºÅ");
+		prints("é”™è¯¯çš„ä½¿ç”¨è€…ä»£å·");
 		clrtoeol();
 		pressreturn();
 		clear();
@@ -1930,7 +1930,7 @@ m_addpersonal()
 	firstchar[0] = mytoupper(lookupuser->userid[0]);
 	firstchar[1] = '\0';
 	if (!isalpha(lookupuser->userid[0])) {
-		getdata(3, 0, "·ÇÓ¢ÎÄID£¬ÇëÊäÈëÆ´ÒôÊ××ÖÄ¸:", linkfirstchar, 2,
+		getdata(3, 0, "éè‹±æ–‡IDï¼Œè¯·è¾“å…¥æ‹¼éŸ³é¦–å­—æ¯:", linkfirstchar, 2,
 				DOECHO, YEA);
 		linkfirstchar[0] = toupper(linkfirstchar[0]);
 		linkfirstchar[1] = '\0';
@@ -1955,18 +1955,18 @@ m_addpersonal()
 	sprintf(linkpath, "%s/%c/%s", digestpath,
 		linkfirstchar[0], lookupuser->userid);
 	if (file_isdir(personalpath)) {
-		prints("¸ÃÓÃ»§µÄ¸öÈËÎÄ¼¯Ä¿Â¼ÒÑ´æÔÚ, °´ÈÎÒâ¼üÈ¡Ïû..");
+		prints("è¯¥ç”¨æˆ·çš„ä¸ªäººæ–‡é›†ç›®å½•å·²å­˜åœ¨, æŒ‰ä»»æ„é”®å–æ¶ˆ..");
 		pressanykey();
 		return 1;
 	}
 	if (lookupuser->stay / 60 / 60 < 6) {
-		prints("¸ÃÓÃ»§ÉÏÕ¾Ê±¼ä²»¹»,ÎŞ·¨ÉêÇë¸öÈËÎÄ¼¯, °´ÈÎÒâ¼üÈ¡Ïû..");
+		prints("è¯¥ç”¨æˆ·ä¸Šç«™æ—¶é—´ä¸å¤Ÿ,æ— æ³•ç”³è¯·ä¸ªäººæ–‡é›†, æŒ‰ä»»æ„é”®å–æ¶ˆ..");
 		pressanykey();
 		return 1;
 	}
 	move(4, 0);
-	if (askyn("È·¶¨ÒªÎª¸ÃÓÃ»§´´½¨Ò»¸ö¸öÈËÎÄ¼¯Âğ?", YEA, NA) == NA) {
-		prints("ÄãÑ¡ÔñÈ¡Ïû´´½¨. °´ÈÎÒâ¼üÈ¡Ïû...");
+	if (askyn("ç¡®å®šè¦ä¸ºè¯¥ç”¨æˆ·åˆ›å»ºä¸€ä¸ªä¸ªäººæ–‡é›†å—?", YEA, NA) == NA) {
+		prints("ä½ é€‰æ‹©å–æ¶ˆåˆ›å»º. æŒ‰ä»»æ„é”®å–æ¶ˆ...");
 		pressanykey();
 		return 1;
 	}
@@ -1975,13 +1975,13 @@ m_addpersonal()
 	symlink(personalpath, linkpath);
 	
 	move(7, 0);
-	prints("[Ö±½Ó°´ ENTER ¼ü, Ôò±êÌâÈ±Ê¡Îª: \033[32m%sÎÄ¼¯\033[m]",
+	prints("[ç›´æ¥æŒ‰ ENTER é”®, åˆ™æ ‡é¢˜ç¼ºçœä¸º: \033[32m%sæ–‡é›†\033[m]",
 	       lookupuser->userid);
-	getdata(6, 0, "ÇëÊäÈë¸öÈËÎÄ¼¯Ö®±êÌâ: ", genbuf, 39, DOECHO, YEA);
+	getdata(6, 0, "è¯·è¾“å…¥ä¸ªäººæ–‡é›†ä¹‹æ ‡é¢˜: ", genbuf, 39, DOECHO, YEA);
 	if (genbuf[0] == '\0')
-		sprintf(title, "%sÎÄ¼¯", lookupuser->userid);
+		sprintf(title, "%sæ–‡é›†", lookupuser->userid);
 	else
-		sprintf(title, "%sÎÄ¼¯¡ª¡ª%s", lookupuser->userid, genbuf);
+		sprintf(title, "%sæ–‡é›†â€”â€”%s", lookupuser->userid, genbuf);
 	sprintf(title, "%-38.38s(BM: %s _Personal)", title, lookupuser->userid);
 	sprintf(linkpath, "%s/%c", digestpath, linkfirstchar[0]);
 	sprintf(digestpath, "%s/%c", digestpath, firstchar[0]);
@@ -2003,15 +2003,15 @@ m_addpersonal()
 		memcpy(&tmpu, lookupuser, sizeof (tmpu));
 		tmpu.userlevel |= PERM_SPECIAL8;
 		updateuserec(&tmpu, 0);
-		sprintf(secu, "´´½¨¸öÈËÎÄ¼¯, ¸øÓè %s ÎÄ¼¯¹ÜÀíÈ¨ÏŞ",
+		sprintf(secu, "åˆ›å»ºä¸ªäººæ–‡é›†, ç»™äºˆ %s æ–‡é›†ç®¡ç†æƒé™",
 			lookupuser->userid);
 		securityreport(secu, secu);
 		move(10, 0);
 		prints(secu);
 
 	}
-	system_mail_file("etc/s_personal", lookupuser->userid, "¸öÈËÎÄ¼¯²Ù×÷ÊÖ²á", currentuser->userid);
-	prints("ÒÑ¾­´´½¨¸öÈËÎÄ¼¯, Çë°´ÈÎÒâ¼ü¼ÌĞø...");
+	system_mail_file("etc/s_personal", lookupuser->userid, "ä¸ªäººæ–‡é›†æ“ä½œæ‰‹å†Œ", currentuser->userid);
+	prints("å·²ç»åˆ›å»ºä¸ªäººæ–‡é›†, è¯·æŒ‰ä»»æ„é”®ç»§ç»­...");
 	pressanykey();
 	return 0;
 }

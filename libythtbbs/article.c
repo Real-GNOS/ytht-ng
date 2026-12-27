@@ -83,8 +83,8 @@ fh_setowner(struct fileheader *fh, char *owner, int anony)
 	return;
 }
 
-// mode = 1 Ö¸funcĞèÒªÊ¹ÓÃ fileinfo ÖĞµÄ²ÎÊı£¬±ÈÈçtitleÉ¶µÄ
-// mode = 0 Ôò²»ĞèÒª
+// mode = 1 æŒ‡funcéœ€è¦ä½¿ç”¨ fileinfo ä¸­çš„å‚æ•°ï¼Œæ¯”å¦‚titleå•¥çš„
+// mode = 0 åˆ™ä¸éœ€è¦
 int
 change_dir(char *direct, struct fileheader *fileinfo,
 	   void (*func(struct fileheader *, struct fileheader *, void *)), int ent, int digestmode, int mode, void *cb_arg)
@@ -313,7 +313,7 @@ cancelpost(char *board, char *userid, struct fileheader *fh, int owned)
 				buf[len] = '\0';
 				if (len <= 8)
 					break;
-				if (strncmp(buf, "·¢ĞÅÈË: ", 8))
+				if (strncmp(buf, "å‘ä¿¡äºº: ", 8))
 					continue;
 				if ((ptr = strrchr(buf, ')')) != NULL) {
 					*ptr = '\0';
@@ -372,7 +372,7 @@ fh_find_thread(struct fileheader *fh, char *board)
 	     (struct fileheader *) (mf.ptr + size * (start - 1));
 	     i > start - 100 && i > 0;
 	     i--, buf1 = (struct fileheader *) (mf.ptr + size * (i - 1)))
-		//½öÔÚ×î½ü100ÆªÄÚ³¢ÊÔËÑË÷Í¬Ö÷Ìâ
+		//ä»…åœ¨æœ€è¿‘100ç¯‡å†…å°è¯•æœç´¢åŒä¸»é¢˜
 		if (cmp_title(p, buf1)) {
 			if (buf1->thread != 0) {
 				fh->thread = buf1->thread;
@@ -386,9 +386,9 @@ fh_find_thread(struct fileheader *fh, char *board)
 int
 Search_Bin(struct fileheader *ptr0, int key, int start, int end)
 {
-	// ÔÚÓĞĞò±íÖĞÕÛ°ë²éÕÒÆä¹Ø¼ü×ÖµÈÓÚkeyµÄÊı¾İÔªËØ¡£
-	// Èô²éÕÒµ½£¬·µ»ØË÷Òı
-	// ·ñÔòÎª´óÓÚkeyµÄ×îĞ¡Êı¾İÔªËØË÷Òım£¬·µ»Ø(-m-1) 
+	// åœ¨æœ‰åºè¡¨ä¸­æŠ˜åŠæŸ¥æ‰¾å…¶å…³é”®å­—ç­‰äºkeyçš„æ•°æ®å…ƒç´ ã€‚
+	// è‹¥æŸ¥æ‰¾åˆ°ï¼Œè¿”å›ç´¢å¼•
+	// å¦åˆ™ä¸ºå¤§äºkeyçš„æœ€å°æ•°æ®å…ƒç´ ç´¢å¼•mï¼Œè¿”å›(-m-1) 
 	int low, high, mid;
 	struct fileheader *totest, *ptr;
 	ptr = (struct fileheader *) ptr0;
@@ -414,7 +414,7 @@ add_edit_mark(char *fname, char *userid, time_t now_t, char *fromhost)
 	if ((fp = fopen(fname, "a")) == NULL)
 		return 0;
 	fprintf(fp,
-		"\n\033[1;36m¡ù ĞŞ¸Ä:£®%s ÓÚ %15.15s ĞŞ¸Ä±¾ÎÄ£®[FROM: %-.20s]\033[m",
+		"\n\033[1;36mâ€» ä¿®æ”¹:ï¼%s äº %15.15s ä¿®æ”¹æœ¬æ–‡ï¼[FROM: %-.20s]\033[m",
 		userid, ctime(&now_t) + 4, fromhost);
 	fclose(fp);
 	return 0;
@@ -516,16 +516,16 @@ append_dir_callback(char *filename, struct fileheader *record, int thread, int (
 }
 
 /**
- * ´ÓdirÖĞÈ¡³öfiletime¸½½üµÄcountÌõ¼ÇÂ¼, Èç¹ûÃ»ÓĞfiletime¼ÇÂ¼, ·µ»Ø -1, ·ñÔò·µ»Ø 0, 
- * ÌØ±ğµÄ£¬Èç¹ûfiletimeÎª0£¬ÔòÖ±½ÓÒÔhint_entÎªÄ¿±ê
- * ·µ»ØµÄ¼ÇÂ¼Êı×é²»Âú½«Ìî0, rsÎªfileheader, indexÎªÆ«ÒÆÁ¿£¬´Ó0¿ªÊ¼¼Æ, NA_INDEX±íÊ¾Ã»ÓĞÕÒµ½
- * filetimeºÜ¿ÉÄÜ³öÏÖÔÚhint_ent(´Ó0¿ªÊ¼¼ÆÊı)Î»ÖÃ, »ò¸ü¿¿Ç°, NA_INDEX ±íÊ¾Ã»ÌáÊ¾
- * dir_sorted±íÊ¾dirÊÇ·ñÊÇ°´Ê±¼äÅÅĞòµÄ
- * resultcentered, 0±íÊ¾filetime¼ÇÂ¼Î»ÓÚ·µ»ØÊı×éµÄ count/2 ´¦, 1±íÊ¾filetimeÎª·µ»ØµÄµÚÒ»Ìõ, 
- * 2 ±íÊ¾ filetimeÎª×îºóÒ»Ìõ
- * callbackº¯ÊıÓÃÓÚ¸½½üÎÄÕÂ¿ÉÄÜµÄÌõ¼şÉ¸Ñ¡£¬µ«ÊÇ²¢²»Ó¦ÓÃÓÚfiletime¼ÇÂ¼±¾Éí
- * callback·µ»Ø1±íÊ¾·ûºÏÌõ¼ş£¬·µ»Ø0±íÊ¾²»·ûºÏÌõ¼ş£¬·µ»Ø-1±íÊ¾ÖĞ¶ÏÕâ¸ö·½ÏòµÄÅĞ¶Ï£¬¶¼Ìî0
- * Ê¹ÓÃmmap²éÕÒ£¬µ«ÊÇ½á¹ûÓÃmemcpy¸´ÖÆ£¬ÒÔ±ÜÃâ³¤³ÌÊ¹ÓÃmmapµÄÎÊÌâ
+ * ä»dirä¸­å–å‡ºfiletimeé™„è¿‘çš„countæ¡è®°å½•, å¦‚æœæ²¡æœ‰filetimeè®°å½•, è¿”å› -1, å¦åˆ™è¿”å› 0, 
+ * ç‰¹åˆ«çš„ï¼Œå¦‚æœfiletimeä¸º0ï¼Œåˆ™ç›´æ¥ä»¥hint_entä¸ºç›®æ ‡
+ * è¿”å›çš„è®°å½•æ•°ç»„ä¸æ»¡å°†å¡«0, rsä¸ºfileheader, indexä¸ºåç§»é‡ï¼Œä»0å¼€å§‹è®¡, NA_INDEXè¡¨ç¤ºæ²¡æœ‰æ‰¾åˆ°
+ * filetimeå¾ˆå¯èƒ½å‡ºç°åœ¨hint_ent(ä»0å¼€å§‹è®¡æ•°)ä½ç½®, æˆ–æ›´é å‰, NA_INDEX è¡¨ç¤ºæ²¡æç¤º
+ * dir_sortedè¡¨ç¤ºdiræ˜¯å¦æ˜¯æŒ‰æ—¶é—´æ’åºçš„
+ * resultcentered, 0è¡¨ç¤ºfiletimeè®°å½•ä½äºè¿”å›æ•°ç»„çš„ count/2 å¤„, 1è¡¨ç¤ºfiletimeä¸ºè¿”å›çš„ç¬¬ä¸€æ¡, 
+ * 2 è¡¨ç¤º filetimeä¸ºæœ€åä¸€æ¡
+ * callbackå‡½æ•°ç”¨äºé™„è¿‘æ–‡ç« å¯èƒ½çš„æ¡ä»¶ç­›é€‰ï¼Œä½†æ˜¯å¹¶ä¸åº”ç”¨äºfiletimeè®°å½•æœ¬èº«
+ * callbackè¿”å›1è¡¨ç¤ºç¬¦åˆæ¡ä»¶ï¼Œè¿”å›0è¡¨ç¤ºä¸ç¬¦åˆæ¡ä»¶ï¼Œè¿”å›-1è¡¨ç¤ºä¸­æ–­è¿™ä¸ªæ–¹å‘çš„åˆ¤æ–­ï¼Œéƒ½å¡«0
+ * ä½¿ç”¨mmapæŸ¥æ‰¾ï¼Œä½†æ˜¯ç»“æœç”¨memcpyå¤åˆ¶ï¼Œä»¥é¿å…é•¿ç¨‹ä½¿ç”¨mmapçš„é—®é¢˜
  */
 int _get_fileheader_records(char *dir, int filetime, int hint_ent, int dir_sorted, int resultcentered, struct fileheader *rs, int *index, int count, int (*callback)(struct fileheader *, struct fileheader *, int , void *), void *cb_arg) 
 {
@@ -567,7 +567,7 @@ int _get_fileheader_records(char *dir, int filetime, int hint_ent, int dir_sorte
 			}
 			hint_ent = total - 1;
 		}
-		if (ent == NA_INDEX) { //hint_entÊ§Ğ§, ĞèÒªÖØĞÂ¶¨Î»
+		if (ent == NA_INDEX) { //hint_entå¤±æ•ˆ, éœ€è¦é‡æ–°å®šä½
 			if (dir_sorted) {
 				ent = Search_Bin((struct fileheader *)mf.ptr, filetime, 0, hint_ent);
 			} else {
@@ -595,7 +595,7 @@ int _get_fileheader_records(char *dir, int filetime, int hint_ent, int dir_sorte
 		}
 		memcpy(rs + base, ((struct fileheader *)mf.ptr) + ent, sizeof(struct fileheader));
 		index[base] = ent;
-		// ÕÒµ½ÁË, filetime ¼ÇÂ¼Î»ÓÚ ent ´¦
+		// æ‰¾åˆ°äº†, filetime è®°å½•ä½äº ent å¤„
 		j = ent;
 		for (i = base - 1; i >= 0; i--) {
 			j--;

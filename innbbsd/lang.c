@@ -4,33 +4,33 @@
 
 void lang_init(int type);
 
-char Big5FromTxt[] = "µo«H¤H: ";
-char Big5BoardTxt[] = "«H°Ï: ";
-char Big5SubjectTxt[] = "¼Ğ  ÃD: ";
-char Big5OrganizationTxt[] = "µo«H¯¸: ";
-char Big5PathTxt[] = "Âà«H¯¸: ";
-char Big5NCTUCSIETxt[] = "¥æ¤j¸ê¤u News Server";
-char Big5ModerationTxt[] = "±zªº¤å³¹ \"%s\" ¤w¸g°e©¹¼f®Ö¤¤. ½Ğµ¥«İ¦^ÂĞ.\n";
-char Big5bbslinkUsage1[] = "¥»µ{¦¡­n¥¿±`°õ¦æ¥²¶·±N¥H¤UÀÉ®×¸m©ó %s/innd ¤U:\n";
-char Big5bbslinkUsage2[] = "bbsname.bbs   ³]©w¶Q¯¸ªº BBS ID (½Ğ¾¨¶qÂ²µu)\n";
+char Big5FromTxt[] = "ç¥‡çºî—®: ";
+char Big5BoardTxt[] = "çºè·‹: ";
+char Big5SubjectTxt[] = "å¤¹  è‚ˆ: ";
+char Big5OrganizationTxt[] = "ç¥‡çºî‡­: ";
+char Big5PathTxt[] = "é”£çºî‡­: ";
+char Big5NCTUCSIETxt[] = "ãƒ¦î˜æˆˆî˜› News Server";
+char Big5ModerationTxt[] = "çœ¤î€™ã‚…å½» \"%s\" î˜ç«’ç™³â”•ç³µî†­ã„. å«å•î‚šî›„æ»¦.\n";
+char Big5bbslinkUsage1[] = "ã‚»ç¥˜Î‘ç’¶ã‚¿ç›½ç£…ï¸½ã‚²æ–—ç›¢î™î—»éƒî†®ç«šî „ %s/innd î—»:\n";
+char Big5bbslinkUsage2[] = "bbsname.bbs   ç ï¹šç¦¥î‡­î€™ BBS ID (å«é²¸ç§–è™ç¥)\n";
 char Big5bbslinkUsage3[] =
-    "nodelist.bbs  ³]©wºô¸ô¦U BBS ¯¸ªº ID, Address ©M fullname\n";
+    "nodelist.bbs  ç ï¹šå‘¼éš”îš» BBS î‡­î€™ ID, Address ã fullname\n";
 char Big5bbslinkUsage4[] =
-    "newsfeeds.bbs ³]©wºô¸ô«H¥óªº newsgroup board nodelist ...\n";
+    "newsfeeds.bbs ç ï¹šå‘¼éš”çºãƒ³î€™ newsgroup board nodelist ...\n";
 
-char GBFromTxt[] = "·¢ĞÅÈË: ";
-char GBBoardTxt[] = "ĞÅÇø: ";
-char GBSubjectTxt[] = "±ê  Ìâ: ";
-char GBOrganizationTxt[] = "·¢ĞÅÕ¾: ";
-char GBPathTxt[] = "×ªĞÅÕ¾: ";
-char GBNCTUCSIETxt[] = "½»´ó×Ê¹¤ News Server";
-char GBModerationTxt[] = "ÄúµÄÎÄÕÂ \"%s\" ÒÑ¾­ËÍÍùÉóºËÖĞ. ÇëµÈ´ı»Ø¸².\n";
-char GBbbslinkUsage1[] = "±¾³ÌÊ½ÒªÕı³£Ö´ĞĞ±ØĞë½«ÒÔÏÂµµ°¸ÖÃì¶ %s/innd ÏÂ:\n";
-char GBbbslinkUsage2[] = "bbsname.bbs   Éè¶¨¹óÕ¾µÄ BBS ID (Çë¾¡Á¿¼ò¶Ì)\n";
+char GBFromTxt[] = "å‘ä¿¡äºº: ";
+char GBBoardTxt[] = "ä¿¡åŒº: ";
+char GBSubjectTxt[] = "æ ‡  é¢˜: ";
+char GBOrganizationTxt[] = "å‘ä¿¡ç«™: ";
+char GBPathTxt[] = "è½¬ä¿¡ç«™: ";
+char GBNCTUCSIETxt[] = "äº¤å¤§èµ„å·¥ News Server";
+char GBModerationTxt[] = "æ‚¨çš„æ–‡ç«  \"%s\" å·²ç»é€å¾€å®¡æ ¸ä¸­. è¯·ç­‰å¾…å›è¦†.\n";
+char GBbbslinkUsage1[] = "æœ¬ç¨‹å¼è¦æ­£å¸¸æ‰§è¡Œå¿…é¡»å°†ä»¥ä¸‹æ¡£æ¡ˆç½®æ–¼ %s/innd ä¸‹:\n";
+char GBbbslinkUsage2[] = "bbsname.bbs   è®¾å®šè´µç«™çš„ BBS ID (è¯·å°½é‡ç®€çŸ­)\n";
 char GBbbslinkUsage3[] =
-    "nodelist.bbs  Éè¶¨ÍøÂ·¸÷ BBS Õ¾µÄ ID, Address ºÍ fullname\n";
+    "nodelist.bbs  è®¾å®šç½‘è·¯å„ BBS ç«™çš„ ID, Address å’Œ fullname\n";
 char GBbbslinkUsage4[] =
-    "newsfeeds.bbs Éè¶¨ÍøÂ·ĞÅ¼şµÄ newsgroup board nodelist ...\n";
+    "newsfeeds.bbs è®¾å®šç½‘è·¯ä¿¡ä»¶çš„ newsgroup board nodelist ...\n";
 
 char EFromTxt[] = "From: ";
 char EBoardTxt[] = "Board: ";

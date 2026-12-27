@@ -248,30 +248,30 @@ sendInvitation(const char *inviter, const char *toemail, const char *toname,
 		return -1;
 
 	snprintf(title, sizeof (title),
-		 "%s£¬%s ÑûÇëÄúÔÚ%s BBS ½¨Á¢ÓÃ»§\n", toname, inviter,
+		 "%sï¼Œ%s é‚€è¯·æ‚¨åœ¨%s BBS å»ºç«‹ç”¨æˆ·\n", toname, inviter,
 		 MY_BBS_ID);
 
 	if (NULL == (fout = fopen(tmpfn, "a+"))) {
 		return -3;
 	}
 	fprintf(fout,
-		"\n------------------ÒÔÉÏÎª %s ¸øÄúµÄÁôÑÔ---------------------\n",
+		"\n------------------ä»¥ä¸Šä¸º %s ç»™æ‚¨çš„ç•™è¨€---------------------\n",
 		inviter);
-	fprintf(fout, "Ç×°®µÄ%s£¬ÄúºÃ£¬\n\n", toname);
-	fprintf(fout, "%s.bbs@%s ÑûÇëÄúÔÚ %s BBS ½¨Á¢Ò»¸öÓÃ»§¡£"
-		"Õâ·âÑûÇëĞÅÔÚÁ½ÖÜÄÚÓĞĞ§¡£\n\n",
+	fprintf(fout, "äº²çˆ±çš„%sï¼Œæ‚¨å¥½ï¼Œ\n\n", toname);
+	fprintf(fout, "%s.bbs@%s é‚€è¯·æ‚¨åœ¨ %s BBS å»ºç«‹ä¸€ä¸ªç”¨æˆ·ã€‚"
+		"è¿™å°é‚€è¯·ä¿¡åœ¨ä¸¤å‘¨å†…æœ‰æ•ˆã€‚\n\n",
 		inviter, MY_BBS_DOMAIN, MY_BBS_NAME);
-	fprintf(fout, "Òª½ÓÊÜ¸ÃÑûÇë£¬ÄúÖ»Òªµã»÷ÏÂÃæµÄÁ¬½Ó£¬²¢Ñ¡Ôñ×Ô¼ºµÄÓÃ»§Ãû"
-		"ºÍÉèÖÃÃÜÂë¾Í¿ÉÒÔÁË£¬\n");
+	fprintf(fout, "è¦æ¥å—è¯¥é‚€è¯·ï¼Œæ‚¨åªè¦ç‚¹å‡»ä¸‹é¢çš„è¿æ¥ï¼Œå¹¶é€‰æ‹©è‡ªå·±çš„ç”¨æˆ·å"
+		"å’Œè®¾ç½®å¯†ç å°±å¯ä»¥äº†ï¼Œ\n");
 	fprintf(fout, "        http://%s/%s/inviteconfirm?"
 		"inviter=%s&t=%d&code=%d\n\n", MY_BBS_DOMAIN, BASESMAGIC,
 		inviter, t, code);
 	fprintf(fout,
-		"½¨Á¢ÓÃ»§Ö®ºó£¬ÏµÍ³»á×Ô¶¯½«ÄãÃÇµÄÓÃ»§Ãû¼Óµ½¶Ô·½µÄºÃÓÑÃûµ¥¡£\n\n");
+		"å»ºç«‹ç”¨æˆ·ä¹‹åï¼Œç³»ç»Ÿä¼šè‡ªåŠ¨å°†ä½ ä»¬çš„ç”¨æˆ·ååŠ åˆ°å¯¹æ–¹çš„å¥½å‹åå•ã€‚\n\n");
 	fprintf(fout,
-		"Èç¹ûÄúÏëÏÈÁË½âÒ»ÏÂ%s BBS µÄ¸Å¿ö£¬¿ÉÒÔ·ÃÎÊÒ»ÏÂÎÒÃÇµÄ WWW Ò³Ãæ£¬\n"
+		"å¦‚æœæ‚¨æƒ³å…ˆäº†è§£ä¸€ä¸‹%s BBS çš„æ¦‚å†µï¼Œå¯ä»¥è®¿é—®ä¸€ä¸‹æˆ‘ä»¬çš„ WWW é¡µé¢ï¼Œ\n"
 		"        http://%s/\n", MY_BBS_NAME, MY_BBS_DOMAIN);
-	fprintf(fout, "»òÕßÓÃ telnet ·ÃÎÊ£¬\n"
+	fprintf(fout, "æˆ–è€…ç”¨ telnet è®¿é—®ï¼Œ\n"
 		"        telnet %s\n\n\n", MY_BBS_DOMAIN);
 	fprintf(fout, "                              %s BBS\n", MY_BBS_NAME);
 	fclose(fout);

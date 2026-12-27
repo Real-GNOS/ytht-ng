@@ -35,7 +35,7 @@ int gps_port;
 int log_level;
 char number_map[20][5]
 =
-{"£°", "£±", "£²", "£³", "£´", "£µ", "£¶", "£·", "£¸", "£¹"};
+{"ï¼", "ï¼‘", "ï¼’", "ï¼“", "ï¼”", "ï¼•", "ï¼–", "ï¼—", "ï¼˜", "ï¼™"};
 
 int gps_sockfd;
 
@@ -228,7 +228,7 @@ list_player (int fd)
     char msg_buf[255];
     int total_num = 0;
 
-    write_msg (fd, "101-------------    Ä¿Ç°ÉÏÏßÊ¹ÓÃÕß    ---------------");
+    write_msg (fd, "101-------------    ç›®å‰ä¸Šçº¿ä½¿ç”¨è€…    ---------------");
     strcpy (msg_buf, "101");
     for (i = 1; i < MAX_PLAYER; i++)
     {
@@ -248,7 +248,7 @@ list_player (int fd)
 	write_msg (fd, msg_buf);
 
     write_msg (fd, "101--------------------------------------------------");
-    sprintf (msg_buf, "101¹² %d ÈË", total_num);
+    sprintf (msg_buf, "101å…± %d äºº", total_num);
     write_msg (fd, msg_buf);
 }
 
@@ -259,7 +259,7 @@ list_table (int fd, int mode)
     char msg_buf[255];
     int total_num = 0;
 
-    write_msg (fd, "101   ×À³¤       ÈËÊı  ¸½×¢");
+    write_msg (fd, "101   æ¡Œé•¿       äººæ•°  é™„æ³¨");
     write_msg (fd, "101--------------------------------------------------");
     for (i = 1; i < MAX_PLAYER; i++)
     {
@@ -287,7 +287,7 @@ list_table (int fd, int mode)
 	}
     }
     write_msg (fd, "101--------------------------------------------------");
-    sprintf (msg_buf, "101¹² %d ×À", total_num);
+    sprintf (msg_buf, "101å…± %d æ¡Œ", total_num);
     write_msg (fd, msg_buf);
 }
 
@@ -306,10 +306,10 @@ list_stat (int fd, char *name)
     order = 1;
     if (!read_user_name (name))
     {
-	write_msg (fd, "101ÕÒ²»µ½Õâ¸öÈË!");
+	write_msg (fd, "101æ‰¾ä¸åˆ°è¿™ä¸ªäºº!");
 	return;
     }
-    sprintf (msg_buf, "101¡óÃû³Æ:%s  %s", record.name, record.last_login_from);
+    sprintf (msg_buf, "101â—‡åç§°:%s  %s", record.name, record.last_login_from);
     if ((fp = fopen (RECORD_FILE, "rb")) == NULL)
     {
 	sprintf (msg_buf, "(stat) Cannot open file\n");
@@ -328,10 +328,10 @@ list_stat (int fd, char *name)
 	    }
 	}
     if (record.game_count < 16)
-	strcpy (order_buf, "ÎŞ");
+	strcpy (order_buf, "æ— ");
     else
 	sprintf (order_buf, "%d/%d", order, total_num);
-    sprintf (msg_buf1, "101¡ó½ğ¶î:%ld ÅÅÃû:%s ÉÏÏß´ÎÊı:%d ÒÑÍæ¾ÖÊı:%d",
+    sprintf (msg_buf1, "101â—‡é‡‘é¢:%ld æ’å:%s ä¸Šçº¿æ¬¡æ•°:%d å·²ç©å±€æ•°:%d",
 	     record.money, order_buf, record.login_count, record.game_count);
     write_msg (fd, msg_buf);
     write_msg (fd, msg_buf1);
@@ -353,11 +353,11 @@ who (fd, name)
 		serv_id = i;
 		goto found_serv;
 	    }
-    write_msg (fd, "101ÕÒ²»µ½´Ë×À");
+    write_msg (fd, "101æ‰¾ä¸åˆ°æ­¤æ¡Œ");
     return;
   found_serv:;
     sprintf (msg_buf, "101%s  ", player[serv_id].name);
-    write_msg (fd, "101----------------   ´Ë×ÀÊ¹ÓÃÕß   ------------------");
+    write_msg (fd, "101----------------   æ­¤æ¡Œä½¿ç”¨è€…   ------------------");
     for (i = 1; i < MAX_PLAYER; i++)
 	if (player[i].join == serv_id)
 	{
@@ -381,7 +381,7 @@ lurker (fd)
     char msg_buf[255];
 
     strcpy (msg_buf, "101");
-    write_msg (fd, "101-------------   Ä¿Ç°¡õÖÃÖ®Ê¹ÓÃÕß   ---------------");
+    write_msg (fd, "101-------------   ç›®å‰â–¡ç½®ä¹‹ä½¿ç”¨è€…   ---------------");
     for (i = 1; i < MAX_PLAYER; i++)
 	if (player[i].login == 2 && (player[i].join == 0 && player[i].serv == 0))
 	{
@@ -397,7 +397,7 @@ lurker (fd)
     if (strlen (msg_buf) > 4)
 	write_msg (fd, msg_buf);
     write_msg (fd, "101--------------------------------------------------");
-    sprintf (msg_buf, "101¹² %d ÈË", total_num);
+    sprintf (msg_buf, "101å…± %d äºº", total_num);
     write_msg (fd, msg_buf);
 }
 
@@ -418,17 +418,17 @@ find_user (fd, name)
 	{
 	    if (player[id].join == 0 && player[id].serv == 0)
 	    {
-		sprintf (msg_buf, "101¡ó%s ¡õÖÃÖĞ", name);
+		sprintf (msg_buf, "101â—‡%s â–¡ç½®ä¸­", name);
 		write_msg (fd, msg_buf);
 	    }
 	    if (player[id].join)
 	    {
-		sprintf (msg_buf, "101¡ó%s ÔÚ %s ×ÀÄÚ", name, player[player[id].join].name);
+		sprintf (msg_buf, "101â—‡%s åœ¨ %s æ¡Œå†…", name, player[player[id].join].name);
 		write_msg (fd, msg_buf);
 	    }
 	    if (player[id].serv)
 	    {
-		sprintf (msg_buf, "101¡ó%s ÔÚ %s ×ÀÄÚ", name, player[id].name);
+		sprintf (msg_buf, "101â—‡%s åœ¨ %s æ¡Œå†…", name, player[id].name);
 		write_msg (fd, msg_buf);
 	    }
 	    return;
@@ -436,16 +436,16 @@ find_user (fd, name)
     }
     if (!read_user_name (name))
     {
-	sprintf (msg_buf, "101¡óÃ»ÓĞ %s Õâ¸öÈË", name);
+	sprintf (msg_buf, "101â—‡æ²¡æœ‰ %s è¿™ä¸ªäºº", name);
 	write_msg (fd, msg_buf);
     }
     else
     {
-	sprintf (msg_buf, "101¡ó%s ²»ÔÚÏßÉÏ", name);
+	sprintf (msg_buf, "101â—‡%s ä¸åœ¨çº¿ä¸Š", name);
 	write_msg (fd, msg_buf);
 	strcpy (last_login_time, ctime (&record.last_login_time));
 	last_login_time[strlen (last_login_time) - 1] = 0;
-	sprintf (msg_buf, "101¡óÉÏ´ÎÁ¬ÏßÊ±¼ä: %s", last_login_time);
+	sprintf (msg_buf, "101â—‡ä¸Šæ¬¡è¿çº¿æ—¶é—´: %s", last_login_time);
 	write_msg (fd, msg_buf);
     }
 }
@@ -484,7 +484,7 @@ send_msg (player_id, msg)
 	    write_msg (player[i].sockfd, msg_buf);
 	    return;
 	}
-    write_msg (player[player_id].sockfd, "101ÕÒ²»µ½Õâ¸öÈË");
+    write_msg (player[player_id].sockfd, "101æ‰¾ä¸åˆ°è¿™ä¸ªäºº");
 }
 
 invite (player_id, name)
@@ -497,13 +497,13 @@ invite (player_id, name)
     for (i = 1; i < MAX_PLAYER; i++)
 	if (player[i].login == 2 && strcmp (player[i].name, name) == 0)
 	{
-	    sprintf (msg_buf, "101%s ÑûÇëÄã¼ÓÈë %s", player[player_id].name,
+	    sprintf (msg_buf, "101%s é‚€è¯·ä½ åŠ å…¥ %s", player[player_id].name,
 		     (player[player_id].join == 0) ?
 	      player[player_id].name : player[player[player_id].join].name);
 	    write_msg (player[i].sockfd, msg_buf);
 	    return;
 	}
-    write_msg (player[player_id].sockfd, "101ÕÒ²»µ½Õâ¸öÈË");
+    write_msg (player[player_id].sockfd, "101æ‰¾ä¸åˆ°è¿™ä¸ªäºº");
 }
 
 init_socket ()
@@ -669,7 +669,7 @@ check_user (int player_id)
 	    strcmp (player[player_id].username, msg_buf) == 0)
 	{
 	    display_msg (player_id,
-		  "ÄãÒÑ±»ÏŞÖÆ½øÈë, ÓĞÎÊÌâÇë mail ¸ø sywu@csie.nctu.edu.tw");
+		  "ä½ å·²è¢«é™åˆ¶è¿›å…¥, æœ‰é—®é¢˜è¯· mail ç»™ sywu@csie.nctu.edu.tw");
 	    fclose (baduser_fp);
 	    return 0;
 	}
@@ -732,18 +732,18 @@ welcome_user (int player_id)
 	player[player_id].version[0] == 0)
     {
 	write_msg (player[player_id].sockfd,
-		   "101ÇëÊ¹ÓÃ QKMJ Ver 0.93 Beta ÒÔÉÏ°æ±¾ÉÏÏß");
+		   "101è¯·ä½¿ç”¨ QKMJ Ver 0.93 Beta ä»¥ä¸Šç‰ˆæœ¬ä¸Šçº¿");
 	write_msg (player[player_id].sockfd, "010");
 	return;
     }
-    sprintf (msg_buf, "101¡ï¡ï¡ï¡ï¡ï¡¡»¶Ó­ %s À´µ½£Ñ£ËÂé½«  ¡ï¡ï¡ï¡ï¡ï",
+    sprintf (msg_buf, "101â˜…â˜…â˜…â˜…â˜…ã€€æ¬¢è¿ %s æ¥åˆ°ï¼±ï¼«éº»å°†  â˜…â˜…â˜…â˜…â˜…",
 	     player[player_id].name);
     write_msg (player[player_id].sockfd, msg_buf);
     print_news (player[player_id].sockfd, NEWS_FILE);
     if (record.money < 15000 && record.game_count >= 16)
     {
 	record.money = 15000;
-	write_msg (fd, "101ÔËÆø²»Ì«ºÃÊÇÂğ? ½«ÄãµÄ½ğ¶îÌáÉıÎª 15000, ºÃºÃ¼ÓÓÍ!");
+	write_msg (fd, "101è¿æ°”ä¸å¤ªå¥½æ˜¯å—? å°†ä½ çš„é‡‘é¢æå‡ä¸º 15000, å¥½å¥½åŠ æ²¹!");
 	write_record ();
     }
     player[player_id].id = record.id;
@@ -770,7 +770,7 @@ welcome_user (int player_id)
 	if (player[i].login == 2)
 	    online_num++;
     }
-    sprintf (msg_buf, "101¡óÄ¿Ç°ÉÏÏßÈËÊı: %d ÈË       ×¢²áÈËÊı: %d ÈË", online_num,
+    sprintf (msg_buf, "101â—‡ç›®å‰ä¸Šçº¿äººæ•°: %d äºº       æ³¨å†Œäººæ•°: %d äºº", online_num,
 	     total_num);
     write_msg (player[player_id].sockfd, msg_buf);
     list_stat (player[player_id].sockfd, player[player_id].name);
@@ -872,7 +872,7 @@ gps_processing ()
 	    {
 		if (strcmp (climark, "ccsun34") != 0)
 		{
-		    write_msg (player[player_id].sockfd, "101¶Ô²»Æğ,Ä¿Ç°Ê¹ÓÃÈËÊı³¬¹ıÉÏÏŞ, ÇëÉÔááÔÙ½øÀ´.");
+		    write_msg (player[player_id].sockfd, "101å¯¹ä¸èµ·,ç›®å‰ä½¿ç”¨äººæ•°è¶…è¿‡ä¸Šé™, è¯·ç¨å¾Œå†è¿›æ¥.");
 		    print_news (player[player_id].sockfd, "server.lst");
 		    close_id (player_id);
 		}
@@ -1040,7 +1040,7 @@ gps_processing ()
 				    {
 					if (player[i].serv >= 4)
 					{
-					    write_msg (player[player_id].sockfd, "101´Ë×ÀÈËÊıÒÑÂú!");
+					    write_msg (player[player_id].sockfd, "101æ­¤æ¡Œäººæ•°å·²æ»¡!");
 					    goto full;
 					}
 					sprintf (msg_buf, "120%5d%ld", player[player_id].id,

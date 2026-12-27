@@ -17,11 +17,11 @@ bbsbkndoc_main()
 	ptr = bkn;
 	while (*ptr) {
 		if (*ptr != 'B' && *ptr != '.' && !isdigit(*ptr))
-			http_fatal("´íÎóµÄ¹ı¿¯ºÅ");
+			http_fatal("é”™è¯¯çš„è¿‡åˆŠå·");
 		ptr++;
 	}
 	if (strlen(bkn) < 3)
-		http_fatal("´íÎóµÄ¹ı¿¯ºÅ");
+		http_fatal("é”™è¯¯çš„è¿‡åˆŠå·");
 
 	x1 = getboard(board);
 	if (x1 == 0)
@@ -31,20 +31,20 @@ bbsbkndoc_main()
 		strcpy(board, x1->header.filename);
 		sprintf(dir, "boards/.backnumbers/%s/%s", board, bkn);
 		if (!file_exist(dir))
-			http_fatal("Ã»ÓĞÕâ¾í¹ı¿¯");
+			http_fatal("æ²¡æœ‰è¿™å·è¿‡åˆŠ");
 		sprintf(dir, "boards/.backnumbers/%s/%s/.DIR", board, bkn);
 		fp = fopen(dir, "r");
 		total = file_size(dir) / sizeof (struct fileheader);
 		start = getdocstart(total, w_info->t_lines);
 		printf("<body topmargin=0>");
 		printf("<nobr><center>\n");
-		sprintf(genbuf, "ÔÄÀÀ¹ı¿¯ ÎÄÕÂÊı[%d]", total);
+		sprintf(genbuf, "é˜…è§ˆè¿‡åˆŠ æ–‡ç« æ•°[%d]", total);
 		printboardtop(x1, 5, genbuf);
 		if (total <= 0)
-			http_fatal("±¾¾í¹ı¿¯Ä¿Ç°Ã»ÓĞÎÄÕÂ");
+			http_fatal("æœ¬å·è¿‡åˆŠç›®å‰æ²¡æœ‰æ–‡ç« ");
 		printf("<table cellSpacing=0 cellPadding=2>\n");
 		printf
-		    ("<tr class=docbgcolor><td>ĞòºÅ<td>×´Ì¬<td>×÷Õß<td>ÈÕÆÚ<td>±êÌâ<td>ĞÇ¼¶<td>ÆÀ¼Û</td>\n");
+		    ("<tr class=docbgcolor><td>åºå·<td>çŠ¶æ€<td>ä½œè€…<td>æ—¥æœŸ<td>æ ‡é¢˜<td>æ˜Ÿçº§<td>è¯„ä»·</td>\n");
 		if (fp) {
 			fseek(fp, (start - 1) * sizeof (struct fileheader),
 			      SEEK_SET);
@@ -55,7 +55,7 @@ bbsbkndoc_main()
 					break;
 				if (x.accessed & FH_HIDE) {
 					printf
-					    ("<tr><td>%d<td>&nbsp;<td>²»Ïê<td>²»Ïê<td>-±¾ÎÄÒÑ¾­±»É¾³ı-<td>\n",
+					    ("<tr><td>%d<td>&nbsp;<td>ä¸è¯¦<td>ä¸è¯¦<td>-æœ¬æ–‡å·²ç»è¢«åˆ é™¤-<td>\n",
 					     start + i);
 					continue;
 				}
@@ -70,13 +70,13 @@ bbsbkndoc_main()
 				printf
 				    ("<td><a href=bbsbkncon?B=%d&bkn=%s&file=%s&num=%d>%s%s </a>%s",
 				     getbnumx(x1), bkn, fh2fname(&x), start + i - 1,
-				     strncmp(x.title, "Re: ", 4) ? "¡ğ " : "",
+				     strncmp(x.title, "Re: ", 4) ? "â—‹ " : "",
 				     void1(titlestr(x.title)),
 				     size_str(eff_size(filename)));
 				printf("<td><font color=%s>%d</font>\n",
 				       x.staravg50 ? "red" : "black",
 				       x.staravg50 / 50);
-				printf("<td><font color=%s>%dÈË</font>\n",
+				printf("<td><font color=%s>%däºº</font>\n",
 				       x.hasvoted ? "red" : "black",
 				       x.hasvoted);
 			}
@@ -90,11 +90,11 @@ bbsbkndoc_main()
 		printf("<input type=hidden name=B value=%d>", getbnumx(x1));
 		printf("<input type=hidden name=bkn value=%s>", bkn);
 		printf
-		    ("<input type=submit value=Ìø×ªµ½> µÚ <input type=text name=start size=4> Æª");
+		    ("<input type=submit value=è·³è½¬åˆ°> ç¬¬ <input type=text name=start size=4> ç¯‡");
 		printf("</form>\n");
 		printf("</td><td><form name=form2 action=bbsdoc>\n");
 		printf
-		    ("<input type=submit value=Ìø×ªµ½><input type=text name=board size=5> ÌÖÂÛÇø");
+		    ("<input type=submit value=è·³è½¬åˆ°><input type=text name=board size=5> è®¨è®ºåŒº");
 		printf("</form></td></tr></table>\n");
 		printf("</body>");
 		http_quit();

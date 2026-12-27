@@ -11,11 +11,11 @@ bbsmsg_main()
 	check_msg();
 	printf("<body>");
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿ÍÎŞ·¨²é¿´Ñ¶Ï¢, ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢æ— æ³•æŸ¥çœ‹è®¯æ¯, è¯·å…ˆç™»å½•");
 	changemode(LOOKMSGS);
 	count = get_msgcount(0, currentuser->userid);
 	if (count == 0)
-		http_fatal("Ã»ÓĞÈÎºÎÑ¶Ï¢");
+		http_fatal("æ²¡æœ‰ä»»ä½•è®¯æ¯");
 	for (i = 0; i < count; i++) {
 		load_msghead(0, currentuser->userid, &head, i);
 		load_msgtext(currentuser->userid, &head, buf);
@@ -26,8 +26,8 @@ bbsmsg_main()
 	}
 	u_info->unreadmsg = 0;
 	printf
-	    ("<a onclick='return confirm(\"ÄãÕæµÄÒªÇå³ıËùÓĞÑ¶Ï¢Âğ?\")' href=bbsdelmsg>Çå³ıËùÓĞÑ¶Ï¢</a> ");
-	printf("<a href=bbsmailmsg>¼Ä»ØËùÓĞĞÅÏ¢</a>");
+	    ("<a onclick='return confirm(\"ä½ çœŸçš„è¦æ¸…é™¤æ‰€æœ‰è®¯æ¯å—?\")' href=bbsdelmsg>æ¸…é™¤æ‰€æœ‰è®¯æ¯</a> ");
+	printf("<a href=bbsmailmsg>å¯„å›æ‰€æœ‰ä¿¡æ¯</a>");
 	http_quit();
 	return 0;
 }

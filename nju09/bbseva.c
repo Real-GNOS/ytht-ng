@@ -14,27 +14,27 @@ bbseva_main()
 		strsncpy(file, getparm("file"), 32);
 	star = atoi(getparm("star"));
 	if (!loginok)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜ½øĞĞ±¾Ïî²Ù×÷");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½è¿›è¡Œæœ¬é¡¹æ“ä½œ");
 	changemode(READING);
 	if (!getboard(board))
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	if (hideboard(board))
-		http_fatal("Òş²Ø°æÃæ¾Í²»ÒªÆÀ¼ÛÎÄÕÂÀ²!");
+		http_fatal("éšè—ç‰ˆé¢å°±ä¸è¦è¯„ä»·æ–‡ç« å•¦!");
 	if (star < 1 || star > 5)
-		http_fatal("´íÎóµÄ²ÎÊı");
+		http_fatal("é”™è¯¯çš„å‚æ•°");
 	if (star == 1)
 		star++;
-	printf("<center>%s -- ÆÀ¼ÛÎÄÕÂ [Ê¹ÓÃÕß: %s]<hr>\n", BBSNAME,
+	printf("<center>%s -- è¯„ä»·æ–‡ç«  [ä½¿ç”¨è€…: %s]<hr>\n", BBSNAME,
 	       currentuser->userid);
 	printf("<table><td>");
 	do_eva(board, file, star);
 	printf("</td></table>");
-	printf("[<a href='javascript:history.go(-1)'>·µ»Ø</a>]");
+	printf("[<a href='javascript:history.go(-1)'>è¿”å›</a>]");
 	http_quit();
 	return 0;
 }
 
-char *des[6] = { "Ã»ÆÀ¼Û", "²»´í", "²»´í", "ºÜºÃ", "ºÜºÃ", "ÎÒ¶¥!" };
+char *des[6] = { "æ²¡è¯„ä»·", "ä¸é”™", "ä¸é”™", "å¾ˆå¥½", "å¾ˆå¥½", "æˆ‘é¡¶!" };
 
 int
 set_eva(char *board, char *file, int star, int result[2], char *buf)
@@ -43,24 +43,24 @@ set_eva(char *board, char *file, int star, int result[2], char *buf)
 	float avg;
 	starchanged = 0;
 	if (now_t - atoi(file + 2) > EVADAY * 86400) {
-		sprintf(buf, "ÕâÃ´ÀÏµÄÎÄÕÂ¾Í±ğÆÀ¼ÛÁË°É,È¥ÆÀµãĞÂÎÄÕÂ°É!");
+		sprintf(buf, "è¿™ä¹ˆè€çš„æ–‡ç« å°±åˆ«è¯„ä»·äº†å§,å»è¯„ç‚¹æ–°æ–‡ç« å§!");
 		return 0;
 	}
-	//oldstar = 0/1¶¼ÈÏÎªÊÇÎ´ÆÀ¼Û×´Ì¬
+	//oldstar = 0/1éƒ½è®¤ä¸ºæ˜¯æœªè¯„ä»·çŠ¶æ€
 	if (bbseva_qset
 	    (utmpent, board, file, currentuser->userid, star, &oldstar, &count,
 	     &avg) < 0) {
-		sprintf(buf, "¶ÔÎÄÕÂµÄÆÀ¼ÛÎ´ÄÜ¸Ä±ä");
+		sprintf(buf, "å¯¹æ–‡ç« çš„è¯„ä»·æœªèƒ½æ”¹å˜");
 		return 0;
 	}
 	if (star == oldstar) {
-		sprintf(buf, "ÄúÃ»ÓĞ¸Ä±äÄú¶ÔÕâÆªÎÄÕÂµÄÆÀ¼Û");
+		sprintf(buf, "æ‚¨æ²¡æœ‰æ”¹å˜æ‚¨å¯¹è¿™ç¯‡æ–‡ç« çš„è¯„ä»·");
 	} else {
 		if (oldstar != 1 && oldstar != 0)
-			sprintf(buf, "Äú°ÑÄú¶ÔÕâÆªÎÄÕÂµÄÆÀ¼Û´Ó %s ¸Äµ½ %s",
+			sprintf(buf, "æ‚¨æŠŠæ‚¨å¯¹è¿™ç¯‡æ–‡ç« çš„è¯„ä»·ä» %s æ”¹åˆ° %s",
 				des[oldstar], des[star]);
 		else
-			sprintf(buf, "ÕâÆªÎÄÕÂ±»ÄúÆÀ¼ÛÎª %s", des[star]);
+			sprintf(buf, "è¿™ç¯‡æ–‡ç« è¢«æ‚¨è¯„ä»·ä¸º %s", des[star]);
 	}
 	if (oldstar != star) {
 		starchanged = 1;
@@ -82,13 +82,13 @@ do_eva(char *board, char *file, int star)
 	sprintf(dir, "boards/%s/.DIR", board);
 	fd = open(dir, O_RDWR);
 	if (fd < 0)
-		http_fatal("´íÎóµÄ²ÎÊı2");
+		http_fatal("é”™è¯¯çš„å‚æ•°2");
 	flock(fd, LOCK_EX);
 	ret = get_fileheader_records(dir, filetime, NA_INDEX, 1, &x, &num, 1);
 	if (ret == -1) {
 		flock(fd, LOCK_UN);
 		close(fd);
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	}
 	lseek(fd, num * sizeof (struct fileheader), SEEK_SET);
 	if (set_eva(board, file, star, result, dir)) {
@@ -106,7 +106,7 @@ int
 bbseva_main()
 {
 	html_header(1);
-	http_fatal("Çë°²×°MySQLÖ§³Ö»·¾³!");
+	http_fatal("è¯·å®‰è£…MySQLæ”¯æŒç¯å¢ƒ!");
 	return 0;
 }
 #endif

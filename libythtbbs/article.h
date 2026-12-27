@@ -8,14 +8,14 @@ struct fileheader {
 	int thread;
 	unsigned int accessed;
 	char title[60];
-	char owner[14];		//Èç¹ûÊÇ±¾Õ¾µÄ, ¾ÍÓÃid, Èç¹ûÊ±email, ¾ÍÈ¡µÚÒ»¸ö´Ê²¢
-	//ÇÒ¼Ó'.'. Èç¹ûÊÇ±¾Õ¾ÄäÃû, ÔòµÚÒ»¸öÎª'\0', ºóÃæ¸úid
+	char owner[14];		//å¦‚æœæ˜¯æœ¬ç«™çš„, å°±ç”¨id, å¦‚æœæ—¶email, å°±å–ç¬¬ä¸€ä¸ªè¯å¹¶
+	//ä¸”åŠ '.'. å¦‚æœæ˜¯æœ¬ç«™åŒ¿å, åˆ™ç¬¬ä¸€ä¸ªä¸º'\0', åé¢è·Ÿid
 	unsigned short viewtime;
 	unsigned char sizebyte;
-	unsigned char staravg50;	//staravg ×î´óÎª5, staravg50 = staravg * 50
+	unsigned char staravg50;	//staravg æœ€å¤§ä¸º5, staravg50 = staravg * 50
 	//i.e. staravg50 = totalstar * 50 / hasvoted
 	unsigned char oldhasvoted;
-	char deltime;		//¼ÇÂ¼»ØÊÕÕ¾ºÍÖ½Â¨ÀïÃæµÄÎÄÕÂÊ±Ê²Ã´Ê±¼äÉ¾³ıµÄ, now_t / (3600 * 24) % 100, ÓÃÓÚ×Ô¶¯Çå³ıÀ¬»ø
+	char deltime;		//è®°å½•å›æ”¶ç«™å’Œçº¸ç¯“é‡Œé¢çš„æ–‡ç« æ—¶ä»€ä¹ˆæ—¶é—´åˆ é™¤çš„, now_t / (3600 * 24) % 100, ç”¨äºè‡ªåŠ¨æ¸…é™¤åƒåœ¾
 	unsigned short hasvoted;
 	char unused[30];
 };
@@ -37,8 +37,8 @@ struct fileheader {
 #define FH_ALLREPLY 0x2000	//this article can be re by all...
 #define FH_MATH 0x4000		//this article contains itex math functions.
 #define FH_DANGEROUS 0x8000
-#define FH_ISTOP 0x10000	//±¾ÎÄÖÃ¶¥
-#define FH_SYSMAIL 0x20000      //È«Õ¾ĞÅ¼ş£¬»òÕßdeliverĞÅ¼şµÈ£¬²»ÊÜmailsizeÉÏÏŞÓ°Ïì
+#define FH_ISTOP 0x10000	//æœ¬æ–‡ç½®é¡¶
+#define FH_SYSMAIL 0x20000      //å…¨ç«™ä¿¡ä»¶ï¼Œæˆ–è€…deliverä¿¡ä»¶ç­‰ï¼Œä¸å—mailsizeä¸Šé™å½±å“
 #define feditmark(x)  ((x)->edittime?((x)->edittime-(x)->filetime):0)
 
 struct bknheader {
@@ -95,16 +95,16 @@ int append_dir_callback(char *filename, struct fileheader *record, int thread, i
 #define append_dir(x, y, z) append_dir_callback(x, y, z, NULL, NULL);
 
 /**
- * ´ÓdirÖĞÈ¡³öfiletime¸½½üµÄcountÌõ¼ÇÂ¼, Èç¹ûÃ»ÓĞfiletime¼ÇÂ¼, ·µ»Ø -1, ·ñÔò·µ»Ø 0, 
- * ÌØ±ğµÄ£¬Èç¹ûfiletimeÎª0£¬ÔòÖ±½ÓÒÔhint_entÎªÄ¿±ê
- * ·µ»ØµÄ¼ÇÂ¼Êı×é²»Âú½«Ìî0, rsÎªfileheader, indexÎªÆ«ÒÆÁ¿£¬´Ó0¿ªÊ¼¼Æ, NA_INDEX±íÊ¾Ã»ÓĞÕÒµ½
- * filetimeºÜ¿ÉÄÜ³öÏÖÔÚhint_ent(´Ó0¿ªÊ¼¼ÆÊı)Î»ÖÃ, »ò¸ü¿¿Ç°, NA_INDEX ±íÊ¾Ã»ÌáÊ¾
- * dir_sorted±íÊ¾dirÊÇ·ñÊÇ°´Ê±¼äÅÅĞòµÄ
- * resultcentered, 0±íÊ¾filetime¼ÇÂ¼Î»ÓÚ·µ»ØÊı×éµÄ count/2 ´¦, 1±íÊ¾filetimeÎª·µ»ØµÄµÚÒ»Ìõ, 
- * 2 ±íÊ¾ filetimeÎª×îºóÒ»Ìõ
- * callbackº¯ÊıÓÃÓÚ¸½½üÎÄÕÂ¿ÉÄÜµÄÌõ¼şÉ¸Ñ¡£¬µ«ÊÇ²¢²»Ó¦ÓÃÓÚfiletime¼ÇÂ¼±¾Éí
- * callback·µ»Ø1±íÊ¾·ûºÏÌõ¼ş£¬·µ»Ø0±íÊ¾²»·ûºÏÌõ¼ş£¬·µ»Ø-1±íÊ¾ÖĞ¶ÏÕâ¸ö·½ÏòµÄÅĞ¶Ï£¬¶¼Ìî0
- * Ê¹ÓÃmmap²éÕÒ£¬µ«ÊÇ½á¹ûÓÃmemcpy¸´ÖÆ£¬ÒÔ±ÜÃâ³¤³ÌÊ¹ÓÃmmapµÄÎÊÌâ
+ * ä»dirä¸­å–å‡ºfiletimeé™„è¿‘çš„countæ¡è®°å½•, å¦‚æœæ²¡æœ‰filetimeè®°å½•, è¿”å› -1, å¦åˆ™è¿”å› 0, 
+ * ç‰¹åˆ«çš„ï¼Œå¦‚æœfiletimeä¸º0ï¼Œåˆ™ç›´æ¥ä»¥hint_entä¸ºç›®æ ‡
+ * è¿”å›çš„è®°å½•æ•°ç»„ä¸æ»¡å°†å¡«0, rsä¸ºfileheader, indexä¸ºåç§»é‡ï¼Œä»0å¼€å§‹è®¡, NA_INDEXè¡¨ç¤ºæ²¡æœ‰æ‰¾åˆ°
+ * filetimeå¾ˆå¯èƒ½å‡ºç°åœ¨hint_ent(ä»0å¼€å§‹è®¡æ•°)ä½ç½®, æˆ–æ›´é å‰, NA_INDEX è¡¨ç¤ºæ²¡æç¤º
+ * dir_sortedè¡¨ç¤ºdiræ˜¯å¦æ˜¯æŒ‰æ—¶é—´æ’åºçš„
+ * resultcentered, 0è¡¨ç¤ºfiletimeè®°å½•ä½äºè¿”å›æ•°ç»„çš„ count/2 å¤„, 1è¡¨ç¤ºfiletimeä¸ºè¿”å›çš„ç¬¬ä¸€æ¡, 
+ * 2 è¡¨ç¤º filetimeä¸ºæœ€åä¸€æ¡
+ * callbackå‡½æ•°ç”¨äºé™„è¿‘æ–‡ç« å¯èƒ½çš„æ¡ä»¶ç­›é€‰ï¼Œä½†æ˜¯å¹¶ä¸åº”ç”¨äºfiletimeè®°å½•æœ¬èº«
+ * callbackè¿”å›1è¡¨ç¤ºç¬¦åˆæ¡ä»¶ï¼Œè¿”å›0è¡¨ç¤ºä¸ç¬¦åˆæ¡ä»¶ï¼Œè¿”å›-1è¡¨ç¤ºä¸­æ–­è¿™ä¸ªæ–¹å‘çš„åˆ¤æ–­ï¼Œéƒ½å¡«0
+ * ä½¿ç”¨mmapæŸ¥æ‰¾ï¼Œä½†æ˜¯ç»“æœç”¨memcpyå¤åˆ¶ï¼Œä»¥é¿å…é•¿ç¨‹ä½¿ç”¨mmapçš„é—®é¢˜
  */
 
 #define NA_INDEX -1

@@ -29,22 +29,22 @@ struct {
 	int n;
 	int nn;
 } book[NBOOK]={
-	"/home/bbs/etc/recite/barron.txt", "Barron´Ê±í", 3759,1,
-	LIBDIR "/d/0B0", "1997°æGRE´Ê»ã¾«Ñ¡", 0,1,
-	LIBDIR "/d/0B1", "GRE´Ê»ãÄæĞò´óÈ«", 0,1,
-	LIBDIR "/d/0B2", "GRE¶àÒå´Ê", 0,1,
-	LIBDIR "/d/0B3", "TOEFL´Ê»ã¾«Ñ¡", 0,1,
-	LIBDIR "/d/0B4", "TOEFL´Ê×é¾«Ñ¡", 0,1,
-	LIBDIR "/d/0B5", "GMAT´Ê»ã¾«Ñ¡", 0,1,
-	LIBDIR "/d/1B0", "ËÄ¼¶´Ê»ã", 0,1,
-	LIBDIR "/d/1B1", "Áù¼¶´Ê»ã", 0,1,
-	LIBDIR "/d/1B2", "´óÑ§Ó¢Óï´Ê×é", 0,1,
-	LIBDIR "/d/1B3", "ÑĞ¾¿ÉúÈëÑ§¿¼ÊÔ´Ê»ã´ó¸Ù", 0,1,
-	LIBDIR "/d/1B4", "ÑĞ¾¿ÉúÈëÑ§¿¼ÊÔ³£ÓÃ´Ê×é", 0,1,
-	LIBDIR "/d/2B0", "ĞÂ¸ÅÄîÓ¢ÓïµÚÒ»²á(ÄæĞòÅÅÁĞ)", 0,1,
-	LIBDIR "/d/2B1", "ĞÂ¸ÅÄîÓ¢ÓïµÚ¶ş²á(ÄæĞòÅÅÁĞ)", 0,1,
-	LIBDIR "/d/2B2", "ĞÂ¸ÅÄîÓ¢ÓïµÚÈı²á(ÄæĞòÅÅÁĞ)", 0,1,
-	LIBDIR "/d/2B3", "ĞÂ¸ÅÄîÓ¢ÓïµÚËÄ²á(ÄæĞòÅÅÁĞ)", 0,1
+	"/home/bbs/etc/recite/barron.txt", "Barronè¯è¡¨", 3759,1,
+	LIBDIR "/d/0B0", "1997ç‰ˆGREè¯æ±‡ç²¾é€‰", 0,1,
+	LIBDIR "/d/0B1", "GREè¯æ±‡é€†åºå¤§å…¨", 0,1,
+	LIBDIR "/d/0B2", "GREå¤šä¹‰è¯", 0,1,
+	LIBDIR "/d/0B3", "TOEFLè¯æ±‡ç²¾é€‰", 0,1,
+	LIBDIR "/d/0B4", "TOEFLè¯ç»„ç²¾é€‰", 0,1,
+	LIBDIR "/d/0B5", "GMATè¯æ±‡ç²¾é€‰", 0,1,
+	LIBDIR "/d/1B0", "å››çº§è¯æ±‡", 0,1,
+	LIBDIR "/d/1B1", "å…­çº§è¯æ±‡", 0,1,
+	LIBDIR "/d/1B2", "å¤§å­¦è‹±è¯­è¯ç»„", 0,1,
+	LIBDIR "/d/1B3", "ç ”ç©¶ç”Ÿå…¥å­¦è€ƒè¯•è¯æ±‡å¤§çº²", 0,1,
+	LIBDIR "/d/1B4", "ç ”ç©¶ç”Ÿå…¥å­¦è€ƒè¯•å¸¸ç”¨è¯ç»„", 0,1,
+	LIBDIR "/d/2B0", "æ–°æ¦‚å¿µè‹±è¯­ç¬¬ä¸€å†Œ(é€†åºæ’åˆ—)", 0,1,
+	LIBDIR "/d/2B1", "æ–°æ¦‚å¿µè‹±è¯­ç¬¬äºŒå†Œ(é€†åºæ’åˆ—)", 0,1,
+	LIBDIR "/d/2B2", "æ–°æ¦‚å¿µè‹±è¯­ç¬¬ä¸‰å†Œ(é€†åºæ’åˆ—)", 0,1,
+	LIBDIR "/d/2B3", "æ–°æ¦‚å¿µè‹±è¯­ç¬¬å››å†Œ(é€†åºæ’åˆ—)", 0,1
 };
 
 int selexp(), selword();
@@ -52,9 +52,9 @@ struct {
 	char *des;
 	int (*func)();
 } method[NMETHOD]={
-	"Öğ¸öä¯ÀÀ              ", browse,
-	"²âÑé£¬ÒÀ¾İµ¥´ÊÑ¡Ôñ½âÊÍ", selexp,
-	"²âÑé£¬ÒÀ¾İ½âÊÍÑ¡Ôñµ¥´Ê", selword,
+	"é€ä¸ªæµè§ˆ              ", browse,
+	"æµ‹éªŒï¼Œä¾æ®å•è¯é€‰æ‹©è§£é‡Š", selexp,
+	"æµ‹éªŒï¼Œä¾æ®è§£é‡Šé€‰æ‹©å•è¯", selword,
 };
 
 FILE *fplib;
@@ -77,11 +77,11 @@ main(int argn, char **argv)
 
 	printf("\033[H\033[2J\033[m");
 	if(argn==4) {
-		printf("À´×Ô%sµÄ%sÄúºÃ, ", argv[2], argv[1]);
+		printf("æ¥è‡ª%sçš„%sæ‚¨å¥½, ", argv[2], argv[1]);
 		user=argv[1];
 		if(loadtt(&sec)<0||sec<0||sec>200) sec=5;
 	} else user="guest";
-	printf("Ê¹ÓÃctermµÄÇë¼üÈë'c', ÆäËüÖÕ¶Ë»Ø³µ¼´¿É");
+	printf("ä½¿ç”¨ctermçš„è¯·é”®å…¥'c', å…¶å®ƒç»ˆç«¯å›è½¦å³å¯");
 	fflush(stdout);
 	if('c'==getchar())
 		setenv("TERM", "ansi", 1);
@@ -90,7 +90,7 @@ main(int argn, char **argv)
 	fplib=fopen(LIBDIR "/d/SEA.LIB", "r");
 	newtInit();
 	newtCls();
-	newtDrawRootText(0, 0, "ÈÃÎÒÃÇ±³±³µ¥´Ê°É");
+	newtDrawRootText(0, 0, "è®©æˆ‘ä»¬èƒŒèƒŒå•è¯å§");
 	while(1) {
 		if(doquery(&booknum, &methodnum)<0) break;
 		if(strstr(book[booknum].fn,".txt")==NULL) {
@@ -133,7 +133,7 @@ int doquery(int *b, int *m)
 	struct newtExitStruct es;
 	newtComponent form, rbb[20], rbm[20];
 	newtCenteredWindow(60, 20, NULL);
-	newtPushHelpLine("·½Ïò¼üÒÆ¶¯£¬¿Õ¸ñ¼üÑ¡¶¨£¬»Ø³µÈ·¶¨£¬'q'ÍË³ö");
+	newtPushHelpLine("æ–¹å‘é”®ç§»åŠ¨ï¼Œç©ºæ ¼é”®é€‰å®šï¼Œå›è½¦ç¡®å®šï¼Œ'q'é€€å‡º");
 	for(i=0;i<NBOOK&&i<20;i++) {
 		rbb[i]=newtRadiobutton(1, i+1, book[i].exp, i==booknum, (i==0)?NULL:rbb[i-1]);
 	}
@@ -248,12 +248,12 @@ int browse()
 	if(loadnn(&book[booknum].nn)<0||book[booknum].nn<=0)
 		book[booknum].nn=1;
 	newtCenteredWindow(76, 20, NULL);
-	sprintf(genbuf, "%s ¹²ÓĞ%d´Ê£¬´ÓµÚ¼¸¸ö¿ªÊ¼?", book[booknum].exp, book[booknum].n);
+	sprintf(genbuf, "%s å…±æœ‰%dè¯ï¼Œä»ç¬¬å‡ ä¸ªå¼€å§‹?", book[booknum].exp, book[booknum].n);
 	sprintf(buf, "%d", book[booknum].nn);
 	i=atoi(question(genbuf,buf));
 	if(i<=0) i=1;
 	if(i>book[booknum].n) i=book[booknum].n;
-	label=newtCompactButton(25, 1, "ä¯ÀÀµ¥´Ê"); //Ò»¸öFormÖÁÉÙÒªÓĞÒ»¸ö¿ÉÒÔÊäÈëµÄ¶ÔÏó,·ñÔò»ápageup/downÊ±coredump
+	label=newtCompactButton(25, 1, "æµè§ˆå•è¯"); //ä¸€ä¸ªFormè‡³å°‘è¦æœ‰ä¸€ä¸ªå¯ä»¥è¾“å…¥çš„å¯¹è±¡,å¦åˆ™ä¼špageup/downæ—¶coredump
 	labelword=newtLabel(1, 3, "word");
 	textexplain=newtTextbox(1,4, 75, 2, NEWT_FLAG_WRAP);
 	textsample=newtTextbox(1,6, 75, 4, NEWT_FLAG_WRAP);
@@ -265,7 +265,7 @@ int browse()
 	newtFormAddHotKey(form, 'g');
 	newtFormAddHotKey(form, 't');
 	newtFormAddComponents(form, label, labelword, textexplain, textsample, NULL);
-	newtPushHelpLine("ä¯ÀÀµ¥´Ê ¿Õ¸ñ¼üÏÂÒ»¸ö 'q'ÍË³ö 'g'Ìø×ª 't'Éè¶¨×Ô¶¯ä¯ÀÀÊ±¼ä");
+	newtPushHelpLine("æµè§ˆå•è¯ ç©ºæ ¼é”®ä¸‹ä¸€ä¸ª 'q'é€€å‡º 'g'è·³è½¬ 't'è®¾å®šè‡ªåŠ¨æµè§ˆæ—¶é—´");
 	fp=fopen(book[booknum].fn, "r");
 	if(fp==NULL) {
 		newtPopWindow();
@@ -275,8 +275,8 @@ int browse()
 	seekto(fp,i);
 	while(1) {
 		if(readword(fp, &w)<0||i>book[booknum].n) goto FINISHED;
-		if(sec==0) sprintf(genbuf, "ä¯ÀÀµ¥´Ê µÚ%d¸ö", i);
-		else sprintf(genbuf, "×Ô¶¯ä¯ÀÀµ¥´Ê(¼ä¸ô%dÃë) µÚ%d¸ö", sec, i);
+		if(sec==0) sprintf(genbuf, "æµè§ˆå•è¯ ç¬¬%dä¸ª", i);
+		else sprintf(genbuf, "è‡ªåŠ¨æµè§ˆå•è¯(é—´éš”%dç§’) ç¬¬%dä¸ª", sec, i);
 		newtLabelSetText(label,genbuf);
 		newtLabelSetText(labelword,w.word);
 		newtTextboxSetText(textexplain, w.exp);
@@ -287,7 +287,7 @@ int browse()
 		if(es.reason==NEWT_EXIT_HOTKEY&&es.u.key=='q')
 			break;
 		if(es.reason==NEWT_EXIT_HOTKEY&&es.u.key=='g') {
-			sprintf(genbuf, "%s ¹²ÓĞ%d´Ê£¬´ÓµÚ¼¸¸ö¿ªÊ¼?",
+			sprintf(genbuf, "%s å…±æœ‰%dè¯ï¼Œä»ç¬¬å‡ ä¸ªå¼€å§‹?",
 					book[booknum].exp, book[booknum].n);
 			sprintf(buf, "%d", i);
 			i=atoi(question(genbuf,buf));
@@ -296,7 +296,7 @@ int browse()
 			continue;
 		}
 		if(es.reason==NEWT_EXIT_HOTKEY&&es.u.key=='t') {
-			sprintf(genbuf, "Éè¶¨×Ô¶¯ä¯ÀÀ¼ä¸ô, ÊäÈë0Ôò²»×Ô¶¯ä¯ÀÀ");
+			sprintf(genbuf, "è®¾å®šè‡ªåŠ¨æµè§ˆé—´éš”, è¾“å…¥0åˆ™ä¸è‡ªåŠ¨æµè§ˆ");
 			sprintf(buf, "%d", sec);
 			sec=atoi(question(genbuf,buf));
 			if(sec<=0||sec>200) sec=0;
@@ -337,25 +337,25 @@ int testreport(char *test, int i, int n)
 	int score=i*100/n;
 	time_t t=time(NULL);
 	newtCenteredWindow(65, 12, NULL);
-	sprintf(genbuf, "\n                       ²âÑé±¨¸æ\n\n"
-		 	"Ç×°®µÄ%s:\n"
-			"    Õâ´Î¹ØÓÚ<<%s>>µÄ%s²âÊÔÖĞ, ÔÚ%dµÀÌâÀïÃæÄã×ö¶ÔÁË%dµÀ, "
-			"×îºóµÃ·ÖÎª%d (Âú·Ö100)%s\n\n"
-			"                                   Ï¡ÀïºıÍ¿±³µ¥´Ê\n"
+	sprintf(genbuf, "\n                       æµ‹éªŒæŠ¥å‘Š\n\n"
+		 	"äº²çˆ±çš„%s:\n"
+			"    è¿™æ¬¡å…³äº<<%s>>çš„%sæµ‹è¯•ä¸­, åœ¨%dé“é¢˜é‡Œé¢ä½ åšå¯¹äº†%dé“, "
+			"æœ€åå¾—åˆ†ä¸º%d (æ»¡åˆ†100)%s\n\n"
+			"                                   ç¨€é‡Œç³Šæ¶‚èƒŒå•è¯\n"
 			"                                 %s",
 			user, book[booknum].exp, test, n, i, score, 
-		       	score==100?"! ÌìÄÄ! Ì«¾´ÑöÁË! ÇëÎÊÄúÊÇÄÄ¸öĞÇÇòÀ´µØ?":
-			score>=90?", ·ÖÊıºÜ¸ßÑ½£¬×£ºØÄã! µ«ÊÇ²»Òª½¾°ÁÅ¶, ×¢Òâ±£³Ö :)":
-			score>=80?", µ¥´Ê±³µÄ»¹²»´í, ¼ÌĞø¼ÓÓÍ~":
-			score>=60?", »¹¿ÉÒÔ, ÔÙÅ¬Á¦Ò»°ÑÌá¸ßÒ»Ğ©°Ñ :)":
-			". ²»¹ı²»Òª½ô, ÂıÂıÀ´, ±³µ¥´Ê²»ÊÇ³¯Ï¦Ö®¹¦Ó´.",
+		       	score==100?"! å¤©å“ª! å¤ªæ•¬ä»°äº†! è¯·é—®æ‚¨æ˜¯å“ªä¸ªæ˜Ÿçƒæ¥åœ°?":
+			score>=90?", åˆ†æ•°å¾ˆé«˜å‘€ï¼Œç¥è´ºä½ ! ä½†æ˜¯ä¸è¦éª„å‚²å“¦, æ³¨æ„ä¿æŒ :)":
+			score>=80?", å•è¯èƒŒçš„è¿˜ä¸é”™, ç»§ç»­åŠ æ²¹~":
+			score>=60?", è¿˜å¯ä»¥, å†åŠªåŠ›ä¸€æŠŠæé«˜ä¸€äº›æŠŠ :)":
+			". ä¸è¿‡ä¸è¦ç´§, æ…¢æ…¢æ¥, èƒŒå•è¯ä¸æ˜¯æœå¤•ä¹‹åŠŸå“Ÿ.",
 			ctime(&t));
 	text=newtTextbox(3,1, 60, 11, NEWT_FLAG_WRAP);
 	newtTextboxSetText(text, genbuf);
 	form=newtForm(NULL,NULL,0);
 	newtFormAddComponent(form,text);
 	newtFormAddHotKey(form,'q');
-	newtPushHelpLine("'q'¼ÌĞø");
+	newtPushHelpLine("'q'ç»§ç»­");
 	newtRunForm(form);
 	newtClearKeyBuffer();
 	newtPopHelpLine();
@@ -384,7 +384,7 @@ int doselect(char *des, char *word, char s[][100], int n)
 	newtFormAddComponents(form, label, labelword, NULL);
 	for(i=0;i<n;i++)
 		newtFormAddComponent(form, rb[i]);
-	newtPushHelpLine("·½Ïò¼üÒÆ¶¯£¬¿Õ¸ñ¼üÑ¡¶¨£¬»Ø³µÈ·¶¨£¬'q'ÍË³ö");
+	newtPushHelpLine("æ–¹å‘é”®ç§»åŠ¨ï¼Œç©ºæ ¼é”®é€‰å®šï¼Œå›è½¦ç¡®å®šï¼Œ'q'é€€å‡º");
 	newtFormRun(form, &es);
 	newtClearKeyBuffer();
 	newtPopHelpLine();
@@ -410,7 +410,7 @@ int selexp()
 	if(fp==NULL) {
 		return;
 	}
-	ntest=atoi(question("×ö¶àÉÙµÀÌâ? (×îÉÙ10µÀÌâ,×î¶à150µÀÌâ)","50"));
+	ntest=atoi(question("åšå¤šå°‘é“é¢˜? (æœ€å°‘10é“é¢˜,æœ€å¤š150é“é¢˜)","50"));
 	if(ntest<10) ntest=10;
 	else if(ntest>150) ntest=150;	
 	newtCenteredWindow(76, 20, NULL);
@@ -429,7 +429,7 @@ int selexp()
 			if(j==k0)
 				strcpy(word, w0.word);
 		}
-		sprintf(des, "Ñ¡ÔñÕıÈ·µÄ½âÊÍ µÚ%dÌâ (¹²%d¸ö£¬¶Ô%d¸ö)", i+1, ntest, cr);
+		sprintf(des, "é€‰æ‹©æ­£ç¡®çš„è§£é‡Š ç¬¬%dé¢˜ (å…±%dä¸ªï¼Œå¯¹%dä¸ª)", i+1, ntest, cr);
 		k=doselect(des, word, s, 4);
 		if(k==k0) {
 			c[i]=1;
@@ -440,7 +440,7 @@ int selexp()
 			return;
 		}
 	}
-	testreport("Ñ¡Ôñµ¥´ÊµÄÕıÈ·½âÊÍ",cr,ntest);
+	testreport("é€‰æ‹©å•è¯çš„æ­£ç¡®è§£é‡Š",cr,ntest);
 	newtPopWindow();
 }
 
@@ -455,7 +455,7 @@ int selword()
 	if(fp==NULL) {
 		return;
 	}
-	ntest=atoi(question("×ö¶àÉÙµÀÌâ? (×îÉÙ10µÀÌâ,×î¶à150µÀÌâ)","50"));
+	ntest=atoi(question("åšå¤šå°‘é“é¢˜? (æœ€å°‘10é“é¢˜,æœ€å¤š150é“é¢˜)","50"));
 	if(ntest<10) ntest=10;
 	else if(ntest>150) ntest=150;
 	newtCenteredWindow(76, 20, NULL);
@@ -474,7 +474,7 @@ int selword()
 			if(j==k0)
 				strcpy(exp, w0.exp);
 		}
-		sprintf(des, "Ñ¡Ôñ·ûºÏµÄµ¥´Ê µÚ%dÌâ (¹²%d¸ö£¬¶Ô%d¸ö)", i+1, ntest, cr);
+		sprintf(des, "é€‰æ‹©ç¬¦åˆçš„å•è¯ ç¬¬%dé¢˜ (å…±%dä¸ªï¼Œå¯¹%dä¸ª)", i+1, ntest, cr);
 		k=doselect(des, exp, s, 4);
 		if(k==k0) {
 			c[i]=1;
@@ -485,7 +485,7 @@ int selword()
 			return;
 		}
 	}
-	testreport("ÒÀ¾İº¬ÒåÑ¡µ¥´Ê",cr,ntest);
+	testreport("ä¾æ®å«ä¹‰é€‰å•è¯",cr,ntest);
 	newtPopWindow();
 }
 

@@ -8,7 +8,7 @@
 
 #define PORT	10111
 
-/* iconf µÄ¸ñÊ½: ×ªĞÅÕ¾µØÖ·	¶Ô·½×ªĞÅ°æÃæ	±¾µØ×ªÈë°æÃæ */
+/* iconf çš„æ ¼å¼: è½¬ä¿¡ç«™åœ°å€	å¯¹æ–¹è½¬ä¿¡ç‰ˆé¢	æœ¬åœ°è½¬å…¥ç‰ˆé¢ */
 
 char *iconf[] = {
 	"bbs.nju.edu.cn",
@@ -34,7 +34,7 @@ get_mail(char *host)
 	struct hostent *he;
 	char buf[200];
 	buf[199] = 0;
-//      file: ±¾µØÎÄ¼şÃû, buf: ÁÙÊ±±äÁ¿, brk: ·Ö¸ô·û.
+//      file: æœ¬åœ°æ–‡ä»¶å, buf: ä¸´æ—¶å˜é‡, brk: åˆ†éš”ç¬¦.
 
 	bzero((char *) &xs, sizeof (xs));
 	xs.sin_family = AF_INET;
@@ -46,7 +46,7 @@ get_mail(char *host)
 	fd = socket(AF_INET, SOCK_STREAM, 0);
 	if (connect(fd, (struct sockaddr *) &xs, sizeof (xs)) < 0) {
 		close(fd);
-		printf("%s: Ã»ÓĞÁ¬ÉÏ\n", host);
+		printf("%s: æ²¡æœ‰è¿ä¸Š\n", host);
 		return -1;
 	}
 	fp = fdopen(fd, "r+");

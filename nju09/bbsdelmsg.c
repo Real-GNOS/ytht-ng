@@ -5,10 +5,10 @@ bbsdelmsg_main()
 {
 	html_header(1);
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜ´¦ÀíÑ¶Ï¢, ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½å¤„ç†è®¯æ¯, è¯·å…ˆç™»å½•");
 	changemode(LOOKMSGS);
 	clear_msg(currentuser->userid);
 	u_info->unreadmsg = 0;
-	printf("ÒÑÉ¾³ıËùÓĞÑ¶Ï¢±¸·İ");
+	printf("å·²åˆ é™¤æ‰€æœ‰è®¯æ¯å¤‡ä»½");
 	return 0;
 }

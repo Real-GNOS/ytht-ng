@@ -3,7 +3,7 @@
 int
 bbsdel_main()
 {
-	//²»Ô­×Ó
+	//ä¸åŸå­
 	struct fileheader f;
 	struct userec *u, tmp;
 	char dir[80], board[80], file[80], *id;
@@ -13,7 +13,7 @@ bbsdel_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("ÇëÏÈµÇÂ¼");
+		http_fatal("è¯·å…ˆç™»å½•");
 	changemode(EDIT);
 	id = currentuser->userid;
 	getparmboard(board, sizeof(board));
@@ -21,27 +21,27 @@ bbsdel_main()
 	if (!file[0])
 		strsncpy(file, getparm("file"), 20);
 	if (strncmp(file, "M.", 2) && strncmp(file, "G.", 2))
-		http_fatal("´íÎóµÄ²ÎÊı");
+		http_fatal("é”™è¯¯çš„å‚æ•°");
 	if (strstr(file, ".."))
-		http_fatal("´íÎóµÄ²ÎÊı");
+		http_fatal("é”™è¯¯çš„å‚æ•°");
 	filetime = atoi(file + 2);
 	brd = getboard(board);
 	if (brd == 0)
-		http_fatal("°æÃæ´íÎó");
+		http_fatal("ç‰ˆé¢é”™è¯¯");
 	sprintf(dir, "boards/%s/.DIR", board);
 	ret = get_fileheader_records(dir, filetime, NA_INDEX, 1, &f, &num, 1);
 	if (ret == -1)
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	if (strcmp(id, f.owner))
 //                  && !has_BM_perm(currentuser, brd))
-		http_fatal("ÄãÎŞÈ¨É¾³ı¸ÃÎÄ");
+		http_fatal("ä½ æ— æƒåˆ é™¤è¯¥æ–‡");
 	if (!strcmp(board, "syssecurity"))
-		http_fatal("ÎŞÈ¨É¾³ıÏµÍ³¼ÇÂ¼");
+		http_fatal("æ— æƒåˆ é™¤ç³»ç»Ÿè®°å½•");
 	delete_file(dir, sizeof (struct fileheader), num + 1, NULL);
 	cancelpost(board, currentuser->userid, &f,
 		   !strcmp(currentuser->userid, f.owner));
 	updatelastpost(board);
-	printf("É¾³ı³É¹¦.<br><a href='doc?B=%d&S=%d'>·µ»Ø±¾ÌÖÂÛÇø</a>",
+	printf("åˆ é™¤æˆåŠŸ.<br><a href='doc?B=%d&S=%d'>è¿”å›æœ¬è®¨è®ºåŒº</a>",
 	     getbnumx(brd), num - 10);
 	if (!strcmp(id, f.owner)) {
 		if (getuser(f.owner, &u) > 0) {

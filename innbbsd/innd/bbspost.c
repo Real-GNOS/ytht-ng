@@ -88,7 +88,7 @@ void
 search_article(brdname)
 char *brdname;
 {
-//fileheader¶¨Òå¸ÄÁË, ÏóÕâÑùµÄĞ´.DIRµÄ·½Ê½²»ºÏÊÊÁË, ¶øÇÒËÆºõÃ»ÓĞÊ²Ã´µØ·½µ÷ÓÃÕâ¸öº¯Êı¹¦ÄÜÁË, ×¢ÊÍµô
+//fileheaderå®šä¹‰æ”¹äº†, è±¡è¿™æ ·çš„å†™.DIRçš„æ–¹å¼ä¸åˆé€‚äº†, è€Œä¸”ä¼¼ä¹æ²¡æœ‰ä»€ä¹ˆåœ°æ–¹è°ƒç”¨è¿™ä¸ªå‡½æ•°åŠŸèƒ½äº†, æ³¨é‡Šæ‰
 #if 0
 	struct fileheader head;
 	struct stat state;
@@ -237,7 +237,7 @@ void
 getrealauthor(char *buf, char *author, int len)
 {
 	char *ptr, *f1, *f2;
-	if (strncmp(buf, "¼ÄĞÅÈË: ", 8) && strncmp(buf, "·¢ĞÅÈË: ", 8))
+	if (strncmp(buf, "å¯„ä¿¡äºº: ", 8) && strncmp(buf, "å‘ä¿¡äºº: ", 8))
 		return;
 	ptr = buf + 8;
 	f1 = strsep(&ptr, " ,\n\r\t");
@@ -308,10 +308,10 @@ post_article(int usermail)
 		tailbr(local);
 		islocalpost = strcmp(local, "localpost");
 		sprintf(buf,
-			"·¢ĞÅÈË: %s (%s), ĞÅÇø: %s\n±ê  Ìâ: %s\n·¢ĞÅÕ¾: "
+			"å‘ä¿¡äºº: %s (%s), ä¿¡åŒº: %s\næ ‡  é¢˜: %s\nå‘ä¿¡ç«™: "
 			MY_BBS_NAME " (%24.24s), %s\n\n", userid,
 			record->username, ptr, subject, ctime(&now),
-			islocalpost ? "×ªĞÅ" : "Õ¾ÄÚĞÅ¼ş");
+			islocalpost ? "è½¬ä¿¡" : "ç«™å†…ä¿¡ä»¶");
 		write(fh, buf, strlen(buf));
 	}
 	while (fgets(buf, MAXLEN, stdin) != NULL) {
@@ -323,7 +323,7 @@ post_article(int usermail)
 	}
 	if (usermail) {
 
-		/*Ğ´Èë×ªĞÅµµ */
+		/*å†™å…¥è½¬ä¿¡æ¡£ */
 /*        if(islocalpost)
         {
           sprintf(outname,"%s/out.bntp",INNDHOME);
@@ -336,8 +336,8 @@ post_article(int usermail)
         }
 */
 		sprintf(buf,
-			"\n--\n\033[1;36m¡î À´Ô´:£®\033[1;42m\033[1;31m"
-			MY_BBS_NAME " " MY_BBS_DOMAIN "\033[0m£®[FROM: %s]\n",
+			"\n--\n\033[1;36mâ˜† æ¥æº:ï¼\033[1;42m\033[1;31m"
+			MY_BBS_NAME " " MY_BBS_DOMAIN "\033[0mï¼[FROM: %s]\n",
 			realfrom);
 		write(fh, buf, strlen(buf));
 	}
@@ -394,7 +394,7 @@ char *board, *file, *message;
 			fh_setowner(&header, buf, 0);
 			if (message && *message)
 				strsncpy(header.title,
-					 "<< E-mail post ÎÄÕÂÉóºËÖĞ... >>",
+					 "<< E-mail post æ–‡ç« å®¡æ ¸ä¸­... >>",
 					 sizeof (header.title));
 			else
 				strsncpy(header.title, "<< article canceled >>",
@@ -414,7 +414,7 @@ void
 expire_article(brdname, days_str, maxpost, minpost)
 char *brdname, *days_str;
 {
-	//¾İÈÏÎª, Õâ¸öº¯Ë÷Ã»ÓĞÓÃÁË
+	//æ®è®¤ä¸º, è¿™ä¸ªå‡½ç´¢æ²¡æœ‰ç”¨äº†
 #if 0
 	struct fileheader head;
 	struct stat state;

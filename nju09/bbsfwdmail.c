@@ -20,7 +20,7 @@ bbsfwdmail_main()
 	filetime = atoi(file + 2);
 	strsncpy(target, getparm("target"), 30);
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜ½øĞĞ±¾Ïî²Ù×÷");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½è¿›è¡Œæœ¬é¡¹æ“ä½œ");
 	changemode(SMAIL);
 	sprintf(dir, "mail/%c/%s/.DIR", mytoupper(currentuser->userid[0]),
 		currentuser->userid);
@@ -28,14 +28,14 @@ bbsfwdmail_main()
 		http_fatal(ptr);
 	ret = get_fileheader_records(dir, filetime, NA_INDEX, 1, &x, &ent, 1);
 	if (ret == -1)
-		http_fatal("´íÎóµÄĞÅ¼şÃû");
-	printf("<center>%s -- ×ª¼Ä/ÍÆ¼ö¸øºÃÓÑ [Ê¹ÓÃÕß: %s]<hr>\n", BBSNAME,
+		http_fatal("é”™è¯¯çš„ä¿¡ä»¶å");
+	printf("<center>%s -- è½¬å¯„/æ¨èç»™å¥½å‹ [ä½¿ç”¨è€…: %s]<hr>\n", BBSNAME,
 	       currentuser->userid);
 
 	if (target[0]) {
 		if (!strstr(target, "@")) {
 			if (getuser(target, &up) <= 0)
-				http_fatal("´íÎóµÄÊ¹ÓÃÕßÕÊºÅ");
+				http_fatal("é”™è¯¯çš„ä½¿ç”¨è€…å¸å·");
 			strcpy(target, up->userid);
 		}
 		snprintf(bbsfwdmail_tmpfn, 80, "bbstmpfs/tmp/bbsfwdmail.%s.%d",
@@ -51,11 +51,11 @@ bbsfwdmail_main()
 			if(fp1)
 				fclose(fp1);
 			http_fatal
-			    ("ĞÅ¼şÄÚÈİÒÑ¶ªÊ§£¬»òÓÉÓÚÆäËûÄÚ²¿´íÎóµ¼ÖÂ×ª¼ÄÊ§°Ü");
+			    ("ä¿¡ä»¶å†…å®¹å·²ä¸¢å¤±ï¼Œæˆ–ç”±äºå…¶ä»–å†…éƒ¨é”™è¯¯å¯¼è‡´è½¬å¯„å¤±è´¥");
 		}
 		if (fgets(buf, 256, fp1) != 0) {
-			if (!strncmp(buf, "·¢ĞÅÈË: ", 8)
-			    || !strncmp(buf, "¼ÄĞÅÈË: ", 8)) {
+			if (!strncmp(buf, "å‘ä¿¡äºº: ", 8)
+			    || !strncmp(buf, "å¯„ä¿¡äºº: ", 8)) {
 				for (i = 0; i < 6; i++) {
 					if (fgets(buf, 256, fp1) == 0)
 						break;
@@ -66,10 +66,10 @@ bbsfwdmail_main()
 				rewind(fp1);
 		}
 		fprintf(fp,
-			"\033[m\033[1m¡¾ ÒÔÏÂÎÄ×Ö×ª¼Ä×Ô \033[32m%s \033[m\033[1mµÄĞÅÏä ¡¿\n",
+			"\033[m\033[1mã€ ä»¥ä¸‹æ–‡å­—è½¬å¯„è‡ª \033[32m%s \033[m\033[1mçš„ä¿¡ç®± ã€‘\n",
 			currentuser->userid);
 		fprintf(fp,
-			"\033[m\033[1m¡¾ Ô­ÎÄÓÉ \033[32m%s \033[m\033[1mÓÚ \033[0m%s\033[1m ·¢±í ¡¿\033[m\n",
+			"\033[m\033[1mã€ åŸæ–‡ç”± \033[32m%s \033[m\033[1mäº \033[0m%s\033[1m å‘è¡¨ ã€‘\033[m\n",
 			fh2owner(&x), Ctime(x.filetime));
 		while (1) {
 			retv = fread(buf, 1, sizeof (buf), fp1);
@@ -78,7 +78,7 @@ bbsfwdmail_main()
 			fwrite(buf, 1, retv, fp);
 		}
 		fprintf(fp,
-		"--\n\033[m\033[1;32m¡ù ×ª¼Ä:£®%s %s£®[FROM: %-.20s]\033[m\n",
+		"--\n\033[m\033[1;32mâ€» è½¬å¯„:ï¼%s %sï¼[FROM: %-.20s]\033[m\n",
 		MY_BBS_NAME, MY_BBS_DOMAIN, fromhost);
 		fclose(fp1);
 		fclose(fp);
@@ -88,15 +88,15 @@ bbsfwdmail_main()
 	}
 	loaduserdata(currentuser->userid, &currentdata);
 	printf("<table><tr><td>\n");
-	printf("ÎÄÕÂ±êÌâ: %s<br>\n", nohtml(x.title));
-	printf("ÎÄÕÂ×÷Õß: %s<br>\n", fh2owner(&x));
-	printf("ĞÅ¼ş³ö´¦: %s µÄĞÅÏä<br>\n", currentuser->userid);
+	printf("æ–‡ç« æ ‡é¢˜: %s<br>\n", nohtml(x.title));
+	printf("æ–‡ç« ä½œè€…: %s<br>\n", fh2owner(&x));
+	printf("ä¿¡ä»¶å‡ºå¤„: %s çš„ä¿¡ç®±<br>\n", currentuser->userid);
 	printf("<form action=bbsfwdmail method=post>\n");
 	printf("<input type=hidden name=file value=%s>", file);
 	printf
-	    ("°ÑÎÄÕÂ×ª¼Ä¸ø <input name=target size=30 maxlength=30 value='%s'> (ÇëÊäÈë¶Ô·½µÄid»òemailµØÖ·). <br>\n",
+	    ("æŠŠæ–‡ç« è½¬å¯„ç»™ <input name=target size=30 maxlength=30 value='%s'> (è¯·è¾“å…¥å¯¹æ–¹çš„idæˆ–emailåœ°å€). <br>\n",
 	     void1(nohtml(currentdata.email)));
-	printf("<input type=submit value=È·¶¨×ª¼Ä></form>");
+	printf("<input type=submit value=ç¡®å®šè½¬å¯„></form>");
 	return 0;
 }
 
@@ -105,13 +105,13 @@ do_fwdmail(char *fn, struct fileheader *x, char *target)
 {
 	char title[512];
 	if (!file_exist(fn))
-		http_fatal("ĞÅ¼şÄÚÈİÒÑ¶ªÊ§, ÎŞ·¨×ª¼Ä");
-	sprintf(title, "[×ª¼Ä] %s", x->title);
+		http_fatal("ä¿¡ä»¶å†…å®¹å·²ä¸¢å¤±, æ— æ³•è½¬å¯„");
+	sprintf(title, "[è½¬å¯„] %s", x->title);
 	title[60] = 0;
 	post_mail(target, title, fn, currentuser->userid,
 		  currentuser->username, fromhost, -1, 0);
-	printf("ÎÄÕÂÒÑ×ª¼Ä¸ø'%s'<br>\n", nohtml(target));
-	printf("[<a href='javascript:history.go(-2)'>·µ»Ø</a>]");
+	printf("æ–‡ç« å·²è½¬å¯„ç»™'%s'<br>\n", nohtml(target));
+	printf("[<a href='javascript:history.go(-2)'>è¿”å›</a>]");
 	return 0;
 }
 

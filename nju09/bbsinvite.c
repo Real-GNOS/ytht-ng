@@ -4,20 +4,20 @@ static int
 printInviteForm()
 {
 	printf("<div class=line></div><div class=content0 align=left>"
-	       "<b>ÑûÇë×Ô¼ºµÄÅóÓÑµ½" MY_BBS_NAME " BBS À´</b><br>"
-	       "ÌîÐ´ÈçÏÂµÄ±í¸ñ£¬ÏµÍ³»á×Ô¶¯·¢ËÍÒ»·âÑûÇëÐÅ¸øÄãµÄÅóÓÑ£¬"
-	       "Èç¹ûËû/ËýÊÕµ½ÁËÐÅ£¬²¢ÇÒ½øÐÐ×¢²á£¬ÏµÍ³»á×Ô¶¯°Ñ¸ÃÓÃ»§¼ÓÈëµ½ÄãµÄºÃÓÑÃûµ¥Àï¡£"
-	       "Í¬Ê±ÄãµÄÉúÃüÖµÒ²»áÔö¼Ó 50 µã£¡<br>&nbsp;"
+	       "<b>é‚€è¯·è‡ªå·±çš„æœ‹å‹åˆ°" MY_BBS_NAME " BBS æ¥</b><br>"
+	       "å¡«å†™å¦‚ä¸‹çš„è¡¨æ ¼ï¼Œç³»ç»Ÿä¼šè‡ªåŠ¨å‘é€ä¸€å°é‚€è¯·ä¿¡ç»™ä½ çš„æœ‹å‹ï¼Œ"
+	       "å¦‚æžœä»–/å¥¹æ”¶åˆ°äº†ä¿¡ï¼Œå¹¶ä¸”è¿›è¡Œæ³¨å†Œï¼Œç³»ç»Ÿä¼šè‡ªåŠ¨æŠŠè¯¥ç”¨æˆ·åŠ å…¥åˆ°ä½ çš„å¥½å‹åå•é‡Œã€‚"
+	       "åŒæ—¶ä½ çš„ç”Ÿå‘½å€¼ä¹Ÿä¼šå¢žåŠ  50 ç‚¹ï¼<br>&nbsp;"
 	       "<form action=bbsinvite?doit=1 method=post>"
-	       "<table><tr><td align=right><nobr>Ëû/ËýµÄ email£º</nobr></td>"
+	       "<table><tr><td align=right><nobr>ä»–/å¥¹çš„ emailï¼š</nobr></td>"
 	       "<td align=left><input type=text name=ivemail maxlength=55 value=''></td></tr>"
-	       "<tr><td align=right>Ëû/ËýµÄÃû×Ö£º</td>"
+	       "<tr><td align=right>ä»–/å¥¹çš„åå­—ï¼š</td>"
 	       "<td align=left><input type=text name=ivname value=''></td></tr>"
-	       "<tr><td align=right>ÑûÇëÁôÑÔ£º</td>"
+	       "<tr><td align=right>é‚€è¯·ç•™è¨€ï¼š</td>"
 	       "<td align=left><textarea name=note cols=55 rows=5 wrap=virtual>"
-	       "¿ìÀ´" MY_BBS_NAME " BBS ½¨Á¢¸öÓÃ»§°É"
+	       "å¿«æ¥" MY_BBS_NAME " BBS å»ºç«‹ä¸ªç”¨æˆ·å§"
 	       "</textarea></td></tr>"
-	       "</table><input type=submit value='È·¶¨'></form>"
+	       "</table><input type=submit value='ç¡®å®š'></form>"
 	       "</div><div class=line></div>");
 	return 0;
 }
@@ -33,7 +33,7 @@ bbsinvite_main()
 	printf("<body><div class=swidth>");
 	if (!loginok || isguest
 	    || (currentuser->userlevel & PERM_DEFAULT) != PERM_DEFAULT)
-		http_fatal("´Ò´Ò¹ý¿ÍÎÞ·¨·¢ËÍÑûÇë, ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢æ— æ³•å‘é€é‚€è¯·, è¯·å…ˆç™»å½•");
 	changemode(MMENU);
 	if (atoi(getparm("doit")) == 0) {
 		printInviteForm();
@@ -45,20 +45,20 @@ bbsinvite_main()
 	strsncpy(ivname, getparm("ivname"), sizeof (ivname));
 	note = getparm("note");
 	if (!*ivemail || !*ivname)
-		http_fatal("±»ÑûÇëÈËµÄ email ºÍÃû×Ö¶¼ÐèÒªÌîÐ´");
+		http_fatal("è¢«é‚€è¯·äººçš„ email å’Œåå­—éƒ½éœ€è¦å¡«å†™");
 	if (!trustEmail(ivemail))
-		http_fatal("¸Ã email ÎÞÐ§£¬»òÕßÆäÊ¹ÓÃÕßÒÑ¾­ÔÚ±¾Õ¾×¢²á");
+		http_fatal("è¯¥ email æ— æ•ˆï¼Œæˆ–è€…å…¶ä½¿ç”¨è€…å·²ç»åœ¨æœ¬ç«™æ³¨å†Œ");
 	sprintf(tmpfn, "bbstmpfs/tmp/bbsinvite.%d", (int) getpid());
 	f_write(tmpfn, note);
 	retv = sendInvitation(currentuser->userid, ivemail, ivname, tmpfn);
 	unlink(tmpfn);
 	if (retv < 0) {
-		http_fatal("·¢ËÍ email Ê§°Ü£¬´úÂë %d", retv);
+		http_fatal("å‘é€ email å¤±è´¥ï¼Œä»£ç  %d", retv);
 	}
 	tracelog("%s invite %s %s", currentuser->userid, ivemail, ivname);
 
-	printf("<br>³É¹¦¸ø %s ·¢ËÍÑûÇë£¡<br>", ivname);
-	printf("<a href=bbsinvite>ÔÙ·¢ËÍ¼¸¸öÑûÇë</a>");
+	printf("<br>æˆåŠŸç»™ %s å‘é€é‚€è¯·ï¼<br>", ivname);
+	printf("<a href=bbsinvite>å†å‘é€å‡ ä¸ªé‚€è¯·</a>");
 	printf("</div></body></html>");
 	return 0;
 }

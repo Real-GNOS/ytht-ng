@@ -131,10 +131,10 @@ char *name;
   }
   if(!in_join && !in_serv)
   {
-    display_comment("ÄãÒª²é¿´ÄÇÒ»×À?");
+    display_comment("ä½ è¦æŸ¥çœ‹é‚£ä¸€æ¡Œ?");
     return;
   }
-  display_comment("----------------   ´Ë×ÀÊ¹ÓÃÕß   ------------------");
+  display_comment("----------------   æ­¤æ¡Œä½¿ç”¨è€…   ------------------");
   msg_buf[0]=0;
   for(i=1;i<MAX_PLAYER;i++)
   {
@@ -156,25 +156,25 @@ char *name;
 
 help()
 {
-  send_gps_line("-----------------   Ê¹ÓÃËµÃ÷   -------------------");
-  send_gps_line("/HELP          /H   ²é¿´Ê¹ÓÃËµÃ÷");
-  send_gps_line("/TABLE         /T   ²é¿´ËùÓĞµÄ×À");
-  send_gps_line("/FREE               ²é¿´Ä¿Ç°ÈËÊıÎ´ÂúµÄ×À");
-  send_gps_line("/PLAYER        /P   ²é¿´Ä¿Ç°ÔÚÏßÉÏµÄÊ¹ÓÃÕß");
-  send_gps_line("/LURKER             ²é¿´ÏĞÖÃµÄÊ¹ÓÃÕß");
-  send_gps_line("/FIND <Ãû³Æ>        ÕÒÑ°´ËÊ¹ÓÃÕß");
-  send_gps_line("/WHO <Ãû³Æ>    /W   ²é¿´´Ë×ÀµÄÊ¹ÓÃÕß");
-  send_gps_line("/SERV          /S   ¿ª×À");
-  send_gps_line("/JOIN <Ãû³Æ>   /J   ¼ÓÈëÒ»×À");
-  send_gps_line("/MSG <Ãû³Æ> <Ñ¶Ï¢>  ËÍÑ¶Ï¢¸øÌØ¶¨Ê¹ÓÃÕß");
-  send_gps_line("/INVITE <Ãû³Æ>      ÑûÇëÊ¹ÓÃÕßµ½´Ë×À");
-  send_gps_line("/KICK <Ãû³Æ>        ½«Ê¹ÓÃÕßÌß³ö´Ë×À (×À³¤²Å¿ÉÓÃ)");
-  send_gps_line("/NOTE <¸½×¢>        ¸ü¸Ä´Ë×ÀµÄ¸½×¢");
-  send_gps_line("/LEAVE         /L   Àë¿ªÒ»×À");
-  send_gps_line("/STAT <Ãû³Æ>        ¿´Ê¹ÓÃÕß×´Ì¬");
-  send_gps_line("/BEEP [ON|OFF]      Éè¶¨ÉùÒô¿ª¹Ø");
-  send_gps_line("/PASSWD             ¸ü¸ÄÃÜÂë");
-  send_gps_line("/QUIT          /Q   Àë¿ª");
+  send_gps_line("-----------------   ä½¿ç”¨è¯´æ˜   -------------------");
+  send_gps_line("/HELP          /H   æŸ¥çœ‹ä½¿ç”¨è¯´æ˜");
+  send_gps_line("/TABLE         /T   æŸ¥çœ‹æ‰€æœ‰çš„æ¡Œ");
+  send_gps_line("/FREE               æŸ¥çœ‹ç›®å‰äººæ•°æœªæ»¡çš„æ¡Œ");
+  send_gps_line("/PLAYER        /P   æŸ¥çœ‹ç›®å‰åœ¨çº¿ä¸Šçš„ä½¿ç”¨è€…");
+  send_gps_line("/LURKER             æŸ¥çœ‹é—²ç½®çš„ä½¿ç”¨è€…");
+  send_gps_line("/FIND <åç§°>        æ‰¾å¯»æ­¤ä½¿ç”¨è€…");
+  send_gps_line("/WHO <åç§°>    /W   æŸ¥çœ‹æ­¤æ¡Œçš„ä½¿ç”¨è€…");
+  send_gps_line("/SERV          /S   å¼€æ¡Œ");
+  send_gps_line("/JOIN <åç§°>   /J   åŠ å…¥ä¸€æ¡Œ");
+  send_gps_line("/MSG <åç§°> <è®¯æ¯>  é€è®¯æ¯ç»™ç‰¹å®šä½¿ç”¨è€…");
+  send_gps_line("/INVITE <åç§°>      é‚€è¯·ä½¿ç”¨è€…åˆ°æ­¤æ¡Œ");
+  send_gps_line("/KICK <åç§°>        å°†ä½¿ç”¨è€…è¸¢å‡ºæ­¤æ¡Œ (æ¡Œé•¿æ‰å¯ç”¨)");
+  send_gps_line("/NOTE <é™„æ³¨>        æ›´æ”¹æ­¤æ¡Œçš„é™„æ³¨");
+  send_gps_line("/LEAVE         /L   ç¦»å¼€ä¸€æ¡Œ");
+  send_gps_line("/STAT <åç§°>        çœ‹ä½¿ç”¨è€…çŠ¶æ€");
+  send_gps_line("/BEEP [ON|OFF]      è®¾å®šå£°éŸ³å¼€å…³");
+  send_gps_line("/PASSWD             æ›´æ”¹å¯†ç ");
+  send_gps_line("/QUIT          /Q   ç¦»å¼€");
   send_gps_line("--------------------------------------------------");
 }
 
@@ -196,7 +196,7 @@ char *msg;
     switch(cmd_id)
     {
       case 0:
-        send_gps_line("Ã»ÓĞÕâ¸öÖ¸Áî");
+        send_gps_line("æ²¡æœ‰è¿™ä¸ªæŒ‡ä»¤");
         break;
       case TABLE:
       case S_TABLE:
@@ -214,12 +214,12 @@ char *msg;
       case S_JOIN:
         if(!pass_login)
         {
-          display_comment("ÇëÏÈ login Ò»¸öÃû³Æ");
+          display_comment("è¯·å…ˆ login ä¸€ä¸ªåç§°");
           break;
         }
         if(in_join || in_serv)
         {
-          display_comment("ÇëÏÈÀë¿ª´Ë×À");
+          display_comment("è¯·å…ˆç¦»å¼€æ­¤æ¡Œ");
           break;
         }
         clear_variable();
@@ -243,12 +243,12 @@ char *msg;
       case S_SERV:
         if(!pass_login)
         {          
-          display_comment("ÇëÏÈ login Ò»¸öÃû³Æ");
+          display_comment("è¯·å…ˆ login ä¸€ä¸ªåç§°");
           break;
         }
         if(in_join || in_serv)
         {
-          display_comment("ÇëÏÈÀë¿ª´Ë×À");
+          display_comment("è¯·å…ˆç¦»å¼€æ­¤æ¡Œ");
           break;
         }
         clear_variable();
@@ -287,7 +287,7 @@ char *msg;
         }
         strcpy(player[1].name,my_name);
         player[1].in_table=1;
-        send_gps_line("¿ª×À");
+        send_gps_line("å¼€æ¡Œ");
         break;
       case QUIT:
       case S_QUIT:
@@ -395,7 +395,7 @@ show_allcard(cmd_argv[2][0]-'0');
       case FIND:
         if(narg<2)
         {
-          display_comment("ÄãÒªÕÒË­ÄØ?");
+          display_comment("ä½ è¦æ‰¾è°å‘¢?");
           break;
         }
         sprintf(msg_buf,"021%s",cmd_argv[2]);
@@ -417,7 +417,7 @@ show_allcard(cmd_argv[2][0]-'0');
       case BEEP:
         if(narg<2)
         {
-          sprintf(msg_buf,"Ä¿Ç°ÉùÒôÉè¶¨Îª%s",(set_beep==1) ? "¿ªÆô":"¹Ø±Õ");
+          sprintf(msg_buf,"ç›®å‰å£°éŸ³è®¾å®šä¸º%s",(set_beep==1) ? "å¼€å¯":"å…³é—­");
           display_comment(msg_buf);
         }
         else
@@ -426,28 +426,28 @@ show_allcard(cmd_argv[2][0]-'0');
           if(strcmp(ans_buf,"ON")==0)
           {
             set_beep=1;
-            display_comment("¿ªÆôÉùÒô");
+            display_comment("å¼€å¯å£°éŸ³");
           }
           if(strcmp(ans_buf,"OFF")==0)
           {
             set_beep=0;
-            display_comment("¹Ø±ÕÉùÒô");
+            display_comment("å…³é—­å£°éŸ³");
           }
         }
         break;
       case PASSWD:
         ans_buf[0]=0;
-        ask_question("ÇëÊäÈëÄãÔ­À´µÄÃÜÂë£º",ans_buf,8,0);
+        ask_question("è¯·è¾“å…¥ä½ åŸæ¥çš„å¯†ç ï¼š",ans_buf,8,0);
         ans_buf[8]=0;
         if(strcmp(my_pass,ans_buf)!=0)
         {
-          wait_a_key("ÃÜÂë´íÎó,¸ü¸ÄÊ§°Ü!");
+          wait_a_key("å¯†ç é”™è¯¯,æ›´æ”¹å¤±è´¥!");
           break;
         }
         ans_buf[0]=0;
-        ask_question("ÇëÊäÈëÄãÒª¸ü¸ÄµÄÃÜÂë£º",ans_buf,8,0);
+        ask_question("è¯·è¾“å…¥ä½ è¦æ›´æ”¹çš„å¯†ç ï¼š",ans_buf,8,0);
         ans_buf1[0]=0;
-        ask_question("ÇëÔÙÊäÈëÒ»´ÎÈ·ÈÏ£º",ans_buf1,8,0);
+        ask_question("è¯·å†è¾“å…¥ä¸€æ¬¡ç¡®è®¤ï¼š",ans_buf1,8,0);
         ans_buf[8]=0;
         ans_buf1[8]=0;
         if(strcmp(ans_buf,ans_buf1)==0)
@@ -455,11 +455,11 @@ show_allcard(cmd_argv[2][0]-'0');
           sprintf(msg_buf,"104%s",ans_buf);
           write_msg(gps_sockfd,msg_buf);
           strcpy(my_pass,ans_buf);
-          wait_a_key("ÃÜÂëÒÑ¸ü¸Ä!");
+          wait_a_key("å¯†ç å·²æ›´æ”¹!");
         }
         else
         {
-          wait_a_key("Á½´ÎÃÜÂë²»Í¬,¸ü¸ÄÊ§°Ü!");
+          wait_a_key("ä¸¤æ¬¡å¯†ç ä¸åŒ,æ›´æ”¹å¤±è´¥!");
         }
         break;
       case KICK:
@@ -469,20 +469,20 @@ show_allcard(cmd_argv[2][0]-'0');
         {
           if(narg<2)
           {
-            display_comment("Òª°ÑË­Ìß³öÈ¥ÄØ?");
+            display_comment("è¦æŠŠè°è¸¢å‡ºå»å‘¢?");
           }
           else
           {
             if(strcmp(my_name,cmd_argv[2])==0)
             {
-              display_comment("±§Ç¸, ×Ô¼º²»ÄÜÌß×Ô¼º");
+              display_comment("æŠ±æ­‰, è‡ªå·±ä¸èƒ½è¸¢è‡ªå·±");
               break;
             }
             for(i=2;i<MAX_PLAYER;i++)
             {
               if(player[i].in_table && strcmp(player[i].name,cmd_argv[2])==0)
               {
-                sprintf(msg_buf,"101%s ±»Ìß³ö´Ë×À",cmd_argv[2]);
+                sprintf(msg_buf,"101%s è¢«è¸¢å‡ºæ­¤æ¡Œ",cmd_argv[2]);
                 display_comment(msg_buf+3);
                 broadcast_msg(1,msg_buf);
                 write_msg(player[i].sockfd,"200");
@@ -490,12 +490,12 @@ show_allcard(cmd_argv[2][0]-'0');
                 goto finish_kick;
               }
             }
-            display_comment("´Ë×ÀÃ»ÓĞÕâ¸öÈË");
+            display_comment("æ­¤æ¡Œæ²¡æœ‰è¿™ä¸ªäºº");
           }
         }
         else
         {
-          display_comment("´ËÃüÁîÖ»ÓĞ×À³¤¿ÉÓÃ");
+          display_comment("æ­¤å‘½ä»¤åªæœ‰æ¡Œé•¿å¯ç”¨");
         }
         finish_kick:;
         break;
@@ -509,12 +509,12 @@ show_allcard(cmd_argv[2][0]-'0');
       case INVITE:
         if(narg<2)
         {
-          display_comment("Äã´òËãÑûÇëË­?");
+          display_comment("ä½ æ‰“ç®—é‚€è¯·è°?");
           break;
         }
         sprintf(msg_buf,"008%s",cmd_argv[2]);
         write_msg(gps_sockfd,msg_buf);
-        sprintf(msg_buf,"ÑûÇë %s ¼ÓÈë´Ë×À",cmd_argv[2]);
+        sprintf(msg_buf,"é‚€è¯· %s åŠ å…¥æ­¤æ¡Œ",cmd_argv[2]);
         display_comment(msg_buf);
         break;
       default:

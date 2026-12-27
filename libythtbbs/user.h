@@ -13,7 +13,7 @@ struct userec {			/* Structure used to hold information in */
 	char nouse[2];
 	unsigned long int lasthost;
 	char username[NAMELEN];
-	unsigned short numdays;	//Ôø¾­µÇÂ¼µÄÌìÊı
+	unsigned short numdays;	//æ›¾ç»ç™»å½•çš„å¤©æ•°
 	short mailsize;         //in kilobytes
 	unsigned int numlogins;
 	unsigned int numposts;
@@ -54,7 +54,7 @@ struct old_userec {		/* Structure used to hold information in */
 	char flags[2];
 	char passwd[OLDPASSLEN];
 	char username[NAMELEN];
-	unsigned short numdays;	//Ôø¾­µÇÂ¼µÄÌìÊı
+	unsigned short numdays;	//æ›¾ç»ç™»å½•çš„å¤©æ•°
 	char unuse[30];
 	time_t dietime;
 	time_t lastlogout;
@@ -78,7 +78,7 @@ struct override {
 	char exp[40];
 };
 
-/* mytoupper: ½«ÖĞÎÄIDÓ³Éäµ½A-ZµÄÄ¿Â¼ÖĞ */
+/* mytoupper: å°†ä¸­æ–‡IDæ˜ å°„åˆ°A-Zçš„ç›®å½•ä¸­ */
 static inline char
 mytoupper(unsigned char ch)
 {

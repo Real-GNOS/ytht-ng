@@ -49,7 +49,7 @@ int line;
 
 	move(line, 0);
 	clrtoeol();
-	prints("ËÍÒôĞÅ¸ø:%-12s    ÇëÊäÈëÒôĞÅÄÚÈİ£¬Ctrl+Q »»ĞĞ:", uid);
+	prints("é€éŸ³ä¿¡ç»™:%-12s    è¯·è¾“å…¥éŸ³ä¿¡å†…å®¹ï¼ŒCtrl+Q æ¢è¡Œ:", uid);
 	memset(msg, 0, sizeof (msg));
 	while (1) {
 		i = multi_getdata(line + 1, 0, 79, NULL, msg, MAX_MSG_SIZE, 11,
@@ -58,7 +58,7 @@ int line;
 			return 0;
 
 		getdata(line + i + 1, 0,
-			"È·¶¨ÒªËÍ³öÂğ(Y)ÊÇµÄ (N)²»Òª (E)ÔÙ±à¼­? [Y]: ", genbuf,
+			"ç¡®å®šè¦é€å‡ºå—(Y)æ˜¯çš„ (N)ä¸è¦ (E)å†ç¼–è¾‘? [Y]: ", genbuf,
 			2, DOECHO, 1);
 		if (genbuf[0] == 'e' || genbuf[0] == 'E')
 			continue;
@@ -72,7 +72,7 @@ int
 canmsg(uin)
 struct user_info *uin;
 {
-	if (!strcmp(uin->userid, "guest") || !strcmp(uin->userid, "SYSOP"))	//guest ¾Í²»ÊÕ msg ÁË
+	if (!strcmp(uin->userid, "guest") || !strcmp(uin->userid, "SYSOP"))	//guest å°±ä¸æ”¶ msg äº†
 		return NA;
 	if (isreject(uin, &uinfo))
 		return NA;
@@ -132,10 +132,10 @@ int userpid;
 		modify_user_mode(MSG);
 	}
 	if (uid == NULL) {
-		prints("<ÊäÈëÊ¹ÓÃÕß´úºÅ>\n");
+		prints("<è¾“å…¥ä½¿ç”¨è€…ä»£å·>\n");
 		move(1, 0);
 		clrtoeol();
-		prints("ËÍÑ¶Ï¢¸ø: ");
+		prints("é€è®¯æ¯ç»™: ");
 		usercomplete(NULL, uident);
 		if (uident[0] == '\0') {
 			clear();
@@ -143,7 +143,7 @@ int userpid;
 		}
 		if (!getuser(uident, &lookupuser)) {
 			move(2, 0);
-			prints("´íÎóµÄÕÊºÅ\n");
+			prints("é”™è¯¯çš„å¸å·\n");
 			pressreturn();
 			return 0;
 		}
@@ -234,7 +234,7 @@ struct user_info *uin;
 		return -1;
 	move(1, 0);
 	clrtoeol();
-	prints("\033[1;32mÕı¶Ô %s ¹ã²¥... \033[m", uin->userid);
+	prints("\033[1;32mæ­£å¯¹ %s å¹¿æ’­... \033[m", uin->userid);
 	refresh();
 	do_sendmsg(uin->userid, uin, buf2, 0, uin->pid);
 	return 0;
@@ -248,7 +248,7 @@ struct user_info *uin;
 		return -1;
 	move(1, 0);
 	clrtoeol();
-	prints("\033[1;32mÕı¶Ô %s ¹ã²¥.... \033[m", uin->userid);
+	prints("\033[1;32mæ­£å¯¹ %s å¹¿æ’­.... \033[m", uin->userid);
 	refresh();
 	do_sendmsg(uin->userid, uin, buf2, 0, uin->pid);
 	return 0;
@@ -265,7 +265,7 @@ struct user_info *uin;
 	if (myfriend(uin->uid)) {
 		move(1, 0);
 		clrtoeol();
-		prints("\033[1;32mÕıÔÚËÍÑ¶Ï¢¸ø %s...  \033[m", uin->userid);
+		prints("\033[1;32mæ­£åœ¨é€è®¯æ¯ç»™ %s...  \033[m", uin->userid);
 		refresh();
 		do_sendmsg(uin->userid, uin, buf2, 3, uin->pid);
 	}
@@ -282,7 +282,7 @@ struct user_info *uin;
 	if (hisfriend(uin)) {
 		move(1, 0);
 		clrtoeol();
-		prints("\033[1;32mÕıÔÚËÍÑ¶Ï¢¸ø %s...  \033[m", uin->userid);
+		prints("\033[1;32mæ­£åœ¨é€è®¯æ¯ç»™ %s...  \033[m", uin->userid);
 		refresh();
 		do_sendmsg(uin->userid, uin, buf2, 3, uin->pid);
 	}
@@ -297,11 +297,11 @@ wall()
 	modify_user_mode(MSG);
 	move(2, 0);
 	clrtobot();
-	if (!get_msg("ËùÓĞÊ¹ÓÃÕß", buf2, 1)) {
+	if (!get_msg("æ‰€æœ‰ä½¿ç”¨è€…", buf2, 1)) {
 		return 0;
 	}
 	apply_ulist(dowall);
-	prints("\nÒÑ¾­¹ã²¥Íê±Ï...\n");
+	prints("\nå·²ç»å¹¿æ’­å®Œæ¯•...\n");
 	pressanykey();
 	return 1;
 }
@@ -314,11 +314,11 @@ wall_telnet()
 	modify_user_mode(MSG);
 	move(2, 0);
 	clrtobot();
-	if (!get_msg("telnetÓÃ»§", buf2, 1)) {
+	if (!get_msg("telnetç”¨æˆ·", buf2, 1)) {
 		return 0;
 	}
 	apply_ulist(dowall_telnet);
-	prints("\nÒÑ¾­¹ã²¥Íê±Ï...\n");
+	prints("\nå·²ç»å¹¿æ’­å®Œæ¯•...\n");
 	pressanykey();
 	return 1;
 }
@@ -327,7 +327,7 @@ void
 r_msg2()
 {
 	char buf[MAX_MSG_SIZE];
-	char savebuffer[25][LINELEN * 3];
+	char savebuffer[25][LINELEN * (sizeof(uint32_t) + 2) + 4];
 	char outmsg[MAX_MSG_SIZE * 2];
 	int line, tmpansi;
 	int i, y, x, ch, count;
@@ -396,10 +396,10 @@ r_msg2()
 			}
 
 			prints
-			    ("µÚ %d ÌõÏûÏ¢£¬¹² %d ÌõÏûÏ¢£¬»Ø¸´ %s(%s)£¬»»ĞĞ°´ Ctrl+Q\n",
+			    ("ç¬¬ %d æ¡æ¶ˆæ¯ï¼Œå…± %d æ¡æ¶ˆæ¯ï¼Œå›å¤ %s(%s)ï¼Œæ¢è¡ŒæŒ‰ Ctrl+Q\n",
 			     MsgNum + 1, count, head.id,
 			     (online_test
-			      && !invisible) ? "ÔÚÏß" : "\033[1;32mÀëÏß\033[m");
+			      && !invisible) ? "åœ¨çº¿" : "\033[1;32mç¦»çº¿\033[m");
 			if (msgperm_test) {
 				ch = multi_getdata(line + 1, 0, 79, NULL,
 						   buf, MAX_MSG_SIZE, 11, 1);
@@ -418,7 +418,7 @@ r_msg2()
 						prints("\n");
 						clrtoeol();
 						prints
-						    ("\033[1;32m°ïÄãËÍ³öÑ¶Ï¢¸ø %s ÁË!\033[m",
+						    ("\033[1;32må¸®ä½ é€å‡ºè®¯æ¯ç»™ %s äº†!\033[m",
 						     usid);
 						refresh();
 						sleep(1);
@@ -427,7 +427,7 @@ r_msg2()
 					prints("\n");
 					clrtoeol();
 					prints
-					    ("\033[1;33m¿ÕÑ¶Ï¢, ËùÒÔ²»ËÍ³ö.\033[m");
+					    ("\033[1;33mç©ºè®¯æ¯, æ‰€ä»¥ä¸é€å‡º.\033[m");
 					refresh();
 					sleep(1);
 				}
@@ -436,7 +436,7 @@ r_msg2()
 				prints("\n");
 				clrtoeol();
 				prints
-				    ("\033[1;32mÎŞ·¨·¢Ñ¶Ï¢¸ø %s! Çë°´ÉÏ:[^Z ¡ü] »òÏÂ:[^A ¡ı] »ò°´ÆäËû¼üÀë¿ª \033[m",
+				    ("\033[1;32mæ— æ³•å‘è®¯æ¯ç»™ %s! è¯·æŒ‰ä¸Š:[^Z â†‘] æˆ–ä¸‹:[^A â†“] æˆ–æŒ‰å…¶ä»–é”®ç¦»å¼€ \033[m",
 				     usid);
 				ch = igetkey();
 				if (ch == Ctrl('Z') || ch == KEY_UP) {
@@ -470,7 +470,7 @@ r_msg(int sig)
 {
 	char buf[MAX_MSG_SIZE];
 	char outmsg[MAX_MSG_SIZE * 2];
-	char savebuffer[25][LINELEN * 3];
+	char savebuffer[25][LINELEN * (sizeof(uint32_t) + 2) + 4];
 	int line, tmpansi, i;
 	int y, x, premsg = NA, newmsg;
 	int count;
@@ -514,7 +514,7 @@ r_msg(int sig)
 		move(0, 0);
 		prints("%s", outmsg);
 		clrtoeol();
-		prints("µÚ %d ÌõÏûÏ¢£¬»¹ÓĞ %d ÌõĞÂÏûÏ¢ °´r»Ø¸´", count + 1,
+		prints("ç¬¬ %d æ¡æ¶ˆæ¯ï¼Œè¿˜æœ‰ %d æ¡æ–°æ¶ˆæ¯ æŒ‰rå›å¤", count + 1,
 		       newmsg - 1);
 		getyx(&line, &i);
 		if (USERDEFINE(currentuser, DEF_MSGGETKEY)) {
@@ -567,11 +567,11 @@ r_msg(int sig)
 					if (msgperm_test) {
 						clrtoeol();
 						prints
-						    ("£¬»ØÑ¶Ï¢¸ø %s (%s)£¬Ctrl+Q»»ĞĞ: ",
+						    ("ï¼Œå›è®¯æ¯ç»™ %s (%s)ï¼ŒCtrl+Qæ¢è¡Œ: ",
 						     usid, (online_test
 							    && !invisible) ?
-						     "ÔÚÏß" :
-						     "\033[1;32mÀëÏß\033[m");
+						     "åœ¨çº¿" :
+						     "\033[1;32mç¦»çº¿\033[m");
 						move(line + 1, 0);
 						clrtoeol();
 						multi_getdata(line + 1, 0, 79,
@@ -588,7 +588,7 @@ r_msg(int sig)
 								prints("\n");
 								clrtoeol();
 								prints
-								    ("\033[1;32m°ïÄãËÍ³öÑ¶Ï¢¸ø %s ÁË!\033[m",
+								    ("\033[1;32må¸®ä½ é€å‡ºè®¯æ¯ç»™ %s äº†!\033[m",
 								     usid);
 								refresh();
 								sleep(1);
@@ -597,7 +597,7 @@ r_msg(int sig)
 							prints("\n");
 							clrtoeol();
 							prints
-							    ("\033[1;33m¿ÕÑ¶Ï¢, ËùÒÔ²»ËÍ³ö.\033[m");
+							    ("\033[1;33mç©ºè®¯æ¯, æ‰€ä»¥ä¸é€å‡º.\033[m");
 							refresh();
 							sleep(1);
 						}
@@ -605,7 +605,7 @@ r_msg(int sig)
 						prints("\n");
 						clrtoeol();
 						prints
-						    ("\033[1;32mÕÒ²»µ½·¢Ñ¶Ï¢µÄ %s.\033[m",
+						    ("\033[1;32mæ‰¾ä¸åˆ°å‘è®¯æ¯çš„ %s.\033[m",
 						     usid);
 						refresh();
 						sleep(1);
@@ -668,8 +668,8 @@ struct user_info *pageinfo;
 			move(7, 0);
 			clrtobot();
 		}
-		prints("ËÍ³öºÃÓÑÉÏÕ¾Í¨Öª¸ø %s\n", pageinfo->userid);
-		sprintf(msg, "ÄãµÄºÃÅóÓÑ %s ÒÑ¾­ÉÏÕ¾ÂŞ£¡", currentuser->userid);
+		prints("é€å‡ºå¥½å‹ä¸Šç«™é€šçŸ¥ç»™ %s\n", pageinfo->userid);
+		sprintf(msg, "ä½ çš„å¥½æœ‹å‹ %s å·²ç»ä¸Šç«™ç½—ï¼", currentuser->userid);
 		do_sendmsg(pageinfo->userid, pageinfo, msg, 2, pageinfo->pid);
 	}
 	return 0;
@@ -692,7 +692,7 @@ sendmsgfunc(char *userid, struct user_info *uin, int userpid,
 	if (mode != 0) {
 		if (get_unreadcount(userid) > MAXMESSAGE) {
 			strcpy(msgerr,
-			       "¶Ô·½ÉĞÓĞÒ»Ğ©Ñ¶Ï¢Î´´¦Àí£¬ÇëÉÔºòÔÙ·¢»ò¸øËû(Ëı)Ğ´ĞÅ...");
+			       "å¯¹æ–¹å°šæœ‰ä¸€äº›è®¯æ¯æœªå¤„ç†ï¼Œè¯·ç¨å€™å†å‘æˆ–ç»™ä»–(å¥¹)å†™ä¿¡...");
 			return -1;
 		}
 	}
@@ -716,13 +716,13 @@ sendmsgfunc(char *userid, struct user_info *uin, int userpid,
 	}
 	if (offline_msg) {
 		if (!canmsg_offline(userid)) {
-			strcpy(msgerr, "ÎŞ·¨·¢ËÍÏûÏ¢");
+			strcpy(msgerr, "æ— æ³•å‘é€æ¶ˆæ¯");
 			return -1;
 		}
 		topid = 0;
 	} else {
 		if (!canmsg(uin)) {
-			strcpy(msgerr, "ÎŞ·¨·¢ËÍÏûÏ¢");
+			strcpy(msgerr, "æ— æ³•å‘é€æ¶ˆæ¯");
 			return -1;
 		}
 		topid = uin->pid;
@@ -775,7 +775,7 @@ show_allmsgs()
 		clear();
 		if (count == 0) {
 			move(5, 30);
-			prints("\033[mÃ»ÓĞÈÎºÎµÄÑ¶Ï¢´æÔÚ£¡£¡");
+			prints("\033[mæ²¡æœ‰ä»»ä½•çš„è®¯æ¯å­˜åœ¨ï¼ï¼");
 			i = 0;
 		} else {
 			y = 0;
@@ -801,11 +801,11 @@ show_allmsgs()
 		move(t_lines - 1, 0);
 		if (!all)
 			prints
-			    ("\033[1;44;32m±£Áô<\033[37mr\033[32m> Çå³ı<\033[37mc\033[32m> ¼Ä»ØĞÅÏä<\033[37mm\033[32m> ¹ıÂËid<\033[37mi\033[32m> ¹ıÂËÄÚÈİ<\033[37ms\033[32m> Í·<\033[37mh\033[32m> Î²<\033[37me\033[32m>        Ê£Óà:%4d\033[m",
+			    ("\033[1;44;32mä¿ç•™<\033[37mr\033[32m> æ¸…é™¤<\033[37mc\033[32m> å¯„å›ä¿¡ç®±<\033[37mm\033[32m> è¿‡æ»¤id<\033[37mi\033[32m> è¿‡æ»¤å†…å®¹<\033[37ms\033[32m> å¤´<\033[37mh\033[32m> å°¾<\033[37me\033[32m>        å‰©ä½™:%4d\033[m",
 			     count - i);
 		else
 			prints
-			    ("\033[1;44;32m±£Áô<\033[37mr\033[32m> Çå³ı<\033[37mc\033[32m> ¼Ä»ØĞÅÏä<\033[37mm\033[32m> ¹ıÂËid<\033[37mi\033[32m> ¹ıÂËÄÚÈİ<\033[37ms\033[32m> È«²¿<\033[37ma\033[32m> Í·<\033[37mh\033[32m> Î²<\033[37me\033[32m>      %4d\033[m",
+			    ("\033[1;44;32mä¿ç•™<\033[37mr\033[32m> æ¸…é™¤<\033[37mc\033[32m> å¯„å›ä¿¡ç®±<\033[37mm\033[32m> è¿‡æ»¤id<\033[37mi\033[32m> è¿‡æ»¤å†…å®¹<\033[37ms\033[32m> å…¨éƒ¨<\033[37ma\033[32m> å¤´<\033[37mh\033[32m> å°¾<\033[37me\033[32m>      %4d\033[m",
 			     count - i);
 	      reenter:
 		ch = igetkey();
@@ -862,7 +862,7 @@ show_allmsgs()
 				break;
 			move(t_lines - 1, 0);
 			clrtoeol();
-			getdata(t_lines - 1, 0, "ÇëÊäÈë¹Ø¼ü×Ö:", chk, 50, 1, 1);
+			getdata(t_lines - 1, 0, "è¯·è¾“å…¥å…³é”®å­—:", chk, 50, 1, 1);
 			if (chk[0]) {
 				int fd, fd2;
 				char fname[STRLEN], fname2[STRLEN];
@@ -901,7 +901,7 @@ show_allmsgs()
 		case 'C':
 			if (count == 0) 
 				break;
-			if (askyn("ÒªÇå³ıÈ«²¿ĞÅÏ¢Ã´", NA, YEA)) {
+			if (askyn("è¦æ¸…é™¤å…¨éƒ¨ä¿¡æ¯ä¹ˆ", NA, YEA)) {
 				clear_msg(currentuser->userid);
 				goto outofhere;
 			}
@@ -961,9 +961,9 @@ mail_msg(int all, struct userec *user)
 
 	now = time(0);
 	if (all)
-		sprintf(title, "[%12.12s] ²¿·ÖÑ¶Ï¢±¸·İ", ctime(&now) + 4);
+		sprintf(title, "[%12.12s] éƒ¨åˆ†è®¯æ¯å¤‡ä»½", ctime(&now) + 4);
 	else
-		sprintf(title, "[%12.12s] ËùÓĞÑ¶Ï¢±¸·İ", ctime(&now) + 4);
+		sprintf(title, "[%12.12s] æ‰€æœ‰è®¯æ¯å¤‡ä»½", ctime(&now) + 4);
 	if (system_mail_file(fname, user->userid, title, currentuser->userid) >= 0) {
 		if (!all)
 			clear_msg(user->userid);

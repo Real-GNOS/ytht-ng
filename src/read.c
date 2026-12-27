@@ -70,9 +70,9 @@ safekeep(struct keeploc *k)
 		k->crs_line = k->top_line;
 }
 
-//getkeepÓïÒå: ×î¿ªÊ¼µÄÒ»Ò³ÊÇ1,
-//Èç¹ûdef_topline>=1, Èç¹ûÃ»ÓĞÕÒµ½µÄ»°, Ä¬ÈÏµÄµÚÒ»Ò³Ò³Âë
-//Èç¹ûdef_topline==-1, Èç¹ûÃ»ÓĞÕÒµ½µÄ»°, ²»¸øÄ¬ÈÏÒ³, ¶øÊÇ·µ»Ø¿ÕÖ¸Õë
+//getkeepè¯­ä¹‰: æœ€å¼€å§‹çš„ä¸€é¡µæ˜¯1,
+//å¦‚æœdef_topline>=1, å¦‚æœæ²¡æœ‰æ‰¾åˆ°çš„è¯, é»˜è®¤çš„ç¬¬ä¸€é¡µé¡µç 
+//å¦‚æœdef_topline==-1, å¦‚æœæ²¡æœ‰æ‰¾åˆ°çš„è¯, ä¸ç»™é»˜è®¤é¡µ, è€Œæ˜¯è¿”å›ç©ºæŒ‡é’ˆ
 struct keeploc *
 getkeep(s, def_topline, def_cursline)
 char *s;
@@ -246,9 +246,9 @@ printgotonumber(int num)
 	clrtoeol();
 	sprintf(buf, "[\033[36m%.12s\033[33m]", currentuser->userid);
 	prints
-	    ("\033[1;44;33m×ªµ½:[\033[36m%10d\033[33m]"
-	     " ×´Ì¬:[\033[36m%1s%1s%1s%1s%1s%1s\033[33m]"
-	     " Ê¹ÓÃÕß:%-24s Í£Áô:[\033[36m%3d\033[33m:\033[36m%2d\033[33m]"
+	    ("\033[1;44;33mè½¬åˆ°:[\033[36m%10d\033[33m]"
+	     " çŠ¶æ€:[\033[36m%1s%1s%1s%1s%1s%1s\033[33m]"
+	     " ä½¿ç”¨è€…:%-24s åœç•™:[\033[36m%3d\033[33m:\033[36m%2d\033[33m]"
 	     " \033[m", num,
 	     (uinfo.pager & ALL_PAGER) ? "P" : "p",
 	     (uinfo.pager & FRIEND_PAGER) ? "O" : "o",
@@ -264,27 +264,27 @@ void
 no_records(int cmdmode)
 {
 	if (cmdmode == RMAIL) {
-		prints("Ã»ÓĞÈÎºÎĞÂĞÅ¼ş...");
+		prints("æ²¡æœ‰ä»»ä½•æ–°ä¿¡ä»¶...");
 		pressreturn();
 		clear();
 	} else if (cmdmode == SELBACKNUMBER) {
 		if (!IScurrBM) {
-			prints("ÉĞÎŞ¹ı¿¯");
+			prints("å°šæ— è¿‡åˆŠ");
 			pressreturn();
 			clear();
 		} else {
 			getdata(t_lines - 1, 0,
-				"ÉĞÎŞ¹ı¿¯ (P)½¨Á¢¹ı¿¯ (Q)Àë¿ª£¿[Q] ",
+				"å°šæ— è¿‡åˆŠ (P)å»ºç«‹è¿‡åˆŠ (Q)ç¦»å¼€ï¼Ÿ[Q] ",
 				genbuf, 4, DOECHO, YEA);
 			if (genbuf[0] == 'p' || genbuf[0] == 'P')
 				new_backnumber();
 		}
 	} else if (cmdmode == BACKNUMBER) {
-		prints("±¾¾í¹ı¿¯ÉĞÎŞÄÚÈİ");
+		prints("æœ¬å·è¿‡åˆŠå°šæ— å†…å®¹");
 		pressreturn();
 		clear();
 	} else if (cmdmode == DO1984) {
-		prints("±¾ÈÕÉĞÎŞ´ı¼ì²éÄÚÈİ");
+		prints("æœ¬æ—¥å°šæ— å¾…æ£€æŸ¥å†…å®¹");
 		pressreturn();
 		clear();
 	} else if (cmdmode == GMENU) {
@@ -292,10 +292,10 @@ no_records(int cmdmode)
 		char buf[40];
 
 		if (friendflag)
-			strcpy(desc, "ºÃÓÑ");
+			strcpy(desc, "å¥½å‹");
 		else
-			strcpy(desc, "»µÈË");
-		sprintf(buf, "Ã»ÓĞÈÎºÎ%s (A)ĞÂÔö%s (Q)Àë¿ª£¿[Q] ", desc, desc);
+			strcpy(desc, "åäºº");
+		sprintf(buf, "æ²¡æœ‰ä»»ä½•%s (A)æ–°å¢%s (Q)ç¦»å¼€ï¼Ÿ[Q] ", desc, desc);
 		getdata(t_lines - 1, 0, buf, genbuf, 4, DOECHO, YEA);
 		if (genbuf[0] == 'a' || genbuf[0] == 'A')
 			override_add();
@@ -303,13 +303,13 @@ no_records(int cmdmode)
 		if (!(IScurrBM)
 		    || !club_board(currboard, 0)) {
 			getdata(t_lines - 1, 0,
-				"¿´°æĞÂ³ÉÁ¢ (P)·¢±íÎÄÕÂ (Q)Àë¿ª£¿[Q] ",
+				"çœ‹ç‰ˆæ–°æˆç«‹ (P)å‘è¡¨æ–‡ç«  (Q)ç¦»å¼€ï¼Ÿ[Q] ",
 				genbuf, 4, DOECHO, YEA);
 			if (genbuf[0] == 'p' || genbuf[0] == 'P')
 				do_post();
 		} else {
 			getdata(t_lines - 1, 0,
-				"¿´°æĞÂ³ÉÁ¢ (P)·¢±íÎÄÕÂ (N)ÉèÖÃ¾ãÀÖ²¿³ÉÔ± (Q)Àë¿ª£¿ [Q] ",
+				"çœ‹ç‰ˆæ–°æˆç«‹ (P)å‘è¡¨æ–‡ç«  (N)è®¾ç½®ä¿±ä¹éƒ¨æˆå‘˜ (Q)ç¦»å¼€ï¼Ÿ [Q] ",
 				genbuf, 4, DOECHO, YEA);
 			if (genbuf[0] == 'p' || genbuf[0] == 'P')
 				do_post();
@@ -497,7 +497,7 @@ i_read(int cmdmode, char *direct, int (*dotitle) (),
 #endif
 			recbase = -1;
 			if (mode == 999) {
-				if (savet_lines != 0) {	/* quickview Ä£Ê½  */
+				if (savet_lines != 0) {	/* quickview æ¨¡å¼  */
 					endlineoffset = -8;
 					screen_len = t_lines - 4 - 8;
 				}
@@ -842,11 +842,11 @@ char *direct;
 	strncpy(uident, q_id, sizeof (uident));
 	uident[sizeof (uident) - 1] = '\0';
 	if (getuser(uident, NULL) > 0) {
-		sprintf(genbuf, "¼Ó %s ÎªºÃÓÑÃ´", uident);
+		sprintf(genbuf, "åŠ  %s ä¸ºå¥½å‹ä¹ˆ", uident);
 		if (YEA == askyn(genbuf, NA, YEA)) {
 			clear();
 			if (addtooverride(uident) == 0)
-				prints("ÒÑ°Ñ %s ¼ÓÈëºÃÓÑÃûµ¥", uident);
+				prints("å·²æŠŠ %s åŠ å…¥å¥½å‹åå•", uident);
 			pressanykey();
 		}
 	}
@@ -863,11 +863,11 @@ char *direct;
 	char buf[STRLEN * 2], ch[4], BMch;
 	char title[STRLEN], fname[STRLEN];
 	static const char *SR_BMitems[] =
-	    { "É¾³ı", "±£Áô", "ÎÄÕª", "·ÅÈë¾«»ªÇø",
-		"·ÅÈëÔİ´æµµ",
-		"ÉèÎª²»¿É»Ø¸´",
-		"·ÅÈëÔİ´æ²¢É¾³ı",
-		"Ö±½ÓºÏ¼¯²¢ÕÅÌù"
+	    { "åˆ é™¤", "ä¿ç•™", "æ–‡æ‘˜", "æ”¾å…¥ç²¾ååŒº",
+		"æ”¾å…¥æš‚å­˜æ¡£",
+		"è®¾ä¸ºä¸å¯å›å¤",
+		"æ”¾å…¥æš‚å­˜å¹¶åˆ é™¤",
+		"ç›´æ¥åˆé›†å¹¶å¼ è´´"
 	};
 
 	if (!IScurrBM && !ISdelrq) {
@@ -876,7 +876,7 @@ char *direct;
 	saveline(t_lines - 2, 0, NULL);
 	move(t_lines - 2, 0);
 	clrtoeol();
-	strcpy(buf, "ÏàÍ¬Ö÷Ìâ (0)È¡Ïû ");
+	strcpy(buf, "ç›¸åŒä¸»é¢˜ (0)å–æ¶ˆ ");
 	for (i = 0; i < 5; i++)
 		sprintf(buf, "%s(%d)%s ", buf, i + 1, SR_BMitems[i]);
 	move(t_lines - 3, 0);
@@ -899,7 +899,7 @@ char *direct;
 	clrtoeol();
 	move(t_lines - 3, 0);
 	clrtoeol();
-	sprintf(buf, "È·¶¨ÒªÖ´ĞĞÏàÍ¬Ö÷Ìâ[%s]Âğ", SR_BMitems[BMch - 1]);
+	sprintf(buf, "ç¡®å®šè¦æ‰§è¡Œç›¸åŒä¸»é¢˜[%s]å—", SR_BMitems[BMch - 1]);
 	if (askyn(buf, NA, NA) == 0) {
 		saveline(t_lines - 2, 1, NULL);
 		return FULLUPDATE;
@@ -909,31 +909,31 @@ char *direct;
 		return FULLUPDATE;
 	move(t_lines - 2, 0);
 	sprintf(buf,
-		"ÊÇ·ñ´Ó´ËÖ÷ÌâµÚÒ»Æª¿ªÊ¼%s (Y)µÚÒ»Æª (N)Ä¿Ç°ÕâÒ»Æª",
+		"æ˜¯å¦ä»æ­¤ä¸»é¢˜ç¬¬ä¸€ç¯‡å¼€å§‹%s (Y)ç¬¬ä¸€ç¯‡ (N)ç›®å‰è¿™ä¸€ç¯‡",
 		SR_BMitems[BMch - 1]);
 	if (askyn(buf, YEA, NA) == 1) {
 		ent = sread(2, 0, ent, 0, fileinfo);
 		fileinfo = &SR_fptr;
 	}
 	if (BMch == 8) {
-		sprintf(title, "[ºÏ¼¯]%s", fileinfo->title);
+		sprintf(title, "[åˆé›†]%s", fileinfo->title);
 		setuserfile(fname, "tmpsave");
 		move(t_lines - 2, 0);
 		clrtoeol();
-		sprintf(buf, "Ê¹ÓÃ±êÌâ %s", title);
+		sprintf(buf, "ä½¿ç”¨æ ‡é¢˜ %s", title);
 		if (askyn(buf, YEA, NA) == 0) {
 			title[0] = 0;
 			while(strlen(title) == 0) {
-				a_prompt(-3, "ÇëÊäÈëºÏ¼¯µÄÃû³Æ£º ", title, 50);
+				a_prompt(-3, "è¯·è¾“å…¥åˆé›†çš„åç§°ï¼š ", title, 50);
 			}
 		}
 		sread(17, 0, ent, 0, fileinfo);
 		if (!file_isfile(fname)) {
-			a_prompt(-2, "Ôİ´æµµÖĞÃ»ÓĞÄÚÈİ, °´<Enter>¼ÌĞø...", title, 2);
+			a_prompt(-2, "æš‚å­˜æ¡£ä¸­æ²¡æœ‰å†…å®¹, æŒ‰<Enter>ç»§ç»­...", title, 2);
 			return DONOTHING;
 		}
 		if (postfile(fname, currboard, title, 2) != -1)
-			a_prompt(-2, "ÒÑ¾­°ïÄã½«Ôİ´æµµ×ªÌùÖÁ°æÃæÁË, °´<Enter>¼ÌĞø...", title, 2);
+			a_prompt(-2, "å·²ç»å¸®ä½ å°†æš‚å­˜æ¡£è½¬è´´è‡³ç‰ˆé¢äº†, æŒ‰<Enter>ç»§ç»­...", title, 2);
 		unlink(fname);
 		return DIRCHANGED;
 	}
@@ -943,7 +943,7 @@ char *direct;
 	return DIRCHANGED;
 }
 
-/*ÏÈÕÒµÚÒ»Æª, ÔÙÕÒµÚÒ»ÆªĞÂµÄ, Èç¹ûÕÒµ½ÁË, ¾Í¶ÁÖ®, ·ñÔòÖ±½Ó·µ»Ø*/
+/*å…ˆæ‰¾ç¬¬ä¸€ç¯‡, å†æ‰¾ç¬¬ä¸€ç¯‡æ–°çš„, å¦‚æœæ‰¾åˆ°äº†, å°±è¯»ä¹‹, å¦åˆ™ç›´æ¥è¿”å›*/
 int
 SR_first_new(ent, fileinfo, direct)
 int ent;
@@ -1009,8 +1009,8 @@ char *powner;
 
 	strsncpy(author, powner, sizeof (author));
 
-	sprintf(pmt, "%sµÄÎÄÕÂËÑÑ°×÷Õß [%s]: ",
-		offset > 0 ? "ÍùºóÀ´" : "ÍùÏÈÇ°", author);
+	sprintf(pmt, "%sçš„æ–‡ç« æœå¯»ä½œè€… [%s]: ",
+		offset > 0 ? "å¾€åæ¥" : "å¾€å…ˆå‰", author);
 	move(t_lines - 1, 0);
 	clrtoeol();
 	getdata(t_lines - 1, 0, pmt, ans, IDLEN + 1, DOECHO, YEA);
@@ -1107,8 +1107,8 @@ int offset;
 	if (uinfo.mode != RMAIL && !strcmp(currboard, "PIC"))
 		return 0;
 	strcpy(ans, query);
-	sprintf(pmt, "ËÑÑ°%sµÄÎÄÕÂ [%s]: ",
-		offset > 0 ? "ÍùºóÀ´" : "ÍùÏÈÇ°", ans);
+	sprintf(pmt, "æœå¯»%sçš„æ–‡ç«  [%s]: ",
+		offset > 0 ? "å¾€åæ¥" : "å¾€å…ˆå‰", ans);
 	move(t_lines - 1, 0);
 	clrtoeol();
 	getdata(t_lines - 1, 0, pmt, ans, 50, DOECHO, YEA);
@@ -1127,7 +1127,7 @@ int offset;
 	char ans[STRLEN], pmt[STRLEN];
 
 	strcpy(ans, title);
-	sprintf(pmt, "%sËÑÑ°±êÌâ [%.16s]: ", offset > 0 ? "Íùºó" : "ÍùÇ°", ans);
+	sprintf(pmt, "%sæœå¯»æ ‡é¢˜ [%.16s]: ", offset > 0 ? "å¾€å" : "å¾€å‰", ans);
 	move(t_lines - 1, 0);
 	clrtoeol();
 	getdata(t_lines - 1, 0, pmt, ans, 46, DOECHO, YEA);
@@ -1183,8 +1183,8 @@ struct fileheader *ptitle;
 			move(t_lines - 1, 0);
 			clrtoeol();
 			prints
-			    ("\033[1;44;31m[%8s] \033[33mÏÂÒ»·â <Space>,<Enter>,¡ı,n©¦ÉÏÒ»·â ¡ü,U,l                          \033[m",
-			     auser ? "ÏàÍ¬×÷Õß" : "Ö÷ÌâÔÄ¶Á");
+			    ("\033[1;44;31m[%8s] \033[33mä¸‹ä¸€å° <Space>,<Enter>,â†“,nâ”‚ä¸Šä¸€å° â†‘,U,l                          \033[m",
+			     auser ? "ç›¸åŒä½œè€…" : "ä¸»é¢˜é˜…è¯»");
 			switch (egetch()) {
 
 			case 'n':
@@ -1328,8 +1328,8 @@ struct fileheader *ptitle;
 				move(t_lines - 1, 0);
 				clrtoeol();
 				prints
-				    ("\033[1;44;31m[%8s] \033[33m»ØĞÅ R ©¦ ½áÊø Q,¡û ©¦ÏÂÒ»·â ¡ı,n,Enter©¦ÉÏÒ»·â ¡ü,l©¦ ^R »Ø¸ø×÷Õß   \033[m",
-				     auser ? "ÏàÍ¬×÷Õß" : "Ö÷ÌâÔÄ¶Á");
+				    ("\033[1;44;31m[%8s] \033[33må›ä¿¡ R â”‚ ç»“æŸ Q,â† â”‚ä¸‹ä¸€å° â†“,n,Enterâ”‚ä¸Šä¸€å° â†‘,lâ”‚ ^R å›ç»™ä½œè€…   \033[m",
+				     auser ? "ç›¸åŒä½œè€…" : "ä¸»é¢˜é˜…è¯»");
 				ch = egetch();
 			}
 			switch (ch) {
@@ -1346,7 +1346,7 @@ struct fileheader *ptitle;
 			case 'R':
 			case 'y':
 			case 'r':
-/* Added by deardragon 1999.11.21 Ôö¼Ó²»¿É RE ÊôĞÔ */
+/* Added by deardragon 1999.11.21 å¢åŠ ä¸å¯ RE å±æ€§ */
 				if (in_mail) {
 					mail_reply(0, &SR_fptr, (char *)
 						   NULL);
@@ -1359,7 +1359,7 @@ struct fileheader *ptitle;
 					move(3, 0);
 					clrtobot();
 					prints
-					    ("\n\n ²»ĞíRe,¾ÍÊÇ²»ĞíRe!ÆøËÀÄã!//grin");
+					    ("\n\n ä¸è®¸Re,å°±æ˜¯ä¸è®¸Re!æ°”æ­»ä½ !//grin");
 					pressreturn();
 					clear();
 				}
@@ -1411,7 +1411,7 @@ struct fileheader *ptitle;
 		safekeep(locmem);
 		PUTCURS;
 	}
-	if ((passonly == 2) && (readfirst == 0) && (auser == 0))	/*ÔÚÍ¬Ö÷ÌâÉ¾³ıÊ±,ÄÜ¹»·µ»ØµÚÒ»ÆªÎÄÕÂ Bigman:2000.8.20 */
+	if ((passonly == 2) && (readfirst == 0) && (auser == 0))	/*åœ¨åŒä¸»é¢˜åˆ é™¤æ—¶,èƒ½å¤Ÿè¿”å›ç¬¬ä¸€ç¯‡æ–‡ç«  Bigman:2000.8.20 */
 		return previous;
 	else
 		return 1;
@@ -1616,8 +1616,8 @@ int from_top;
 
 static int
 search_threadid(struct keeploc *locmem, int offset, int thread, int mode)
-//´Ó locmem Î»ÖÃÆğ£¬Ïòoffset·½Ïò£¬ËÑË÷threadÏàÍ¬µÄfileheader£¬
-//mode == 0 ËÑË÷µÚÒ»¸ö¼´ÍË³ö£¬·ñÔòËÑË÷µ½×îºóÒ»¸ö¸ººÉÌõ¼şµÄ
+//ä» locmem ä½ç½®èµ·ï¼Œå‘offsetæ–¹å‘ï¼Œæœç´¢threadç›¸åŒçš„fileheaderï¼Œ
+//mode == 0 æœç´¢ç¬¬ä¸€ä¸ªå³é€€å‡ºï¼Œå¦åˆ™æœç´¢åˆ°æœ€åä¸€ä¸ªè´Ÿè·æ¡ä»¶çš„
 {
 	int now, match = 0, start, sorted, i;
 	struct fileheader *pFh;
@@ -1625,7 +1625,7 @@ search_threadid(struct keeploc *locmem, int offset, int thread, int mode)
 	now = locmem->crs_line;
 	memset(&SR_fptr, 0, sizeof (struct fileheader));
 	match = 0;
-	if (digestmode == 0 || digestmode == 3 || uinfo.mode == BACKNUMBER) {	//Õâ¼¸ÖÖ.DIRÊÇÅÅĞòµÄ
+	if (digestmode == 0 || digestmode == 3 || uinfo.mode == BACKNUMBER) {	//è¿™å‡ ç§.DIRæ˜¯æ’åºçš„
 		sorted = 1;
 	} else {
 		sorted = 0;
@@ -1638,7 +1638,7 @@ search_threadid(struct keeploc *locmem, int offset, int thread, int mode)
 			mmapfile(NULL, &mf);
 			MMAP_RETURN(match);
 		}
-		if (mode == 0) {	//°¤×ÅËÑ£¬ËÑµ½¾ÍÍ£
+		if (mode == 0) {	//æŒ¨ç€æœï¼Œæœåˆ°å°±åœ
 			pFh = (struct fileheader *) (mf.ptr) + now - 1;
 			while (1) {
 				if (offset > 0) {
@@ -1649,7 +1649,7 @@ search_threadid(struct keeploc *locmem, int offset, int thread, int mode)
 					if (--now < 1)
 						break;
 					pFh--;
-					if (sorted && pFh->filetime < thread)	//ÓÉÓÚ.DIRÅÅĞò£¬ËÑµ½ÕâÀï¾Í¿ÉÒÔÍ£ÁË
+					if (sorted && pFh->filetime < thread)	//ç”±äº.DIRæ’åºï¼Œæœåˆ°è¿™é‡Œå°±å¯ä»¥åœäº†
 						break;
 				}
 				if (pFh->thread == thread) {
@@ -1660,9 +1660,9 @@ search_threadid(struct keeploc *locmem, int offset, int thread, int mode)
 				}
 			}
 		} else {
-			if (sorted && offset == -1) {	//ÓĞÍû¼ÓËÙµÄ²¿·Ö
-				start = Search_Bin((struct fileheader *) mf.ptr, thread, 0, now - 1);	//Á½·Ö·¨ÕÒµ½ËÑË÷Æğµã
-				if (start >= 0) {	//ËÆºõÊÇÖ±½ÓÕÒµ½ÁËÅ¶
+			if (sorted && offset == -1) {	//æœ‰æœ›åŠ é€Ÿçš„éƒ¨åˆ†
+				start = Search_Bin((struct fileheader *) mf.ptr, thread, 0, now - 1);	//ä¸¤åˆ†æ³•æ‰¾åˆ°æœç´¢èµ·ç‚¹
+				if (start >= 0) {	//ä¼¼ä¹æ˜¯ç›´æ¥æ‰¾åˆ°äº†å“¦
 					match =
 					    cursor_pos(locmem, start + 1,
 						       screen_len / 2);
@@ -1699,7 +1699,7 @@ search_threadid(struct keeploc *locmem, int offset, int thread, int mode)
 						match = now;
 					}
 				}
-				if (match)	//ÕÒµ½¹ı
+				if (match)	//æ‰¾åˆ°è¿‡
 					match =
 					    cursor_pos(locmem,
 						       match, screen_len / 2);

@@ -1,4 +1,4 @@
-//×Ô¶¯É¾³ı.DELETEDºÍ.JUNKÖĞËùÁĞ¹ıÆÚÎÄÕÂ. ylsdd 2000.6.7
+//è‡ªåŠ¨åˆ é™¤.DELETEDå’Œ.JUNKä¸­æ‰€åˆ—è¿‡æœŸæ–‡ç« . ylsdd 2000.6.7
 
 #include "bbs.h"
 #include "ythtlib.h"

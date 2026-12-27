@@ -7,7 +7,7 @@
 int
 main()
 {
-	char linea[400], lineb[400], *prefix = "\033[1;44m[ÍøÓÑÍÆ¼ö]";
+	char linea[400], lineb[400], *prefix = "\033[1;44m[ç½‘å‹æ¨è]";
 	char lines[MAXLINES][400];
 	char board[18], author[13], title[40];
 	int i, j, k, nlines;
@@ -24,7 +24,7 @@ main()
 		title[sizeof (title) - 1] = '\0';
 		memmove(title, lineb + 27, sizeof (title) - 1);
 		sprintf(lines[i],
-			"%s\033[32m%-12.12s\033[36m%38.38s\033[35m%17.17s°æ",
+			"%s\033[32m%-12.12s\033[36m%38.38s\033[35m%17.17sç‰ˆ",
 			prefix, author, title, board);
 		strcat(lines[i], "\033[m");
 		//printf("\n%d%s\n", i, lines[0]);

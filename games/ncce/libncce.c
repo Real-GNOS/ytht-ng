@@ -129,6 +129,6 @@ search_dict(char *word)
 			break;
 	}
 	if (wordlist[0] == 0)
-		sprintf(wordlist, "没查到这个词: %.30s", word);
+		sprintf(wordlist, "娌℃煡鍒拌繖涓瘝: %.30s", word);
 	return wordlist;
 }

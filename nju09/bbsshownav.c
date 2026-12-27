@@ -10,9 +10,9 @@ bbsshownav_main()
 	printf("<style type=text/css>A {color: #0000f0}</style>");
 	printf("<body bgcolor=#FFFFFF>");
 	printf("<center>\n");
-	printf("½üÈÕ¾«²Ê»°Ìâ<hr>");
+	printf("è¿‘æ—¥ç²¾å½©è¯é¢˜<hr>");
 	if (shownavpart(1, secstr))
-		printf("´íÎóµÄ²ÎÊı!");
+		printf("é”™è¯¯çš„å‚æ•°!");
 	printf("<hr>");
 	printf("</body>");
 	http_quit();
@@ -43,7 +43,7 @@ shownavpart(int mode, const char *secstr)
 	}
 
 	if (mode) {
-		printf("<table><tr><td>Ãû´Î</td><td>ÆÀ·Ö</td><td>ÈËÊı</td><td>ÌÖÂÛÇø</td><td>×÷Õß</td><td>±êÌâ</td></tr>");
+		printf("<table><tr><td>åæ¬¡</td><td>è¯„åˆ†</td><td>äººæ•°</td><td>è®¨è®ºåŒº</td><td>ä½œè€…</td><td>æ ‡é¢˜</td></tr>");
 		for (i = 0; i < count; i++) {
 			printf("<tr><td>%d</td>", i+1);
 			memcpy(buf, lines[i], sizeof (lines[0]));
@@ -98,7 +98,7 @@ shownavpartline(char *buf, int mode)
 	if (mode == 0) {
 		printf("<tr><td><li /><a href='bbstcon?B=%d&th=%s'>",
 		       getbnumx(x1), ptr);
-		if (!strncmp(title, "[×ªÔØ] ", 7) && strlen(title) > 20)
+		if (!strncmp(title, "[è½¬è½½] ", 7) && strlen(title) > 20)
 			title += 7;
 		if (strlen(title) > 45)
 			title[45] = 0;

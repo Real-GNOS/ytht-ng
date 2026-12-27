@@ -11,7 +11,7 @@ int bm7check(const struct userec *urec, char *arg)
 	if (!USERPERM(urec, PERM_BOARDS))
 		return 0;
 	if (urec->lastlogin < now_t - 7 * 86400)
-		printf("%-14s ÉÏ´ÎÉÏÕ¾Ê±¼äÊÇ %s",urec->userid,ctime(&(urec->lastlogin)));
+		printf("%-14s ä¸Šæ¬¡ä¸Šç«™æ—¶é—´æ˜¯ %s",urec->userid,ctime(&(urec->lastlogin)));
 	return 0;
 }
 
@@ -20,11 +20,11 @@ main(int argc, char *argv[])
 {
 	
 	if (initbbsinfo(&bbsinfo) < 0) {
-		printf("²»ÄÜ´ò¿ªÏµÍ³ÎÄ¼þ,ÇëÍ¨ÖªÏµÍ³Î¬»¤!\n");
+		printf("ä¸èƒ½æ‰“å¼€ç³»ç»Ÿæ–‡ä»¶,è¯·é€šçŸ¥ç³»ç»Ÿç»´æŠ¤!\n");
 		return -1;
 	}
 	now_t=time(NULL);
-	printf("ÆßÌìÃ»ÓÐÉÏÏßµÄ°æÖ÷:\n\n");
+	printf("ä¸ƒå¤©æ²¡æœ‰ä¸Šçº¿çš„ç‰ˆä¸»:\n\n");
 	apply_passwd(bm7check, NULL);
 	return 0;
 }

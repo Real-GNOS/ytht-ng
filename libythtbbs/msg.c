@@ -13,12 +13,12 @@ save_msgtext(char *uident, struct msghead *head, const char *msgbuf)
 
 	if ((fd = open(fname, O_WRONLY | O_CREAT, 0664)) == -1) {
 		errlog("msgopen err, %s", uident);
-		return -1;	/* ´´½¨ÎÄ¼ş·¢Éú´íÎó */
+		return -1;	/* åˆ›å»ºæ–‡ä»¶å‘ç”Ÿé”™è¯¯ */
 	}
 	if ((fd2 = open(fname2, O_WRONLY | O_CREAT, 0664)) == -1) {
 		errlog("msgopen err, %s", uident);
 		close(fd);
-		return -1;	/* ´´½¨ÎÄ¼ş·¢Éú´íÎó */
+		return -1;	/* åˆ›å»ºæ–‡ä»¶å‘ç”Ÿé”™è¯¯ */
 	}
 	ldata.l_type = F_WRLCK;
 	ldata.l_whence = 0;
@@ -58,7 +58,7 @@ save_msgtext(char *uident, struct msghead *head, const char *msgbuf)
 		sethomefile(fname, uident, "msgindex2");
 		if ((fd = open(fname, O_WRONLY | O_CREAT, 0664)) == -1) {
 			errlog("msgopen err, %s", uident);
-			return -1;	/* ´´½¨ÎÄ¼ş·¢Éú´íÎó */
+			return -1;	/* åˆ›å»ºæ–‡ä»¶å‘ç”Ÿé”™è¯¯ */
 		}
 		ldata.l_type = F_WRLCK;
 		ldata.l_whence = 0;
@@ -95,9 +95,9 @@ translate_msg(char *src, struct msghead *head, char *dest, int add_site)
 	dest[0] = 0;
 	if (head->mode == 0) {
 		if (add_site)
-			snprintf(uid, STRLEN, "Õ¾³¤@%s", MY_BBS_ID);
+			snprintf(uid, STRLEN, "ç«™é•¿@%s", MY_BBS_ID);
 		else
-			sprintf(uid, "Õ¾³¤");
+			sprintf(uid, "ç«™é•¿");
 	} else {
 		if (add_site)
 			snprintf(uid, STRLEN, "%s@%s", head->id, MY_BBS_ID);
@@ -133,19 +133,19 @@ translate_msg(char *src, struct msghead *head, char *dest, int add_site)
 		break;
 	case 0:
 		sprintf(dest,
-			"\033[44m\033[33m%sÓÚ %16.16s Ê±¹ã²¥\033[37m                                                  \033[m\n",
+			"\033[44m\033[33m%säº %16.16s æ—¶å¹¿æ’­\033[37m                                                  \033[m\n",
 			uid, time);
 		sprintf(attstr, "\033[44m\033[1;37m");
 		break;
 	case 1:
 		if (!head->sent) {
 			sprintf(dest,
-				"\033[44m\033[36m%-14.14s(%-16.16s) ÑûÇëÄã\033[37m                                           \033[m\n",
+				"\033[44m\033[36m%-14.14s(%-16.16s) é‚€è¯·ä½ \033[37m                                           \033[m\n",
 				head->id, time);
 			sprintf(attstr, "\033[44m\033[1;37m");
 		} else {
 			sprintf(dest,
-				"\033[44m\033[37mÄã(%-16.16s) ÑûÇë%-14.14s\033[37m                                           \033[m\n",
+				"\033[44m\033[37mä½ (%-16.16s) é‚€è¯·%-14.14s\033[37m                                           \033[m\n",
 				time, head->id);
 			sprintf(attstr, "\033[44m\033[1;36m");
 		}
@@ -206,7 +206,7 @@ get_unreadcount(char *uident)
 	sethomefile(fname, uident, "msgindex2");
 
 	if ((fd = open(fname, O_RDONLY, 0664)) == -1) {
-		return 0;	/* ´´½¨ÎÄ¼ş·¢Éú´íÎó */
+		return 0;	/* åˆ›å»ºæ–‡ä»¶å‘ç”Ÿé”™è¯¯ */
 	}
 	ldata.l_type = F_RDLCK;
 	ldata.l_whence = 0;
@@ -251,7 +251,7 @@ get_msgcount(int id, char *uident)
 	sethomefile(fname, uident, idname);
 
 	if ((fd = open(fname, O_RDONLY, 0664)) == -1) {
-		return 0;	/* ´´½¨ÎÄ¼ş·¢Éú´íÎó */
+		return 0;	/* åˆ›å»ºæ–‡ä»¶å‘ç”Ÿé”™è¯¯ */
 	}
 	ldata.l_type = F_RDLCK;
 	ldata.l_whence = 0;
@@ -286,7 +286,7 @@ load_msghead(int id, char *uident, struct msghead *head, int index)
 
 	if ((fd = open(fname, O_RDONLY, 0664)) == -1) {
 		errlog("msgopen err, %s", uident);
-		return -1;	/* ´´½¨ÎÄ¼ş·¢Éú´íÎó */
+		return -1;	/* åˆ›å»ºæ–‡ä»¶å‘ç”Ÿé”™è¯¯ */
 	}
 	ldata.l_type = F_RDLCK;
 	ldata.l_whence = 0;
@@ -327,7 +327,7 @@ load_msgtext(char *uident, struct msghead *head, char *msgbuf)
 
 	if ((fd2 = open(fname2, O_RDONLY, 0664)) == -1) {
 		errlog("msgopen err, %s", uident);
-		return -1;	/* ´´½¨ÎÄ¼ş·¢Éú´íÎó */
+		return -1;	/* åˆ›å»ºæ–‡ä»¶å‘ç”Ÿé”™è¯¯ */
 	}
 	lseek(fd2, head->pos, SEEK_SET);
 	i = head->len;
@@ -354,7 +354,7 @@ get_unreadmsg(char *uident)
 
 	if ((fd = open(fname, O_RDWR | O_CREAT, 0664)) == -1) {
 		errlog("msgopen err, %s", uident);
-		return -1;	/* ´´½¨ÎÄ¼ş·¢Éú´íÎó */
+		return -1;	/* åˆ›å»ºæ–‡ä»¶å‘ç”Ÿé”™è¯¯ */
 	}
 #ifndef CYGWIN
 	ldata.l_type = F_RDLCK;

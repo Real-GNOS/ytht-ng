@@ -68,7 +68,7 @@ getpathsize(char *path, int showlist)
 	char fname[1024];
 	int totalsize = 0, size;
 	if (showlist)
-		printf("ÒÑ¾­ÉÏÔØµÄ¸½¼şÓĞ:<br>");
+		printf("å·²ç»ä¸Šè½½çš„é™„ä»¶æœ‰:<br>");
 	pdir = opendir(path);
 	if (!pdir)
 		return -1;
@@ -82,8 +82,8 @@ getpathsize(char *path, int showlist)
 		sprintf(fname, "%s/%s", path, pdent->d_name);
 		size = file_size(fname);
 		if (showlist) {
-			printf("<li> %s (<i>%d×Ö½Ú</i>) ", pdent->d_name, size);
-			printf("<a href='%s&%s'>É¾³ı</a>",
+			printf("<li> %s (<i>%då­—èŠ‚</i>) ", pdent->d_name, size);
+			printf("<a href='%s&%s'>åˆ é™¤</a>",
 			       getreqstr(), pdent->d_name);
 		}
 		if (size < 0) {
@@ -94,7 +94,7 @@ getpathsize(char *path, int showlist)
 	}
 	closedir(pdir);
 	if (showlist) {
-		printf("<br>´óĞ¡×Ü¼Æ %d ×Ö½Ú (×î´ó %d ×Ö½Ú)<br>", totalsize,
+		printf("<br>å¤§å°æ€»è®¡ %d å­—èŠ‚ (æœ€å¤§ %d å­—èŠ‚)<br>", totalsize,
 		       MAXATTACHSIZE);
 	}
 	return totalsize;
@@ -114,8 +114,8 @@ html_header()
 static void
 http_fatal(char *str)
 {
-	printf("´íÎó! %s!<br>", str);
-	printf("<a href=javascript:history.go(-1)>¿ìËÙ·µ»Ø</a></body></html>");
+	printf("é”™è¯¯! %s!<br>", str);
+	printf("<a href=javascript:history.go(-1)>å¿«é€Ÿè¿”å›</a></body></html>");
 	exit(0);
 }
 
@@ -163,36 +163,36 @@ AcceptSegment(char **Input,	/* Pointer into the incoming stream. */
 	/* The input stream should begin with a Boundary line. Error-exit if not
 	   found. */
 	if (strncmp(*Input, Boundary, strlen(Boundary)) != 0)
-		http_fatal("ÎÄ¼ş´«ËÍ´íÎó 10");
+		http_fatal("æ–‡ä»¶ä¼ é€é”™è¯¯ 10");
 	/* Skip the Boundary line. */
 	GoAhead(Input, InputLength, strlen(Boundary));
 	SkipLine(Input, InputLength);
 	/* Return NULL if the stream is exhausted (no more segments). */
 	if ((**Input == '\0') || (strncmp(*Input, "--", 2) == 0))
-		http_fatal("ÎÄ¼ş´«ËÍ´íÎó 11");
+		http_fatal("æ–‡ä»¶ä¼ é€é”™è¯¯ 11");
 	/* The first line of a segment must be a "Content-Disposition" line. It
 	   contains the fieldname, and optionally the original filename. Error-exit
 	   if the line is not recognised. */
 	contentstr = "content-disposition: form-data; name=\"";
 	if (strncasecmp(*Input, contentstr, strlen(contentstr)))
-		http_fatal("ÎÄ¼ş´«ËÍ´íÎó 12");
+		http_fatal("æ–‡ä»¶ä¼ é€é”™è¯¯ 12");
 	GoAhead(Input, InputLength, strlen(contentstr));
 	FieldName = *Input;
 	ptr = strchr(*Input, '\"');
 	if (!ptr)
-		http_fatal("ÎÄ¼ş´«ËÍ´íÎó 13");
+		http_fatal("æ–‡ä»¶ä¼ é€é”™è¯¯ 13");
 	*ptr = 0;
 	ptr++;
 	while (*ptr && !isalpha(*ptr))
 		ptr++;
 	GoAhead(Input, InputLength, ptr - *Input);
 	if (strncasecmp(*Input, "filename=\"", strlen("filename=\"")))
-		http_fatal("ÎÄ¼ş´«ËÍ´íÎó 14");
+		http_fatal("æ–‡ä»¶ä¼ é€é”™è¯¯ 14");
 	GoAhead(Input, InputLength, strlen("filename=\""));
 	FileName = *Input;
 	ptr = strchr(*Input, '\"');
 	if (!ptr)
-		http_fatal("ÎÄ¼ş´«ËÍ´íÎó 15");
+		http_fatal("æ–‡ä»¶ä¼ é€é”™è¯¯ 15");
 	*ptr = 0;
 	ptr++;
 	GoAhead(Input, InputLength, ptr - *Input);
@@ -255,13 +255,13 @@ save_attach()
 			p0[40] = 0;
 	}
 	if (fixfilename(p0))
-		http_fatal("ÎŞĞ§µÄÎÄ¼şÃû");
+		http_fatal("æ— æ•ˆçš„æ–‡ä»¶å");
 	sprintf(filename, "%s/%s", userattachpath, p0);
 	mkdir(userattachpath, 0760);
 	fp = fopen(filename, "w");
 	fwrite(ContentStart, 1, ContentLength, fp);
 	fclose(fp);
-	printf("ÎÄ¼ş %s (%d×Ö½Ú) ÉÏÔØ³É¹¦<br>", p0, ContentLength);
+	printf("æ–‡ä»¶ %s (%då­—èŠ‚) ä¸Šè½½æˆåŠŸ<br>", p0, ContentLength);
 	return 0;
 }
 
@@ -279,10 +279,10 @@ do_del()
 			ptr[40] = 0;
 		if (fixfilename(ptr))
 			http_fatal
-			    ("ÎŞĞ§µÄÎÄ¼şÃû£¬ÇëÎğ°üº¬ÌØÊâ×Ö·û(ÎÊºÅÀ¨ºÅ¿Õ¸ñµÈ)");
+			    ("æ— æ•ˆçš„æ–‡ä»¶åï¼Œè¯·å‹¿åŒ…å«ç‰¹æ®Šå­—ç¬¦(é—®å·æ‹¬å·ç©ºæ ¼ç­‰)");
 		sprintf(filename, "%s/%s", userattachpath, ptr);
 		if (unlink(filename) < 0) {
-			printf("É¾³ıÎÄ¼şÊ§°Ü£¬¡°%s¡±¡°%s¡±<br>\n", ptr,
+			printf("åˆ é™¤æ–‡ä»¶å¤±è´¥ï¼Œâ€œ%sâ€â€œ%sâ€<br>\n", ptr,
 			       getsenv("PATH_INFO"));
 		}
 	}
@@ -294,14 +294,14 @@ printuploadform()
 	char *req = getreqstr();
 	printf("<hr>"
 	       "<form name=frmUpload action='%s' enctype='multipart/form-data' method=post>"
-	       "ÉÏÔØ¸½¼ş: <input type=file name=file>"
-	       "<input type=submit value=ÉÏÔØ "
-	       "onclick=\"this.value='¸½¼şÉÏÔØÖĞ£¬ÇëÉÔºò...';this.disabled=true;frmUpload.submit();\">"
+	       "ä¸Šè½½é™„ä»¶: <input type=file name=file>"
+	       "<input type=submit value=ä¸Šè½½ "
+	       "onclick=\"this.value='é™„ä»¶ä¸Šè½½ä¸­ï¼Œè¯·ç¨å€™...';this.disabled=true;frmUpload.submit();\">"
 	       "</form> "
-	       "ÔÚÕâÀï¿ÉÒÔÎªÎÄÕÂ¸½¼ÓµãĞ¡Í¼Æ¬Ğ¡³ÌĞòÉ¶µÄ, ²»ÒªÌùÌ«´óµÄ¶«Î÷Å¶, ÎÄ¼şÃûÀïÃæÒ²²»ÒªÓĞÀ¨ºÅÎÊºÅÊ²Ã´µÄ, ·ñÔò»áÕ³ÌùÊ§°ÜÅ¶.<br>"
-	       "<b>¿ÉÒÔÔÚÎÄÕÂÖĞÈÎÒâ¶¨Î»¸½¼ş</b>£¬Ö»ĞèÒªÔÚÎÄÕÂ±à¼­¿òÖĞÔ¤ÆÚÎ»ÖÃÉÏ¶¥Í·Ğ´ÉÏ¡°#attach 1.jpg¡±¾Í¿ÉÒÔÁË(±ğÍüÁË½« 1.jpg »»³ÉËùÉÏÔØµÄÎÄ¼şÃû :) )"
-	       "<center><input type=button value='Ë¢ĞÂ' onclick=\"location='%s';\">&nbsp; &nbsp;"
-	       "<input type=button value='Íê³É' onclick='window.close();'></center>",
+	       "åœ¨è¿™é‡Œå¯ä»¥ä¸ºæ–‡ç« é™„åŠ ç‚¹å°å›¾ç‰‡å°ç¨‹åºå•¥çš„, ä¸è¦è´´å¤ªå¤§çš„ä¸œè¥¿å“¦, æ–‡ä»¶åé‡Œé¢ä¹Ÿä¸è¦æœ‰æ‹¬å·é—®å·ä»€ä¹ˆçš„, å¦åˆ™ä¼šç²˜è´´å¤±è´¥å“¦.<br>"
+	       "<b>å¯ä»¥åœ¨æ–‡ç« ä¸­ä»»æ„å®šä½é™„ä»¶</b>ï¼Œåªéœ€è¦åœ¨æ–‡ç« ç¼–è¾‘æ¡†ä¸­é¢„æœŸä½ç½®ä¸Šé¡¶å¤´å†™ä¸Šâ€œ#attach 1.jpgâ€å°±å¯ä»¥äº†(åˆ«å¿˜äº†å°† 1.jpg æ¢æˆæ‰€ä¸Šè½½çš„æ–‡ä»¶å :) )"
+	       "<center><input type=button value='åˆ·æ–°' onclick=\"location='%s';\">&nbsp; &nbsp;"
+	       "<input type=button value='å®Œæˆ' onclick='window.close();'></center>",
 	       req, req);
 }
 
@@ -324,9 +324,9 @@ main(int argc, char *argv[], char *environment[])
 	html_header();
 	seteuid(BBSUID);
 	if (geteuid() != BBSUID)
-		http_fatal("ÄÚ²¿´íÎó 0");
+		http_fatal("å†…éƒ¨é”™è¯¯ 0");
 	if (initbbsinfo(&bbsinfo) < 0)
-		http_fatal("ÄÚ²¿´íÎó 1");
+		http_fatal("å†…éƒ¨é”™è¯¯ 1");
 
 	shm_utmp = bbsinfo.utmpshm;
 	wwwcache = bbsinfo.wwwcache;
@@ -334,19 +334,19 @@ main(int argc, char *argv[], char *environment[])
 	//Should use SCRIPT_URL instead of PATH_INFO, since in  PATH_INFO '+' will be converted to ' '
 	ptr = strrchr(getreqstr(), '/');
 	if (!ptr)
-		http_fatal("ÇëÏÈµÇÂ¼ 0");
+		http_fatal("è¯·å…ˆç™»å½• 0");
 	strsncpy(str, ptr, sizeof (str));
 	//strsncpy(str, getsenv("PATH_INFO"), sizeof (str));
 	if ((ptr = strchr(str, '&')))
 		*ptr = 0;
 	if (strlen(str) != 34) {
 		//errlog("==%s==%s==%s==", uin.sessionid, str+4,  getsenv("PATH_INFO"));
-		http_fatal("ÇëÏÈµÇÂ¼ 1");
+		http_fatal("è¯·å…ˆç™»å½• 1");
 	}
 	strsncpy(utmpnstr, str + 1, 4);
 	i = myatoi(utmpnstr, 3);
 	if (i < 0 || i > USHM_SIZE)
-		http_fatal("ÇëÏÈµÇÂ¼ 2");
+		http_fatal("è¯·å…ˆç™»å½• 2");
 	uin = shm_utmp->uinfo[i];
 	strsncpy(fromhost, getsenv("REMOTE_ADDR"), 32);
 	inet_aton(fromhost, &from_addr);
@@ -375,18 +375,18 @@ main(int argc, char *argv[], char *environment[])
 	}
 	if (!uin.active || strcmp(uin.sessionid, str + 4)) {
 		//errlog("==%s==%s==%s==", uin.sessionid, str+4,  getsenv("PATH_INFO"));
-		http_fatal("ÇëÏÈµÇÂ¼ 3");
+		http_fatal("è¯·å…ˆç™»å½• 3");
 	}
 	if (uin.wwwinfo.ipmask) {
 		if ((uin.fromIP << uin.wwwinfo.ipmask) !=
 		    (from_addr.s_addr << uin.wwwinfo.ipmask)) {
-			http_fatal("ÇëÏÈµÇÂ¼ 3.2");
+			http_fatal("è¯·å…ˆç™»å½• 3.2");
 		}
 	} else if (uin.fromIP != from_addr.s_addr) {
-		http_fatal("ÇëÏÈµÇÂ¼ 3.3");
+		http_fatal("è¯·å…ˆç™»å½• 3.3");
 	}
 	if (!(uin.userlevel & PERM_POST))
-		http_fatal("È±·¦ POST È¨ÏŞ");
+		http_fatal("ç¼ºä¹ POST æƒé™");
 	snprintf(userattachpath, sizeof (userattachpath), PATHUSERATTACH "/%s",
 		 uin.userid);
 	mkdir(userattachpath, 0760);
@@ -402,34 +402,34 @@ main(int argc, char *argv[], char *environment[])
 	}
 	attachtotalsize = getpathsize(userattachpath, 0);
 	if (attachtotalsize < 0)
-		http_fatal("ÎŞ·¨¼ì²âÄ¿Â¼´óĞ¡");
+		http_fatal("æ— æ³•æ£€æµ‹ç›®å½•å¤§å°");
 	/* Test if the program was started with ENCTYPE="multipart/form-data". */
 	ptr = getsenv("CONTENT_TYPE");
 	if (strncasecmp(ptr, "multipart/form-data; boundary=", 30))
-		http_fatal("ÎÄ¼ş´«ËÍ´íÎó 2");
+		http_fatal("æ–‡ä»¶ä¼ é€é”™è¯¯ 2");
 	/* Determine the Boundary, the string that separates the segments in the
 	   stream. The boundary is available from the CONTENT_TYPE environment
 	   variable. */
 	ptr = strchr(ptr, '=');
 	if (!ptr)
-		http_fatal("ÎÄ¼ş´«ËÍ´íÎó 3");
+		http_fatal("æ–‡ä»¶ä¼ é€é”™è¯¯ 3");
 	ptr++;
 	strsncpy(Boundary + 2, ptr, sizeof (Boundary) - 2);
 	/* Get the total number of bytes in the input stream from the
 	   CONTENT_LENGTH environment variable. */
 	len = atoi(getsenv("CONTENT_LENGTH"));
 	if (len <= 0 || len > 2000000)
-		http_fatal("ÎÄ¼ş´«ËÍ´íÎó 4");
+		http_fatal("æ–‡ä»¶ä¼ é€é”™è¯¯ 4");
 	buf = malloc(len + 1);
 	if (!buf)
-		http_fatal("ÎÄ¼ş´«ËÍ´íÎó 5");
+		http_fatal("æ–‡ä»¶ä¼ é€é”™è¯¯ 5");
 	len = fread(buf, 1, len, stdin);
 	buf[len] = 0;
 	ptr = buf;
 	AcceptSegment(&ptr, &len, Boundary);
 	if (ContentLength + attachtotalsize > MAXATTACHSIZE) {
 		free(buf);
-		http_fatal("¸½¼şÌ«´ó, ³¬¹ıÏŞ¶î");
+		http_fatal("é™„ä»¶å¤ªå¤§, è¶…è¿‡é™é¢");
 	}
 	save_attach();
 	/* Cleanup. */

@@ -5,7 +5,7 @@ AM_CFLAGS = $(OPTI_CFLAGS)
 .PHONY: ythtlib
 ythtlib:
 	$(MAKE) -C ../ythtlib
-LDADD = $(top_srcdir)/ythtlib/libytht.a
+LDADD = $(top_srcdir)/ythtlib/libytht.a $(ICU_LIBS)
 noinst_LIBRARIES = libythtbbs.a
 noinst_PROGRAMS = gensectree
 gensectree_SOURCES = gensectree.c 

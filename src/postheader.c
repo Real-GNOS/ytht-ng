@@ -69,31 +69,31 @@ struct postheader *header;
 
 	while (1) {
 		if (header->reply_mode)
-			sprintf(r_prompt, "ÒıÑÔÄ£Ê½ [\033[1m%c\033[m]",
+			sprintf(r_prompt, "å¼•è¨€æ¨¡å¼ [\033[1m%c\033[m]",
 				header->include_mode);
 		move(t_lines - 4, 0);
 		clrtobot();
 		prints("%s \033[1m%s\033[m      %s\n",
-		       (header->postboard) ? "·¢±íÎÄÕÂÓÚ" : "ÊÕĞÅÈË£º",
+		       (header->postboard) ? "å‘è¡¨æ–‡ç« äº" : "æ”¶ä¿¡äººï¼š",
 		       header->ds,
 		       (anonyboard) ? (header->chk_anony ==
-				       1 ? "\033[1mÒª\033[mÊ¹ÓÃÄäÃû" :
-				       "\033[1m²»\033[mÊ¹ÓÃÄäÃû") : "");
+				       1 ? "\033[1mè¦\033[mä½¿ç”¨åŒ¿å" :
+				       "\033[1mä¸\033[mä½¿ç”¨åŒ¿å") : "");
 		move(t_lines - 3, 0);
-		prints("Ê¹ÓÃ±êÌâ: \033[1m%-50s\033[m\n", (header->title[0] ==
+		prints("ä½¿ç”¨æ ‡é¢˜: \033[1m%-50s\033[m\n", (header->title[0] ==
 							  '\0') ?
-		       "[ÕıÔÚÉè¶¨Ö÷Ìâ]" : header->title);
+		       "[æ­£åœ¨è®¾å®šä¸»é¢˜]" : header->title);
 		move(t_lines - 2, 0);
-		sprintf(genbuf, "µÚ \033[1m%d\033[m ¸ö", new_signature);
-		prints("Ê¹ÓÃ%sÇ©Ãûµµ     %s",
-		       ((new_signature == -1) ? "Ëæ»ú" : genbuf)
+		sprintf(genbuf, "ç¬¬ \033[1m%d\033[m ä¸ª", new_signature);
+		prints("ä½¿ç”¨%sç­¾åæ¡£     %s",
+		       ((new_signature == -1) ? "éšæœº" : genbuf)
 		       , (header->reply_mode) ? r_prompt : "");
 		if (titlebuf[0] == '\0') {
 			move(t_lines - 1, 0);
 			if (header->postboard == YEA
-			    || strcmp(header->title, "Ã»Ö÷Ìâ"))
+			    || strcmp(header->title, "æ²¡ä¸»é¢˜"))
 				strcpy(titlebuf, header->title);
-			getdata(t_lines - 1, 0, "±êÌâ: ", titlebuf, 50, DOECHO,
+			getdata(t_lines - 1, 0, "æ ‡é¢˜: ", titlebuf, 50, DOECHO,
 				NA);
 			{
 				int i = strlen(titlebuf) - 1;
@@ -114,13 +114,13 @@ struct postheader *header;
 		}
 		move(t_lines - 1, 0);
 		sprintf(mybuf,
-			"Çë°´\033[1;32m0\033[m~\033[1;32m%d/V/L\033[mÑ¡/¿´/Ëæ»úÇ©Ãûµµ%s,"
-			"\033[1;32mT\033[m¸Ä±êÌâ%s,%s\033[1;32mEnter\033[mÈ·¶¨:",
+			"è¯·æŒ‰\033[1;32m0\033[m~\033[1;32m%d/V/L\033[mé€‰/çœ‹/éšæœºç­¾åæ¡£%s,"
+			"\033[1;32mT\033[mæ”¹æ ‡é¢˜%s,%s\033[1;32mEnter\033[mç¡®å®š:",
 			numofsig,
 			(header->reply_mode) ?
-			",\033[1;32mS\033[m/\033[1;32mY\033[m/\033[1;32mN\033[m/\033[1;32mR\033[m/\033[1;32mA\033[m¸ÄÒıÑÔÄ£Ê½"
-			: "", (anonyboard) ? ",\033[1;32mC\033[mÄäÃû" : "",
-			in_mail ? "" : "\033[1;32mQ\033[m·ÅÆú,");
+			",\033[1;32mS\033[m/\033[1;32mY\033[m/\033[1;32mN\033[m/\033[1;32mR\033[m/\033[1;32mA\033[mæ”¹å¼•è¨€æ¨¡å¼"
+			: "", (anonyboard) ? ",\033[1;32mC\033[måŒ¿å" : "",
+			in_mail ? "" : "\033[1;32mQ\033[mæ”¾å¼ƒ,");
 		getdata(t_lines - 1, 0, mybuf, ans, 3, DOECHO, YEA);
 		ans[0] = toupper(ans[0]);
 		if ((ans[0] - '0') >= 0 && ans[0] - '0' <= 9) {
@@ -141,7 +141,7 @@ struct postheader *header;
 			header->chk_anony = (header->chk_anony == 1) ? 0 : 1;
 		} else if (ans[0] == 'V') {
 			setuserfile(mybuf, "signatures");
-			if (askyn("Ô¤ÉèÏÔÊ¾Ç°Èı¸öÇ©Ãûµµ, ÒªÏÔÊ¾È«²¿Âğ", NA, YEA)
+			if (askyn("é¢„è®¾æ˜¾ç¤ºå‰ä¸‰ä¸ªç­¾åæ¡£, è¦æ˜¾ç¤ºå…¨éƒ¨å—", NA, YEA)
 			    == YEA)
 				ansimore(mybuf, YEA);
 			else {

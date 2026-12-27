@@ -23,7 +23,7 @@ editboard(char *bname)
 	    (pos =
 	     new_search_record(BOARDS, &bh, sizeof (bh),
 			       (void *) cmpbnames, bname))) {
-		prints("错误的讨论区名称");
+		prints("閿欒鐨勮璁哄尯鍚嶇О");
 		pressreturn();
 		return 0;
 	}
@@ -31,8 +31,8 @@ editboard(char *bname)
 		return 0;
 	move(0, 0);
 	clear();
-	prints("\033[1;5m修改 %s 版面设置\033[m\n", bh.filename);
-	prints("(A) 任命版主 (B) 版主离职 请选择: ");
+	prints("\033[1;5m淇敼 %s 鐗堥潰璁剧疆\033[m\n", bh.filename);
+	prints("(A) 浠诲懡鐗堜富 (B) 鐗堜富绂昏亴 璇烽�夋嫨: ");
 	ch = toupper(egetch());
 	if (ch != 'A' && ch != 'B')
 		return 0;

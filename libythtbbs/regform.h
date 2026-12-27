@@ -2,10 +2,10 @@
 #define __REGFORM_H
 /* regform.c */
 struct REGINFO {
-    char userid[100];           /* 帐号 ID  */
-    char realname[100];         /* 真实姓名 */
-    char career[100];           /* 服务单位 */
-    char addr[100];             /* 目前住址 */
+    char userid[100];           /* 甯愬彿 ID  */
+    char realname[100];         /* 鐪熷疄濮撳悕 */
+    char career[100];           /* 鏈嶅姟鍗曚綅 */
+    char addr[100];             /* 鐩墠浣忓潃 */
 };
 
 int checkreg(struct REGINFO *reginfo, char err[100]);

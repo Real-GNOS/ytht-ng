@@ -13,7 +13,7 @@ bbslogout_main()
 	    ("<script>ex=new Date((new Date()).getTime()-1000000).toGMTString();\n"
 	     "document.cookie='SESSION='+escape('')+';expires='+ex+';path=/';</script>");
 	if (!loginok || isguest) {
-		printf("似乎并没有登录啊...");
+		printf("浼间箮骞舵病鏈夌櫥褰曞晩...");
 		redirect(FIRST_PAGE);
 		http_quit();
 	}
@@ -23,7 +23,7 @@ bbslogout_main()
 			st = now_t - tmp.lastlogin;
 		else
 			st = 0;
-		//多窗口不重复计算上站时间
+		//澶氱獥鍙ｄ笉閲嶅璁＄畻涓婄珯鏃堕棿
 		tmp.lastlogout = now_t;
 		if (st > 86400) {
 			//      errlog("Strange long stay time,%d!, logout, %s", st, currentuser->userid);

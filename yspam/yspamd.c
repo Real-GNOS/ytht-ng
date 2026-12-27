@@ -73,7 +73,7 @@ do_feed_ham(char *userid, unsigned long long mailid, int magic, struct yspam_pro
 	feedback = atoi(row[2]);
 	sprintf(filename, MY_BBS_HOME "/maillog/%llu.bbs", mailid);
 	if (title[0] == 0)
-		ret = system_mail_file(filename, userid, "ÎÞÌâ", sender);
+		ret = system_mail_file(filename, userid, "æ— é¢˜", sender);
 	else
 		ret = system_mail_file(filename, userid, title, sender);
 	mysql_free_result(result);

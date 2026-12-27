@@ -10,7 +10,7 @@ bbsusr_main()
 	check_msg();
 	changemode(LUSERS);
 	printf("<body><center>\n");
-	printf("%s -- ÔÚÏßÓÃ»§ÁĞ±í [Ä¿Ç°ÔÚÏß: %dÈË]<hr>\n", BBSNAME,
+	printf("%s -- åœ¨çº¿ç”¨æˆ·åˆ—è¡¨ [ç›®å‰åœ¨çº¿: %däºº]<hr>\n", BBSNAME,
 	       count_online());
 	user = malloc(sizeof (struct user_info *) * MAXACTIVE);
 	if (!user)
@@ -28,7 +28,7 @@ bbsusr_main()
 	start = atoi(getparm("start"));
 	printf("<table border=1>\n");
 	printf
-	    ("<tr><td>ĞòºÅ</td><td>ÓÑ</td><td>Ê¹ÓÃÕß´úºÅ</td><td>Ê¹ÓÃÕßêÇ³Æ</td><td>À´×Ô</td><td>¶¯Ì¬</td><td>·¢´ô</td></tr>\n");
+	    ("<tr><td>åºå·</td><td>å‹</td><td>ä½¿ç”¨è€…ä»£å·</td><td>ä½¿ç”¨è€…æ˜µç§°</td><td>æ¥è‡ª</td><td>åŠ¨æ€</td><td>å‘å‘†</td></tr>\n");
 	qsort(user, total, sizeof (struct user_info *), (void *) cmpuser);
 	if (start > total - 5)
 		start = total - 5;
@@ -37,7 +37,7 @@ bbsusr_main()
 	for (i = start; i < start + w_info->t_lines && i < total; i++) {
 		int dt = (now_t - user[i]->lasttime) / 60;
 		printf("<tr><td>%d</td>", i + 1);
-		printf("<td>%s</td>", isfriend(user[i]->userid) ? "¡Ì" : "  ");
+		printf("<td>%s</td>", isfriend(user[i]->userid) ? "âˆš" : "  ");
 		printkick(buf, sizeof (buf), user[i]);
 		printf("<td><a href=bbsqry?userid=%s>%s</a> %s</td>",
 		       user[i]->userid, user[i]->userid, buf);
@@ -47,7 +47,7 @@ bbsusr_main()
 		       user[i]->pid == 1 ? 35 : 32, user[i]->from);
 		printf("<td>%s</td>",
 		       user[i]->
-		       invisible ? "ÒşÉíÖĞ..." : ModeType(user[i]->mode));
+		       invisible ? "éšèº«ä¸­..." : ModeType(user[i]->mode));
 		if (dt == 0) {
 			printf("<td></td></tr>\n");
 		} else {
@@ -58,19 +58,19 @@ bbsusr_main()
 	printf("</table>\n");
 	printf("<hr>");
 	if (currentuser.userlevel & PERM_SYSOP)
-		printf("[<a href='bbsufind?search=*'>È«²¿</a>] ");
+		printf("[<a href='bbsufind?search=*'>å…¨éƒ¨</a>] ");
 	for (i = 'A'; i <= 'Z'; i++)
 		printf("[<a href=bbsufind?search=%c>%c</a>]", i, i);
 	printf("<br>\n");
-	printf("[<a href=bbsfriend>ÔÚÏßºÃÓÑ</a>] ");
+	printf("[<a href=bbsfriend>åœ¨çº¿å¥½å‹</a>] ");
 	if (start > 0)
-		printf("[<a href=bbsusr?start=%d>ÉÏÒ»Ò³</a>]", start - 20);
+		printf("[<a href=bbsusr?start=%d>ä¸Šä¸€é¡µ</a>]", start - 20);
 	if (start < total - w_info->t_lines)
-		printf("[<a href=bbsusr?start=%d>ÏÂÒ»Ò³</a>]",
+		printf("[<a href=bbsusr?start=%d>ä¸‹ä¸€é¡µ</a>]",
 		       start + w_info->t_lines);
 	printf("<br><form action=bbsusr>\n");
-	printf("<input type=submit value=Ìø×ªµ½µÚ> ");
-	printf("<input type=input size=4 name=start> ¸öÊ¹ÓÃÕß</form>");
+	printf("<input type=submit value=è·³è½¬åˆ°ç¬¬> ");
+	printf("<input type=input size=4 name=start> ä¸ªä½¿ç”¨è€…</form>");
 	printf("</center></body>\n");
 	http_quit();
 	return 0;

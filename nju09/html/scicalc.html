@@ -3,17 +3,17 @@
 <meta http-equiv="Content-Type" content="text/html; charset=gb2312">
 <!--written by GoldHuman li hai-->
 <!--2000.8-->
-<title>¿ÆÑ§¼ÆËãÆ÷</title>
+<title>ç§‘å­¦è®¡ç®—å™¨</title>
 <style>
 <!--
 BODY { 
-	font-family: "ËÎÌå", "Arial", "Times New Roman"; 
+	font-family: "å®‹ä½“", "Arial", "Times New Roman"; 
 	font-size: 9pt;
 	background-color: #f0f4f0;
 	color: #0001fC;
 	background-attachment: fixed;
 }
-td{font-family: "ËÎÌå", "Arial Narrow", "Times New Roman"; font-size:9pt; font-color:#000000}
+td{font-family: "å®‹ä½“", "Arial Narrow", "Times New Roman"; font-size:9pt; font-color:#000000}
 //-->
 </style>
 <script language="javascript">
@@ -28,7 +28,7 @@ var level="0"
 var layer=0
 
 
-//Êı×Ö¼ü
+//æ•°å­—é”®
 
 function inputkey(key)
 {
@@ -57,7 +57,7 @@ function changeSign()
         	document.calc.display.value = "-" + document.calc.display.value
 }
 
-//º¯Êı¼ü
+//å‡½æ•°é”®
 
 function inputfunction(fun,shiftfun)
 {
@@ -80,7 +80,7 @@ function inputtrig(trig,arctrig,hyp,archyp)
 }
 
 
-//ÔËËã·û
+//è¿ç®—ç¬¦
 
 function operation(join,newlevel)
 {
@@ -99,7 +99,7 @@ function operation(join,newlevel)
 	
 }
 
-//À¨ºÅ
+//æ‹¬å·
 
 function addbracket()
 {
@@ -135,7 +135,7 @@ function disbracket()
 		document.calc.bracket.value=""
 }
 
-//µÈºÅ
+//ç­‰å·
 
 function result()
 {
@@ -157,7 +157,7 @@ function result()
 }
 
 
-//ĞŞ¸Ä¼ü
+//ä¿®æ”¹é”®
 
 function backspace()
 {
@@ -182,7 +182,7 @@ function clearall()
 }
 
 
-//×ª»»¼ü
+//è½¬æ¢é”®
 
 function inputChangCarry(newcarry)
 {
@@ -252,7 +252,7 @@ function inputshift()
 		document.calc.sqr.value="x^.5"
 		document.calc.cube.value="x^.3"
 		
-		document.calc.floor.value="Ğ¡Êı"
+		document.calc.floor.value="å°æ•°"
 	}
 	else
 	{
@@ -276,11 +276,11 @@ function inputshift()
 		document.calc.sqr.value="x^2 "
 		document.calc.cube.value="x^3 "
 		
-		document.calc.floor.value="È¡Õû"
+		document.calc.floor.value="å–æ•´"
 	}
 
 }
-//´æ´¢Æ÷²¿·Ö
+//å­˜å‚¨å™¨éƒ¨åˆ†
 
 function clearmemory()
 {
@@ -326,7 +326,7 @@ function multimemory()
 		document.calc.memory.value=" M "
 }
 
-//Ê®½øÖÆ×ª»»
+//åè¿›åˆ¶è½¬æ¢
 
 function todec(num,oldcarry)
 {
@@ -357,7 +357,7 @@ function decto(num,newcarry)
 	return(newnum)
 }
 
-//±í´ïÊ½½âÎö
+//è¡¨è¾¾å¼è§£æ
 
 function parse(string)
 {
@@ -367,7 +367,7 @@ function parse(string)
 		return(string)
 }
 
-//ÊıÑ§ÔËËãºÍÎ»ÔËËã
+//æ•°å­¦è¿ç®—å’Œä½è¿ç®—
 
 function cypher(left,join,right)
 {
@@ -393,11 +393,11 @@ function cypher(left,join,right)
 		return(decto(left^right,carry))
 	if (join=="<")
 		return(decto(left<<right,carry))
-	alert("³ıÊı²»ÄÜÎªÁã")
+	alert("é™¤æ•°ä¸èƒ½ä¸ºé›¶")
 	return(left)
 }
 
-//º¯Êı¼ÆËã
+//å‡½æ•°è®¡ç®—
 
 function funcalc(fun,num)
 {
@@ -496,11 +496,11 @@ function funcalc(fun,num)
 
 		if (fun=="ahypsin" | fun=="hypcos" | fun=="hyptan")
 		{
-			alert("¶Ô²»Æğ,¹«Ê½»¹Ã»ÓĞ²éµ½!")
+			alert("å¯¹ä¸èµ·,å…¬å¼è¿˜æ²¡æœ‰æŸ¥åˆ°!")
 			return(num)
 		}
 		
-		alert("³¬³öº¯Êı¶¨Òå·¶Î§")
+		alert("è¶…å‡ºå‡½æ•°å®šä¹‰èŒƒå›´")
 		return(num)
 	}
 }
@@ -556,7 +556,7 @@ function radiansToDegress(radians)
 	return(radians*180/Math.PI)
 }
 
-//½çÃæ
+//ç•Œé¢
 
 //-->
 </script>
@@ -585,29 +585,29 @@ function radiansToDegress(radians)
 <tr>
 <td width=290>
       <input type=radio name="carry" onClick="inputChangCarry(16)">
-      Ê®Áù½øÖÆ 
+      åå…­è¿›åˆ¶ 
       <input type=radio name="carry" checked onClick="inputChangCarry(10)">
-      Ê®½øÖÆ 
+      åè¿›åˆ¶ 
       <input type=radio name="carry" onClick="inputChangCarry(8)">
-      °Ë½øÖÆ 
+      å…«è¿›åˆ¶ 
       <input type=radio name="carry" onClick="inputChangCarry(2)">
-      ¶ş½øÖÆ 
+      äºŒè¿›åˆ¶ 
 </td>
 <td>
 </td>
 <td width=135>
       <input type=radio name="angle" value="d" onClick="inputChangAngle('d')" checked>
-      ½Ç¶ÈÖÆ 
+      è§’åº¦åˆ¶ 
       <input type=radio name="angle" value="r" onClick="inputChangAngle('r')">
-      »¡¶ÈÖÆ 
+      å¼§åº¦åˆ¶ 
 </td>
 </tr>
 </table>
 <table width=500>
 <tr>
 <td width=170>
-<input name="shiftf" type="checkbox" onclick="inputshift()">ÉÏµµ¹¦ÄÜ
-<input name="hypf" type="checkbox" onclick="inputshift()">Ë«Çúº¯Êı
+<input name="shiftf" type="checkbox" onclick="inputshift()">ä¸Šæ¡£åŠŸèƒ½
+<input name="hypf" type="checkbox" onclick="inputshift()">åŒæ›²å‡½æ•°
 </td>
 <td>
 <input name="bracket" value="" type=text size=3 readonly style="background-color=lightgrey">
@@ -615,11 +615,11 @@ function radiansToDegress(radians)
 <input name="operator" value="" type=text size=3 readonly style="background-color=lightgrey">
 </td>
 <td width=183>
-      <input type="button" value=" ÍË¸ñ " 
+      <input type="button" value=" é€€æ ¼ " 
    onclick="backspace()" style="color=red">
-      <input type="button" value=" ÇåÆÁ "
+      <input type="button" value=" æ¸…å± "
    onClick="document.calc.display.value = 0 " style="color=red">
-      <input type="button" value=" È«Çå"
+      <input type="button" value=" å…¨æ¸…"
    onClick="clearall()" style="color=red">
 </td>
 </tr>
@@ -717,30 +717,30 @@ function radiansToDegress(radians)
     <table>
 <tr>
 <td>
-      <input  type="button" value=" ´¢´æ "
+      <input  type="button" value=" å‚¨å­˜ "
   onClick="putmemory()" style="color=red">
 </td>
 </tr>
 <td>
-      <input  type="button" value=" È¡´æ "
+      <input  type="button" value=" å–å­˜ "
   onClick="getmemory()" style="color=red">
 </td>
 </tr>
 <tr>
 <td>
-      <input  type="button" value=" ÀÛ´æ "
+      <input  type="button" value=" ç´¯å­˜ "
   onClick="addmemory()" style="color=red">
 </td>
 </tr>
 <tr>
 <td>
-      <input  type="button" value=" »ı´æ "
+      <input  type="button" value=" ç§¯å­˜ "
   onClick="multimemory()" style="color=red">
 </td>
 </tr>
 <tr>
                     <td height="33"> 
-                      <input  type="button" value=" Çå´æ "
+                      <input  type="button" value=" æ¸…å­˜ "
   onClick="clearmemory()" style="color=red">
 </td>
 </tr>
@@ -772,12 +772,12 @@ function radiansToDegress(radians)
 </td>
 
 <td>
-<input  type="button" value="È¡Óà"
+<input  type="button" value="å–ä½™"
   onClick="operation('%',6)" style="color=red">
 </td>
 
 <td>
-<input  type="button" value=" Óë "
+<input  type="button" value=" ä¸ "
   onClick="operation('&',3)" style="color=red">
 </td>
 </tr>
@@ -804,12 +804,12 @@ function radiansToDegress(radians)
 </td>
 
 <td>
-<input name=floor type="button" value="È¡Õû"
+<input name=floor type="button" value="å–æ•´"
   onClick="inputfunction('floor','deci')" style="color=red">
 </td>
 
 <td>
-<input  type="button" value=" »ò "
+<input  type="button" value=" æˆ– "
   onClick="operation('|',1)" style="color=red">
 </td>
 </tr>
@@ -836,12 +836,12 @@ function radiansToDegress(radians)
 </td>
 
 <td>
-<input  type="button" value="×óÒÆ"
+<input  type="button" value="å·¦ç§»"
   onClick="operation('<',4)" style="color=red">
 </td>
 
 <td>
-<input  type="button" value=" ·Ç "
+<input  type="button" value=" é "
   onClick="inputfunction('~','~')" style="color=red">
 </td>
 </tr>
@@ -868,12 +868,12 @@ function radiansToDegress(radians)
 </td>
 
 <td>
-<input  type="button" value=" £½ "
+<input  type="button" value=" ï¼ "
   onClick="result()" style="color=red">
 </td>
 
 <td>
-<input  type="button" value="Òì»ò"
+<input  type="button" value="å¼‚æˆ–"
   onClick="operation('x',2)" style="color=red">
 </td>
 </tr>
@@ -900,12 +900,12 @@ function radiansToDegress(radians)
 </td>
 
 <td>
-<input name=ke type="button" value=" E£ "
+<input name=ke type="button" value=" Eî—¥"
   onClick="inputkey('e')" style="color=blue" disabled=true>
 </td>
 
 <td>
-<input name=kf type="button" value=" F£ "
+<input name=kf type="button" value=" Fî—¥"
   onClick="inputkey('f')" style="color=blue" disabled=true>
 </td>
 </tr>

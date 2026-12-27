@@ -84,9 +84,9 @@ howmanynew(char *path, struct Report *rp)
 		if (!strncmp(str, "Name=", 5)) {
 			if (!strncmp(str, "Name=<HIDE>", 11) ||
 			    !strncmp(str, "Name=<GUESTBOOK>", 16) ||
-			    !strncmp(str, "Name=¡¾¾«»ªÇøË÷Òı¡¿", 19) ||
-			    !strncmp(str, "Name=¡¾¾«»ªÇøÎÄÕÂË÷Òı¡¿", 23) ||
-			    !strncmp(str, "Name=¡¾¾«»ªÇø¸üĞÂË÷Òı¡¿", 23))
+			    !strncmp(str, "Name=ã€ç²¾ååŒºç´¢å¼•ã€‘", 19) ||
+			    !strncmp(str, "Name=ã€ç²¾ååŒºæ–‡ç« ç´¢å¼•ã€‘", 23) ||
+			    !strncmp(str, "Name=ã€ç²¾ååŒºæ›´æ–°ç´¢å¼•ã€‘", 23))
 				ishideguest = 1;
 			else
 				ishideguest = 0;
@@ -131,8 +131,8 @@ main()
 	FILE *fp;
 
 	nowtime = time(NULL);
-	printf("\n\t\t    ¸öÈËÎÄ¼¯¸üĞÂÍ³¼Æ\n\t\t%s\n", ctime(&nowtime));
-	printf("¸öÈËÎÄ¼¯    ½ñÈÕ¸üĞÂ  Ò»ÖÜÄÚ¸üĞÂ  Á½ÖÜÄÚ¸üĞÂ  ×ÜÎÄÕÂÊı\n");
+	printf("\n\t\t    ä¸ªäººæ–‡é›†æ›´æ–°ç»Ÿè®¡\n\t\t%s\n", ctime(&nowtime));
+	printf("ä¸ªäººæ–‡é›†    ä»Šæ—¥æ›´æ–°  ä¸€å‘¨å†…æ›´æ–°  ä¸¤å‘¨å†…æ›´æ–°  æ€»æ–‡ç« æ•°\n");
 	for (ch = 'A'; ch <= 'Z'; ch++) {
 		sprintf(fn, "%s/%c/.Names", PersonalPATH, ch);
 		fp = fopen(fn, "r");
@@ -169,6 +169,6 @@ main()
 		}
 		fclose(fp);
 	}
-	printf("ºÏ    ¼Æ    %8d%12d%12d%10d\n", tday, tweek, tweek2, tnfile);
+	printf("åˆ    è®¡    %8d%12d%12d%10d\n", tday, tweek, tweek2, tnfile);
 	return 0;
 }

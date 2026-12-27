@@ -10,12 +10,12 @@ bbst_main()
 	short tstat[3][3][5][2][7];
 	html_header(1);
 	changemode(SELECT);
-	printf("<center>%s --ÄúµÄ T Shirt ¶©¹ºÇåµ¥ <hr>\n", BBSNAME);
+	printf("<center>%s --æ‚¨çš„ T Shirt è®¢è´­æ¸…å• <hr>\n", BBSNAME);
 	printf
-	    ("<table border=1><tr><td> ÓÃ»§ID <td> ÑùÊ½ <td> ¼şÊı <td> ÁªÏµ·½Ê½ <td>&nbsp;</tr>");
+	    ("<table border=1><tr><td> ç”¨æˆ·ID <td> æ ·å¼ <td> ä»¶æ•° <td> è”ç³»æ–¹å¼ <td>&nbsp;</tr>");
 	fp = fopen("tshirt", "r");
 	if (fp == 0) {
-		http_fatal("´íÎóµÄ²ÎÊı");
+		http_fatal("é”™è¯¯çš„å‚æ•°");
 	}
 	flock(fileno(fp), LOCK_SH);
 	bzero(tstat, sizeof (tstat));
@@ -27,7 +27,7 @@ bbst_main()
 		    || (!strcmp(currentuser->userid, "donger"))
 		    || (!strcmp(currentuser->userid, "saikexi")))
 			printf
-			    ("<tr><td>%s<td>%s %s %s %s %s<td> %d <td> %s <td> <a href=bbslt?index=%d>ĞŞ¸Ä(ÍË¶©°Ñ¼şÊıÉèÖÃÎª0¼´¿É)</a></tr>",
+			    ("<tr><td>%s<td>%s %s %s %s %s<td> %d <td> %s <td> <a href=bbslt?index=%d>ä¿®æ”¹(é€€è®¢æŠŠä»¶æ•°è®¾ç½®ä¸º0å³å¯)</a></tr>",
 			     t.id, stylestr[t.style], fmstr[t.fm],
 			     sizestr[t.size], pricestr[t.price],
 			     colorstr[t.color], t.num, nohtml(t.address),
@@ -37,7 +37,7 @@ bbst_main()
 	}
 	fclose(fp);
 	printf("</td></table>");
-	printf("ÒÔÏÂÎªÈ«Õ¾×Ü¼Æ£º<br><hr>");
+	printf("ä»¥ä¸‹ä¸ºå…¨ç«™æ€»è®¡ï¼š<br><hr>");
 	for (i = 0; i < 3; i++) {
 		for (j = 0; j < 3; j++) {
 			for (k = 0; k < 5; k++) {
@@ -58,9 +58,9 @@ bbst_main()
 			}
 		}
 	}
-	printf("[<a href=bbslt>¶©¹º</a>]");
-	printf("[<a href=bbst>Ë¢ĞÂ</a>]");
-	printf("[<a href='javascript:window.close()'>¹Ø±Õ</a>]");
+	printf("[<a href=bbslt>è®¢è´­</a>]");
+	printf("[<a href=bbst>åˆ·æ–°</a>]");
+	printf("[<a href='javascript:window.close()'>å…³é—­</a>]");
 	http_quit();
 	return 0;
 }

@@ -1,14 +1,14 @@
 /* 
    	program name: worker.c
-   	Chinese name: ÍÆÏä×Ó
+   	Chinese name: æ¨ç®±å­
    	this program is a GNU free software 
    	first written by period.bbs@smth.org 
    	             and cityhunter.bbs@smth.org, Nov 11, 1998(?)
    	rewitten by zhch.bbs@bbs.nju.edu.cn, Nov 27, 2000
 
-   	Ê¹ÓÃ·½·¨, °Ñworker·ÅÔÚbinÄ¿Â¼, map.dat·ÅÔÚbbs homeÄ¿Â¼,
-	È»ºóÔÚbbsÖĞÓÃsystemµ÷ÓÃ:
-	(Èç¹ûmkcfraw³ö´í, ÆÁ±Îµôtelnet_init, µ«ÕâÑù¾ÍÖ»ÄÜÔÚbbsÖĞµ÷ÓÃÁË)
+   	ä½¿ç”¨æ–¹æ³•, æŠŠworkeræ”¾åœ¨binç›®å½•, map.datæ”¾åœ¨bbs homeç›®å½•,
+	ç„¶ååœ¨bbsä¸­ç”¨systemè°ƒç”¨:
+	(å¦‚æœmkcfrawå‡ºé”™, å±è”½æ‰telnet_init, ä½†è¿™æ ·å°±åªèƒ½åœ¨bbsä¸­è°ƒç”¨äº†)
 
 	cc worker.c -o worker
 	cp worker ~/bin
@@ -48,7 +48,7 @@ int now_y, now_x;
 char topID[NUMREC][20], topFROM[NUMREC][20], prize[NUMREC][3];
 int topStage[NUMREC], topSteps[NUMREC];
 char userid[20] = "null.", fromhost[20] = "unknown.";
-int lastMaxStage = 0;		//ÉÏ´ÎµÄ×îºóÒ»¹Ø£¨ÍÆ¹ıµÄ¹ØºóÃæµÄĞÂÒ»¹Ø£©
+int lastMaxStage = 0;		//ä¸Šæ¬¡çš„æœ€åä¸€å…³ï¼ˆæ¨è¿‡çš„å…³åé¢çš„æ–°ä¸€å…³ï¼‰
 
 struct history {
 	int max;
@@ -118,13 +118,13 @@ char *
 map_char(int n)
 {
 	if (n & 8)
-		return "¡ö";
+		return "â– ";
 	if (n & 4)
-		return "¡õ";
+		return "â–¡";
 	if (n & 2)
-		return "¡Ñ";
+		return "âŠ™";
 	if (n & 1)
-		return "¡¤";
+		return "Â·";
 	return "  ";
 }
 
@@ -177,7 +177,7 @@ map_show()
 	    ("[44m                                                                        [m");
 	move(19, 0);
 	printf
-	    ("¹¦ÄÜ¼ü  [1;32m¡ü[m [1;32m¡ı [m[1;32m¡û[m [1;32m¡ú[mÒÆ¶¯  ' ' [1;32m^C[m [1;32m^D[mÍË³ö  [1;32mBackSpace[m»ÚÆå  [1;32m^L[mË¢ĞÂ  [1;32mTAB[mÖØ¿ª\r\n");
+	    ("åŠŸèƒ½é”®  [1;32mâ†‘[m [1;32mâ†“ [m[1;32mâ†[m [1;32mâ†’[mç§»åŠ¨  ' ' [1;32m^C[m [1;32m^D[mé€€å‡º  [1;32mBackSpace[mæ‚”æ£‹  [1;32m^L[måˆ·æ–°  [1;32mTAB[mé‡å¼€\r\n");
 	move(now_y, now_x);
 	return 0;
 }
@@ -232,7 +232,7 @@ map_move(int y0, int x0, int y1, int x1)
 	map_show_pos(y1, x1);
 	move(20, 0);
 	printf
-	    ("[0;44m[[1;33mÍÆÏä×Ó v1127[0;44m]    [µÚ [1;33m%d[0;44m ¹Ø] [µÚ [1;33m%d[0;44m ²½] [From (%d,%d) to (%d,%d)] [m",
+	    ("[0;44m[[1;33mæ¨ç®±å­ v1127[0;44m]    [ç¬¬ [1;33m%d[0;44m å…³] [ç¬¬ [1;33m%d[0;44m æ­¥] [From (%d,%d) to (%d,%d)] [m",
 	     stage, my_history.max, y0, x0, y1, x1);
 }
 
@@ -259,10 +259,10 @@ main(int n, char *cmd[])
 
 	if (stage == 0) {
 		clear();
-		printf("»¶Ó­¹âÁÙ[1;32mÍÆÏä×Ó[mÓÎÏ·¡£\r\n");
+		printf("æ¬¢è¿å…‰ä¸´[1;32mæ¨ç®±å­[mæ¸¸æˆã€‚\r\n");
 		printf
-		    ("¹æÔòºÜ¼òµ¥£¬Ö»Ğè°ÑËùÓĞµÄ'¡õ'¶¼ÍÆµ½'¡¤'ÉÏÃæÈ¥(»á±ä³ÉÂÌÉ«)¾Í¹ı¹ØÁË¡£\r\n");
-		printf("µ«ÍæÆğÀ´ÄÑ¶È¿ÉÊÇÏàµ±´óµÄ£¬²»ÒªÇáÊÓà¸¡£\r\n");
+		    ("è§„åˆ™å¾ˆç®€å•ï¼Œåªéœ€æŠŠæ‰€æœ‰çš„'â–¡'éƒ½æ¨åˆ°'Â·'ä¸Šé¢å»(ä¼šå˜æˆç»¿è‰²)å°±è¿‡å…³äº†ã€‚\r\n");
+		printf("ä½†ç©èµ·æ¥éš¾åº¦å¯æ˜¯ç›¸å½“å¤§çš„ï¼Œä¸è¦è½»è§†å–”ã€‚\r\n");
 		pressanykey();
 		goto start;
 	}
@@ -270,7 +270,7 @@ main(int n, char *cmd[])
 	win_showrec();
 	clear();
 
-	printf("ÇëÓÃ·½Ïò¼üÑ¡¹Ø, »Ø³µ¼üÈ·ÈÏ: %d ", stage);
+	printf("è¯·ç”¨æ–¹å‘é”®é€‰å…³, å›è½¦é”®ç¡®è®¤: %d ", stage);
 	move(0, 14);
 	while (1) {
 		c = inkey();
@@ -291,7 +291,7 @@ main(int n, char *cmd[])
 	if (stage < 0 || stage >= map_total)
 		stage = 0;
 	clear();
-	printf("ÍÆÏä×Ó: µÚ [1;32m%d[m ¹Ø:\033[m", stage);
+	printf("æ¨ç®±å­: ç¬¬ [1;32m%d[m å…³:\033[m", stage);
 	move(20, 0);
 	refresh();
 	sleep(1);
@@ -307,7 +307,7 @@ main(int n, char *cmd[])
 		c = inkey();
 		if (my_history.max >= 1999) {
 			move(21, 0);
-			printf("ÄãÓÃÁË2000²½»¹Ã»ÓĞ¹ı¹Ø! GAME OVER.");
+			printf("ä½ ç”¨äº†2000æ­¥è¿˜æ²¡æœ‰è¿‡å…³! GAME OVER.");
 			quit();
 		}
 		dx = 0;
@@ -367,7 +367,7 @@ main(int n, char *cmd[])
 		move(now_y, now_x);
 	}
 	move(19, 0);
-	printf("×£ºØÄã, Äã³É¹¦ÁË£¡");
+	printf("ç¥è´ºä½ , ä½ æˆåŠŸäº†ï¼");
 	steps = my_history.max;
 	win_checkrec();
 
@@ -431,9 +431,9 @@ win_showrec()
 	win_loadrec();
 	clear();
 	printf("\033[2J\033[44;37m                        --== " MY_BBS_NAME
-	       " BBS ÍÆÏä×ÓÅÅĞĞ°ñ ==--                       \r\n\033[m");
-	printf("\033[41m Ãû´Î       Ãû×Ö          ¹Ø    ×Ü²½Êı            "
-	       "À´×Ô                    ³é½±  \033[m\r\n");
+	       " BBS æ¨ç®±å­æ’è¡Œæ¦œ ==--                       \r\n\033[m");
+	printf("\033[41m åæ¬¡       åå­—          å…³    æ€»æ­¥æ•°            "
+	       "æ¥è‡ª                    æŠ½å¥–  \033[m\r\n");
 	for (n = 0; n < NUMREC; n++) {
 		printf
 		    ("\033[1;37m%3d\033[32m%13s\033[0;37m%12d%10d%20s\033[33m%20s\r\n",
@@ -461,7 +461,7 @@ win_checkrec()
 				topStage[n] = stage;
 				topSteps[n] = steps;
 				strcpy(topFROM[n], fromhost);
-				strcpy(prize[n], "Î´");
+				strcpy(prize[n], "æœª");
 				win_sort();
 			}
 			return;
@@ -473,7 +473,7 @@ win_checkrec()
 		topStage[NUMREC - 1] = stage;
 		topSteps[NUMREC - 1] = steps;
 		strsncpy(topFROM[NUMREC - 1], fromhost, sizeof (topFROM[0]));
-		strcpy(prize[NUMREC - 1], "Î´");
+		strcpy(prize[NUMREC - 1], "æœª");
 		win_sort();
 		return;
 	}
@@ -508,7 +508,7 @@ win_sort()
 	}
 	win_saverec();
 	clear();
-	printf("×£ºØ£¡ÄúË¢ĞÂÁË×Ô¼ºµÄ¼ÍÂ¼£¡\r\n");
+	printf("ç¥è´ºï¼æ‚¨åˆ·æ–°äº†è‡ªå·±çš„çºªå½•ï¼\r\n");
 	pressanykey();
 	win_showrec();
 }

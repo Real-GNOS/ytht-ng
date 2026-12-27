@@ -347,12 +347,12 @@ my_quota_init()
 	if (quotaf->hasinit != 1) {
 		for (i = 0; i < NUM_QUOTA_TYPE; i++) {
 			quotaf->q[i] = 0;
-			strcpy(quotaf->d[i], "Î´Ö¸¶¨");
+			strcpy(quotaf->d[i], "æœªæŒ‡å®š");
 		}
 		quotaf->q[0] = (long long)600 * 1024 * 1024;
-		strcpy(quotaf->d[0], "ÏµÍ³Ê£Óà´ÅÅÌÅä¶î");
+		strcpy(quotaf->d[0], "ç³»ç»Ÿå‰©ä½™ç£ç›˜é…é¢");
 		quotaf->q[1] = (long long)600 * 1024 * 1024;
-		strcpy(quotaf->d[1], "°æÃæÊ£Óà´ÅÅÌÅä¶î");
+		strcpy(quotaf->d[1], "ç‰ˆé¢å‰©ä½™ç£ç›˜é…é¢");
 		quotaf->hasinit = 1;
 	}
 	quotaf->changed = 0;

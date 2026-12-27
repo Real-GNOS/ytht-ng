@@ -4,14 +4,14 @@
 
 // add by scaner
 //
-// des ÊµÏÖÀ´Ô´ÓÚnju09µÄcrypt.inc
-// genpasswd/checkpasswd²Î¿¼ÁËFB2000µÄ¾ßÌåÊµÏÖ
+// des å®ç°æ¥æºäºnju09çš„crypt.inc
+// genpasswd/checkpasswdå‚è€ƒäº†FB2000çš„å…·ä½“å®ç°
 //
-// ¹ØÓÚcrypt µÄÒ»Ğ©¶¨Òå
+// å…³äºcrypt çš„ä¸€äº›å®šä¹‰
 // __OPT_CRYPT__
-// __OPT_CRYPT_SYS__ Ê¹ÓÃÏµÍ³crypt
-// __OPT_CRYPT_MD5__ Ê¹ÓÃmd5 Ëã·¨
-// __OPT_CRYPT_DES__ Ê¹ÓÃdes Ëã·¨
+// __OPT_CRYPT_SYS__ ä½¿ç”¨ç³»ç»Ÿcrypt
+// __OPT_CRYPT_MD5__ ä½¿ç”¨md5 ç®—æ³•
+// __OPT_CRYPT_DES__ ä½¿ç”¨des ç®—æ³•
 
 #ifndef __OPT_CRYPT__
 #define __OPT_CRYPT__     1

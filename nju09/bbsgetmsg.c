@@ -93,7 +93,7 @@ bbsgetmsg_main()
 		     "top.doResize();</script>\n", (line + 11) * 16 + 32);
 		emotion_print(msg);
 		if (head.mode == 0) {
-			printf("<br><a href=bbsgetmsg?t=%ld>[确定]</a><br>\n",
+			printf("<br><a href=bbsgetmsg?t=%ld>[纭畾]</a><br>\n",
 			       now_t);
 			http_quit();
 		}
@@ -102,15 +102,15 @@ bbsgetmsg_main()
 		       "<input type=hidden name=destpid value=%d>\n"
 		       "<input type=hidden name=destid value='%s'>\n",
 		       head.frompid, head.id);
-		printf("在下面直接回复讯息或 \n");
-		printf("<a href=bbsgetmsg?t=%ld>[忽略该消息]</a><br>\n", now_t);
+		printf("鍦ㄤ笅闈㈢洿鎺ュ洖澶嶈鎭垨 \n");
+		printf("<a href=bbsgetmsg?t=%ld>[蹇界暐璇ユ秷鎭痌</a><br>\n", now_t);
 		printf("<table><tr><td>\n");
 		printf("<textarea name=msg rows=5 cols=76>"
 		       "</textarea><br>\n");
 		printf("</td><td>\n");
 		print_emote_table("form0", "msg");
 		printf("</td></tr></table><br>\n");
-		printf("<input type=submit value=确认 width=6></form>\n");
+		printf("<input type=submit value=纭 width=6></form>\n");
 		http_quit();
 	}
       outthere:

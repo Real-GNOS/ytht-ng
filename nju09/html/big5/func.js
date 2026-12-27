@@ -24,9 +24,9 @@ function switchAutoHide()
 	var retv = parent.switchMenuWidth();
 	var o = document.getElementById('hideswitch');
 	if(retv)
-		o.value='°±¤îÁôÂÃµæ³æ';
+		o.value='æ°¨ã‚ç•™æ—…å«è™«';
 	else
-		o.value='ÁôÂÃµæ³æ';
+		o.value='ç•™æ—…å«è™«';
 	return retv;
 }
 

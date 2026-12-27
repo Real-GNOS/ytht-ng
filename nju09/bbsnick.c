@@ -9,16 +9,16 @@ bbsnick_main()
 	check_msg();
 	printf("<body>");
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿ÍÎŞ·¨¸Ä±äêÇ³Æ");
+		http_fatal("åŒ†åŒ†è¿‡å®¢æ— æ³•æ”¹å˜æ˜µç§°");
 	changemode(GMENU);
 	strsncpy(nick, getparm("nick"), 30);
 	if (nick[0] == 0) {
-		printf("%s -- ÁÙÊ±¸Ä±äêÇ³Æ(»·¹ËËÄ·½ÓĞĞ§) [Ê¹ÓÃÕß: %s]<hr>\n",
+		printf("%s -- ä¸´æ—¶æ”¹å˜æ˜µç§°(ç¯é¡¾å››æ–¹æœ‰æ•ˆ) [ä½¿ç”¨è€…: %s]<hr>\n",
 		       BBSNAME, currentuser->userid);
 		printf
-		    ("<form action=bbsnick>ĞÂêÇ³Æ<input name=nick size=24 maxlength=24 type=text value='%s'> \n",
+		    ("<form action=bbsnick>æ–°æ˜µç§°<input name=nick size=24 maxlength=24 type=text value='%s'> \n",
 		     void1(nohtml(u_info->username)));
-		printf("<input type=submit value=È·¶¨>");
+		printf("<input type=submit value=ç¡®å®š>");
 		printf("</form></body>");
 		http_quit();
 	}
@@ -26,7 +26,7 @@ bbsnick_main()
 		if (nick[i] < 32 || nick[i] == 255)
 			nick[i] = ' ';
 	strsncpy(u_info->username, nick, 32);
-	printf("ÁÙÊ±±ä¸üêÇ³Æ³É¹¦");
+	printf("ä¸´æ—¶å˜æ›´æ˜µç§°æˆåŠŸ");
 	printf("</body></html>");
 	return 0;
 }

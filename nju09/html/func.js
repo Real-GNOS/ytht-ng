@@ -24,9 +24,9 @@ function switchAutoHide()
 	var retv = parent.switchMenuWidth();
 	var o = document.getElementById('hideswitch');
 	if(retv)
-		o.value='ֹͣ���ز˵�';
+		o.value='停止隐藏菜单';
 	else
-		o.value='���ز˵�';
+		o.value='隐藏菜单';
 	return retv;
 }
 

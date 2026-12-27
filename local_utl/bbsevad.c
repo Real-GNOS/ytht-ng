@@ -169,7 +169,7 @@ qry_qset(char *qry, char *result)
 	if (mysql_num_rows(res)) {
 		est = mysql_fetch_row(res);
 		oldstar = atoi(est[0]);
-		//star == 1 ÊÇ¡°·ÅÆú¡±ÄÇ¸ö£¬Ó¦¸Ã²»¸Ä±ä¼ÇÂ¼
+		//star == 1 æ˜¯â€œæ”¾å¼ƒâ€é‚£ä¸ªï¼Œåº”è¯¥ä¸æ”¹å˜è®°å½•
 		if (star == oldstar || star == 1) {
 			sprintf(result, "%d", oldstar);
 			retv = 1;

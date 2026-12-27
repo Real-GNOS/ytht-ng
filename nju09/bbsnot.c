@@ -11,7 +11,7 @@ bbsnot_main()
 	getparmboard(board, sizeof (board));
 	printf("<body><center>");
 	if (!(x = getboard(board)))
-		http_fatal("´íÎóµÄ°æÃæ");
+		http_fatal("é”™è¯¯çš„ç‰ˆé¢");
 	printboardtop(x, 1, "");
 	printf("<div class=wline3></div>");
 	sprintf(filename, "vote/%s/notes", board);
@@ -20,10 +20,10 @@ bbsnot_main()
 		showcon(filename);
 		printf("</div>");
 	} else
-		printf("<br>±¾ÌÖÂÛÇøÉĞÎŞ¡¸±¸ÍüÂ¼¡¹¡£\n");
-	printf("<br>[<a href=bbsdoc?B=%d>±¾ÌÖÂÛÇø</a>] ", getbnumx(x));
+		printf("<br>æœ¬è®¨è®ºåŒºå°šæ— ã€Œå¤‡å¿˜å½•ã€ã€‚\n");
+	printf("<br>[<a href=bbsdoc?B=%d>æœ¬è®¨è®ºåŒº</a>] ", getbnumx(x));
 	if (has_BM_perm(currentuser, x))
-		printf("[<a href=bbsmnote?B=%d>±à¼­±¸ÍüÂ¼</a>]", getbnumx(x));
+		printf("[<a href=bbsmnote?B=%d>ç¼–è¾‘å¤‡å¿˜å½•</a>]", getbnumx(x));
 	printf("</center>\n");
 	http_quit();
 	return 0;

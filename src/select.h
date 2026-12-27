@@ -1,42 +1,42 @@
 #ifndef _SELECT_H
 #define _SELECT_H
-#define SHOW_QUIT 0             /*º¯ÊıÍË³ö */
-#define SHOW_DIRCHANGE 1        /*ĞèÒªÖØĞÂ»ñÈ¡Êı¾İË¢ĞÂÁĞ±í */
-#define SHOW_REFRESH 2          /* Ö»ÖØ»­ÁĞ±í */
-#define SHOW_REFRESHSELECT 3    /* Ö»ÖØ»­Ñ¡ÔñµÄÄÇÒ»Ïî */
-#define SHOW_SELCHANGE 4        /* Ö»¸Ä±äÁËÑ¡Ôñ */
-#define SHOW_SELECT 5           /* Ñ¡ÔñÁËÁĞ±íÖ®ºó·µ»Ø */
-#define SHOW_CONTINUE 6         /*¼ÌĞøÑ­»· */
+#define SHOW_QUIT 0             /*å‡½æ•°é€€å‡º */
+#define SHOW_DIRCHANGE 1        /*éœ€è¦é‡æ–°è·å–æ•°æ®åˆ·æ–°åˆ—è¡¨ */
+#define SHOW_REFRESH 2          /* åªé‡ç”»åˆ—è¡¨ */
+#define SHOW_REFRESHSELECT 3    /* åªé‡ç”»é€‰æ‹©çš„é‚£ä¸€é¡¹ */
+#define SHOW_SELCHANGE 4        /* åªæ”¹å˜äº†é€‰æ‹© */
+#define SHOW_SELECT 5           /* é€‰æ‹©äº†åˆ—è¡¨ä¹‹åè¿”å› */
+#define SHOW_CONTINUE 6         /*ç»§ç»­å¾ªç¯ */
 
-#define	LF_MULTIPAGE 	0x1     /*¶àÒ³ */
-#define	LF_HILIGHTSEL	0x2     /*Ñ¡ÔñµÄĞĞ±äÉ« */
-#define	LF_VSCROLL	0x4     /*Ã¿¸öitemÕ¼Ò»ĞĞ */
+#define	LF_MULTIPAGE 	0x1     /*å¤šé¡µ */
+#define	LF_HILIGHTSEL	0x2     /*é€‰æ‹©çš„è¡Œå˜è‰² */
+#define	LF_VSCROLL	0x4     /*æ¯ä¸ªitemå ä¸€è¡Œ */
 #define	LF_NEEDFORCECLEAN 0x8
 #define LF_FORCEREFRESHSEL 0x10
     /*
-     * Èç¹ûÃ¿¸öitem²»µÈ³¤£¬ĞèÒªÇ¿ÖÆÓÃ¿Õ¸ñÇå³ı 
+     * å¦‚æœæ¯ä¸ªitemä¸ç­‰é•¿ï¼Œéœ€è¦å¼ºåˆ¶ç”¨ç©ºæ ¼æ¸…é™¤ 
      */
-#define	LF_BELL			0x10    /*´íÎóµÄÊ±ºòÏìÁå */
-#define	LF_LOOP		0x20    /*Ñ­»·µÄ£¬¾ÍÊÇ×îºóÒ»¸ö°´ºóµ½×îÇ°Ò»¸ö£¬×îÇ°Ò»¸ö°´Ç°µ½×îºóÒ»¸ö */
-#define	LF_NUMSEL		0x40    /*ÓÃÊı×ÖÑ¡Ôñ*/
+#define	LF_BELL			0x10    /*é”™è¯¯çš„æ—¶å€™å“é“ƒ */
+#define	LF_LOOP		0x20    /*å¾ªç¯çš„ï¼Œå°±æ˜¯æœ€åä¸€ä¸ªæŒ‰ååˆ°æœ€å‰ä¸€ä¸ªï¼Œæœ€å‰ä¸€ä¸ªæŒ‰å‰åˆ°æœ€åä¸€ä¸ª */
+#define	LF_NUMSEL		0x40    /*ç”¨æ•°å­—é€‰æ‹©*/
 
-#define  LF_ACTIVE	0x10000 /*ÁĞ±í±»¼¤»î±êÖ¾ */
-#define  LF_INITED	0x20000 /*ÁĞ±íÒÑ¾­³õÊ¼»¯Íê±Ï */
+#define  LF_ACTIVE	0x10000 /*åˆ—è¡¨è¢«æ¿€æ´»æ ‡å¿— */
+#define  LF_INITED	0x20000 /*åˆ—è¡¨å·²ç»åˆå§‹åŒ–å®Œæ¯• */
 
-/*À©Õ¹µÄ¹¦ÄÜ¼ü¶¨Òå*/
-#define KEY_REFRESH		0x1000  /* ÖØ»æ*/
-#define KEY_ACTIVE 		0x1001  /* ¼¤»î£¬no use now*/
-#define KEY_DEACTIVE 	0x1002  /* ¶Û»¯£¬no use now*/
-#define KEY_SELECT		0x1003  /* Ñ¡ÔñÊÂ¼ş*/
-#define KEY_INIT		       0x1004  /*³õÊ¼»¯*/
+/*æ‰©å±•çš„åŠŸèƒ½é”®å®šä¹‰*/
+#define KEY_REFRESH		0x1000  /* é‡ç»˜*/
+#define KEY_ACTIVE 		0x1001  /* æ¿€æ´»ï¼Œno use now*/
+#define KEY_DEACTIVE 	0x1002  /* é’åŒ–ï¼Œno use now*/
+#define KEY_SELECT		0x1003  /* é€‰æ‹©äº‹ä»¶*/
+#define KEY_INIT		       0x1004  /*åˆå§‹åŒ–*/
 #define KEY_TALK		0x1005  /*TALK  REQUEST*/
-#define KEY_TIMEOUT		0x1006  /*³¬Ê±*/
-#define KEY_ONSIZE          0x1007  /*´°¿Ú´óĞ¡¸Ä±ä*/
-#define KEY_DIRCHANGE	    0x1008  /*Ä¿Â¼Êı¾İ¸Ä±ä*/
-#define KEY_SELCHANGE       0x1009  /*Ñ¡Ôñ¸Ä±ä*/
+#define KEY_TIMEOUT		0x1006  /*è¶…æ—¶*/
+#define KEY_ONSIZE          0x1007  /*çª—å£å¤§å°æ”¹å˜*/
+#define KEY_DIRCHANGE	    0x1008  /*ç›®å½•æ•°æ®æ”¹å˜*/
+#define KEY_SELCHANGE       0x1009  /*é€‰æ‹©æ”¹å˜*/
 #define KEY_INVALID         0xFFFF
 
-#define KEY_BUF_LEN         4 /*Ò»¸öÄÚ²¿µÄkeyĞòÁĞ³¤¶È*/
+#define KEY_BUF_LEN         4 /*ä¸€ä¸ªå†…éƒ¨çš„keyåºåˆ—é•¿åº¦*/
 
 typedef struct tagPOINT {
     int x, y;
@@ -49,59 +49,59 @@ struct key_translate {
     int command;
 };
 struct _select_def {
-    int flag;                   /*·ç¸ñ */
-    int item_count;             /*×Üitem¸öÊı */
-    int item_per_page;          /*Ò»Ò³×Ü¹²ÓĞ¼¸¸öitem£¬Ò»°ãÓ¦¸ÃµÈÓÚlist_linenum */
-    POINT *item_pos;            /*Ò»Ò³ÀïÃæÃ¿¸öitemµÄÎ»ÖÃ£¬Èç¹ûÎª¿Õ£¬Ôò°´Ò»ĞĞÒ»¸öÅÅÁĞ */
-    POINT title_pos;            /*±êÌâÎ»ÖÃ */
-    POINT endline_pos;          /*Ò³Ä©Î»ÖÃ */
-    void *arg;                  /*ÆäËû´«µİµÄ²ÎÊı */
-/*	int page_num;  µ±Ç°Ò³ºÅ */
-    int pos;                    /* µ±Ç°Ñ¡ÔñµÄitemÎ»ÖÃ */
-    int page_pos;               /*µ±Ç°Ò³µÄµÚÒ»¸öitem±àºÅ */
-    char *prompt;               /*Ñ¡ÔñµÄitemÇ°ÃæµÄÌáÊ¾×Ö·û */
-    POINT cursor_pos;           /*¹â±êÎ»ÖÃ */
-    int new_pos;                /*µ±·µ»ØSHOW_SELECTCHANGE µÄÊ±ºò£¬°ÑĞÂµÄÎ»ÖÃ·ÅÔÚÕâÀï */
-    struct key_translate *key_table;    /*¼ü¶¨Òå±í */
+    int flag;                   /*é£æ ¼ */
+    int item_count;             /*æ€»itemä¸ªæ•° */
+    int item_per_page;          /*ä¸€é¡µæ€»å…±æœ‰å‡ ä¸ªitemï¼Œä¸€èˆ¬åº”è¯¥ç­‰äºlist_linenum */
+    POINT *item_pos;            /*ä¸€é¡µé‡Œé¢æ¯ä¸ªitemçš„ä½ç½®ï¼Œå¦‚æœä¸ºç©ºï¼Œåˆ™æŒ‰ä¸€è¡Œä¸€ä¸ªæ’åˆ— */
+    POINT title_pos;            /*æ ‡é¢˜ä½ç½® */
+    POINT endline_pos;          /*é¡µæœ«ä½ç½® */
+    void *arg;                  /*å…¶ä»–ä¼ é€’çš„å‚æ•° */
+/*	int page_num;  å½“å‰é¡µå· */
+    int pos;                    /* å½“å‰é€‰æ‹©çš„itemä½ç½® */
+    int page_pos;               /*å½“å‰é¡µçš„ç¬¬ä¸€ä¸ªitemç¼–å· */
+    char *prompt;               /*é€‰æ‹©çš„itemå‰é¢çš„æç¤ºå­—ç¬¦ */
+    POINT cursor_pos;           /*å…‰æ ‡ä½ç½® */
+    int new_pos;                /*å½“è¿”å›SHOW_SELECTCHANGE çš„æ—¶å€™ï¼ŒæŠŠæ–°çš„ä½ç½®æ”¾åœ¨è¿™é‡Œ */
+    struct key_translate *key_table;    /*é”®å®šä¹‰è¡¨ */
     /*
-     * ÄÚ²¿Ê¹ÓÃµÄ±äÁ¿ 
+     * å†…éƒ¨ä½¿ç”¨çš„å˜é‡ 
      */
-    int tmpnum; /*ÓÃÓÚ¶¨ÒåÁËLF_NUMSELµÄÊı×Ö±£´æ*/
-    int keybuf[KEY_BUF_LEN]; /*¶¨ÒåÒ»¸öKEY_BUF_LEN¸ökeyµÄĞòÁĞ£¬
-                                              ¹©¸´ÔÓÃüÁî¼ÓÈëºóĞøµÄkeyĞòÁĞ*/
+    int tmpnum; /*ç”¨äºå®šä¹‰äº†LF_NUMSELçš„æ•°å­—ä¿å­˜*/
+    int keybuf[KEY_BUF_LEN]; /*å®šä¹‰ä¸€ä¸ªKEY_BUF_LENä¸ªkeyçš„åºåˆ—ï¼Œ
+                                              ä¾›å¤æ‚å‘½ä»¤åŠ å…¥åç»­çš„keyåºåˆ—*/
     int keybuflen;
     
-    int (*init) (struct _select_def * conf);    /*³õÊ¼»¯ */
-    int (*page_init) (struct _select_def * conf);       /*·­Ò³³õÊ¼»¯£¬´ËÊ±posÎ»ÖÃÒÑ¾­±»¸Ä±äÁË */
-    int (*get_data) (struct _select_def * conf, int pos, int len);      /*»ñµÃposÎ»ÖÃ,³¤¶ÈÎªlenµÄÊı¾İ */
-    int (*show_data) (struct _select_def * conf, int pos);      /*ÏÔÊ¾posÎ»ÖÃµÄÊı¾İ¡£ */
-    int (*show_title) (struct _select_def * conf);      /*ÏÔÊ¾±êÌâ¡£ */
-    int (*show_endline) (struct _select_def * conf);    /*ÏÔÊ¾ĞĞÄ©¡£ */
-    int (*pre_key_command) (struct _select_def * conf, int* command);        /*ÔÚÉÏÏÂ×óÓÒ±»´¦ÀíÇ°´¦Àí¼üÅÌÊäÈë */
-    int (*key_command) (struct _select_def * conf, int command);        /*´¦Àí¼üÅÌÊäÈë */
-    void (*quit) (struct _select_def * conf);    /*½áÊø */
-    int (*on_selchange) (struct _select_def * conf, int new_pos);       /*¸Ä±äÑ¡ÔñµÄÊ±ºòµÄ»Øµ÷º¯Êı */
-    int (*on_size)(struct _select_def* conf);   /*term´°¿Ú´óĞ¡¸Ä±ä*/
+    int (*init) (struct _select_def * conf);    /*åˆå§‹åŒ– */
+    int (*page_init) (struct _select_def * conf);       /*ç¿»é¡µåˆå§‹åŒ–ï¼Œæ­¤æ—¶posä½ç½®å·²ç»è¢«æ”¹å˜äº† */
+    int (*get_data) (struct _select_def * conf, int pos, int len);      /*è·å¾—posä½ç½®,é•¿åº¦ä¸ºlençš„æ•°æ® */
+    int (*show_data) (struct _select_def * conf, int pos);      /*æ˜¾ç¤ºposä½ç½®çš„æ•°æ®ã€‚ */
+    int (*show_title) (struct _select_def * conf);      /*æ˜¾ç¤ºæ ‡é¢˜ã€‚ */
+    int (*show_endline) (struct _select_def * conf);    /*æ˜¾ç¤ºè¡Œæœ«ã€‚ */
+    int (*pre_key_command) (struct _select_def * conf, int* command);        /*åœ¨ä¸Šä¸‹å·¦å³è¢«å¤„ç†å‰å¤„ç†é”®ç›˜è¾“å…¥ */
+    int (*key_command) (struct _select_def * conf, int command);        /*å¤„ç†é”®ç›˜è¾“å…¥ */
+    void (*quit) (struct _select_def * conf);    /*ç»“æŸ */
+    int (*on_selchange) (struct _select_def * conf, int new_pos);       /*æ”¹å˜é€‰æ‹©çš„æ—¶å€™çš„å›è°ƒå‡½æ•° */
+    int (*on_size)(struct _select_def* conf);   /*termçª—å£å¤§å°æ”¹å˜*/
 
-    /*Ñ¡ÔñÁËÄ³Ò»¸ö*/
+    /*é€‰æ‹©äº†æŸä¸€ä¸ª*/
     int (*on_select) (struct _select_def * conf);       
     
-    int (*active) (struct _select_def * conf);  /*¼¤»îÁĞ±í */
-    int (*deactive) (struct _select_def * conf);        /*ÁĞ±íÊ§È¥½¹µã */
+    int (*active) (struct _select_def * conf);  /*æ¿€æ´»åˆ—è¡¨ */
+    int (*deactive) (struct _select_def * conf);        /*åˆ—è¡¨å¤±å»ç„¦ç‚¹ */
 };
 int list_select(struct _select_def *conf, int key);
 int list_select_loop(struct _select_def *conf);
 int list_select_has_key(struct _select_def* conf);
-int list_select_add_key(struct _select_def* conf,int key); /* ¼ÓÈëÒ»¸ö¼üµ½ÊäÈë»º³åÇø*/
-int list_select_remove_key(struct _select_def* conf); /*´ÓÊäÈë»º³åÇøÀïÃæÈ¡³öÒ»¸ö¼ü*/
-struct _select_def* select_get_current_conf(); /*»ñµÃµ±Ç°µÄconf*/
+int list_select_add_key(struct _select_def* conf,int key); /* åŠ å…¥ä¸€ä¸ªé”®åˆ°è¾“å…¥ç¼“å†²åŒº*/
+int list_select_remove_key(struct _select_def* conf); /*ä»è¾“å…¥ç¼“å†²åŒºé‡Œé¢å–å‡ºä¸€ä¸ªé”®*/
+struct _select_def* select_get_current_conf(); /*è·å¾—å½“å‰çš„conf*/
 
-/* ¼òµ¥µÄÑ¡Ôñ¿ò*/
+/* ç®€å•çš„é€‰æ‹©æ¡†*/
 #define SIF_SINGLE 0x1
-#define SIF_NUMBERKEY	0x100  /* Êı×ÖÑ¡Ôñ0-9*/
-#define SIF_ALPHAKEY	0x200  /*×ÖÄ¸Ñ¡Ôña-z*/
-#define SIF_ESCQUIT	0x400  /* ESCÍË³ö */
-#define SIF_RIGHTSEL 0x800 /* ÓÒ¼üÑ¡Ôñ*/
+#define SIF_NUMBERKEY	0x100  /* æ•°å­—é€‰æ‹©0-9*/
+#define SIF_ALPHAKEY	0x200  /*å­—æ¯é€‰æ‹©a-z*/
+#define SIF_ESCQUIT	0x400  /* ESCé€€å‡º */
+#define SIF_RIGHTSEL 0x800 /* å³é”®é€‰æ‹©*/
 
 
 #define SIT_SELECT	0x1

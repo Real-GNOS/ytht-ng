@@ -33,16 +33,16 @@ bbsx_main()
 	close(fd);
 	printf("<body background=>\n");
 	printf
-	    ("<center><strong>%s ��ʽ ����������,�˸�ʽ�����ٶȴ�Լÿ%sһ�� %s</center></strong>\n",
-	     chm ? "chm" : "tgz", chm ? "100��" : "��1/3/5",
-	     chm ? "<a href=bbsx?chm=0>tgz��ʽ</a>" :
-	     "<a href=bbsx?chm=1>chm��ʽ</a>");
+	    ("<center><strong>%s 格式 精华区下载,此格式更新速度大约每%s一次 %s</center></strong>\n",
+	     chm ? "chm" : "tgz", chm ? "100年" : "周1/3/5",
+	     chm ? "<a href=bbsx?chm=0>tgz格式</a>" :
+	     "<a href=bbsx?chm=1>chm格式</a>");
 	printf
-	    ("<hr><b>����ע������:</b> ���ھ������û����������ϵȹ��߿���������"
-	     "���ؾ�����, �Ӷ����ϵͳ���ز��ȶ�, �ʽ�����������ȫ����Ϊ�� ftp "
-	     "��ʽ����, ��ɵĲ��������½�. " MY_BBS_NAME " ftp ���ӷ�ʽΪ,<br>"
-	     " &nbsp; &nbsp; ��ַ: X." MY_BBS_DOMAIN "<br>"
-	     " &nbsp; &nbsp; �˿�: 21<br>" " &nbsp; &nbsp; �û�: �����û�<br>");
+	    ("<hr><b>下载注意事项:</b> 由于经常有用户用网络蚂蚁等工具开大量进程"
+	     "下载精华区, 从而造成系统负载不稳定, 故将精华区下载全部改为用 ftp "
+	     "方式下载, 造成的不便请您谅解. " MY_BBS_NAME " ftp 链接方式为,<br>"
+	     " &nbsp; &nbsp; 网址: X." MY_BBS_DOMAIN "<br>"
+	     " &nbsp; &nbsp; 端口: 21<br>" " &nbsp; &nbsp; 用户: 匿名用户<br>");
 	printf("<table width=100%% border=0 cellspacing=0 cellpadding=3>\n");
 	for (SectNumber = 0; SectNumber < sectree.nsubsec; SectNumber++) {
 		const struct sectree *sec = sectree.subsec[SectNumber];

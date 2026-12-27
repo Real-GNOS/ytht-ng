@@ -25,12 +25,12 @@ require "bbslib.pl";
 sub show_usage
 {
     print "bntplink initial failure !!\
-±¾³ÌÊ½ÒªÕı³£Ö´ĞĞ±ØĞë½«ÒÔÏÂµµ°¸ÖÃÓÚ $inndbinhome/ ÏÂ:\
-  bbsname.bbs   Éè¶¨¹óÕ¾µÄ BBS ID (Çë¾¡Á¿¼ò¶Ì)\
-  nodelist.bbs  Éè¶¨ÍøÂ·¸÷ BBS Õ¾µÄ ID, Address ºÍ fullname\
-  newsfeeds.bbs Éè¶¨ÍøÂ·ĞÅ¼şµÄ newsgroup board nodelist ...\
+æœ¬ç¨‹å¼è¦æ­£å¸¸æ‰§è¡Œå¿…é¡»å°†ä»¥ä¸‹æ¡£æ¡ˆç½®äº $inndbinhome/ ä¸‹:\
+  bbsname.bbs   è®¾å®šè´µç«™çš„ BBS ID (è¯·å°½é‡ç®€çŸ­)\
+  nodelist.bbs  è®¾å®šç½‘è·¯å„ BBS ç«™çš„ ID, Address å’Œ fullname\
+  newsfeeds.bbs è®¾å®šç½‘è·¯ä¿¡ä»¶çš„ newsgroup board nodelist ...\
 \
-                - by: wolfchen ½»´ó×Ê¹¤  Mar  1\n";
+                - by: wolfchen äº¤å¤§èµ„å·¥  Mar  1\n";
     exit( 0 );
 }
 
@@ -55,14 +55,14 @@ sub read_article
             }
         } elsif( index( $_, "Date:      " ) == 0 ) {
             $date = substr( $_, 11, 99 );
-        } elsif( index( $_, "ÈÕ  ÆÚ: " ) == 0 ) {
+        } elsif( index( $_, "æ—¥  æœŸ: " ) == 0 ) {
         $date = substr( $_, 8, 99 );
-        } elsif( index( $_, "·¢ĞÅÕ¾: " ) == 0 ) {
+        } elsif( index( $_, "å‘ä¿¡ç«™: " ) == 0 ) {
             $m = rindex( $_, "(" );
             $n = rindex( $_, ")" );
             $date = substr( $_, $m+1, $n-$m-1 );
         }
-        elsif( index( $_, "³ö  ´¦: " ) == 0 )
+        elsif( index( $_, "å‡º  å¤„: " ) == 0 )
         {
             $origin = substr( $_, 8, 99 );
 
@@ -77,13 +77,13 @@ sub save_article
     local       ($target) = @_;
 
     open( FN, $target );
-    print FN "·¢ĞÅÈË: $poster, ĞÅÇø: $board\n";
-    print FN "±ê  Ìâ: $subject\n";
-    print FN "·¢ĞÅÕ¾: $mysite ($date)\n";
-    print FN "×ªĞÅÕ¾: $path\n";
+    print FN "å‘ä¿¡äºº: $poster, ä¿¡åŒº: $board\n";
+    print FN "æ ‡  é¢˜: $subject\n";
+    print FN "å‘ä¿¡ç«™: $mysite ($date)\n";
+    print FN "è½¬ä¿¡ç«™: $path\n";
 if($origin)
 {
-    print FN "³ö  ´¦: $origin\n";
+    print FN "å‡º  å¤„: $origin\n";
 }
     print FN "\n";
     print FN @BODY;
@@ -200,13 +200,13 @@ sub read_outgoing
         if( $echomail ) {
             open( FN, ">> $echomail" );
             print FN "\n";
-            print FN "·¢ĞÅÈË: $from, ĞÅÇø: $group\n";
-            print FN "±ê  Ìâ: $subject\n";
-            print FN "·¢ĞÅÕ¾: $mysite ($date)\n";
-            print FN "×ªĞÅÕ¾: $mybbsid\n";
+            print FN "å‘ä¿¡äºº: $from, ä¿¡åŒº: $group\n";
+            print FN "æ ‡  é¢˜: $subject\n";
+            print FN "å‘ä¿¡ç«™: $mysite ($date)\n";
+            print FN "è½¬ä¿¡ç«™: $mybbsid\n";
 if($origin)
 {
-            print FN "³ö  ´¦: $origin\n";
+            print FN "å‡º  å¤„: $origin\n";
 }
             close( FN );
         }

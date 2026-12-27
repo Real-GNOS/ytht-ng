@@ -37,14 +37,14 @@ main(int argn, char **argv)
 		secstr = argv[1];
 	sec = getsectree(secstr);
 	if (strcmp(sec->basestr, secstr)) {
-		printf("错误的分区字符串!\n");
+		printf("閿欒鐨勫垎鍖哄瓧绗︿覆!\n");
 		return -1;
 	}
 	secstr = sec->basestr;
 	l = strlen(secstr);
 	fd = open(MY_BBS_HOME "/.BOARDS", O_RDONLY);
 	if (fd <= 0) {
-		printf("无法打开.BOARDS文件!\n");
+		printf("鏃犳硶鎵撳紑.BOARDS鏂囦欢!\n");
 		return -1;
 	}
 	while (sizeof (rec) == read(fd, &rec, sizeof (rec))) {

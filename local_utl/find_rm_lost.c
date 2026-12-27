@@ -1,4 +1,4 @@
-//查找和删除丢失到board目录下的文章     ylsdd   2001/6/16
+//鏌ユ壘鍜屽垹闄や涪澶卞埌board鐩綍涓嬬殑鏂囩珷     ylsdd   2001/6/16
 
 #include "bbs.h"
 #include "ythtbbs.h"

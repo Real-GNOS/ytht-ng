@@ -93,26 +93,26 @@ showbinaryattach(char *filename)
 	MMAP_TRY {
 		if (mmapfile(filename, &mf) < 0) {
 			MMAP_UNTRY;
-			http_fatal("ÎŞ·¨´ò¿ª¸½¼ş 1");
+			http_fatal("æ— æ³•æ‰“å¼€é™„ä»¶ 1");
 			MMAP_RETURN(-1);
 		}
 		if (pos >= mf.size - 4 || pos < 1) {
 			mmapfile(NULL, &mf);
 			MMAP_UNTRY;
-			http_fatal("ÎŞ·¨´ò¿ª¸½¼ş 2");
+			http_fatal("æ— æ³•æ‰“å¼€é™„ä»¶ 2");
 			MMAP_RETURN(-1);
 		}
 		if (mf.ptr[pos - 1] != 0) {
 			mmapfile(NULL, &mf);
 			MMAP_UNTRY;
-			http_fatal("ÎŞ·¨´ò¿ª¸½¼ş 3");
+			http_fatal("æ— æ³•æ‰“å¼€é™„ä»¶ 3");
 			MMAP_RETURN(-1);
 		}
 		size = ntohl(*(unsigned int *) (mf.ptr + pos));
 		if (pos + 4 + size > mf.size) {
 			mmapfile(NULL, &mf);
 			MMAP_UNTRY;
-			http_fatal("ÎŞ·¨´ò¿ª¸½¼ş 4");
+			http_fatal("æ— æ³•æ‰“å¼€é™„ä»¶ 4");
 			MMAP_RETURN(-1);
 		}
 		while (small) {
@@ -230,7 +230,7 @@ fprintbinaryattachlink(FILE * fp, int ano, char *attachname, int pos, int size)
 
 	if (!strcmp(cginame, "bbscon") || !strcmp(cginame, "bbsnt")
 	    || !strcmp(cginame, "bbstcon")) {
-		//Í¬ÉÏ
+		//åŒä¸Š
 		if (!atthttp) {
 			if (!*ptr)
 				resize = 0;
@@ -297,24 +297,24 @@ fprintbinaryattachlink(FILE * fp, int ano, char *attachname, int pos, int size)
 
 	switch (pic) {
 	case 1:
-		fprintf(fp, "%d ¸½Í¼: %s (%s%d ×Ö½Ú%s)<br>"
+		fprintf(fp, "%d é™„å›¾: %s (%s%d å­—èŠ‚%s)<br>"
 			"<a href='%s' target='_blank'>"
-			"<img src='%s' border='0' alt='°´´ËÔÚĞÂ´°¿Úä¯ÀÀÍ¼Æ¬' "
+			"<img src='%s' border='0' alt='æŒ‰æ­¤åœ¨æ–°çª—å£æµè§ˆå›¾ç‰‡' "
 			"onload='javascript:if(this.width>document.body.clientWidth-30)this.width=document.body.clientWidth-30' "
 			"endimg></a>", ano, attachname,
-			resize ? "Ô­Ê¼Í¼´óĞ¡ " : "", size,
-			resize ? "£¬µã»÷¿´´óÍ¼" : "", link, slink);
+			resize ? "åŸå§‹å›¾å¤§å° " : "", size,
+			resize ? "ï¼Œç‚¹å‡»çœ‹å¤§å›¾" : "", link, slink);
 		break;
 	case 2:
 		fprintf(fp,
-			"%d Flash¶¯»­: "
-			"<a href='%s'>%s</a> (%d ×Ö½Ú)<br>"
+			"%d FlashåŠ¨ç”»: "
+			"<a href='%s'>%s</a> (%d å­—èŠ‚)<br>"
 			"<OBJECT width=560 height=480><PARAM NAME='MOVIE' VALUE='%s'>"
 			"<EMBED width=560 height=480 SRC='%s'></EMBED></OBJECT>",
 			ano, link, attachname, size, link, link);
 		break;
 	case 3:
-		fprintf(fp, "%d ¸½Í¼: <a href='%s'>%s</a> (%d ×Ö½Ú)<br>"
+		fprintf(fp, "%d é™„å›¾: <a href='%s'>%s</a> (%d å­—èŠ‚)<br>"
 			"<object width=560 height=480 classid='CLSID:106E49CF-797A-11D2-81A2-00E02C015623'>"
 			"<param name='src' value='%s'>"
 			"<param name='negative' value='yes'>"
@@ -323,16 +323,16 @@ fprintbinaryattachlink(FILE * fp, int ano, char *attachname, int pos, int size)
 		break;
 	case 4:
 		fprintf(fp,
-			"%d ÊÓÆµ: "
-			"<a href='%s'>%s</a> (%d ×Ö½Ú)<br>"
+			"%d è§†é¢‘: "
+			"<a href='%s'>%s</a> (%d å­—èŠ‚)<br>"
 			"<embed width=560 height=480 src='%s%s'></embed>",
 			ano, link, attachname, size, strncmp(link, "http://",
 							     7) ? "http://"
 			MY_BBS_DOMAIN "/" : "", link);
 		break;
 	case 5:
-		fprintf(fp, "%d ÊÓÆµ: "
-			"<a href='%s'>%s</a> (%d ×Ö½Ú)<br>"
+		fprintf(fp, "%d è§†é¢‘: "
+			"<a href='%s'>%s</a> (%d å­—èŠ‚)<br>"
 			"<object classid='CLSID:05589FA1-C356-11CE-BF01-00AA0055595A'>"
 			"<param name='Filename' value='%s'>"
 			"<param name='AutoStart' value='-1'>"
@@ -343,8 +343,8 @@ fprintbinaryattachlink(FILE * fp, int ano, char *attachname, int pos, int size)
 				7) ? "http://" MY_BBS_DOMAIN "/" : "", link);
 		break;
 	case 6:
-		fprintf(fp, "%d ÒôÆµ: "
-			"<a href='%s'>%s</a> (%d ×Ö½Ú)<br>"
+		fprintf(fp, "%d éŸ³é¢‘: "
+			"<a href='%s'>%s</a> (%d å­—èŠ‚)<br>"
 			"<object width=300 height=42>"
 			"<param name=src value='%s'>"
 			"<param name=autoplay value=true>"
@@ -355,7 +355,7 @@ fprintbinaryattachlink(FILE * fp, int ano, char *attachname, int pos, int size)
 		break;
 	default:
 		fprintf(fp,
-			"%d ¸½¼ş: <a href='%s'>%s</a> (%d ×Ö½Ú)",
+			"%d é™„ä»¶: <a href='%s'>%s</a> (%d å­—èŠ‚)",
 			ano, link, attachname, size);
 	}
 }
@@ -389,7 +389,7 @@ memStripHeadTail(char *ptr00, int *len)
 			break;
 	}
 	if (ptr > ptr0) {
-		if (memmem(ptr, *len - (ptr - ptr0), "¡ù À´Ô´", 7))
+		if (memmem(ptr, *len - (ptr - ptr0), "â€» æ¥æº", 7))
 			*len = (ptr - ptr0);
 	} else {
 		scriped = ptr0 - ptr00;
@@ -613,11 +613,11 @@ bbscon_main()
 	sametitle = atoi(getparm("st"));
 
 	if ((bx = getboard(board)) == NULL)
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	if (strncmp(file, "M.", 2) && strncmp(file, "G.", 2))
-		http_fatal("´íÎóµÄ²ÎÊı1");
+		http_fatal("é”™è¯¯çš„å‚æ•°1");
 	if (strstr(file, "..") || strstr(file, "/"))
-		http_fatal("´íÎóµÄ²ÎÊı2");
+		http_fatal("é”™è¯¯çš„å‚æ•°2");
 	sprintf(filename, "boards/%s/%s", board, file);
 	if (*getparm("attachname") == '/') {
 		showbinaryattach(filename);
@@ -639,9 +639,9 @@ bbscon_main()
 	}
 
 	if (ret == -1)
-		http_fatal("±¾ÎÄ²»´æÔÚ»òÕßÒÑ±»É¾³ı");
+		http_fatal("æœ¬æ–‡ä¸å­˜åœ¨æˆ–è€…å·²è¢«åˆ é™¤");
 	if (x[1].owner[0] == '-') {
-		http_fatal("±¾ÎÄÒÑ±»É¾³ı");
+		http_fatal("æœ¬æ–‡å·²è¢«åˆ é™¤");
 	}
 	num = index[1];
 	html_header(1);
@@ -654,23 +654,23 @@ bbscon_main()
 	}
 	check_msg();
 	printf("</head><body><div class=swidth>\n");
-	printWhere(bx, "ÔÄ¶ÁÎÄÕÂ");
+	printWhere(bx, "é˜…è¯»æ–‡ç« ");
 	printf
-	    ("<div class=hright><a href=\"bbsdoc?B=%d&amp;S=%d\" class=blk>»ØÎÄÕÂÁĞ±í</a>"
+	    ("<div class=hright><a href=\"bbsdoc?B=%d&amp;S=%d\" class=blk>å›æ–‡ç« åˆ—è¡¨</a>"
 	     "</div><br>", getbnumx(bx), num - 5);
 	printf
-	    ("<div class=title>»°Ìâ£º%s</div><div class=wline3></div>",
+	    ("<div class=title>è¯é¢˜ï¼š%s</div><div class=wline3></div>",
 	     void1(titlestr(x[1].title)));
 	if (loginok && !isguest && x[1].accessed & FH_ATTACHED
 	    && ((wwwcache->accel_addr.s_addr && wwwcache->accel_port)
 		|| via_proxy))
 		printf
-		    ("<a href='bbsmywww'><font color='red'>¿´²»ÁËÍ¼Æ¬£¿</font></a>");
+		    ("<a href='bbsmywww'><font color='red'>çœ‹ä¸äº†å›¾ç‰‡ï¼Ÿ</font></a>");
 	if (loginok && !isguest &&
 	    ((wwwcache->accel_addr.s_addr && wwwcache->accel_port)
 	     || via_proxy) && !w_info->doc_mode)
 		printf
-		    ("<a href='bbsmywww'><font color='red'>¿´²»ÁËÎÄÕÂ£¿</font></a>");
+		    ("<a href='bbsmywww'><font color='red'>çœ‹ä¸äº†æ–‡ç« ï¼Ÿ</font></a>");
 
 	if (x[1].accessed & FH_ALLREPLY) {
 		FILE *fp;
@@ -691,12 +691,12 @@ bbscon_main()
 		     getbnumx(bx), fh2fname(&(x[0])), index[0] + 1,
 		     feditmark(&(x[0])), sametitle);
 		if (sametitle)
-			nbuf += sprintf(buf + nbuf, "Í¬Ö÷Ìâ");
-		nbuf += sprintf(buf + nbuf, "ÉÏÆª</a>]");
+			nbuf += sprintf(buf + nbuf, "åŒä¸»é¢˜");
+		nbuf += sprintf(buf + nbuf, "ä¸Šç¯‡</a>]");
 	}
 	nbuf +=
 	    sprintf(buf + nbuf,
-		    "[<a href='doc?B=%d&S=%d'>±¾ÌÖÂÛÇø</a>]",
+		    "[<a href='doc?B=%d&S=%d'>æœ¬è®¨è®ºåŒº</a>]",
 		    getbnumx(bx), (num > 4) ? (num - 4) : 1);
 	if (index[2] != NA_INDEX) {
 		nbuf += sprintf
@@ -705,8 +705,8 @@ bbscon_main()
 		     getbnumx(bx), fh2fname(&(x[2])), index[2] + 1,
 		     feditmark(&(x[2])), sametitle);
 		if (sametitle)
-			nbuf += sprintf(buf + nbuf, "Í¬Ö÷Ìâ");
-		nbuf += sprintf(buf + nbuf, "ÏÂÆª</a>]");
+			nbuf += sprintf(buf + nbuf, "åŒä¸»é¢˜");
+		nbuf += sprintf(buf + nbuf, "ä¸‹ç¯‡</a>]");
 	}
 	brc_initial(currentuser->userid, board);
 	brc_add_read(&(x[1]));
@@ -718,7 +718,7 @@ bbscon_main()
 	inndboard = bx->header.flag & INNBBSD_FLAG;
 	if (!(x[1].accessed & FH_NOREPLY))
 		nbuf += sprintf(buf + nbuf,
-				"[<a href='pst?B=%d&amp;F=%s&amp;num=%d%s'>»Ø¸´ÎÄÕÂ</a>]",
+				"[<a href='pst?B=%d&amp;F=%s&amp;num=%d%s'>å›å¤æ–‡ç« </a>]",
 				getbnumx(bx), file, num + 1,
 				outgoing ? "" : (inndboard ? "&amp;la=1" : ""));
 
@@ -726,11 +726,11 @@ bbscon_main()
 //      if (!sametitle)
 	nbuf +=
 	    sprintf(buf + nbuf,
-		    "[<a href='bbsnt?B=%d&amp;th=%d'>Í¬Ö÷ÌâÔÄ¶Á</a>]\n",
+		    "[<a href='bbsnt?B=%d&amp;th=%d'>åŒä¸»é¢˜é˜…è¯»</a>]\n",
 		    getbnumx(bx), x[1].thread);
 	nbuf +=
 	    sprintf(buf + nbuf,
-		    "[<a href='tcon?B=%d&amp;th=%d&amp;start=%d'>´ÓÕâÀïÕ¹¿ª</a>]\n",
+		    "[<a href='tcon?B=%d&amp;th=%d&amp;start=%d'>ä»è¿™é‡Œå±•å¼€</a>]\n",
 		    getbnumx(bx), x[1].thread, num + 1);
 	printf("<div class=line></div>");
 	printmypicbox(fh2owner(&(x[1])));
@@ -738,8 +738,8 @@ bbscon_main()
 	fputs(buf, stdout);
 #ifdef ENABLE_MYSQL
 	if (bytenum(x[1].sizebyte) > 40) {
-		printf("[±¾ÆªĞÇ¼¶: %d]", x[1].staravg50 / 50);
-		printf("[ÆÀ¼ÛÈËÊı: %d]", x[1].hasvoted);
+		printf("[æœ¬ç¯‡æ˜Ÿçº§: %d]", x[1].staravg50 / 50);
+		printf("[è¯„ä»·äººæ•°: %d]", x[1].hasvoted);
 	}
 #endif
 	binarylinkfile(getparm2("F", "file"));
@@ -757,14 +757,14 @@ bbscon_main()
 		fshowcon(stdout, filename, 1);
 	}
 	printf("<div class=dline></div><div class=scontent0><center>");
-	printf("[<a href='fwd?B=%d&F=%s'>¼Ä»ØĞÅÏä</a>] ", getbnumx(bx), file);
-	printf("[<a href='ccc?B=%d&F=%s'>×ªÌù</a>] ", getbnumx(bx), file);
+	printf("[<a href='fwd?B=%d&F=%s'>å¯„å›ä¿¡ç®±</a>] ", getbnumx(bx), file);
+	printf("[<a href='ccc?B=%d&F=%s'>è½¬è´´</a>] ", getbnumx(bx), file);
 	if (!strncmp(currentuser->userid, x[1].owner, IDLEN + 1)) {
 		//|| has_BM_perm(currentuser, bx)) {
 		printf
-		    ("[<a onclick='return confirm(\"ÄãÕæµÄÒªÉ¾³ı±¾ÎÄÂğ?\")' href='del?B=%d&amp;F=%s'>É¾³ı</a>]",
+		    ("[<a onclick='return confirm(\"ä½ çœŸçš„è¦åˆ é™¤æœ¬æ–‡å—?\")' href='del?B=%d&amp;F=%s'>åˆ é™¤</a>]",
 		     getbnumx(bx), file);
-		printf("[<a href='edit?B=%d&amp;F=%s'>ĞŞ¸Ä</a>]", getbnumx(bx),
+		printf("[<a href='edit?B=%d&amp;F=%s'>ä¿®æ”¹</a>]", getbnumx(bx),
 		       file);
 	}
 	fputs(buf, stdout);
@@ -801,7 +801,7 @@ printReplyForm(struct boardmem *bx, struct fileheader *x, int num)
 	       "document.getElementById('rte1').contentWindow.focus();}</script>",
 	       testmozilla()?"":"d.style.display='block';");
 	printf
-	    ("<div id=fakereplybox align=left onclick='showReply();'>·¢±íÆÀÂÛ<br>"
+	    ("<div id=fakereplybox align=left onclick='showReply();'>å‘è¡¨è¯„è®º<br>"
 	     "<textarea cols=50 rows=4></textarea></div>");
 
 	printf("<div id=replybox style='visibility:hidden;%s'>", testmozilla()?"":"display:none");
@@ -822,9 +822,9 @@ printReplyForm(struct boardmem *bx, struct fileheader *x, int num)
 	printf("<br>");
 	printusemath(0);
 	printf("</div>");
-	printf("<b>·¢±íÆÀÂÛ</b><br>");
+	printf("<b>å‘è¡¨è¯„è®º</b><br>");
 	printf
-	    ("Ê¹ÓÃ±êÌâ: <input type=text name=title size=50 maxlength=100 value='%s%s'>",
+	    ("ä½¿ç”¨æ ‡é¢˜: <input type=text name=title size=50 maxlength=100 value='%s%s'>",
 	     strncmp(x->title, "Re: ", 4) ? "Re: " : "",
 	     void1(nohtml(x->title)));
 
@@ -834,13 +834,13 @@ printReplyForm(struct boardmem *bx, struct fileheader *x, int num)
 	printf
 	    ("<br>[<a target=_self href=bbspst?inframe=1&B=%d&file=%s&num=%d&la=%d",
 	     getbnumx(bx), fh2fname(x), num + 1, !outgoing);
-	printf("&fullquote=1>ÒıÓÃÈ«ÎÄ(½«¶ªÆúËù¸ü¸ÄÄÚÈİ)</a>] ");
+	printf("&fullquote=1>å¼•ç”¨å…¨æ–‡(å°†ä¸¢å¼ƒæ‰€æ›´æ”¹å†…å®¹)</a>] ");
 	if (inndboard || njuinnboard)
 		printf
-		    (" <font class=red>×ªĞÅ</font><input type=checkbox name=outgoing %s>\n",
+		    (" <font class=red>è½¬ä¿¡</font><input type=checkbox name=outgoing %s>\n",
 		     outgoing ? "checked" : "");
 	if (anony_board(bx->header.filename))
-		printf("ÄäÃû<input type=checkbox name=anony %s>\n",
+		printf("åŒ¿å<input type=checkbox name=anony %s>\n",
 		       strcmp(bx->header.filename,
 			      DEFAULTANONYMOUS) ? "" : "checked");
 
@@ -856,7 +856,7 @@ printReplyForm(struct boardmem *bx, struct fileheader *x, int num)
 	    ("<script>writeRichText('rte1',ansi2html(document.form1.text.value),0,'100%%',true,false);</script>");
 	printf("</div>");
 	printf
-	    ("<center><input type=submit value=·¢±í onclick=\"this.value='ÎÄÕÂÌá½»ÖĞ£¬ÇëÉÔºò...';"
+	    ("<center><input type=submit value=å‘è¡¨ onclick=\"this.value='æ–‡ç« æäº¤ä¸­ï¼Œè¯·ç¨å€™...';"
 	     "this.disabled=true;submitForm();form1.submit();\"></center>");
 	printf("</div><div class=line></div></form>");
 	//printf ("<script>enableDesignMode(\"rte1\", ansi2html(document.form1.text.value), false);</script>");

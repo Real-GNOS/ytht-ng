@@ -8,10 +8,10 @@ bbsnotepad_main()
 	html_header(1);
 	check_msg();
 	changemode(NOTEPAD);
-	printf("%s -- ÁôÑÔ°æ [ÈÕÆÚ: %6.6s]<hr>\n", BBSNAME, Ctime(now_t) + 4);
+	printf("%s -- ç•™è¨€ç‰ˆ [æ—¥æœŸ: %6.6s]<hr>\n", BBSNAME, Ctime(now_t) + 4);
 	fp = fopen("etc/notepad", "r");
 	if (fp == 0) {
-		printf("½ñÌìµÄÁôÑÔ°æÎª¿Õ");
+		printf("ä»Šå¤©çš„ç•™è¨€ç‰ˆä¸ºç©º");
 		http_quit();
 	}
 	while (1) {

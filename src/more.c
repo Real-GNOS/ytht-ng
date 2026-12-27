@@ -40,15 +40,15 @@ struct ACSHM *movieshm = NULL;
 int nnline = 0, xxxline = 0;
 
 enum LINE_CODE {
-	LINE_NORMAL,		//ÆÕÍ¨, ÓĞ»Ø³µ
-	LINE_NORMAL_NOCF,	//ÆÕÍ¨, ÎŞ»Ø³µ
-	LINE_QUOTA,		//ÒıÎÄ, ÓĞ»Ø³µ
-	LINE_QUOTA_NOCF,	//ÒıÎÄ, ÎŞ»Ø³µ
-	LINE_ATTACHMENT_BINARY,	//¸½¼ş
-	LINE_ATTACHMENT_BASE64,	//¸½¼ş
-	LINE_ATTACHMENT_BINARY_LINK,	//¸½¼ş
-	LINE_ATTACHMENT_BASE64_LINK,	//¸½¼ş
-	LINE_ARTICLE_LINK	//±¾ÎÄÁ´½Ó
+	LINE_NORMAL,		//æ™®é€š, æœ‰å›è½¦
+	LINE_NORMAL_NOCF,	//æ™®é€š, æ— å›è½¦
+	LINE_QUOTA,		//å¼•æ–‡, æœ‰å›è½¦
+	LINE_QUOTA_NOCF,	//å¼•æ–‡, æ— å›è½¦
+	LINE_ATTACHMENT_BINARY,	//é™„ä»¶
+	LINE_ATTACHMENT_BASE64,	//é™„ä»¶
+	LINE_ATTACHMENT_BINARY_LINK,	//é™„ä»¶
+	LINE_ATTACHMENT_BASE64_LINK,	//é™„ä»¶
+	LINE_ARTICLE_LINK	//æœ¬æ–‡é“¾æ¥
 };
 
 struct MemMoreLines {
@@ -58,10 +58,10 @@ struct MemMoreLines {
 	char ty[100];
 	int len[100];
 	int s[100];
-	int start;		/* this->line[start%100]ÊÇ¼ìË÷µÄĞĞºÅ×îĞ¡µÄĞĞ£¬ĞĞºÅÎª start */
-	int num;		/* ¹²¼ìË÷ÁËrowµ½row+num-1ÕâÃ´¶àĞĞ */
-	int curr_line;		/* µ±Ç°ÓÎ±êÎ»ÖÃ */
-	char *curr;		/* µ±Ç°ÓÎ±êµÄĞĞ */
+	int start;		/* this->line[start%100]æ˜¯æ£€ç´¢çš„è¡Œå·æœ€å°çš„è¡Œï¼Œè¡Œå·ä¸º start */
+	int num;		/* å…±æ£€ç´¢äº†rowåˆ°row+num-1è¿™ä¹ˆå¤šè¡Œ */
+	int curr_line;		/* å½“å‰æ¸¸æ ‡ä½ç½® */
+	char *curr;		/* å½“å‰æ¸¸æ ‡çš„è¡Œ */
 	char currty;
 	int currlen;
 	int total;
@@ -142,7 +142,7 @@ setcalltime()
 
 	move(1, 0);
 	clrtoeol();
-	getdata(1, 0, "¼¸·ÖÖÓºóÒªÏµÍ³ÌáĞÑÄã: ", ans, 3, DOECHO, YEA);
+	getdata(1, 0, "å‡ åˆ†é’Ÿåè¦ç³»ç»Ÿæé†’ä½ : ", ans, 3, DOECHO, YEA);
 	if (!isdigit(ans[0]))
 		return;
 	ttt = atoi(ans);
@@ -224,14 +224,14 @@ printacbar()
 		return;
 	move(2, 0);
 	prints
-	    ("\033[1;31m¡õ¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª©È\033[37m»î  ¶¯  ¿´  °æ\033[31m©À¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡õ \033[m\n");
+	    ("\033[1;31mâ–¡â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â”¤\033[37mæ´»  åŠ¨  çœ‹  ç‰ˆ\033[31mâ”œâ€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â–¡ \033[m\n");
 	move(3 + MAXnettyLN, 0);
 	if (bp->header.flag & VOTE_FLAG)
 		prints
-		    ("\033[1;31m¡õ¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª©È\033[37mÏµÍ³Í¶Æ±ÖĞ [ Config->Vote ] \033[31m©À¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡õ \033[m\n");
+		    ("\033[1;31mâ–¡â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â”¤\033[37mç³»ç»ŸæŠ•ç¥¨ä¸­ [ Config->Vote ] \033[31mâ”œâ€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â–¡ \033[m\n");
 	else
 		prints
-		    ("\033[1;31m¡õ¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡õ \033[m\n");
+		    ("\033[1;31mâ–¡â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â–¡ \033[m\n");
 	move(y, x);
 	refresh();
 }
@@ -253,8 +253,8 @@ check_calltime()
 		getyx(&y, &x);
 		move(line, 0);
 		clrtoeol();
-		prints("\033[1;44;32mBBS ÏµÍ³Í¨¸æ: \033[37m%-65s\033[m",
-		       "ÏµÍ³ÄÖÖÓ Áå¡«¡«¡«¡«¡«¡«");
+		prints("\033[1;44;32mBBS ç³»ç»Ÿé€šå‘Š: \033[37m%-65s\033[m",
+		       "ç³»ç»Ÿé—¹é’Ÿ é“ƒï½ï½ï½ï½ï½ï½");
 		igetkey();
 		move(line, 0);
 		clrtoeol();
@@ -289,6 +289,63 @@ R_monitor(int sig)
 		alarm(60);
 	else
 		alarm(10);
+}
+
+static int
+more_utf8_decode(const unsigned char *s, int avail, uint32_t *out)
+{
+	int len, i;
+	uint32_t cp;
+	if (!avail || !s)
+		return 0;
+	if (s[0] < 0x80) {
+		*out = s[0];
+		return 1;
+	} else if ((s[0] & 0xe0) == 0xc0) {
+		len = 2;
+		cp = s[0] & 0x1f;
+	} else if ((s[0] & 0xf0) == 0xe0) {
+		len = 3;
+		cp = s[0] & 0x0f;
+	} else if ((s[0] & 0xf8) == 0xf0) {
+		len = 4;
+		cp = s[0] & 0x07;
+	} else {
+		return 0;
+	}
+	if (avail < len)
+		return 0;
+	for (i = 1; i < len; i++) {
+		if ((s[i] & 0xc0) != 0x80)
+			return 0;
+		cp = (cp << 6) | (s[i] & 0x3f);
+	}
+	if ((len == 2 && cp < 0x80) || (len == 3 && cp < 0x800)
+	    || (len == 4 && cp < 0x10000) || cp > 0x10ffff
+	    || (cp >= 0xd800 && cp <= 0xdfff))
+		return 0;
+	*out = cp;
+	return len;
+}
+
+static int
+more_cp_width(uint32_t cp)
+{
+	if (cp == 0 || cp < 0x20 || (cp >= 0x7f && cp < 0xa0))
+		return 0;
+	if ((cp >= 0x0300 && cp <= 0x036f) || (cp >= 0x200b && cp <= 0x200f)
+	    || (cp >= 0xfe00 && cp <= 0xfe0f))
+		return 0;
+	if (cp >= 0x1100 && (cp <= 0x115f || cp == 0x2329 || cp == 0x232a
+			     || (cp >= 0x2e80 && cp <= 0xa4cf && cp != 0x303f)
+			     || (cp >= 0xac00 && cp <= 0xd7a3)
+			     || (cp >= 0xf900 && cp <= 0xfaff)
+			     || (cp >= 0xfe30 && cp <= 0xfe6f)
+			     || (cp >= 0xff00 && cp <= 0xff60)
+			     || (cp >= 0xffe0 && cp <= 0xffe6)
+			     || (cp >= 0x20000 && cp <= 0x3fffd)))
+		return 2;
+	return 1;
 }
 
 static int
@@ -348,10 +405,23 @@ measure_line(char *p0, int size, int *l, int *s, char oldty, char *ty)
 				in_esc = 0;
 			continue;
 		} else if (isprint2(*p)) {
-			if (w > t_columns - 1) {
-				if (db) {
-					*l = i - 1;
-					*s = i - 1;
+			uint32_t cp = 0;
+			int clen = 1;
+			int cw = 1;
+			if ((unsigned char) *p >= 0x80) {
+				int n = more_utf8_decode((const unsigned char *) p,
+							 size - i, &cp);
+				if (n > 0) {
+					clen = n;
+					cw = more_cp_width(cp);
+				}
+			}
+			if (cw <= 0)
+				cw = 1;
+			if (w + cw > t_columns) {
+				if (cw == 2 && w == t_columns - 1) {
+					*l = i;
+					*s = i;
 				} else if (isblank(*p)) {
 					*l = i;
 					*s = i;
@@ -362,26 +432,15 @@ measure_line(char *p0, int size, int *l, int *s, char oldty, char *ty)
 					*l = i;
 					*s = i;
 				}
-				//ºöÂÔĞĞÎ²µÄ¿Õ¸ñ
-				//while(*l>0&&isblank(p0[*l-1]))
-				//      (*l)--;
-				//while (*s < size && isblank(p0[*s]))
-				//      (*s)++;
 				if (*s < size && p0[*s] == '\n')
 					(*s)++;
 				break;
 			}
-
-			if (!db) {
-				if ((unsigned char) *p >= 128)
-					db = 1;
-				else if (strchr(" >)]},;'", *p))
-					lastspace = i;
-			} else {
-				db = 0;
-				lastspace = i;
-			}
-			w++;
+			if (cw == 2 || strchr(" >)]},;'", *p))
+				lastspace = i + clen - 1;
+			w += cw;
+			i += clen - 1;
+			p += clen - 1;
 		}
 	}
 	if (i >= size) {
@@ -466,7 +525,7 @@ measure_line(char *p0, int size, int *l, int *s, char oldty, char *ty)
 	return 0;
 }
 
-int effectiveline;		//ÓĞĞ§ĞĞÊı, Ö»¼ÆËãÇ°ÃæµÄ²¿·Ö, Í·²¿²»º¬, ¿ÕĞĞ²»º¬, Ç©Ãûµµ²»º¬, ÒıÑÔ²»º¬ 
+int effectiveline;		//æœ‰æ•ˆè¡Œæ•°, åªè®¡ç®—å‰é¢çš„éƒ¨åˆ†, å¤´éƒ¨ä¸å«, ç©ºè¡Œä¸å«, ç­¾åæ¡£ä¸å«, å¼•è¨€ä¸å« 
 
 static void
 init_MemMoreLines(struct MemMoreLines *l, char *ptr, int size)
@@ -609,8 +668,8 @@ mem_printline(char *ptr, int len, char *fn, char ty, char *begin)
 	}
 	if (ptr[0] == '-' && ptr[1] == '-' && (len == 2 || ptr[2] == '\r'))
 		disable_move = 1;
-	if (!strncmp(ptr, "¡õ ÒıÓÃ", 7) || !strncmp(ptr, "==>", 3)
-	    || !strncmp(ptr, "¡¾ ÔÚ", 5) || !strncmp(ptr, "¡ù ÒıÊö", 7)) {
+	if (!strncmp(ptr, "â–¡ å¼•ç”¨", 7) || !strncmp(ptr, "==>", 3)
+	    || !strncmp(ptr, "ã€ åœ¨", 5) || !strncmp(ptr, "â€» å¼•è¿°", 7)) {
 		outns("\033[1;33m", 7);
 		outns(ptr, len);
 		outns("\033[m\n", 4);
@@ -635,11 +694,11 @@ mem_printline(char *ptr, int len, char *fn, char ty, char *begin)
 					if (attlen <= 10240)
 						snprintf(sizestr,
 							 sizeof (sizestr),
-							 "(%d ×Ö½Ú)", attlen);
+							 "(%d å­—èŠ‚)", attlen);
 					else
 						snprintf(sizestr,
 							 sizeof (sizestr),
-							 "(%d K×Ö½Ú)",
+							 "(%d Kå­—èŠ‚)",
 							 attlen / 1024);
 				}
 			}
@@ -652,11 +711,11 @@ mem_printline(char *ptr, int len, char *fn, char ty, char *begin)
 		    && (!strcasecmp(p, ".bmp") || !strcasecmp(p, ".jpg")
 			|| !strcasecmp(p, ".gif")
 			|| !strcasecmp(p, ".jpeg"))) {
-			prints("\033[m¸½Í¼:");
+			prints("\033[mé™„å›¾:");
 		} else {
-			prints("\033[m¸½¼ş:");
+			prints("\033[mé™„ä»¶:");
 		}
-		prints(" %s %s Á´½Ó: \n", attachname, sizestr);
+		prints(" %s %s é“¾æ¥: \n", attachname, sizestr);
 		return;
 	} else if (ty == LINE_ATTACHMENT_BINARY_LINK
 		   || ty == LINE_ATTACHMENT_BASE64_LINK) {
@@ -680,9 +739,9 @@ mem_printline(char *ptr, int len, char *fn, char ty, char *begin)
 			    && (!strcasecmp(p, ".bmp") || !strcasecmp(p, ".jpg")
 				|| !strcasecmp(p, ".gif")
 				|| !strcasecmp(p, ".jpeg"))) {
-				prints("(ÓÃwww·½Ê½ÔÄ¶Á±¾ÎÄ¿ÉÒÔä¯ÀÀ´ËÍ¼Æ¬)\n");
+				prints("(ç”¨wwwæ–¹å¼é˜…è¯»æœ¬æ–‡å¯ä»¥æµè§ˆæ­¤å›¾ç‰‡)\n");
 			} else {
-				prints("(ÓÃwww·½Ê½ÔÄ¶Á±¾ÎÄ¿ÉÒÔÏÂÔØ´Ë¸½¼ş)\n");
+				prints("(ç”¨wwwæ–¹å¼é˜…è¯»æœ¬æ–‡å¯ä»¥ä¸‹è½½æ­¤é™„ä»¶)\n");
 			}
 		}
 		return;
@@ -704,7 +763,7 @@ mem_printline(char *ptr, int len, char *fn, char ty, char *begin)
 			type = 3;
 		q = strrchr(fn, '/') + 1;
 		if (type != 0)
-			prints("È«ÎÄÁ´½Ó: \033[4m");
+			prints("å…¨æ–‡é“¾æ¥: \033[4m");
 		switch (type) {
 		case 1:
 			if (digestmode == YEA)
@@ -780,10 +839,10 @@ mem_printbotline(int l1, int l2, int total, int read, int size)
 	extern int t_lines;
 	static int n = 0;
 	char *(s[4]) = {
-	"½áÊø ¡û q | ¡ü¡ı PgUp PgDn ÒÆ¶¯",
-		    "s ¿ªÍ· | e Ä©Î² | b f Ç°ºó·­Ò³",
-		    "g Ìøµ½Ä³ĞĞ | ? / ÉÏÏÂËÑË÷×Ö·û´®",
-		    "l n ÉÏÆªÏÂÆª | R »ØÎÄ | E ÆÀ¼Û"};
+	"ç»“æŸ â† q | â†‘â†“ PgUp PgDn ç§»åŠ¨",
+		    "s å¼€å¤´ | e æœ«å°¾ | b f å‰åç¿»é¡µ",
+		    "g è·³åˆ°æŸè¡Œ | ? / ä¸Šä¸‹æœç´¢å­—ç¬¦ä¸²",
+		    "l n ä¸Šç¯‡ä¸‹ç¯‡ | R å›æ–‡ | E è¯„ä»·"};
 	n++;
 	if (uinfo.mode == READING)
 		n %= 4;
@@ -791,8 +850,8 @@ mem_printbotline(int l1, int l2, int total, int read, int size)
 		n %= 3;
 	move(t_lines - 1, 0);
 	prints
-	    ("\033[1;44;32m%s (%d%%) µÚ(%d-%d)ĞĞ \033[33m| %s | h ¸¨ÖúËµÃ÷\033[m",
-	     (read >= size) ? "¿´µ½Ä©Î²À²" : "ÏÂÃæ»¹ÓĞà¸",
+	    ("\033[1;44;32m%s (%d%%) ç¬¬(%d-%d)è¡Œ \033[33m| %s | h è¾…åŠ©è¯´æ˜\033[m",
+	     (read >= size) ? "çœ‹åˆ°æœ«å°¾å•¦" : "ä¸‹é¢è¿˜æœ‰å–”",
 	     total ? (100 * l2 / total) : (100 * read / size), l1, l2, s[n]);
 }
 
@@ -885,7 +944,7 @@ mem_more(char *ptr, int size, int quit, char *keystr, char *fn, char *title)
 				change = -t_lines + 2;
 				break;
 			case 'g':
-				getdata(t_lines - 1, 0, "Ìø×ªµ½µÄĞĞºÅ:", buf, 9,
+				getdata(t_lines - 1, 0, "è·³è½¬åˆ°çš„è¡Œå·:", buf, 9,
 					DOECHO, YEA);
 				if (isdigit(buf[0])) {
 					change = atoi(buf) - curr_line;
@@ -895,8 +954,8 @@ mem_more(char *ptr, int size, int quit, char *keystr, char *fn, char *title)
 			case '?':
 				getdata(t_lines - 1, 0,
 					ch ==
-					'/' ? "ÏòÏÂ²éÕÒ×Ö·û´®:" :
-					"ÏòÉÏ²éÕÒ×Ö·û´®:", searchstr, 29,
+					'/' ? "å‘ä¸‹æŸ¥æ‰¾å­—ç¬¦ä¸²:" :
+					"å‘ä¸ŠæŸ¥æ‰¾å­—ç¬¦ä¸²:", searchstr, 29,
 					DOECHO, NA);
 				if (strlen(searchstr) > 0) {
 					int i = curr_line;
@@ -921,7 +980,7 @@ mem_more(char *ptr, int size, int quit, char *keystr, char *fn, char *title)
 					}
 					if (change == 0) {
 						move(t_lines - 1, 0);
-						prints("Ã»ÓĞÕÒµ½Ñ½...");
+						prints("æ²¡æœ‰æ‰¾åˆ°å‘€...");
 						continue;
 					}
 				}

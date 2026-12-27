@@ -10,7 +10,7 @@ bbsicon_main()
 	x1 = getboard2(board);
 	if (!x1 || !x1->wwwicon) {
 		html_header(1);
-		http_fatal("ÎŞ·¨´ò¿ªÎÄ¼ş");
+		http_fatal("æ— æ³•æ‰“å¼€æ–‡ä»¶");
 		return 0;
 	}
 	sprintf(buf, "ftphome/root/boards/%s/html/icon.gif", board);
@@ -20,12 +20,12 @@ bbsicon_main()
 	}
 	if (file_size(buf) > 1024 * 20) {
 		html_header(1);
-		http_fatal("ÎÄ¼ş¹ı´ó£¬ÇëÓÃ ftp ÏÂÔØ");
+		http_fatal("æ–‡ä»¶è¿‡å¤§ï¼Œè¯·ç”¨ ftp ä¸‹è½½");
 	}
 	MMAP_TRY {
 		if (mmapfile(buf, &mf)) {
 			MMAP_UNTRY;
-			http_fatal("´íÎóµÄÎÄ¼şÃû");
+			http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 		}
 		printf("Content-type: %s\r\n", get_mime_type("icon.gif"));
 		printf("Content-Length: %d\r\n\r\n", mf.size);

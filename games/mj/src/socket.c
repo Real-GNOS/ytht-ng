@@ -130,7 +130,7 @@ accept_new_client()
       }
     }
   }
-  sprintf(msg_buf,"%s 加入此桌",new_client_name);
+  sprintf(msg_buf,"%s 鍔犲叆姝ゆ",new_client_name);
   send_gps_line(msg_buf);
   strcpy(player[player_id].name, new_client_name);
   player[player_id].id=new_client_id;
@@ -247,7 +247,7 @@ int player_id;
   player_in_table--;
   sprintf(msg_buf,"206%c",player_id);
   broadcast_msg(player_id,msg_buf);
-  sprintf(msg_buf,"%s 离开此桌",player[player_id].name);
+  sprintf(msg_buf,"%s 绂诲紑姝ゆ",player[player_id].name);
   display_comment(msg_buf);
   close(player[player_id].sockfd);
   FD_CLR(player[player_id].sockfd,&afds);

@@ -278,7 +278,7 @@ main(int argc, char *argv[])
 	alarm(CONTROL_TIMEOUT);
 	remotehostname = strdup(inet_ntoa(remotename.sin_addr));
 	if (checkbansite(remotehostname)) {
-		prints("421  ±§Ç¸ÄúµÄIP±»·â½ûÁË, ÈçÓĞÒÉÎÊÇëÁªÏµ SYSOP.\r\n");
+		prints("421  æŠ±æ­‰æ‚¨çš„IPè¢«å°ç¦äº†, å¦‚æœ‰ç–‘é—®è¯·è”ç³» SYSOP.\r\n");
 		exit(0);
 	}
 	yftpd_log("Incoming connection from %s.\n", remotehostname);
@@ -304,7 +304,7 @@ main(int argc, char *argv[])
 	return 0;
 }
 
-//checkaddr(...), add by ylsdd, ¶Ô¿¹ÉÏÕ¾»ú
+//checkaddr(...), add by ylsdd, å¯¹æŠ—ä¸Šç«™æœº
 #define NADDRCHECK 500
 struct {
 	struct in_addr addr;
@@ -369,9 +369,9 @@ checkaddr(struct in_addr addr, int csock)
 					write(fd, str, strlen(str));
 					if (fork() == 0) {
 						write(csock,
-						      "421 ¶Ô²»Æğ, Á¬½Ó½«·â±Õ 11 ·ÖÖÓ¡£Çë²»Òª²»¶ÏÁ¬½Ó³å»÷±¾Õ¾\n",
+						      "421 å¯¹ä¸èµ·, è¿æ¥å°†å°é—­ 11 åˆ†é’Ÿã€‚è¯·ä¸è¦ä¸æ–­è¿æ¥å†²å‡»æœ¬ç«™\n",
 						      strlen
-						      ("421 ¶Ô²»Æğ, Á¬½Ó½«·â±Õ 11 ·ÖÖÓ¡£Çë²»Òª²»¶ÏÁ¬½Ó³å»÷±¾Õ¾\n"));
+						      ("421 å¯¹ä¸èµ·, è¿æ¥å°†å°é—­ 11 åˆ†é’Ÿã€‚è¯·ä¸è¦ä¸æ–­è¿æ¥å†²å‡»æœ¬ç«™\n"));
 						sleep(5);
 						exit(0);
 					}
@@ -382,7 +382,7 @@ checkaddr(struct in_addr addr, int csock)
 			return 0;
 		}
 	}
-	//Èç¹ûÔÚaddrcheckÖĞÃ»ÓĞ¸ÃµØÖ·, Ôò¼ÓÈë.
+	//å¦‚æœåœ¨addrcheckä¸­æ²¡æœ‰è¯¥åœ°å€, åˆ™åŠ å…¥.
 	for (i = 0, j = -1, ttemp = timenow + 1; i < NADDRCHECK; i++) {
 		if (addrcheck[i].t < ttemp
 		    && (addrcheck[i].x <= 100 || addrcheck[i].n <= 15)) {

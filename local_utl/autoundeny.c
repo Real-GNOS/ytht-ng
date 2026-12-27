@@ -1,4 +1,4 @@
-/*    ×Ô¶¯½â·âÏµÍ³    KCN 1999.7.26 		  */
+/*    è‡ªåŠ¨è§£å°ç³»ç»Ÿ    KCN 1999.7.26 		  */
 
 #include "bbs.h"
 #include "sysrecord.h"
@@ -45,9 +45,9 @@ int anony;
 			uident[i] = 0;
 			break;
 		}
-	sprintf(repbuf, "»Ö¸´ %s ÔÚ %s µÄ POST È¨Á¦",
-		anony ? "Anonymous" : uident, currboard ? currboard : "È«Õ¾");
-	sprintf(msgbuf, "½â·âÔ­Òò: ·âÈËÊ±¼äµ½!");
+	sprintf(repbuf, "æ¢å¤ %s åœ¨ %s çš„ POST æƒåŠ›",
+		anony ? "Anonymous" : uident, currboard ? currboard : "å…¨ç«™");
+	sprintf(msgbuf, "è§£å°åŸå› : å°äººæ—¶é—´åˆ°!");
 	securityreport("deliver", msgbuf, repbuf);
 	system_mail_buf(msgbuf, strlen(msgbuf), uident, repbuf, "deliver");
 }

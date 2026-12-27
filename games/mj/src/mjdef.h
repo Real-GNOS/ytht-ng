@@ -75,5 +75,5 @@
 #define DEFAULT_MONEY 20000
 #define DEFAULT_BASE 500
 #define DEFAULT_TAI 200
-#define PRESS_ANY_KEY_TO_CONTINUE "Çë°´ <ENTER> ¼ÌÐø......"
+#define PRESS_ANY_KEY_TO_CONTINUE "è¯·æŒ‰ <ENTER> ç»§ç»­......"
 

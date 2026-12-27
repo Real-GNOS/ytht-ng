@@ -113,7 +113,7 @@ init_alarm()
 	alarm(IDLE_TIMEOUT);
 }
 
-void inline
+void
 ochar(c)
 int c;
 {
@@ -130,7 +130,7 @@ int c;
 	}
 }
 
-void inline
+void
 output(s, len)
 char *s;
 int len;
@@ -157,7 +157,7 @@ int len;
 	obufsize += l;
 }
 
-void inline
+void
 outputstr(s)
 char *s;
 {
@@ -224,7 +224,7 @@ unsigned char ch;
 		telnet_state = 0;	/* the ch is the telnet option */
 		break;
 	case 2:		/* the telnet suboption */
-		if (ch == 31)	/* ¸Ä±äĞĞÁĞ */
+		if (ch == 31)	/* æ”¹å˜è¡Œåˆ— */
 			telnet_state = 4;
 		if (ch == IAC)
 			telnet_state = 3;	/* wait for SE */
@@ -276,7 +276,7 @@ filter_telnet(unsigned char *s, int *len)
 		if (telnet_state) {
 			int ch = 0;
 			ch = telnet_machine(*p1);
-			if (ch == IAC) {	/* Á½¸öIAC */
+			if (ch == IAC) {	/* ä¸¤ä¸ªIAC */
 				*p2 = IAC;
 				p2++;
 				newlen++;
@@ -1302,7 +1302,7 @@ pressanykey()
 	move(t_lines - 1, 0);
 	clrtoeol();
 	prints
-	    ("\033[m                                \033[5;1;33m°´ÈÎºÎ¼ü¼ÌĞø...\033[m");
+	    ("\033[m                                \033[5;1;33mæŒ‰ä»»ä½•é”®ç»§ç»­...\033[m");
 	egetch();
 	move(t_lines - 1, 0);
 	clrtoeol();
@@ -1319,7 +1319,7 @@ pressreturn()
 	move(t_lines - 1, 0);
 	clrtoeol();
 	getdata(t_lines - 1, 0,
-		"                              \033[1;33mÇë°´ ¡ô\033[5;36mEnter\033[m\033[1;33m¡ô ¼ÌĞø\033[m",
+		"                              \033[1;33mè¯·æŒ‰ â—†\033[5;36mEnter\033[m\033[1;33mâ—† ç»§ç»­\033[m",
 		buf, 2, NOECHO, YEA);
 	move(t_lines - 1, 0);
 	clrtoeol();

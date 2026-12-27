@@ -66,7 +66,7 @@ am_exit()
 		errlog("can't open mail in am_exit!");
 		exit(-1);
 	}
-	fprintf(fp, "    ÕÊºÅ¹ÜÀíÔ±       Í¨¹ı   ÍË»Ø   É¾³ı   ºÏ¼Æ   Í¨¹ıÂÊ   Ìø¹ı\n");
+	fprintf(fp, "    å¸å·ç®¡ç†å‘˜       é€šè¿‡   é€€å›   åˆ é™¤   åˆè®¡   é€šè¿‡ç‡   è·³è¿‡\n");
 	fprintf(fp, "----------------------------------------------------------------\n");
 	for(i=0; i<amc; i++)
 	{
@@ -85,9 +85,9 @@ am_exit()
 	}
 	total=pass+reject+del;
 	fprintf(fp, "----------------------------------------------------------------\n");
-	fprintf(fp, "    %-14s %6d %6d %6d %6d %7.2f%% %6d\n", "×Ü¼Æ", pass, reject, del, total, pass*100.0/total, skip);
+	fprintf(fp, "    %-14s %6d %6d %6d %6d %7.2f%% %6d\n", "æ€»è®¡", pass, reject, del, total, pass*100.0/total, skip);
 	fclose(fp);
-	postfile(tmpfile, "deliver", "IDmanage", "ÉÏÖÜÕÊºÅ¹ÜÀíÔ±¹¤×÷Çé¿öÍ³¼Æ");
+	postfile(tmpfile, "deliver", "IDmanage", "ä¸Šå‘¨å¸å·ç®¡ç†å‘˜å·¥ä½œæƒ…å†µç»Ÿè®¡");
 	unlink(tmpfile);
 }
 

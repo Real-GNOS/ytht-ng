@@ -38,7 +38,7 @@ fixzapbuf(char *userid)
 		rs = read(fd, zapbuf, size);
 		close(fd);
 		for (i = 0; i < MAXBOARD; i++)
-			zapbuf[i] = ((zapbuf[i] == 0) ? now : 0);	//·´Ò»ÏÂ£¬¼ÇÏÂÊ²Ã´Ê±ºòzµôµÄ£¬¶ø²»ÊÇÊ²Ã´Ê±ºòz»ØÀ´µÄ
+			zapbuf[i] = ((zapbuf[i] == 0) ? now : 0);	//åä¸€ä¸‹ï¼Œè®°ä¸‹ä»€ä¹ˆæ—¶å€™zæŽ‰çš„ï¼Œè€Œä¸æ˜¯ä»€ä¹ˆæ—¶å€™zå›žæ¥çš„
 		sprintf(bakfn, "home/%c/%s/.lastread.transbak", mytoupper(userid[0]), userid);
 		rename(filename, bakfn);
 	}

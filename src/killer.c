@@ -1,28 +1,28 @@
 /******************************************************
-É±ÈËÓÎÏ·2003, ×÷Õß: bad@smth.org  Qian Wenjie
-ÔÚË®Ä¾Çå»ªbbsÏµÍ³ÉÏÔËĞĞ
+æ€äººæ¸¸æˆ2003, ä½œè€…: bad@smth.org  Qian Wenjie
+åœ¨æ°´æœ¨æ¸…åbbsç³»ç»Ÿä¸Šè¿è¡Œ
 
-±¾ÓÎÏ·ÊÇ×ÔÓÉÈí¼ş£¬ÇëËæÒâ¸´ÖÆÒÆÖ²
-ÇëÔÚĞŞ¸ÄºóµÄÎÄ¼şÍ·²¿±£Áô°æÈ¨ĞÅÏ¢
+æœ¬æ¸¸æˆæ˜¯è‡ªç”±è½¯ä»¶ï¼Œè¯·éšæ„å¤åˆ¶ç§»æ¤
+è¯·åœ¨ä¿®æ”¹åçš„æ–‡ä»¶å¤´éƒ¨ä¿ç•™ç‰ˆæƒä¿¡æ¯
 ******************************************************/
 /******************************************************
- * É±ÈËÓÎÏ· 2003 for FB 2000 ×÷Õß: TurboZV@UESTC Zhang Wei
+ * æ€äººæ¸¸æˆ 2003 for FB 2000 ä½œè€…: TurboZV@UESTC Zhang Wei
  *
- * ÎÒÒÑ¾­½«smthµÄÉ±ÈËÓÎÏ·ÒÆÖ²µ½FB2000ÏµÍ³ÉÏ£¬
- * Ğ»Ğ»bad@smthÎª´ËÓÎÏ·µÄ¸¶³ö
+ * æˆ‘å·²ç»å°†smthçš„æ€äººæ¸¸æˆç§»æ¤åˆ°FB2000ç³»ç»Ÿä¸Šï¼Œ
+ * è°¢è°¢bad@smthä¸ºæ­¤æ¸¸æˆçš„ä»˜å‡º
  * 
- *±¾ÓÎÏ·ÊÇ×ÔÓÉÈí¼ş£¬ÇëËæÒâ¸´ÖÆÒÆÖ²
- *ÇëÔÚĞŞ¸ÄºóµÄÎÄ¼şÍ·²¿±£Áô°æÈ¨ĞÅÏ¢
+ *æœ¬æ¸¸æˆæ˜¯è‡ªç”±è½¯ä»¶ï¼Œè¯·éšæ„å¤åˆ¶ç§»æ¤
+ *è¯·åœ¨ä¿®æ”¹åçš„æ–‡ä»¶å¤´éƒ¨ä¿ç•™ç‰ˆæƒä¿¡æ¯
  *				    2003-5-12
 ******************************************************/
 /* ChangeLog 030515
- *  1) ÕıÈ·µÄ´¦ÀíÁËÑÕÉ«µÄÏÔÊ¾
- *  2) ¼ÓÈë±íÇé¹¦ÄÜ(*)
- *  3) Í¶Æ±ÓÃÏÂ»®Ïß±íÊ¾(*)
- *  4) ¼ÓÁËÒ»¸öÅÅĞĞ°ñ¹¦ÄÜ(*)
- *  5) ¶Ô¾¯²ìµÄ¹¦ÄÜ×÷ÁËÒ»Ğ©ĞŞÕı(*)
- *  6) ¾¯²ìÖ»ÄÜÓÃCtrl+TÊÔÌ½»µÈË (*)
- * ´ò*Îªbad@smthËù×öµÄĞŞ¸Ä
+ *  1) æ­£ç¡®çš„å¤„ç†äº†é¢œè‰²çš„æ˜¾ç¤º
+ *  2) åŠ å…¥è¡¨æƒ…åŠŸèƒ½(*)
+ *  3) æŠ•ç¥¨ç”¨ä¸‹åˆ’çº¿è¡¨ç¤º(*)
+ *  4) åŠ äº†ä¸€ä¸ªæ’è¡Œæ¦œåŠŸèƒ½(*)
+ *  5) å¯¹è­¦å¯Ÿçš„åŠŸèƒ½ä½œäº†ä¸€äº›ä¿®æ­£(*)
+ *  6) è­¦å¯Ÿåªèƒ½ç”¨Ctrl+Tè¯•æ¢åäºº (*)
+ * æ‰“*ä¸ºbad@smthæ‰€åšçš„ä¿®æ”¹
  * */
 
 #define BBSMAIN
@@ -139,11 +139,11 @@ struct room_struct * rooms;
 struct inroom_struct * inrooms;
 
 struct killer_record {
-    int w; //0 - Æ½ÃñÊ¤Àû 1 - É±ÊÖÊ¤Àû
+    int w; //0 - å¹³æ°‘èƒœåˆ© 1 - æ€æ‰‹èƒœåˆ©
     time_t t;
     int peoplet;
     char id[MAX_PEOPLE][IDLEN+2];
-    int st[MAX_PEOPLE]; // 0 - »î×ÅÆ½Ãñ 1 - ËÀÁËÆ½Ãñ 2 - »î×ÅÉ±ÊÖ 3 - ËÀÁËÉ±ÊÖ 4 - ÆäËûÇé¿ö
+    int st[MAX_PEOPLE]; // 0 - æ´»ç€å¹³æ°‘ 1 - æ­»äº†å¹³æ°‘ 2 - æ´»ç€æ€æ‰‹ 3 - æ­»äº†æ€æ‰‹ 4 - å…¶ä»–æƒ…å†µ
 };
 
 int myroom, mypos;
@@ -207,7 +207,7 @@ void load_msgs()
         while(!feof(fp)) {
             if(fgets(buf, 79, fp)==NULL) break;
             if(buf[0]) {
-                if(!strncmp(buf, "Äã±»ÌßÁË", 8)) kicked=1;
+                if(!strncmp(buf, "ä½ è¢«è¸¢äº†", 8)) kicked=1;
                 if(msgst==200) {
                     msgst--;
                     for(i=0;i<msgst;i++)
@@ -233,140 +233,140 @@ void end_change_inroom()
 }
 
 struct action {
-    char *verb;                 /* ¶¯´Ê */
-    char *part1_msg;            /* ½é´Ê */
-    char *part2_msg;            /* ¶¯×÷ */
+    char *verb;                 /* åŠ¨è¯ */
+    char *part1_msg;            /* ä»‹è¯ */
+    char *part2_msg;            /* åŠ¨ä½œ */
 };
 
 struct action party_data[] = {
-    {"?", "ºÜÒÉ»óµÄ¿´×Å", ""},
-    {"admire", "¶Ô", "µÄ¾°ÑöÖ®ÇéÓÌÈçÌÏÌÏ½­Ë®Á¬Ãà²»¾ø"},
-    {"agree", "ÍêÈ«Í¬Òâ", "µÄ¿´·¨"},
-    {"bearhug", "ÈÈÇéµÄÓµ±§", ""},
-    {"bless", "×£¸£", "ĞÄÏëÊÂ³É"},
-    {"bow", "±Ï¹ª±Ï¾´µÄÏò", "¾Ï¹ª"},
-    {"bye", "¿´×Å", "µÄ±³Ó°£¬ÆàÈ»ÀáÏÂ¡£ÉíºóµÄÊÕÒô»ú´«À´µËÀö¾ıµÄ¸èÉù:\n\"ºÎÈÕ¾ıÔÙÀ´...\""},
-    {"caress", "ÇáÇáµÄ¸§Ãş", ""},
-    {"cat", "ÏñÖ»Ğ¡Ã¨°ãµØÒÀÙËÔÚ", "µÄ»³ÀïÈö½¿¡£"},
-    {"cringe", "Ïò", "±°¹ªÇüÏ¥£¬Ò¡Î²ÆòÁ¯"},
-    {"cry", "Ïò", "º¿ßû´ó¿Ş"},
-    {"comfort", "ÎÂÑÔ°²Î¿", ""},
-    {"clap", "Ïò", "ÈÈÁÒ¹ÄÕÆ"},
-    {"dance", "À­×Å", "µÄÊÖôæôæÆğÎè"},
-    {"dogleg", "¶Ô", "¹·ÍÈ"},
-    {"drivel", "¶ÔÖø", "Á÷¿ÚË®"},
-    {"dunno", "µÉ´óÑÛ¾¦£¬ÌìÕæµØÎÊ£º", "£¬ÄãËµÊ²÷áÎÒ²»¶®Ò®... :("},
-    {"faint", "ÔÎµ¹ÔÚ", "µÄ»³Àï"},
-    {"fear", "¶Ô", "Â¶³öÅÂÅÂµÄ±íÇé"},
-    {"fool", "Çë´ó¼Ò×¢Òâ", "Õâ¸ö´ó°×³Õ....\nÕæÊÇÌìÉÏÉÙÓĞ....ÈË¼ä½ö´æµÄ»î±¦....\n²»¿´Ì«¿ÉÏ§ÁË£¡"},
-    {"forgive", "´ó¶ÈµÄ¶Ô", "Ëµ£ºËãÁË£¬Ô­ÁÂÄãÁË"},
-    {"giggle", "¶ÔÖø", "ÉµÉµµÄ´ôĞ¦"},
-    {"grin", "¶Ô", "Â¶³öĞ°¶ñµÄĞ¦Èİ"},
-    {"grrr", "¶Ô", "´óÉùÅØÏø"},
-    {"hand", "¸ú", "ÎÕÊÖ"},
-    {"hammer", "¾ÙÆğºÃ´óºÃ´óµÄÌú´¸£¡£¡ ÍÛ£¡Íù",
-     "Í·ÉÏÓÃÁ¦Ò»ÇÃ£¡\n***************\n*  5000000 Pt *\n***************\n      | |      ¡ï¡î¡ï¡î¡ï¡î\n      | |         ºÃ¶àµÄĞÇĞÇÓ´\n      |_|"},
-    {"heng", "¿´¶¼²»¿´", "Ò»ÑÛ£¬ ºßÁËÒ»Éù£¬¸ß¸ßµÄ°ÑÍ·ÑïÆğÀ´ÁË,²»Ğ¼Ò»¹ËµÄÑù×Ó..."},
-    {"hug", "ÇáÇáµØÓµ±§", ""},
-    {"idiot", "ÎŞÇéµØ³ÜĞ¦", "µÄÓŞÃÁ¡£"},
-    {"kick", "°Ñ", "ÌßµÄËÀÈ¥»îÀ´"},
-    {"kiss", "ÇáÎÇ", "µÄÁ³¼Õ"},
-    {"laugh", "´óÉù³°Ğ¦", ""},
-    {"lovelook", "À­×Å", "µÄÊÖ£¬ÎÂÈáµØÄ¬Ä¬¶ÔÊÓ¡£Ä¿¹âÖĞÔĞº¬×ÅÇ§ÖÖÈáÇé£¬Íò°ãÃÛÒâ"},
-    {"nod", "Ïò", "µãÍ·³ÆÊÇ"},
-    {"nudge", "ÓÃÊÖÖâ¶¥", "µÄ·Ê¶Ç×Ó"},
-    {"oh", "¶Ô", "Ëµ£º¡°Å¶£¬½´×Ó°¡£¡¡±"},
-    {"pad", "ÇáÅÄ", "µÄ¼ç°ò"},
-    {"papaya", "ÇÃÁËÇÃ", "µÄÄ¾¹ÏÄÔ´ü"},
-    {"pat", "ÇáÇáÅÄÅÄ", "µÄÍ·"},
-    {"pinch", "ÓÃÁ¦µÄ°Ñ", "Å¡µÄºÚÇà"},
-    {"puke", "¶Ô×Å", "ÍÂ°¡ÍÂ°¡£¬¾İËµÍÂ¶à¼¸´Î¾ÍÏ°¹ßÁË"},
-    {"punch", "ºİºİ×áÁË", "Ò»¶Ù"},
-    {"pure", "¶Ô", "Â¶³ö´¿ÕæµÄĞ¦Èİ"},
-    {"qmarry", "Ïò", "ÓÂ¸ÒµÄ¹òÁËÏÂÀ´:\n\"ÄãÔ¸Òâ¼Ş¸øÎÒÂğ£¿\"\n---ÕæÊÇÓÂÆø¿É¼Î°¡"},
-    {"report", "ÍµÍµµØ¶Ô", "Ëµ£º¡°±¨¸æÎÒºÃÂğ£¿¡±"},
-    {"shrug", "ÎŞÄÎµØÏò", "ËÊÁËËÊ¼ç°ò"},
-    {"sigh", "¶Ô", "Ì¾ÁËÒ»¿ÚÆø"},
-    {"slap", "Å¾Å¾µÄ°ÍÁË", "Ò»¶Ù¶ú¹â"},
-    {"smooch", "ÓµÎÇ×Å", ""},
-    {"snicker", "ºÙºÙºÙ..µÄ¶Ô", "ÇÔĞ¦"},
-    {"sniff", "¶Ô", "àÍÖ®ÒÔ±Ç"},
-    {"sorry", "Í´¿ŞÁ÷ÌéµÄÇëÇó", "Ô­ÁÂ"},
-    {"spank", "ÓÃ°ÍÕÆ´ò", "µÄÆ¨¹É"},
-    {"squeeze", "½ô½ôµØÓµ±§Öø", ""},
-    {"thank", "Ïò", "µÀĞ»"},
-    {"tickle", "¹¾ß´!¹¾ß´!É¦", "µÄÑ÷"},
-    {"waiting", "ÉîÇéµØ¶Ô", "Ëµ£ºÃ¿ÄêÃ¿ÔÂµÄÃ¿Ò»Ìì£¬Ã¿·ÖÃ¿ÃëÎÒ¶¼ÔÚÕâÀïµÈ×ÅÄã"},
-    {"wake", "Å¬Á¦µÄÒ¡Ò¡", "£¬ÔÚÆä¶ú±ß´ó½Ğ£º¡°¿ìĞÑĞÑ£¬»á×ÅÁ¹µÄ£¡¡±"},
-    {"wave", "¶ÔÖø", "Æ´ÃüµÄÒ¡ÊÖ"},
-    {"welcome", "ÈÈÁÒ»¶Ó­", "µÄµ½À´"},
-    {"wink", "¶Ô", "ÉñÃØµÄÕ£Õ£ÑÛ¾¦"},
-    {"xixi", "ÎûÎûµØ¶Ô", "Ğ¦ÁË¼¸Éù"},
-    {"zap", "¶Ô", "·è¿ñµÄ¹¥»÷"},
-    {"inn", "Ë«ÑÛ±¥º¬×ÅÀáË®£¬ÎŞ¹¼µÄÍû×Å", ""},
-    {"mm", "É«ÃĞÃĞµÄ¶Ô", "ÎÊºÃ£º¡°ÃÀÃ¼ºÃ¡«¡«¡«¡«"},
-    {"disapp", "ÕâÏÂÃ»¸ãÍ·À²£¬ÎªÊ²Ã´", "¹ÃÄï¶ÔÎÒÕâ¸öÔìĞÍÍêÈ«Ã»·´Ó¦£¿Ã»°ì·¨£¡"},
-    {"miss", "Õæ³ÏµÄÍû×Å", "£ºÎÒÏëÄîÄãÎÒÕæµÄÏëÄîÄãÎÒÌ«--ÏëÄîÄãÁË!ÄãÏà²»ÏàĞÅ?"},
-    {"buypig", "Ö¸×Å", "£º¡°Õâ¸öÖíÍ·¸øÎÒÇĞÒ»°ë£¬Ğ»Ğ»£¡¡±"},
-    {"rascal", "¶Ô", "´ó½Ğ£º¡°ÄãÕâ¸ö³ôÁ÷Ã¥£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡¡±"},
-    {"qifu", "Ğ¡×ìÒ»±â£¬¶Ô", "¿ŞµÀ£º¡°ÄãÆÛ¸ºÎÒ£¬ÄãÆÛ¸ºÎÒ£¡£¡£¡¡±"},
-    {"wa", "¶Ô", "´ó½ĞÒ»Éù£º¡°ÍÛÍÛÍÛÍÛÍÛÍÛ¿á±×ÁËÒ®£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡£¡¡±"},
-    {"libel", "à¸£­£­£¡Êì¹éÊì£¬", "ÄãÕâÑùÂÒ½²»°£¬ÎÒÒ»Ñù¿ÉÒÔ¸æÄã»Ù°ù£¬¹ş£¡"},
-    {"badman", "Ö¸×Å", "µÄÄÔ´ü, ÊÖÎè×ãµ¸µÄº°:¡° É±~~ÊÖ~~ÔÚ~~Õâ~~Àï~~~¡±"}, 
+    {"?", "å¾ˆç–‘æƒ‘çš„çœ‹ç€", ""},
+    {"admire", "å¯¹", "çš„æ™¯ä»°ä¹‹æƒ…çŠ¹å¦‚æ»”æ»”æ±Ÿæ°´è¿ç»µä¸ç»"},
+    {"agree", "å®Œå…¨åŒæ„", "çš„çœ‹æ³•"},
+    {"bearhug", "çƒ­æƒ…çš„æ‹¥æŠ±", ""},
+    {"bless", "ç¥ç¦", "å¿ƒæƒ³äº‹æˆ"},
+    {"bow", "æ¯•èº¬æ¯•æ•¬çš„å‘", "é èº¬"},
+    {"bye", "çœ‹ç€", "çš„èƒŒå½±ï¼Œå‡„ç„¶æ³ªä¸‹ã€‚èº«åçš„æ”¶éŸ³æœºä¼ æ¥é‚“ä¸½å›çš„æ­Œå£°:\n\"ä½•æ—¥å›å†æ¥...\""},
+    {"caress", "è½»è½»çš„æŠšæ‘¸", ""},
+    {"cat", "åƒåªå°çŒ«èˆ¬åœ°ä¾ååœ¨", "çš„æ€€é‡Œæ’’å¨‡ã€‚"},
+    {"cringe", "å‘", "å‘èº¬å±ˆè†ï¼Œæ‘‡å°¾ä¹æ€œ"},
+    {"cry", "å‘", "åšå••å¤§å“­"},
+    {"comfort", "æ¸©è¨€å®‰æ…°", ""},
+    {"clap", "å‘", "çƒ­çƒˆé¼“æŒ"},
+    {"dance", "æ‹‰ç€", "çš„æ‰‹ç¿©ç¿©èµ·èˆ"},
+    {"dogleg", "å¯¹", "ç‹—è…¿"},
+    {"drivel", "å¯¹è‘—", "æµå£æ°´"},
+    {"dunno", "çªå¤§çœ¼ç›ï¼Œå¤©çœŸåœ°é—®ï¼š", "ï¼Œä½ è¯´ä»€éº½æˆ‘ä¸æ‡‚è€¶... :("},
+    {"faint", "æ™•å€’åœ¨", "çš„æ€€é‡Œ"},
+    {"fear", "å¯¹", "éœ²å‡ºæ€•æ€•çš„è¡¨æƒ…"},
+    {"fool", "è¯·å¤§å®¶æ³¨æ„", "è¿™ä¸ªå¤§ç™½ç—´....\nçœŸæ˜¯å¤©ä¸Šå°‘æœ‰....äººé—´ä»…å­˜çš„æ´»å®....\nä¸çœ‹å¤ªå¯æƒœäº†ï¼"},
+    {"forgive", "å¤§åº¦çš„å¯¹", "è¯´ï¼šç®—äº†ï¼ŒåŸè°…ä½ äº†"},
+    {"giggle", "å¯¹è‘—", "å‚»å‚»çš„å‘†ç¬‘"},
+    {"grin", "å¯¹", "éœ²å‡ºé‚ªæ¶çš„ç¬‘å®¹"},
+    {"grrr", "å¯¹", "å¤§å£°å’†å“®"},
+    {"hand", "è·Ÿ", "æ¡æ‰‹"},
+    {"hammer", "ä¸¾èµ·å¥½å¤§å¥½å¤§çš„é“é”¤ï¼ï¼ å“‡ï¼å¾€",
+     "å¤´ä¸Šç”¨åŠ›ä¸€æ•²ï¼\n***************\n*  5000000 Pt *\n***************\n      | |      â˜…â˜†â˜…â˜†â˜…â˜†\n      | |         å¥½å¤šçš„æ˜Ÿæ˜Ÿå“Ÿ\n      |_|"},
+    {"heng", "çœ‹éƒ½ä¸çœ‹", "ä¸€çœ¼ï¼Œ å“¼äº†ä¸€å£°ï¼Œé«˜é«˜çš„æŠŠå¤´æ‰¬èµ·æ¥äº†,ä¸å±‘ä¸€é¡¾çš„æ ·å­..."},
+    {"hug", "è½»è½»åœ°æ‹¥æŠ±", ""},
+    {"idiot", "æ— æƒ…åœ°è€»ç¬‘", "çš„æ„šæ˜§ã€‚"},
+    {"kick", "æŠŠ", "è¸¢çš„æ­»å»æ´»æ¥"},
+    {"kiss", "è½»å»", "çš„è„¸é¢Š"},
+    {"laugh", "å¤§å£°å˜²ç¬‘", ""},
+    {"lovelook", "æ‹‰ç€", "çš„æ‰‹ï¼Œæ¸©æŸ”åœ°é»˜é»˜å¯¹è§†ã€‚ç›®å…‰ä¸­å­•å«ç€åƒç§æŸ”æƒ…ï¼Œä¸‡èˆ¬èœœæ„"},
+    {"nod", "å‘", "ç‚¹å¤´ç§°æ˜¯"},
+    {"nudge", "ç”¨æ‰‹è‚˜é¡¶", "çš„è‚¥è‚šå­"},
+    {"oh", "å¯¹", "è¯´ï¼šâ€œå“¦ï¼Œé…±å­å•Šï¼â€"},
+    {"pad", "è½»æ‹", "çš„è‚©è†€"},
+    {"papaya", "æ•²äº†æ•²", "çš„æœ¨ç“œè„‘è¢‹"},
+    {"pat", "è½»è½»æ‹æ‹", "çš„å¤´"},
+    {"pinch", "ç”¨åŠ›çš„æŠŠ", "æ‹§çš„é»‘é’"},
+    {"puke", "å¯¹ç€", "åå•Šåå•Šï¼Œæ®è¯´åå¤šå‡ æ¬¡å°±ä¹ æƒ¯äº†"},
+    {"punch", "ç‹ ç‹ æäº†", "ä¸€é¡¿"},
+    {"pure", "å¯¹", "éœ²å‡ºçº¯çœŸçš„ç¬‘å®¹"},
+    {"qmarry", "å‘", "å‹‡æ•¢çš„è·ªäº†ä¸‹æ¥:\n\"ä½ æ„¿æ„å«ç»™æˆ‘å—ï¼Ÿ\"\n---çœŸæ˜¯å‹‡æ°”å¯å˜‰å•Š"},
+    {"report", "å·å·åœ°å¯¹", "è¯´ï¼šâ€œæŠ¥å‘Šæˆ‘å¥½å—ï¼Ÿâ€"},
+    {"shrug", "æ— å¥ˆåœ°å‘", "è€¸äº†è€¸è‚©è†€"},
+    {"sigh", "å¯¹", "å¹äº†ä¸€å£æ°”"},
+    {"slap", "å•ªå•ªçš„å·´äº†", "ä¸€é¡¿è€³å…‰"},
+    {"smooch", "æ‹¥å»ç€", ""},
+    {"snicker", "å˜¿å˜¿å˜¿..çš„å¯¹", "çªƒç¬‘"},
+    {"sniff", "å¯¹", "å—¤ä¹‹ä»¥é¼»"},
+    {"sorry", "ç—›å“­æµæ¶•çš„è¯·æ±‚", "åŸè°…"},
+    {"spank", "ç”¨å·´æŒæ‰“", "çš„å±è‚¡"},
+    {"squeeze", "ç´§ç´§åœ°æ‹¥æŠ±è‘—", ""},
+    {"thank", "å‘", "é“è°¢"},
+    {"tickle", "å’•å½!å’•å½!æ”", "çš„ç—’"},
+    {"waiting", "æ·±æƒ…åœ°å¯¹", "è¯´ï¼šæ¯å¹´æ¯æœˆçš„æ¯ä¸€å¤©ï¼Œæ¯åˆ†æ¯ç§’æˆ‘éƒ½åœ¨è¿™é‡Œç­‰ç€ä½ "},
+    {"wake", "åŠªåŠ›çš„æ‘‡æ‘‡", "ï¼Œåœ¨å…¶è€³è¾¹å¤§å«ï¼šâ€œå¿«é†’é†’ï¼Œä¼šç€å‡‰çš„ï¼â€"},
+    {"wave", "å¯¹è‘—", "æ‹¼å‘½çš„æ‘‡æ‰‹"},
+    {"welcome", "çƒ­çƒˆæ¬¢è¿", "çš„åˆ°æ¥"},
+    {"wink", "å¯¹", "ç¥ç§˜çš„çœ¨çœ¨çœ¼ç›"},
+    {"xixi", "å˜»å˜»åœ°å¯¹", "ç¬‘äº†å‡ å£°"},
+    {"zap", "å¯¹", "ç–¯ç‹‚çš„æ”»å‡»"},
+    {"inn", "åŒçœ¼é¥±å«ç€æ³ªæ°´ï¼Œæ— è¾œçš„æœ›ç€", ""},
+    {"mm", "è‰²çœ¯çœ¯çš„å¯¹", "é—®å¥½ï¼šâ€œç¾çœ‰å¥½ï½ï½ï½ï½"},
+    {"disapp", "è¿™ä¸‹æ²¡æå¤´å•¦ï¼Œä¸ºä»€ä¹ˆ", "å§‘å¨˜å¯¹æˆ‘è¿™ä¸ªé€ å‹å®Œå…¨æ²¡ååº”ï¼Ÿæ²¡åŠæ³•ï¼"},
+    {"miss", "çœŸè¯šçš„æœ›ç€", "ï¼šæˆ‘æƒ³å¿µä½ æˆ‘çœŸçš„æƒ³å¿µä½ æˆ‘å¤ª--æƒ³å¿µä½ äº†!ä½ ç›¸ä¸ç›¸ä¿¡?"},
+    {"buypig", "æŒ‡ç€", "ï¼šâ€œè¿™ä¸ªçŒªå¤´ç»™æˆ‘åˆ‡ä¸€åŠï¼Œè°¢è°¢ï¼â€"},
+    {"rascal", "å¯¹", "å¤§å«ï¼šâ€œä½ è¿™ä¸ªè‡­æµæ°“ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼â€"},
+    {"qifu", "å°å˜´ä¸€æ‰ï¼Œå¯¹", "å“­é“ï¼šâ€œä½ æ¬ºè´Ÿæˆ‘ï¼Œä½ æ¬ºè´Ÿæˆ‘ï¼ï¼ï¼â€"},
+    {"wa", "å¯¹", "å¤§å«ä¸€å£°ï¼šâ€œå“‡å“‡å“‡å“‡å“‡å“‡é…·å¼Šäº†è€¶ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼ï¼â€"},
+    {"libel", "å–”ï¼ï¼ï¼ç†Ÿå½’ç†Ÿï¼Œ", "ä½ è¿™æ ·ä¹±è®²è¯ï¼Œæˆ‘ä¸€æ ·å¯ä»¥å‘Šä½ æ¯è°¤ï¼Œå“ˆï¼"},
+    {"badman", "æŒ‡ç€", "çš„è„‘è¢‹, æ‰‹èˆè¶³è¹ˆçš„å–Š:â€œ æ€~~æ‰‹~~åœ¨~~è¿™~~é‡Œ~~~â€"}, 
     {NULL, NULL, NULL}
 };
 
 struct action speak_data[] = {
-    {"ask", "Ñ¯ÎÊ", NULL},
-    {"chant", "¸èËÌ", NULL},
-    {"cheer", "ºÈ²É", NULL},
-    {"chuckle", "ÇáĞ¦", NULL},
-    {"curse", "ÖäÂî", NULL},
-    {"demand", "ÒªÇó", NULL},
-    {"frown", "õ¾Ã¼", NULL},
-    {"groan", "ÉëÒ÷", NULL},
-    {"grumble", "·¢ÀÎÉ§", NULL},
-    {"hum", "à«à«×ÔÓï", NULL},
-    {"moan", "±¯Ì¾", NULL},
-    {"notice", "×¢Òâ", NULL},
-    {"order", "ÃüÁî", NULL},
-    {"ponder", "ÉòË¼", NULL},
-    {"pout", "àÙÖø×ìËµ", NULL},
-    {"pray", "Æíµ»", NULL},
-    {"request", "¿ÒÇó", NULL},
-    {"shout", "´ó½Ğ", NULL},
-    {"sing", "³ª¸è", NULL},
-    {"smile", "Î¢Ğ¦", NULL},
-    {"smirk", "¼ÙĞ¦", NULL},
-    {"swear", "·¢ÊÄ", NULL},
-    {"tease", "³°Ğ¦", NULL},
-    {"whimper", "ÎØÑÊµÄËµ", NULL},
-    {"yawn", "¹şÇ·Á¬Ìì", NULL},
-    {"yell", "´óº°", NULL},
+    {"ask", "è¯¢é—®", NULL},
+    {"chant", "æ­Œé¢‚", NULL},
+    {"cheer", "å–é‡‡", NULL},
+    {"chuckle", "è½»ç¬‘", NULL},
+    {"curse", "å’’éª‚", NULL},
+    {"demand", "è¦æ±‚", NULL},
+    {"frown", "è¹™çœ‰", NULL},
+    {"groan", "å‘»åŸ", NULL},
+    {"grumble", "å‘ç‰¢éªš", NULL},
+    {"hum", "å–ƒå–ƒè‡ªè¯­", NULL},
+    {"moan", "æ‚²å¹", NULL},
+    {"notice", "æ³¨æ„", NULL},
+    {"order", "å‘½ä»¤", NULL},
+    {"ponder", "æ²ˆæ€", NULL},
+    {"pout", "å™˜è‘—å˜´è¯´", NULL},
+    {"pray", "ç¥ˆç¥·", NULL},
+    {"request", "æ³æ±‚", NULL},
+    {"shout", "å¤§å«", NULL},
+    {"sing", "å”±æ­Œ", NULL},
+    {"smile", "å¾®ç¬‘", NULL},
+    {"smirk", "å‡ç¬‘", NULL},
+    {"swear", "å‘èª“", NULL},
+    {"tease", "å˜²ç¬‘", NULL},
+    {"whimper", "å‘œå’½çš„è¯´", NULL},
+    {"yawn", "å“ˆæ¬ è¿å¤©", NULL},
+    {"yell", "å¤§å–Š", NULL},
     {NULL, NULL, NULL}
 };
 
 struct action condition_data[] = {
-    {":D", "ÀÖµÄºÏ²»Â£×ì", NULL},
-    {":)", "ÀÖµÄºÏ²»Â£×ì", NULL},
-    {":P", "ÀÖµÄºÏ²»Â£×ì", NULL},
-    {":(", "ÀÖµÄºÏ²»Â£×ì", NULL},
-    {"applaud", "Å¾Å¾Å¾Å¾Å¾Å¾Å¾....", NULL},
-    {"blush", "Á³¶¼ºìÁË", NULL},
-    {"cough", "¿ÈÁË¼¸Éù", NULL},
-    {"faint", "ßÛµ±Ò»Éù£¬ÔÎµ¹ÔÚµØ", NULL},
-    {"happy", "µÄÁ³ÉÏÂ¶³öÁËĞÒ¸£µÄ±íÇé£¬²¢Ñ§³Ô±¥ÁËµÄÖíºßºßÁËÆğÀ´", NULL},
-    {"lonely", "Ò»¸öÈË×øÔÚ·¿¼äÀï£¬°ÙÎŞÁÄÀµ£¬Ï£ÍûË­À´ÅãÅã¡£¡£¡£¡£", NULL},
-    {"luck", "ÍÛ£¡¸£ÆøÀ²£¡", NULL},
-    {"puke", "Õæ¶ñĞÄ£¬ÎÒÌıÁË¶¼ÏëÍÂ", NULL},
-    {"shake", "Ò¡ÁËÒ¡Í·", NULL},
-    {"sleep", "Zzzzzzzzzz£¬ÕæÎŞÁÄ£¬¶¼¿ìË¯ÖøÁË", NULL},
-    {"so", "¾Í½´×Ó!!", NULL},
-    {"strut", "´óÒ¡´ó°ÚµØ×ß", NULL},
-    {"tongue", "ÍÂÁËÍÂÉàÍ·", NULL},
-    {"think", "ÍáÖøÍ·ÏëÁËÒ»ÏÂ", NULL},
-    {"wawl", "¾ªÌì¶¯µØµÄ¿Ş", NULL},
-    {"goodman", "ÓÃ¼°ÆäÎŞ¹¼µÄ±íÇé¿´×Å´ó¼Ò: ¡°ÎÒÕæµÄÊÇºÃÈËÒ®~~¡±", NULL},
+    {":D", "ä¹çš„åˆä¸æ‹¢å˜´", NULL},
+    {":)", "ä¹çš„åˆä¸æ‹¢å˜´", NULL},
+    {":P", "ä¹çš„åˆä¸æ‹¢å˜´", NULL},
+    {":(", "ä¹çš„åˆä¸æ‹¢å˜´", NULL},
+    {"applaud", "å•ªå•ªå•ªå•ªå•ªå•ªå•ª....", NULL},
+    {"blush", "è„¸éƒ½çº¢äº†", NULL},
+    {"cough", "å’³äº†å‡ å£°", NULL},
+    {"faint", "å’£å½“ä¸€å£°ï¼Œæ™•å€’åœ¨åœ°", NULL},
+    {"happy", "çš„è„¸ä¸Šéœ²å‡ºäº†å¹¸ç¦çš„è¡¨æƒ…ï¼Œå¹¶å­¦åƒé¥±äº†çš„çŒªå“¼å“¼äº†èµ·æ¥", NULL},
+    {"lonely", "ä¸€ä¸ªäººååœ¨æˆ¿é—´é‡Œï¼Œç™¾æ— èŠèµ–ï¼Œå¸Œæœ›è°æ¥é™ªé™ªã€‚ã€‚ã€‚ã€‚", NULL},
+    {"luck", "å“‡ï¼ç¦æ°”å•¦ï¼", NULL},
+    {"puke", "çœŸæ¶å¿ƒï¼Œæˆ‘å¬äº†éƒ½æƒ³å", NULL},
+    {"shake", "æ‘‡äº†æ‘‡å¤´", NULL},
+    {"sleep", "Zzzzzzzzzzï¼ŒçœŸæ— èŠï¼Œéƒ½å¿«ç¡è‘—äº†", NULL},
+    {"so", "å°±é…±å­!!", NULL},
+    {"strut", "å¤§æ‘‡å¤§æ‘†åœ°èµ°", NULL},
+    {"tongue", "åäº†åèˆŒå¤´", NULL},
+    {"think", "æ­ªè‘—å¤´æƒ³äº†ä¸€ä¸‹", NULL},
+    {"wawl", "æƒŠå¤©åŠ¨åœ°çš„å“­", NULL},
+    {"goodman", "ç”¨åŠå…¶æ— è¾œçš„è¡¨æƒ…çœ‹ç€å¤§å®¶: â€œæˆ‘çœŸçš„æ˜¯å¥½äººè€¶~~â€", NULL},
     {NULL, NULL, NULL}
 };
 
@@ -453,7 +453,7 @@ void kill_msg(int u)
     if(u==-1||i==u) {
         j=kill(inrooms[myroom].peoples[i].pid, SIGUSR1);
         if(j==-1) {
-            sprintf(buf, "%sµôÏßÁË", inrooms[myroom].peoples[i].nick);
+            sprintf(buf, "%sæ‰çº¿äº†", inrooms[myroom].peoples[i].nick);
             send_msg(-1, buf);
             start_change_inroom();
             inrooms[myroom].peoples[i].style=-1;
@@ -463,7 +463,7 @@ void kill_msg(int u)
                 if(inrooms[myroom].peoples[k].style!=-1&&!(inrooms[myroom].peoples[k].flag&PEOPLE_SPECTATOR))
                 {
                     inrooms[myroom].peoples[k].flag|=PEOPLE_ROOMOP;
-                    sprintf(buf, "%s³ÉÎªĞÂ·¿Ö÷", inrooms[myroom].peoples[k].nick);
+                    sprintf(buf, "%sæˆä¸ºæ–°æˆ¿ä¸»", inrooms[myroom].peoples[k].nick);
                     send_msg(-1, buf);
                     break;
                 }
@@ -636,29 +636,29 @@ void refreshit()
     }
     move(0, 0);
     prints
-	("\033[44;33;1m ·¿¼ä:\033[36m%-12s\033[33m»°Ìâ:\033[36m%-40s\033[33m×´Ì¬:\033[36m%6s\033[m",
+	("\033[44;33;1m æˆ¿é—´:\033[36m%-12s\033[33mè¯é¢˜:\033[36m%-40s\033[33mçŠ¶æ€:\033[36m%6s\033[m",
 	 rooms[myroom].name, rooms[myroom].title,
 	 (inrooms[myroom].status ==
-	  INROOM_STOP ? "Î´¿ªÊ¼" : (inrooms[myroom].status ==
-				    INROOM_NIGHT ? "ºÚÒ¹ÖĞ" : "´ó°×Ìì")));
+	  INROOM_STOP ? "æœªå¼€å§‹" : (inrooms[myroom].status ==
+				    INROOM_NIGHT ? "é»‘å¤œä¸­" : "å¤§ç™½å¤©")));
     clrtoeol();
     k_resetcolor();
     k_setfcolor(YELLOW, 1);
     move(1, 0);
     prints("\033[1;33m");
     prints
-	("¨q\033[1;32mÍæ¼Ò\033[33m¡ª¡ª¡ª¡ª¡ª¨r¨q\033[1;32mÑ¶Ï¢\033[33m¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¨r");
+	("â•­\033[1;32mç©å®¶\033[33mâ€”â€”â€”â€”â€”â•®â•­\033[1;32mè®¯æ¯\033[33mâ€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â•®");
     move(t_lines - 2, 0);
     prints
-	("¨t¡ª¡ª¡ª¡ª¡ª¡ª¡ª¨s¨t¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¨s\033[m");
+	("â•°â€”â€”â€”â€”â€”â€”â€”â•¯â•°â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â•¯\033[m");
 
     me = mypos;
     msgst = get_msgt();
 
     for (i = 2; i <= t_lines - 3; i++) {
-	strcpy(disp, "©¦");
+	strcpy(disp, "â”‚");
 
-	// ÒªÏÔÊ¾ÓÃ»§ 
+	// è¦æ˜¾ç¤ºç”¨æˆ· 
 	if (ipage + i - 2 >= 0 && ipage + i - 2 < rooms[myroom].people) {
 	    j = getpeople(ipage + i - 2);
 	    if (j == -1)
@@ -745,12 +745,12 @@ void refreshit()
 	    strcat(disp, " ");
 	    m_col++;
 	}
-	strcat(disp, "\033[1;33m©¦©¦\033[m");
+	strcat(disp, "\033[1;33mâ”‚â”‚\033[m");
 
-	// ´¦ÀíÏÔÊ¾µÄÏûÏ¢
+	// å¤„ç†æ˜¾ç¤ºçš„æ¶ˆæ¯
 	if (msgst - 1 - (t_lines - 3 - i) - jpage >= 0) {
 	    char *ss = get_msgs(msgst - 1 - (t_lines - 3 - i) - jpage);
-	    if (ss && !strcmp(ss, "Äã±»ÌßÁË"))
+	    if (ss && !strcmp(ss, "ä½ è¢«è¸¢äº†"))
 		kicked = 1;
 	    if (ss)
 		strcat(disp, ss);
@@ -761,9 +761,9 @@ void refreshit()
 	    strcat(disp, " ");
 	    m_col++;
 	}
-	strcat(disp, "\033[1;33m©¦");
+	strcat(disp, "\033[1;33mâ”‚");
 
-	// ÏÔÊ¾
+	// æ˜¾ç¤º
 	move(i, 0);
 	prints(disp);
     }
@@ -806,7 +806,7 @@ void start_killergame()
         if(!(inrooms[myroom].peoples[i].flag&PEOPLE_SPECTATOR)) 
             total++;
     if(total<6) {
-        send_msg(me, "\033[31;1mÖÁÉÙ6ÈË²Î¼Ó²ÅÄÜ¿ªÊ¼ÓÎÏ·\033[m");
+        send_msg(me, "\033[31;1mè‡³å°‘6äººå‚åŠ æ‰èƒ½å¼€å§‹æ¸¸æˆ\033[m");
         end_change_inroom();
         refreshit();
         return;
@@ -815,31 +815,31 @@ void start_killergame()
     if(totalk>=total/4) totalk=total/4;
     if(totalc>=total/6) totalc=total/6;
     if(totalk>total) {
-        send_msg(me, "\033[31;1m×ÜÈËÊıÉÙÓÚÒªÇóµÄ»µÈËÈËÊı,ÎŞ·¨¿ªÊ¼ÓÎÏ·\033[m");
+        send_msg(me, "\033[31;1mæ€»äººæ•°å°‘äºè¦æ±‚çš„åäººäººæ•°,æ— æ³•å¼€å§‹æ¸¸æˆ\033[m");
         end_change_inroom();
         refreshit();
         return;
     }
     if(totalc==0)
-        sprintf(buf, "\033[31;1mÓÎÏ·¿ªÊ¼À²! ÈËÈºÖĞ³öÏÖÁË%d¸ö»µÈË\033[m", totalk);
+        sprintf(buf, "\033[31;1mæ¸¸æˆå¼€å§‹å•¦! äººç¾¤ä¸­å‡ºç°äº†%dä¸ªåäºº\033[m", totalk);
     else
-        sprintf(buf, "\033[31;1mÓÎÏ·¿ªÊ¼À²! ÈËÈºÖĞ³öÏÖÁË%d¸ö»µÈË, %d¸ö¾¯²ì\033[m", totalk, totalc);
+        sprintf(buf, "\033[31;1mæ¸¸æˆå¼€å§‹å•¦! äººç¾¤ä¸­å‡ºç°äº†%dä¸ªåäºº, %dä¸ªè­¦å¯Ÿ\033[m", totalk, totalc);
     send_msg(-1, buf);
     for(i=0;i<totalk;i++) {
         do{
             j=rand()%MAX_PEOPLE;
         }while(inrooms[myroom].peoples[j].style==-1 || inrooms[myroom].peoples[j].flag&PEOPLE_KILLER || inrooms[myroom].peoples[j].flag&PEOPLE_SPECTATOR);
         inrooms[myroom].peoples[j].flag |= PEOPLE_KILLER;
-        send_msg(j, "Äã×öÁËÒ»¸öÎŞ³ÜµÄ»µÈË");
-        send_msg(j, "ÓÃÄãµÄ¼âµ¶(\033[31;1mCtrl+S\033[m)Ñ¡ÔñÄãÒª²Ğº¦µÄÈË°É...");
+        send_msg(j, "ä½ åšäº†ä¸€ä¸ªæ— è€»çš„åäºº");
+        send_msg(j, "ç”¨ä½ çš„å°–åˆ€(\033[31;1mCtrl+S\033[m)é€‰æ‹©ä½ è¦æ®‹å®³çš„äººå§...");
     }
     for(i=0;i<totalc;i++) {
         do{
             j=rand()%MAX_PEOPLE;
         }while(inrooms[myroom].peoples[j].style==-1 || inrooms[myroom].peoples[j].flag&PEOPLE_KILLER || inrooms[myroom].peoples[j].flag&PEOPLE_POLICE || inrooms[myroom].peoples[j].flag&PEOPLE_SPECTATOR);
         inrooms[myroom].peoples[j].flag |= PEOPLE_POLICE;
-        send_msg(j, "Äã×öÁËÒ»Î»¹âÈÙµÄÈËÃñ¾¯²ì");
-        send_msg(j, "°×ÌìÇëÓÃÄãµÄ¾¯°ô(\033[31;1mCtrl+T\033[m)Ñ¡ÔñÄã»³ÒÉµÄÈË...");
+        send_msg(j, "ä½ åšäº†ä¸€ä½å…‰è£çš„äººæ°‘è­¦å¯Ÿ");
+        send_msg(j, "ç™½å¤©è¯·ç”¨ä½ çš„è­¦æ£’(\033[31;1mCtrl+T\033[m)é€‰æ‹©ä½ æ€€ç–‘çš„äºº...");
     }
     for(i=0;i<MAX_PEOPLE;i++) 
     if(inrooms[myroom].peoples[i].style!=-1)
@@ -847,7 +847,7 @@ void start_killergame()
     {
         inrooms[myroom].peoples[i].flag |= PEOPLE_ALIVE;
         if(!(inrooms[myroom].peoples[i].flag&PEOPLE_KILLER))
-            send_msg(i, "ÏÖÔÚÊÇÍíÉÏ...");
+            send_msg(i, "ç°åœ¨æ˜¯æ™šä¸Š...");
     }
     inrooms[myroom].status = INROOM_NIGHT;
     end_change_inroom();
@@ -858,13 +858,13 @@ void start_killergame()
 int do_com_menu()
 {
     char menus[menust][15] =
-	{ "0-·µ»Ø", "1-ÍË³öÓÎÏ·", "2-¸ÄÃû×Ö", "3-Íæ¼ÒÁĞ±í", "4-¸Ä»°Ìâ",
-	"5-ÉèÖÃ·¿¼ä", "6-ÌßÍæ¼Ò", "7-¿ªÊ¼ÓÎÏ·"
+	{ "0-è¿”å›", "1-é€€å‡ºæ¸¸æˆ", "2-æ”¹åå­—", "3-ç©å®¶åˆ—è¡¨", "4-æ”¹è¯é¢˜",
+	"5-è®¾ç½®æˆ¿é—´", "6-è¸¢ç©å®¶", "7-å¼€å§‹æ¸¸æˆ"
     };
     int i, j, k, sel = 0, ch, max = 0, me;
     char buf[80], disp[128];
     if (inrooms[myroom].status != INROOM_STOP)
-	strcpy(menus[7], "7-½áÊøÓÎÏ·");
+	strcpy(menus[7], "7-ç»“æŸæ¸¸æˆ");
     do {
 	k_resetcolor();
 	move(t_lines - 1, 0);
@@ -907,7 +907,7 @@ int do_com_menu()
                 case 1:
                     me=mypos;
                     if(inrooms[myroom].peoples[me].flag&PEOPLE_ALIVE&&!(inrooms[myroom].peoples[me].flag&PEOPLE_ROOMOP)&&inrooms[myroom].status!=INROOM_STOP) {
-                        send_msg(me, "Äã»¹ÔÚÓÎÏ·,²»ÄÜÍË³ö");
+                        send_msg(me, "ä½ è¿˜åœ¨æ¸¸æˆ,ä¸èƒ½é€€å‡º");
                         refreshit();
                         return 0;
                     }
@@ -916,7 +916,7 @@ int do_com_menu()
                     move(t_lines-1, 0);
                     k_resetcolor();
                     clrtoeol();
-                    k_getdata(t_lines-1, 0, "ÇëÊäÈëÃû×Ö:", buf, 13, 1, 0);
+                    k_getdata(t_lines-1, 0, "è¯·è¾“å…¥åå­—:", buf, 13, 1, 0);
                     if(kicked) return 0;
                     if(buf[0]) {
                         k=1;
@@ -928,7 +928,7 @@ int do_com_menu()
                             move(t_lines-1,0);
                             k_resetcolor();
                             clrtoeol();
-                            prints(" Ãû×Ö²»·ûºÏ¹æ·¶");
+                            prints(" åå­—ä¸ç¬¦åˆè§„èŒƒ");
                             refresh();
                             sleep(1);
                             return 0;
@@ -943,7 +943,7 @@ int do_com_menu()
                             move(t_lines-1,0);
                             k_resetcolor();
                             clrtoeol();
-                            prints(" ÒÑÓĞÈËÓÃÕâ¸öÃû×ÖÁË");
+                            prints(" å·²æœ‰äººç”¨è¿™ä¸ªåå­—äº†");
                             refresh();
                             sleep(1);
                             return 0;
@@ -969,7 +969,7 @@ int do_com_menu()
                     move(t_lines-1, 0);
                     k_resetcolor();
                     clrtoeol();
-                    k_getdata(t_lines-1, 0, "ÇëÊäÈë»°Ìâ:", buf, 31, 1, 1);
+                    k_getdata(t_lines-1, 0, "è¯·è¾“å…¥è¯é¢˜:", buf, 31, 1, 1);
                     if(kicked) return 0;
                     if(buf[0]) {
                         start_change_inroom();
@@ -982,70 +982,70 @@ int do_com_menu()
                     move(t_lines-1, 0);
                     k_resetcolor();
                     clrtoeol();
-                    k_getdata(t_lines-1, 0, "ÇëÊäÈë·¿¼ä×î´óÈËÊı:", buf, 30, 1, 1);
+                    k_getdata(t_lines-1, 0, "è¯·è¾“å…¥æˆ¿é—´æœ€å¤§äººæ•°:", buf, 30, 1, 1);
                     if(kicked) return 0;
                     if(buf[0]) {
                         i=atoi(buf);
                         if(i>0&&i<=100) {
                             rooms[myroom].maxpeople = i;
-                            sprintf(buf, "ÎİÖ÷ÉèÖÃ·¿¼ä×î´óÈËÊıÎª%d", i);
+                            sprintf(buf, "å±‹ä¸»è®¾ç½®æˆ¿é—´æœ€å¤§äººæ•°ä¸º%d", i);
                             send_msg(-1, buf);
                         }
                     }
                     move(t_lines-1, 0);
                     clrtoeol();
-                    k_getdata(t_lines-1, 0, "ÉèÖÃÎªÒş²Ø·¿¼ä?\033[m[Y/N]", buf, 30, 1, 1);
+                    k_getdata(t_lines-1, 0, "è®¾ç½®ä¸ºéšè—æˆ¿é—´?\033[m[Y/N]", buf, 30, 1, 1);
                     if(kicked) return 0;
                     buf[0]=toupper(buf[0]);
                     if(buf[0]=='Y'||buf[0]=='N') {
                         if(buf[0]=='Y') rooms[myroom].flag|=ROOM_SECRET;
                         else rooms[myroom].flag&=~ROOM_SECRET;
-                        sprintf(buf, "ÎİÖ÷ÉèÖÃ·¿¼äÎª%s", (buf[0]=='Y')?"Òş²Ø":"²»Òş²Ø");
+                        sprintf(buf, "å±‹ä¸»è®¾ç½®æˆ¿é—´ä¸º%s", (buf[0]=='Y')?"éšè—":"ä¸éšè—");
                         send_msg(-1, buf);
                     }
                     move(t_lines-1, 0);
                     clrtoeol();
-                    k_getdata(t_lines-1, 0, "ÉèÖÃÎªËø¶¨·¿¼ä?\033[m[Y/N]", buf, 30, 1,  1);
+                    k_getdata(t_lines-1, 0, "è®¾ç½®ä¸ºé”å®šæˆ¿é—´?\033[m[Y/N]", buf, 30, 1,  1);
                     if(kicked) return 0;
                     buf[0]=toupper(buf[0]);
                     if(buf[0]=='Y'||buf[0]=='N') {
                         if(buf[0]=='Y') rooms[myroom].flag|=ROOM_LOCKED;
                         else rooms[myroom].flag&=~ROOM_LOCKED;
-                        sprintf(buf, "ÎİÖ÷ÉèÖÃ·¿¼äÎª%s", (buf[0]=='Y')?"Ëø¶¨":"²»Ëø¶¨");
+                        sprintf(buf, "å±‹ä¸»è®¾ç½®æˆ¿é—´ä¸º%s", (buf[0]=='Y')?"é”å®š":"ä¸é”å®š");
                         send_msg(-1, buf);
                     }
                     move(t_lines-1, 0);
                     clrtoeol();
-                    k_getdata(t_lines-1, 0, "ÉèÖÃÎª¾Ü¾øÅÔ¹ÛÕßµÄ·¿¼ä?\033[m[Y/N]", buf, 30, 1, 1);
+                    k_getdata(t_lines-1, 0, "è®¾ç½®ä¸ºæ‹’ç»æ—è§‚è€…çš„æˆ¿é—´?\033[m[Y/N]", buf, 30, 1, 1);
                     if(kicked) return 0;
                     buf[0]=toupper(buf[0]);
                     if(buf[0]=='Y'||buf[0]=='N') {
                         if(buf[0]=='Y') rooms[myroom].flag|=ROOM_DENYSPEC;
                         else rooms[myroom].flag&=~ROOM_DENYSPEC;
-                        sprintf(buf, "ÎİÖ÷ÉèÖÃ·¿¼äÎª%s", (buf[0]=='Y')?"¾Ü¾øÅÔ¹Û":"²»¾Ü¾øÅÔ¹Û");
+                        sprintf(buf, "å±‹ä¸»è®¾ç½®æˆ¿é—´ä¸º%s", (buf[0]=='Y')?"æ‹’ç»æ—è§‚":"ä¸æ‹’ç»æ—è§‚");
                         send_msg(-1, buf);
                     }
                     move(t_lines-1, 0);
                     clrtoeol();
-                    k_getdata(t_lines-1, 0, "ÉèÖÃ»µÈËµÄÊıÄ¿:", buf, 30, 1,  1);
+                    k_getdata(t_lines-1, 0, "è®¾ç½®åäººçš„æ•°ç›®:", buf, 30, 1,  1);
                     if(kicked) return 0;
                     if(buf[0]) {
                         i=atoi(buf);
                         if(i>=0&&i<=10) {
                             inrooms[myroom].killernum = i;
-                            sprintf(buf, "ÎİÖ÷ÉèÖÃ·¿¼ä»µÈËÊıÎª%d", i);
+                            sprintf(buf, "å±‹ä¸»è®¾ç½®æˆ¿é—´åäººæ•°ä¸º%d", i);
                             send_msg(-1, buf);
                         }
                     }
                     move(t_lines-1, 0);
                     clrtoeol();
-                    k_getdata(t_lines-1, 0, "ÉèÖÃ¾¯²ìµÄÊıÄ¿:", buf, 30, 1,  1);
+                    k_getdata(t_lines-1, 0, "è®¾ç½®è­¦å¯Ÿçš„æ•°ç›®:", buf, 30, 1,  1);
                     if(kicked) return 0;
                     if(buf[0]) {
                         i=atoi(buf);
                         if(i>=0&&i<=2) {
                             inrooms[myroom].policenum = i;
-                            sprintf(buf, "ÎİÖ÷ÉèÖÃ·¿¼ä¾¯²ìÊıÎª%d", i);
+                            sprintf(buf, "å±‹ä¸»è®¾ç½®æˆ¿é—´è­¦å¯Ÿæ•°ä¸º%d", i);
                             send_msg(-1, buf);
                         }
                     }
@@ -1055,7 +1055,7 @@ int do_com_menu()
                     move(t_lines-1, 0);
                     k_resetcolor();
                     clrtoeol();
-                    k_getdata(t_lines-1, 0, "ÇëÊäÈëÒªÌßµÄid:", buf, 30, 1,  1);
+                    k_getdata(t_lines-1, 0, "è¯·è¾“å…¥è¦è¸¢çš„id:", buf, 30, 1,  1);
                     if(kicked) return 0;
                     if(buf[0]) {
                         for(i=0;i<MAX_PEOPLE;i++)
@@ -1063,7 +1063,7 @@ int do_com_menu()
                             if(!strcmp(inrooms[myroom].peoples[i].id, buf)) break;
                         if(!strcmp(inrooms[myroom].peoples[i].id, buf) && inrooms[myroom].peoples[i].pid!=uinfo.pid) {
                             inrooms[myroom].peoples[i].flag&=~PEOPLE_ALIVE;
-                            send_msg(i, "Äã±»ÌßÁË");
+                            send_msg(i, "ä½ è¢«è¸¢äº†");
                             kill_msg(i);
                             return 2;
                         }
@@ -1075,7 +1075,7 @@ int do_com_menu()
                         start_killergame();
                     else {
                         inrooms[myroom].status = INROOM_STOP;
-                        send_msg(-1, "ÓÎÏ·±»ÎİÖ÷Ç¿ÖÆ½áÊø");
+                        send_msg(-1, "æ¸¸æˆè¢«å±‹ä¸»å¼ºåˆ¶ç»“æŸ");
                         end_change_inroom();
                         kill_msg(-1);
                     }
@@ -1118,14 +1118,14 @@ void join_room(int w, int spec)
     end_change_inroom();
 
     kill_msg(-1);
-    sprintf(buf, "\033[36m%s½øÈë·¿¼ä\033[0m", currentuser->userid);
+    sprintf(buf, "\033[36m%sè¿›å…¥æˆ¿é—´\033[0m", currentuser->userid);
     send_msg(-1, buf);
 
     room_refresh(0);
     while(1){
         do{
             int ch;
-            ch=-k_getdata(t_lines-1, 0, "ÊäÈë:", buf, 70, 1, 1);
+            ch=-k_getdata(t_lines-1, 0, "è¾“å…¥:", buf, 70, 1, 1);
             if(rooms[myroom].style!=1) kicked = 1;
             if(kicked) goto quitgame;
             if(ch==KEY_UP) {
@@ -1163,21 +1163,21 @@ void join_room(int w, int spec)
                 if(!(inrooms[myroom].peoples[me].flag&PEOPLE_ALIVE))
                     continue;
                 if(inrooms[myroom].peoples[me].flag&PEOPLE_TESTED) {
-                    send_msg(me, "\033[31;1m±¾ÂÖÄãÒÑ¾­Õì²é¹ıÁË\033[m");
+                    send_msg(me, "\033[31;1mæœ¬è½®ä½ å·²ç»ä¾¦æŸ¥è¿‡äº†\033[m");
                     refreshit();
                     continue;
                 }
                 if(inrooms[myroom].peoples[sel].flag&PEOPLE_SPECTATOR)
-                    send_msg(me, "\033[31;1m´ËÈËÊÇÅÔ¹ÛÕß\033[m");
+                    send_msg(me, "\033[31;1mæ­¤äººæ˜¯æ—è§‚è€…\033[m");
                 else if(!(inrooms[myroom].peoples[sel].flag&PEOPLE_ALIVE))
-                    send_msg(me, "\033[31;1m´ËÈËÒÑËÀ\033[m");
+                    send_msg(me, "\033[31;1mæ­¤äººå·²æ­»\033[m");
                 else if((inrooms[myroom].peoples[sel].flag&PEOPLE_KILLER)) {
                     inrooms[myroom].peoples[me].flag|=PEOPLE_TESTED;
-                    send_msg(me, "\033[31;1m¾­¹ıÄãµÄÕì²â, ·¢ÏÖ´ËÈËÊÇ»µÈË!!!\033[m");
+                    send_msg(me, "\033[31;1mç»è¿‡ä½ çš„ä¾¦æµ‹, å‘ç°æ­¤äººæ˜¯åäºº!!!\033[m");
                 }
                 else {
                     inrooms[myroom].peoples[me].flag|=PEOPLE_TESTED;
-                    send_msg(me, "\033[31;1m¾­¹ıÄãµÄÕì²â, ·¢ÏÖ´ËÈËÊÇºÃÈË\033[m");
+                    send_msg(me, "\033[31;1mç»è¿‡ä½ çš„ä¾¦æµ‹, å‘ç°æ­¤äººæ˜¯å¥½äºº\033[m");
                 }
                 refreshit();
             }
@@ -1196,7 +1196,7 @@ void join_room(int w, int spec)
                         !(inrooms[myroom].peoples[sel].flag&PEOPLE_SPECTATOR) &&
                         sel!=me) {
                         int i,j,t1,t2,t3;
-                        sprintf(buf, "\033[32;1m%d %sÍ¶ÁË%d %sÒ»Æ±\033[m", me+1, inrooms[myroom].peoples[me].nick,
+                        sprintf(buf, "\033[32;1m%d %sæŠ•äº†%d %sä¸€ç¥¨\033[m", me+1, inrooms[myroom].peoples[me].nick,
                             sel+1, inrooms[myroom].peoples[sel].nick);
                         start_change_inroom();
                         inrooms[myroom].peoples[me].vote = pid;
@@ -1260,7 +1260,7 @@ checkvote:
                                     if(inrooms[myroom].peoples[j].pid == inrooms[myroom].peoples[i].vote)
                                         inrooms[myroom].peoples[j].vnum++;
                             }
-                            sprintf(buf, "Í¶Æ±½á¹û:");
+                            sprintf(buf, "æŠ•ç¥¨ç»“æœ:");
                             if(inrooms[myroom].status==INROOM_NIGHT) {
                                 for(j=0;j<MAX_PEOPLE;j++)
                                     if(inrooms[myroom].peoples[j].style!=-1)
@@ -1275,7 +1275,7 @@ checkvote:
                             if(inrooms[myroom].peoples[i].style!=-1)
                             if(!(inrooms[myroom].peoples[i].flag&PEOPLE_SPECTATOR) &&
                                 inrooms[myroom].peoples[i].flag&PEOPLE_ALIVE) {
-                                sprintf(buf, "%sµÄÍ¶Æ±Êı: %d Æ±", 
+                                sprintf(buf, "%sçš„æŠ•ç¥¨æ•°: %d ç¥¨", 
                                     inrooms[myroom].peoples[i].nick,
                                     inrooms[myroom].peoples[i].vnum);
                                 if(inrooms[myroom].peoples[i].vnum==max)
@@ -1298,7 +1298,7 @@ checkvote:
                                 }
                             }
                             if(!ok) {
-                                sprintf(buf, "×î¸ßÆ±ÊıÏàÍ¬,ÇëÖØĞÂĞ­ÉÌ½á¹û...");
+                                sprintf(buf, "æœ€é«˜ç¥¨æ•°ç›¸åŒ,è¯·é‡æ–°åå•†ç»“æœ...");
                                 if(inrooms[myroom].status==INROOM_NIGHT) {
                                     for(j=0;j<MAX_PEOPLE;j++)
                                         if(inrooms[myroom].peoples[j].style!=-1)
@@ -1316,20 +1316,20 @@ checkvote:
                             else {
                                 int a=0,b=0;
                                 if(inrooms[myroom].status == INROOM_DAY)
-                                    sprintf(buf, "Äã±»´ó¼Ò´¦¾öÁË!");
+                                    sprintf(buf, "ä½ è¢«å¤§å®¶å¤„å†³äº†!");
                                 else
-                                    sprintf(buf, "Äã±»Ğ×ÊÖÉ±µôÁË!");
+                                    sprintf(buf, "ä½ è¢«å‡¶æ‰‹æ€æ‰äº†!");
                                 send_msg(maxi, buf);
                                 if(inrooms[myroom].status == INROOM_DAY) {
                                     if(inrooms[myroom].peoples[maxi].flag&PEOPLE_KILLER)
-                                        sprintf(buf, "»µÈË%s±»´¦¾öÁË!",
+                                        sprintf(buf, "åäºº%sè¢«å¤„å†³äº†!",
                                             inrooms[myroom].peoples[maxi].nick);
                                     else
-                                        sprintf(buf, "ºÃÈË%s±»´¦¾öÁË!",
+                                        sprintf(buf, "å¥½äºº%sè¢«å¤„å†³äº†!",
                                             inrooms[myroom].peoples[maxi].nick);
                                 }
                                 else
-                                    sprintf(buf, "%s±»É±µôÁË!",
+                                    sprintf(buf, "%sè¢«æ€æ‰äº†!",
                                         inrooms[myroom].peoples[maxi].nick);
                                 for(j=0;j<MAX_PEOPLE;j++)
                                     if(inrooms[myroom].peoples[j].style!=-1)
@@ -1348,35 +1348,35 @@ checkvote:
                                     }
                                 if(a>0&&a>=b-1&&inrooms[myroom].status==INROOM_DAY) {
                                     inrooms[myroom].status = INROOM_STOP;
-                                    send_msg(-1, "»µÈË»ñµÃÁËÊ¤Àû...");
+                                    send_msg(-1, "åäººè·å¾—äº†èƒœåˆ©...");
    				    //save_result(1);
                                     for(j=0;j<MAX_PEOPLE;j++)
                                     if(inrooms[myroom].peoples[j].style!=-1)
                                     if(inrooms[myroom].peoples[j].flag&PEOPLE_KILLER &&
                                         inrooms[myroom].peoples[j].flag&PEOPLE_ALIVE) {
-                                        sprintf(buf, "Ô­À´%sÊÇ»µÈË!",
+                                        sprintf(buf, "åŸæ¥%sæ˜¯åäºº!",
                                             inrooms[myroom].peoples[j].nick);
                                         send_msg(-1, buf);
                                     }
                                 }
                                 else if(a==0) {
                                     inrooms[myroom].status = INROOM_STOP;
-                                    send_msg(-1, "ËùÓĞ»µÈË¶¼±»´¦¾öÁË£¬ºÃÈË»ñµÃÁËÊ¤Àû...");
+                                    send_msg(-1, "æ‰€æœ‰åäººéƒ½è¢«å¤„å†³äº†ï¼Œå¥½äººè·å¾—äº†èƒœåˆ©...");
                                     //save_result(0);
                                 }
                                 else if(inrooms[myroom].status == INROOM_DAY) {
                                     inrooms[myroom].status = INROOM_NIGHT;
-                                    send_msg(-1, "¿Ö²ÀµÄÒ¹É«ÓÖ½µÁÙÁË...");
+                                    send_msg(-1, "ææ€–çš„å¤œè‰²åˆé™ä¸´äº†...");
                                     for(i=0;i<MAX_PEOPLE;i++) 
                                         if(inrooms[myroom].peoples[i].style!=-1)
                                         if(inrooms[myroom].peoples[i].flag&PEOPLE_KILLER&&inrooms[myroom].peoples[i].flag&PEOPLE_ALIVE)
-                                            send_msg(i, "Çë×¥½ôÄãµÄ±¦¹óÊ±¼äÓÃ\033[31;1mCtrl+S\033[mÉ±ÈË...");
+                                            send_msg(i, "è¯·æŠ“ç´§ä½ çš„å®è´µæ—¶é—´ç”¨\033[31;1mCtrl+S\033[mæ€äºº...");
                                 }
                                 else {
                                     for(i=0;i<MAX_PEOPLE;i++)
                                         inrooms[myroom].peoples[i].flag&=(~PEOPLE_TESTED);
                                     inrooms[myroom].status = INROOM_DAY;
-                                    send_msg(-1, "ÌìÁÁÁË...");
+                                    send_msg(-1, "å¤©äº®äº†...");
                                 }
                                 for(i=0;i<MAX_PEOPLE;i++)
                                     inrooms[myroom].peoples[i].vote = 0;
@@ -1387,11 +1387,11 @@ checkvote:
                     }
                     else {
                         if(sel==me)
-                            send_msg(me, "\033[31;1mÄã²»ÄÜÑ¡Ôñ×ÔÉ±\033[m");
+                            send_msg(me, "\033[31;1mä½ ä¸èƒ½é€‰æ‹©è‡ªæ€\033[m");
                         else if(!(inrooms[myroom].peoples[sel].flag&PEOPLE_ALIVE))
-                            send_msg(me, "\033[31;1m´ËÈËÒÑËÀ\033[m");
+                            send_msg(me, "\033[31;1mæ­¤äººå·²æ­»\033[m");
                         else
-                            send_msg(me, "\033[31;1m´ËÈËÊÇÅÔ¹ÛÕß\033[m");
+                            send_msg(me, "\033[31;1mæ­¤äººæ˜¯æ—è§‚è€…\033[m");
                         refreshit();
                     }
                 }
@@ -1435,7 +1435,7 @@ checkvote:
                 if(!party_data[i].verb) break;
                 if(!strcasecmp(party_data[i].verb, buf)) {
                     k=0;
-                    sprintf(buf, "%s \033[1;37m%s\033[0m %s", party_data[i].part1_msg, buf2[0]?buf2:"´ó¼Ò", party_data[i].part2_msg);
+                    sprintf(buf, "%s \033[1;37m%s\033[0m %s", party_data[i].part1_msg, buf2[0]?buf2:"å¤§å®¶", party_data[i].part2_msg);
                     break;
                 }
             }
@@ -1492,7 +1492,7 @@ quitgame:
         for(i=0;i<MAX_PEOPLE;i++)
         if(inrooms[myroom].peoples[i].style!=-1)
         if(i!=me) {
-            send_msg(i, "Äã±»ÌßÁË");
+            send_msg(i, "ä½ è¢«è¸¢äº†");
         }
         rooms[myroom].style = -1;
         end_change_inroom();
@@ -1507,17 +1507,17 @@ quitgame:
     end_change_inroom();
 
     if(inrooms[myroom].peoples[me].flag&PEOPLE_KILLER)
-        sprintf(buf, "\033[34mÉ±ÊÖ%sÇ±ÌÓÁË...\033[0m", inrooms[myroom].peoples[me].id);
+        sprintf(buf, "\033[34mæ€æ‰‹%sæ½œé€ƒäº†...\033[0m", inrooms[myroom].peoples[me].id);
     else
-        sprintf(buf, "\033[36m%sÀë¿ª·¿¼ä\033[0m", inrooms[myroom].peoples[me].id);
+        sprintf(buf, "\033[36m%sç¦»å¼€æˆ¿é—´\033[0m", inrooms[myroom].peoples[me].id);
     send_msg(-1, buf);
 quitgame2:
     kicked=0;
-    k_getdata(t_lines-1, 0, "¼Ä»Ø±¾´ÎÈ«²¿ĞÅÏ¢Âğ?[y/N]", buf3, 3, 1, 1);
+    k_getdata(t_lines-1, 0, "å¯„å›æœ¬æ¬¡å…¨éƒ¨ä¿¡æ¯å—?[y/N]", buf3, 3, 1, 1);
     if(toupper(buf3[0])=='Y') {
         sprintf(buf, "bbstmpfs/tmp/%d.msg", rand());
         save_msgs(buf);
-        sprintf(buf2, "\"%s\"µÄÉ±ÈË¼ÇÂ¼", roomname);
+        sprintf(buf2, "\"%s\"çš„æ€äººè®°å½•", roomname);
         mail_file(buf, currentuser->userid, buf2, currentuser->userid);
 	unlink(buf);
     }
@@ -1527,10 +1527,10 @@ quitgame2:
 static int room_list_refresh(struct _select_def *conf)
 {
     clear();
-    docmdtitle("[ÓÎÏ·ÊÒÑ¡µ¥]",
-              "  ÍË³ö[\033[1;32m¡û\033[0;37m,\033[1;32me\033[0;37m] ½øÈë[\033[1;32mEnter\033[0;37m] Ñ¡Ôñ[\033[1;32m¡ü\033[0;37m,\033[1;32m¡ı\033[0;37m] Ìí¼Ó[\033[1;32ma\033[0;37m] ¼ÓÈë[\033[1;32mJ\033[0;37m] \033[m      ×÷Õß: \033[31;1mbad@smth.org\033[m");
+    docmdtitle("[æ¸¸æˆå®¤é€‰å•]",
+              "  é€€å‡º[\033[1;32mâ†\033[0;37m,\033[1;32me\033[0;37m] è¿›å…¥[\033[1;32mEnter\033[0;37m] é€‰æ‹©[\033[1;32mâ†‘\033[0;37m,\033[1;32mâ†“\033[0;37m] æ·»åŠ [\033[1;32ma\033[0;37m] åŠ å…¥[\033[1;32mJ\033[0;37m] \033[m      ä½œè€…: \033[31;1mbad@smth.org\033[m");
     move(2, 0);
-    prints("\033[0;1;37;44m    %4s %-14s %-12s %4s %4s %6s %-20s\033[m", "±àºÅ", "ÓÎÏ·ÊÒÃû³Æ", "´´½¨Õß", "ÈËÊı", "×î¶à", "ËøÒşÅÔ", "»°Ìâ");
+    prints("\033[0;1;37;44m    %4s %-14s %-12s %4s %4s %6s %-20s\033[m", "ç¼–å·", "æ¸¸æˆå®¤åç§°", "åˆ›å»ºè€…", "äººæ•°", "æœ€å¤š", "é”éšæ—", "è¯é¢˜");
     clrtoeol();
     k_resetcolor();
     update_endline();
@@ -1543,7 +1543,7 @@ static int room_list_show(struct _select_def *conf, int i)
     int j = room_get(i-1);
     if(j!=-1) {
         r=rooms+j;
-        prints("  %3d  %-14s %-12s %3d  %3d  %2s%2s%2s %-36s", i, r->name, r->creator, r->people, r->maxpeople, (r->flag&ROOM_LOCKED)?"¡Ì":"", (r->flag&ROOM_SECRET)?"¡Ì":"", (!(r->flag&ROOM_DENYSPEC))?"¡Ì":"", r->title);
+        prints("  %3d  %-14s %-12s %3d  %3d  %2s%2s%2s %-36s", i, r->name, r->creator, r->people, r->maxpeople, (r->flag&ROOM_LOCKED)?"âˆš":"", (r->flag&ROOM_SECRET)?"âˆš":"", (!(r->flag&ROOM_DENYSPEC))?"âˆš":"", r->title);
     }
     return SHOW_CONTINUE;
 }
@@ -1561,7 +1561,7 @@ static int room_list_select(struct _select_def *conf)
     if(j==-1) {
         move(0, 0);
         clrtoeol();
-        prints(" ¸Ã·¿¼äÒÑ±»Ëø¶¨!");
+        prints(" è¯¥æˆ¿é—´å·²è¢«é”å®š!");
         refresh(); sleep(1);
         return SHOW_REFRESH;
     }
@@ -1569,15 +1569,15 @@ static int room_list_select(struct _select_def *conf)
     if(r2->people>=r2->maxpeople&&!USERPERM(currentuser, PERM_SYSOP)) {
         move(0, 0);
         clrtoeol();
-        prints(" ¸Ã·¿¼äÈËÊıÒÑÂú");
+        prints(" è¯¥æˆ¿é—´äººæ•°å·²æ»¡");
         refresh(); sleep(1);
         return SHOW_REFRESH;
     }
-    k_getdata(0, 0, "ÊÇ·ñÒÔÅÔ¹ÛÕßÉí·İ½øÈë?\033[m[y/N]", ans, 3, 1,  1);
+    k_getdata(0, 0, "æ˜¯å¦ä»¥æ—è§‚è€…èº«ä»½è¿›å…¥?\033[m[y/N]", ans, 3, 1,  1);
     if(toupper(ans[0])=='Y'&&r2->flag&ROOM_DENYSPEC&&!USERPERM(currentuser, PERM_SYSOP)) {
         move(0, 0);
         clrtoeol();
-        prints(" ¸Ã·¿¼ä¾Ü¾øÅÔ¹ÛÕß");
+        prints(" è¯¥æˆ¿é—´æ‹’ç»æ—è§‚è€…");
         refresh(); sleep(1);
         return SHOW_REFRESH;
     }
@@ -1623,12 +1623,12 @@ static int room_list_key(struct _select_def *conf, int key)
     switch(key) {
     case 'a':
         strcpy(r.creator, currentuser->userid);
-        k_getdata(0, 0, "·¿¼äÃû:", name, 13, 1, 1);
+        k_getdata(0, 0, "æˆ¿é—´å:", name, 13, 1, 1);
         if(!name[0]) return SHOW_REFRESH;
         if(name[0]==' '||name[strlen(name)-1]==' ') {
             move(0, 0);
             clrtoeol();
-            prints(" ·¿¼äÃû¿ªÍ·½áÎ²²»ÄÜÎª¿Õ¸ñ");
+            prints(" æˆ¿é—´åå¼€å¤´ç»“å°¾ä¸èƒ½ä¸ºç©ºæ ¼");
             refresh(); sleep(1);
             return SHOW_CONTINUE;
         }
@@ -1637,23 +1637,23 @@ static int room_list_key(struct _select_def *conf, int key)
         r.flag = 0;
         r.people = 0;
         r.maxpeople = 100;
-        strcpy(r.title, "ÎÒÉ±ÎÒÉ±ÎÒÉ±É±É±");
+        strcpy(r.title, "æˆ‘æ€æˆ‘æ€æˆ‘æ€æ€æ€");
         if(add_room(&r)==-1) {
             move(0, 0);
             clrtoeol();
-            prints(" ÓĞÒ»ÑùÃû×ÖµÄ·¿¼äÀ²!");
+            prints(" æœ‰ä¸€æ ·åå­—çš„æˆ¿é—´å•¦!");
             refresh(); sleep(1);
             return SHOW_REFRESH;
         }
         join_room(find_room(r.name), 0);
         return SHOW_DIRCHANGE;
     case 'J':
-        k_getdata(0, 0, "·¿¼äÃû:", name, 12, 1, 1);
+        k_getdata(0, 0, "æˆ¿é—´å:", name, 12, 1, 1);
         if(!name[0]) return SHOW_REFRESH;
         if((i=find_room(name))==-1) {
             move(0, 0);
             clrtoeol();
-            prints(" Ã»ÓĞÕÒµ½¸Ã·¿¼ä!");
+            prints(" æ²¡æœ‰æ‰¾åˆ°è¯¥æˆ¿é—´!");
             refresh(); sleep(1);
             return SHOW_REFRESH;
         }
@@ -1661,15 +1661,15 @@ static int room_list_key(struct _select_def *conf, int key)
         if(r2->people>=r2->maxpeople&&!USERPERM(currentuser, PERM_SYSOP)) {
             move(0, 0);
             clrtoeol();
-            prints(" ¸Ã·¿¼äÈËÊıÒÑÂú");
+            prints(" è¯¥æˆ¿é—´äººæ•°å·²æ»¡");
             refresh(); sleep(1);
             return SHOW_REFRESH;
         }
-        k_getdata(0, 0, "ÊÇ·ñÒÔÅÔ¹ÛÕßÉí·İ½øÈë?\033[m[y/N]", ans, 3, 1, 1);
+        k_getdata(0, 0, "æ˜¯å¦ä»¥æ—è§‚è€…èº«ä»½è¿›å…¥?\033[m[y/N]", ans, 3, 1, 1);
         if(toupper(ans[0])=='Y'&&r2->flag&ROOM_DENYSPEC&&!USERPERM(currentuser, PERM_SYSOP)) {
             move(0, 0);
             clrtoeol();
-            prints(" ¸Ã·¿¼ä¾Ü¾øÅÔ¹ÛÕß");
+            prints(" è¯¥æˆ¿é—´æ‹’ç»æ—è§‚è€…");
             refresh(); sleep(1);
             return SHOW_REFRESH;
         }
@@ -1734,7 +1734,7 @@ int choose_room()
     }
     grouplist_conf.item_per_page = BBS_PAGESIZE;
     grouplist_conf.flag = LF_VSCROLL | LF_BELL | LF_LOOP | LF_MULTIPAGE;
-    grouplist_conf.prompt = "¡ô";
+    grouplist_conf.prompt = "â—†";
     grouplist_conf.item_pos = pts;
     grouplist_conf.arg = NULL;
     grouplist_conf.title_pos.x = 0;

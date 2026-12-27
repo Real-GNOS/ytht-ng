@@ -31,8 +31,8 @@ cryptography and data security, including the following:
  * ssh no warning
  *
  * Revision 1.1.1.1  2002/10/01 09:42:05  ylsdd
- * 水木底sshbbsd导入
- * 然后慢慢改吧
+ * 姘存湪搴晄shbbsd瀵煎叆
+ * 鐒跺悗鎱㈡參鏀瑰惂
  *
  * Revision 1.3  2002/08/04 11:39:41  kcn
  * format c

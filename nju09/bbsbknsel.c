@@ -21,19 +21,19 @@ bbsbknsel_main()
 		sprintf(dir, "boards/.backnumbers/%s/.DIR", board);
 		fp = fopen(dir, "r");
 		if (fp == NULL)
-			http_fatal("´íÎóµÄÌÖÂÛÇø");
+			http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 		total = file_size(dir) / sizeof (struct bknheader);
 		start = getdocstart(total, w_info->t_lines);
 		printf("<body topmargin=0><nobr><center>\n");
-		sprintf(genbuf, "Ñ¡Ôñ¹ı¿¯ ¹ı¿¯Êı[%d]", total);
+		sprintf(genbuf, "é€‰æ‹©è¿‡åˆŠ è¿‡åˆŠæ•°[%d]", total);
 		printboardtop(x1, 5, genbuf);
 		if (total <= 0) {
 			fclose(fp);
-			http_fatal("±¾ÌÖÂÛÇøÄ¿Ç°Ã»ÓĞ¹ı¿¯");
+			http_fatal("æœ¬è®¨è®ºåŒºç›®å‰æ²¡æœ‰è¿‡åˆŠ");
 		}
 		printf("<table cellSpacing=0 cellPadding=2>\n");
 		printf
-		    ("<tr class=docbgcolor><td>ĞòºÅ</td><td>ÌÖÂÛÇø</td><td>½¨Á¢ÈÕÆÚ</td><td>±êÌâ¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡¡</td></tr>\n");
+		    ("<tr class=docbgcolor><td>åºå·</td><td>è®¨è®ºåŒº</td><td>å»ºç«‹æ—¥æœŸ</td><td>æ ‡é¢˜ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€ã€€</td></tr>\n");
 		if (fp) {
 			fseek(fp, (start - 1) * sizeof (struct bknheader),
 			      SEEK_SET);
@@ -49,7 +49,7 @@ bbsbknsel_main()
 					printf("<td>%12.12s</td>",
 					       Ctime(x.filetime) + 4);
 				printf
-				    ("<td><a href=bbsbkndoc?B=%d&bkn=%s&num=%d>¡ğ %s </a></td></tr>",
+				    ("<td><a href=bbsbkndoc?B=%d&bkn=%s&num=%d>â—‹ %s </a></td></tr>",
 				     getbnumx(x1), bknh2bknname(&x), start + i - 1,
 				     void1(titlestr(x.title)));
 			}
@@ -57,7 +57,7 @@ bbsbknsel_main()
 			printhr();
 			fclose(fp);
 		}
-		printf("Ñ¡Ôñ¹ı¿¯ ¹ı¿¯Êı[%d] ", total);
+		printf("é€‰æ‹©è¿‡åˆŠ è¿‡åˆŠæ•°[%d] ", total);
 		sprintf(genbuf, "bbsbknsel?B=%d", getbnumx(x1));
 		bbsdoc_helper(genbuf, start, total, w_info->t_lines);
 		printdocform("bbsbknsel", getbnumx(x1));

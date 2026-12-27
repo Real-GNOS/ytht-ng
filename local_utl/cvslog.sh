@@ -6,4 +6,4 @@ today=`date -d "00:00" -R`
 cvsdate=-d\'${yesterday}\<${today}\'
 nicedate=`date -d yesterday +"%d %b %Y %Z (%z)"`
 /usr/local/bin/cvs2cl.pl -f /home/bbs/bbs4lepton/cvslog.txt -l "${cvsdate}"
-mail bbsbug -s "Ò»ÖÜ CVS ¸üĞÂ¼ÇÂ¼"< /home/bbs/bbs4lepton/cvslog.txt
+mail bbsbug -s "ä¸€å‘¨ CVS æ›´æ–°è®°å½•"< /home/bbs/bbs4lepton/cvslog.txt

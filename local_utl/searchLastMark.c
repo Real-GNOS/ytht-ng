@@ -1,4 +1,4 @@
-//查找版面最靠后的mark文章      ylsdd 2002/4/3
+//鏌ユ壘鐗堥潰鏈�闈犲悗鐨刴ark鏂囩珷      ylsdd 2002/4/3
 #include "bbs.h"
 #include "ythtlib.h"
 #include "ythtbbs.h"
@@ -134,7 +134,7 @@ searchLastMark(char *filename, struct markedlist *ml, int addscore)
 		    && !(fhdr.accessed & FH_MARKED))
 			continue;
 		if (fhdr.owner[0] == '-'	//|| !strcmp(fhdr.owner, "deliver")
-		    || strstr(fhdr.title, "[警告]")
+		    || strstr(fhdr.title, "[璀﹀憡]")
 		    || (fhdr.accessed & FH_DANGEROUS))
 			continue;
 		if (bytenum(fhdr.sizebyte) <= 150)

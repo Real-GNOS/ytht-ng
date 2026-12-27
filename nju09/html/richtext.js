@@ -66,25 +66,25 @@ function writeButtons(rte) {
 	document.writeln('<table class="rteBack" cellpadding="0" cellspacing="0" id="Buttons2_' + rte + '" width=100%>'
 		+'<tr><td>'
 		+'<select id="formatblock_' + rte + '" onchange="Select(\'' + rte + '\', this.id);">'
-		+'<option value="">[¸ñÊ½]</option>'
-		+'<option value="<p>">¶ÎÂä</option>'
-		+'<option value="<h1>">±êÌâ 1</option>'
-		+'<option value="<h2>">±êÌâ 2</option>'
-		+'<option value="<h3>">±êÌâ 3</option>'
-		+'<option value="<h4>">±êÌâ 4</option>'
-		+'<option value="<h5>">±êÌâ 5</option>'
-		+'<option value="<h6>">±êÌâ 6</option>'
+		+'<option value="">[æ ¼å¼]</option>'
+		+'<option value="<p>">æ®µè½</option>'
+		+'<option value="<h1>">æ ‡é¢˜ 1</option>'
+		+'<option value="<h2>">æ ‡é¢˜ 2</option>'
+		+'<option value="<h3>">æ ‡é¢˜ 3</option>'
+		+'<option value="<h4>">æ ‡é¢˜ 4</option>'
+		+'<option value="<h5>">æ ‡é¢˜ 5</option>'
+		+'<option value="<h6>">æ ‡é¢˜ 6</option>'
 		+'</select></td>');
 	var aStr = '<td><img class="rteImage" width="25" height="24" src="' + imagesPath;
 	var vertSep='<td><img class="rteVertSep" src="'+imagesPath+'blackdot.gif" width="1" height="20" border="0" alt=""></td>';
-	document.writeln(aStr+'bold.gif" alt="´ÖÌå" title="´ÖÌå" onClick="FormatText(\'' + rte + '\', \'bold\', \'\')"></td>'
-	+aStr+'italic.gif" alt="Ğ±Ìå" title="Ğ±Ìå" onClick="FormatText(\'' + rte + '\', \'italic\', \'\')"></td>'
-	+aStr+'underline.gif" alt="ÏÂ»®Ïß" title="ÏÂ»®Ïß" onClick="FormatText(\'' + rte + '\', \'underline\', \'\')"></td>'
+	document.writeln(aStr+'bold.gif" alt="ç²—ä½“" title="ç²—ä½“" onClick="FormatText(\'' + rte + '\', \'bold\', \'\')"></td>'
+	+aStr+'italic.gif" alt="æ–œä½“" title="æ–œä½“" onClick="FormatText(\'' + rte + '\', \'italic\', \'\')"></td>'
+	+aStr+'underline.gif" alt="ä¸‹åˆ’çº¿" title="ä¸‹åˆ’çº¿" onClick="FormatText(\'' + rte + '\', \'underline\', \'\')"></td>'
 	+vertSep
-	+aStr+'left_just.gif" alt="×ó¶ÔÆë" title="×ó¶ÔÆë" onClick="FormatText(\'' + rte + '\', \'justifyleft\', \'\')"></td>'
-	+aStr+'centre.gif" alt="¾ÓÖĞ" title="¾ÓÖĞ" onClick="FormatText(\'' + rte + '\', \'justifycenter\', \'\')"></td>'
-	+aStr+'right_just.gif" alt="ÓÒ¶ÔÆë" title="ÓÒ¶ÔÆë" onClick="FormatText(\'' + rte + '\', \'justifyright\', \'\')"></td>'
-	+aStr+'justifyfull.gif" alt="Á½¶Ë¶ÔÆë" title="Á½¶Ë¶ÔÆë" onclick="FormatText(\'' + rte + '\', \'justifyfull\', \'\')"></td>'
+	+aStr+'left_just.gif" alt="å·¦å¯¹é½" title="å·¦å¯¹é½" onClick="FormatText(\'' + rte + '\', \'justifyleft\', \'\')"></td>'
+	+aStr+'centre.gif" alt="å±…ä¸­" title="å±…ä¸­" onClick="FormatText(\'' + rte + '\', \'justifycenter\', \'\')"></td>'
+	+aStr+'right_just.gif" alt="å³å¯¹é½" title="å³å¯¹é½" onClick="FormatText(\'' + rte + '\', \'justifyright\', \'\')"></td>'
+	+aStr+'justifyfull.gif" alt="ä¸¤ç«¯å¯¹é½" title="ä¸¤ç«¯å¯¹é½" onclick="FormatText(\'' + rte + '\', \'justifyfull\', \'\')"></td>'
 	+vertSep
 	+aStr+'hr.gif" alt="Horizontal Rule" title="Horizontal Rule" onClick="FormatText(\'' + rte + '\', \'inserthorizontalrule\', \'\')"></td>'
 	+vertSep
@@ -160,7 +160,7 @@ function writeRTE(rte, html, width, height, buttons, readOnly) {
 		writeButtons(rte);
 		document.writeln('</td><td width="100%">');
 		if (!readOnly)
-			document.writeln('<input type="checkbox" id="chkSrc' + rte + '" onclick="toggleHTMLSrc(\'' + rte + '\');" />&nbsp;²é¿´Ô´Âë');
+			document.writeln('<input type="checkbox" id="chkSrc' + rte + '" onclick="toggleHTMLSrc(\'' + rte + '\');" />&nbsp;æŸ¥çœ‹æºç ');
 		document.writeln('</td></tr></table>');
 	}
 	document.writeln('<iframe width="100%" height="38" src="/smilies/smilies.html" marginwidth="0" marginheight="0" scrolling="no"></iframe>');
@@ -184,7 +184,7 @@ function enableDesignMode(rte, html, readOnly) {
 	if (cssFile.length > 0) {
 		frameHtml += "<link type=\"text/css\" href=\"" + cssFile + "\" rel=\"stylesheet\">\n";
 	}
-	frameHtml += "<style>body {background: #FFFFFF;margin: 10px;padding:0px;font-family:ËÎÌå;}\n"
+	frameHtml += "<style>body {background: #FFFFFF;margin: 10px;padding:0px;font-family:å®‹ä½“;}\n"
 		+"p {margin-top: 0; margin-bottom:0}</style>\n";
 	frameHtml += "</head><body class=contentfs>\n";
 	frameHtml += html;

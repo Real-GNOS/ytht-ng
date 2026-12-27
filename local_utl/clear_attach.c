@@ -19,7 +19,7 @@ main()
 			continue;
 		if (lstat(direntp->d_name, &sbuf))
 			continue;
-		//Ö»±£Áô×î½ü²»µ½2ÌìÓÐÈË·ÃÎÊ¹ýµÄ¸½¼þ.
+		//åªä¿ç•™æœ€è¿‘ä¸åˆ°2å¤©æœ‰äººè®¿é—®è¿‡çš„é™„ä»¶.
 		if (n - sbuf.st_atime > 2.7 * 3600 * 24) {
 			if (S_ISREG(sbuf.st_mode))
 				unlink(direntp->d_name);

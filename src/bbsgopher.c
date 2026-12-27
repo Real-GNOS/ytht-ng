@@ -133,10 +133,10 @@ char tmpname[];
 
 	if ((fp = fopen(tmpname, "w")) == NULL)
 		return -1;
-	show_message("\033[5m×ª»»ÎÄ¼ş×ÊÁÏÎªÔİ´æµµ");
-	fprintf(fp, "À´  Ô´: %s\n", tmpitem->server);
-	fprintf(fp, "µµ  Ãû: %s(Ê¹ÓÃ %d ²º)\n", tmpitem->file, tmpitem->port);
-	fprintf(fp, "±ê  Ìâ: %s\n\n", tmpitem->title + 1);
+	show_message("\033[5mè½¬æ¢æ–‡ä»¶èµ„æ–™ä¸ºæš‚å­˜æ¡£");
+	fprintf(fp, "æ¥  æº: %s\n", tmpitem->server);
+	fprintf(fp, "æ¡£  å: %s(ä½¿ç”¨ %d åŸ )\n", tmpitem->file, tmpitem->port);
+	fprintf(fp, "æ ‡  é¢˜: %s\n\n", tmpitem->title + 1);
 	while (1) {
 		if ((cc = read(a, buf, 255)) > 0) {
 			buf[cc] = '\0';
@@ -166,7 +166,7 @@ print_gophertitle()
 	sprintf(buf, "%*s", (int) (80 - strlen(title)) / 2, " ");
 	prints("\033[1;44m%s%s%s\033[m\n", buf, title, buf);
 	prints
-	    ("             \033[1;32mF \033[37m¼Ä»Ø×Ô¼ºµÄĞÅÏä \033[32m ¡ü¡ı\033[37m ÒÆ¶¯  \033[32m¡ú <Enter>\033[37m ¶ÁÈ¡ \033[32m ¡û\033[37m Àë¿ª");
+	    ("             \033[1;32mF \033[37må¯„å›è‡ªå·±çš„ä¿¡ç®± \033[32m â†‘â†“\033[37m ç§»åŠ¨  \033[32mâ†’ <Enter>\033[37m è¯»å– \033[32m â†\033[37m ç¦»å¼€");
 }
 
 void
@@ -177,7 +177,7 @@ printgopher_title()
 	clrtoeol();
 
 	prints
-	    ("\033[1;37;44m ±àºÅ [Àà±ğ] ±ê    Ìâ                                                          \033[m\n");
+	    ("\033[1;37;44m ç¼–å· [ç±»åˆ«] æ ‡    é¢˜                                                          \033[m\n");
 }
 
 void
@@ -225,14 +225,14 @@ int allnum, pagenum;
 			move(2, 0);
 			clrtobot();
 			prints("\033[1;44;37m");
-			printdash("BBS Gopher Îï¼ş»ù±¾×ÊÁÏ");
+			printdash("BBS Gopher ç‰©ä»¶åŸºæœ¬èµ„æ–™");
 			prints("\033[m");
-			prints("ÀàĞÍ£º%c (%s)\n", tmpitem->title[0],
-			       (tmpitem->title[0] == '0') ? "ÎÄ¼ş" : "Ä¿Â¼");
-			prints("±êÌâ£º%s\n", tmpitem->title + 1);
-			prints("Â·¾¶£º%s\n", tmpitem->file);
-			prints("Î»ÖÃ£º%s\n", tmpitem->server);
-			prints("Ê¹ÓÃ£º%d²º\n", tmpitem->port);
+			prints("ç±»å‹ï¼š%c (%s)\n", tmpitem->title[0],
+			       (tmpitem->title[0] == '0') ? "æ–‡ä»¶" : "ç›®å½•");
+			prints("æ ‡é¢˜ï¼š%s\n", tmpitem->title + 1);
+			prints("è·¯å¾„ï¼š%s\n", tmpitem->file);
+			prints("ä½ç½®ï¼š%s\n", tmpitem->server);
+			prints("ä½¿ç”¨ï¼š%dåŸ \n", tmpitem->port);
 			pressanykey();
 			g_refresh();
 		}
@@ -253,15 +253,15 @@ int allnum, pagenum;
 			char bname[30];
 			clear();
 			if (get_a_boardname
-			    (bname, "ÇëÊäÈëÒª×ªÌùµÄÌÖÂÛÇøÃû³Æ: ")) {
+			    (bname, "è¯·è¾“å…¥è¦è½¬è´´çš„è®¨è®ºåŒºåç§°: ")) {
 				move(1, 0);
-				sprintf(fpath, "ÄãÈ·¶¨Òª×ªÌùµ½ %s °æÂğ", bname);
+				sprintf(fpath, "ä½ ç¡®å®šè¦è½¬è´´åˆ° %s ç‰ˆå—", bname);
 				if (askyn(fpath, NA, NA) == 1) {
 					move(2, 0);
 					postfile(fname, bname,
 						 tmpitem->title + 1, 2);
 					sprintf(fpath,
-						"\033[1mÒÑ¾­°ïÄã×ªÌùµ½ %s °æÁË...\033[m",
+						"\033[1må·²ç»å¸®ä½ è½¬è´´åˆ° %s ç‰ˆäº†...\033[m",
 						bname);
 					prints(fpath);
 					refresh();
@@ -292,7 +292,7 @@ int allnum, pagenum;
 		switch (doforward(fname, tmpitem->title + 1,
 				  (ch == 'u' || ch == 'U') ? 1 : 0)) {
 		case 0:
-			show_message("ÎÄÕÂ×ª¼ÄÍê³É!");
+			show_message("æ–‡ç« è½¬å¯„å®Œæˆ!");
 			break;
 		case -1:
 			show_message("system error!!.");
@@ -301,7 +301,7 @@ int allnum, pagenum;
 			show_message("invalid address.");
 			break;
 		default:
-			show_message("È¡Ïû×ª¼Ä¶¯×÷.");
+			show_message("å–æ¶ˆè½¬å¯„åŠ¨ä½œ.");
 		}
 		sleep(2);
 		pressanykey();
@@ -332,7 +332,7 @@ int port;
 	struct sockaddr_in sin;
 
 	inrp_by_user = YEA;
-	show_message("½¨Á¢Á¬ÏßÖĞ (Ctrl-C ÖĞ¶Ï) ...");
+	show_message("å»ºç«‹è¿çº¿ä¸­ (Ctrl-C ä¸­æ–­) ...");
 	if ((h2 = gethostbyname(servername)) == NULL)
 		sin.sin_addr.s_addr = inet_addr(servername);
 	else
@@ -383,8 +383,8 @@ show_gopher()
 		tmpnode = nth_item(i - page);
 		move(i - page + 3, 0);
 		prints(" %4d [\033[1m%9s\033[m] %-65s\n", i + 1,
-		       ((tmpnode->title[0] == '0') ? "\033[32mÁ¬ÎÄ" :
-			"\033[33mÁ¬Ä¿"), tmpnode->title + 1);
+		       ((tmpnode->title[0] == '0') ? "\033[32mè¿æ–‡" :
+			"\033[33mè¿ç›®"), tmpnode->title + 1);
 	}
 	return 0;
 }
@@ -418,7 +418,7 @@ showout()
 				continue;
 			}
 			enterdir(g_main[gopher_position]->file);
-			show_message("¶ÁÈ¡×¼±¸ÖĞ");
+			show_message("è¯»å–å‡†å¤‡ä¸­");
 			for (i = 0; i < MAXGOPHERITEMS; i++) {
 				if (readfield(a, foo, 1024) <= 0) {
 					break;
@@ -455,7 +455,7 @@ showout()
 				append_record(gophertmpfile, &newitem,
 					      sizeof (GOPHER));
 				sprintf(buf,
-					"\033[1;3%dm×ª\033[3%dm»»\033[3%dm×Ê\033[3%dmÁÏ\033[3%dmÖĞ\033[m",
+					"\033[1;3%dmè½¬\033[3%dmæ¢\033[3%dmèµ„\033[3%dmæ–™\033[3%dmä¸­\033[m",
 					(i % 7) + 1, ((i + 1) % 7) + 1,
 					((i + 2) % 7) + 1, ((i + 3) % 7) + 1,
 					((i + 4) % 7) + 1);
@@ -470,7 +470,7 @@ showout()
 			move(10, 0);
 			clrtoeol();
 			prints
-			    ("                             \033[1;31mÃ»ÓĞÈÎºÎµÄ×ÊÁÏ...\033[m");
+			    ("                             \033[1;31mæ²¡æœ‰ä»»ä½•çš„èµ„æ–™...\033[m");
 			pressanykey();
 			free(g_main[gopher_position]);
 			gopher_position--;

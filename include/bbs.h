@@ -110,20 +110,20 @@ extern int errno;
 
 #define MAXFRIENDS (200)
 #define MAXREJECTS (32)
-#define GOOD_BRC_NUM    40	// ×î¶àÓÐ GOOD_BRC_NUM ¸ö¸öÈË¶¨ÖÆ°æÃæ
+#define GOOD_BRC_NUM    40	// æœ€å¤šæœ‰ GOOD_BRC_NUM ä¸ªä¸ªäººå®šåˆ¶ç‰ˆé¢
 #define NUMPERMS   (31)
-//#define REG_EXPIRED         180    /* ÖØ×öÉí·ÝÈ·ÈÏÆÚÏÞ */
+//#define REG_EXPIRED         180    /* é‡åšèº«ä»½ç¡®è®¤æœŸé™ */
 
 #define FILE_BUFSIZE        250	/* max. length of a file in SHM */
 #define FILE_MAXLINE         25	/* max. line of a file in SHM */
-#define MAX_WELCOME          15	/* »¶Ó­»­ÃæÊý */
-#define MAX_GOODBYE          15	/* ÀëÕ¾»­ÃæÊý */
-#define MAX_ISSUE            15	/* ×î´ó½øÕ¾»­ÃæÊý */
-#define MAX_ENDLINE		15	/* ×î´óµ×ÏßÒ¶ÃæÊý */
-#define MAX_DIGEST         1000	/* ×î´óÎÄÕªÊý */
+#define MAX_WELCOME          15	/* æ¬¢è¿Žç”»é¢æ•° */
+#define MAX_GOODBYE          15	/* ç¦»ç«™ç”»é¢æ•° */
+#define MAX_ISSUE            15	/* æœ€å¤§è¿›ç«™ç”»é¢æ•° */
+#define MAX_ENDLINE		15	/* æœ€å¤§åº•çº¿å¶é¢æ•° */
+#define MAX_DIGEST         1000	/* æœ€å¤§æ–‡æ‘˜æ•° */
 #define MAX_POSTRETRY       100
-#define MAXITEMS        1024       /* ¾«»ªÇø×î´óÌõÄ¿Êý */
-#define CLUB_SIZE	4          /* 4 * sizeof(int) ÎªÍêÈ« close clubÊýÄ¿ÉÏÏÞ */
+#define MAXITEMS        1024       /* ç²¾åŽåŒºæœ€å¤§æ¡ç›®æ•° */
+#define CLUB_SIZE	4          /* 4 * sizeof(int) ä¸ºå®Œå…¨ close clubæ•°ç›®ä¸Šé™ */
 #define MAXnettyLN            5    /* lines of  activity board  */        
 #define ACBOARD_BUFSIZE     255    /* max. length of each line for activity board  */
 #define ACBOARD_MAXLINE      160    /* max. lines of  activity board  */
@@ -161,13 +161,13 @@ extern  char ULIST[];
 #define NOZAP_FLAG   0x2
 #define CLOSECLUB_FLAG 0x4	/* 1 for close club , 0 for open club */
 #define ANONY_FLAG   0x8
-#define CLUBLEVEL_FLAG 0x10  /** close club±íÊ¾°æÃæÊÇ·ñ¿É¼û£¬ ·ñÔò±íÊ¾ÊÇ·ñÊÇ open club
-                              * ×ÛÉÏËùÊö£º
-			      * CLOSECLUB_FLAG & CLUBLEVEL_FLAG £¬ÔòÎª³ýÁËÕ¾ÎñË­¶¼²»¿É¼ûµÄ close club£¬
-			      * CLOSECLUB_FLAG & !CLUBLEVEL_FLAG£¬ÔòÎªÄÜ¿´¼û°æÃæµ«½ø²»È¥µÄ close club
-			      * !CLOSECLUB_FLAG & CLUBLEVEL_FLAG£¬ÔòÎª open club£¬½øÐÐ·¢ÎÄÏÞÖÆ
-			      * !CLOSECLUB_FLAG & !CLUBLEVEL_FLAG£¬ÔòÎªÆÕÍ¨°æÃæ 
-			      * ÆäÖÐ½öµÚÒ»ÖÖ°æÃæ¾ßÓÐ clubnum*/
+#define CLUBLEVEL_FLAG 0x10  /** close clubè¡¨ç¤ºç‰ˆé¢æ˜¯å¦å¯è§ï¼Œ å¦åˆ™è¡¨ç¤ºæ˜¯å¦æ˜¯ open club
+                              * ç»¼ä¸Šæ‰€è¿°ï¼š
+			      * CLOSECLUB_FLAG & CLUBLEVEL_FLAG ï¼Œåˆ™ä¸ºé™¤äº†ç«™åŠ¡è°éƒ½ä¸å¯è§çš„ close clubï¼Œ
+			      * CLOSECLUB_FLAG & !CLUBLEVEL_FLAGï¼Œåˆ™ä¸ºèƒ½çœ‹è§ç‰ˆé¢ä½†è¿›ä¸åŽ»çš„ close club
+			      * !CLOSECLUB_FLAG & CLUBLEVEL_FLAGï¼Œåˆ™ä¸º open clubï¼Œè¿›è¡Œå‘æ–‡é™åˆ¶
+			      * !CLOSECLUB_FLAG & !CLUBLEVEL_FLAGï¼Œåˆ™ä¸ºæ™®é€šç‰ˆé¢ 
+			      * å…¶ä¸­ä»…ç¬¬ä¸€ç§ç‰ˆé¢å…·æœ‰ clubnum*/
 #define CLUB_FLAG (CLOSECLUB_FLAG | CLUBLEVEL_FLAG)
 #define INNBBSD_FLAG 0x20
 #define IS1984_FLAG    0x40

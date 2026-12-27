@@ -24,7 +24,7 @@ makeindex(FILE * wfp, char *path, char *prefix, int indextype, int depth)
 	int i, n, hide = 0;
 	time_t t;
 	while ((ptr = strstr(prefix, "  ")))
-		memcpy(ptr, "¡¡", 2);
+		memcpy(ptr, "ã€€", 2);
 
 	//printf("======%d=%d=====\n",depth, indextype ); 
 	t = time(NULL);
@@ -87,17 +87,17 @@ makeindex(FILE * wfp, char *path, char *prefix, int indextype, int depth)
 							cachetitles[i]);
 					ncachetitle = 0;
 					fprintf(wfp,
-						"¡¡%s%3d.[\033[33mÄ¿Â¼\033[m]%s\n",
+						"ã€€%s%3d.[\033[33mç›®å½•\033[m]%s\n",
 						prefix, n, title);
 				} else
 					sprintf(cachetitles[ncachetitle++],
-						"¡¡%s%3d.[\033[33mÄ¿Â¼\033[m]%s\n",
+						"ã€€%s%3d.[\033[33mç›®å½•\033[m]%s\n",
 						prefix, n, title);
 			} else if (indextype == 2 && thisnew)
-				fprintf(wfp, "¡î%s%3d.[\033[33mÄ¿Â¼\033[m]%s\n",
+				fprintf(wfp, "â˜†%s%3d.[\033[33mç›®å½•\033[m]%s\n",
 					prefix, n, title);
 			else
-				fprintf(wfp, "¡¡%s%3d.[\033[33mÄ¿Â¼\033[m]%s\n",
+				fprintf(wfp, "ã€€%s%3d.[\033[33mç›®å½•\033[m]%s\n",
 					prefix, n, title);
 
 			sprintf(buf, "%s%3d.", prefix, n);
@@ -115,12 +115,12 @@ makeindex(FILE * wfp, char *path, char *prefix, int indextype, int depth)
 							cachetitles[i]);
 					ncachetitle = 0;
 					fprintf(wfp,
-						"¡¡%s%3d.[\033[33mÎÄ¼ş\033[m]%s\n",
+						"ã€€%s%3d.[\033[33mæ–‡ä»¶\033[m]%s\n",
 						prefix, n, title);
 				}
 			} else if (indextype == 1)
-				fprintf(wfp, "%s%s%3d.[\033[33mÎÄ¼ş\033[m]%s\n",
-					thisnew ? "¡î" : "¡¡", prefix, n,
+				fprintf(wfp, "%s%s%3d.[\033[33mæ–‡ä»¶\033[m]%s\n",
+					thisnew ? "â˜†" : "ã€€", prefix, n,
 					title);
 		} else
 			continue;
@@ -178,21 +178,21 @@ searchindexfile(char *path)
 			continue;
 		switch (indextype) {
 		case 1:
-			fprintf(wfp, "¾«»ªÇøÎÄÕÂË÷Òı ©¤ %s", ctime(&t));
-			fprintf(wfp, "¡î£ºÄÚÈİ¸üĞÂ£¨ÈıÈÕÄÚ£©\n");
+			fprintf(wfp, "ç²¾ååŒºæ–‡ç« ç´¢å¼• â”€ %s", ctime(&t));
+			fprintf(wfp, "â˜†ï¼šå†…å®¹æ›´æ–°ï¼ˆä¸‰æ—¥å†…ï¼‰\n");
 			break;
 		case 2:
-			fprintf(wfp, "¾«»ªÇøÄ¿Â¼Ë÷Òı ©¤ %s", ctime(&t));
-			fprintf(wfp, "¡î£ºÄÚÈİ¸üĞÂ£¨ÈıÈÕÄÚ£©\n");
+			fprintf(wfp, "ç²¾ååŒºç›®å½•ç´¢å¼• â”€ %s", ctime(&t));
+			fprintf(wfp, "â˜†ï¼šå†…å®¹æ›´æ–°ï¼ˆä¸‰æ—¥å†…ï¼‰\n");
 			break;
 		case 3:
-			fprintf(wfp, "¾«»ªÇø¸üĞÂË÷Òı ©¤ %s", ctime(&t));
+			fprintf(wfp, "ç²¾ååŒºæ›´æ–°ç´¢å¼• â”€ %s", ctime(&t));
 			break;
 		}
-		fprintf(wfp, "©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤\n");
+		fprintf(wfp, "â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€\n");
 		ncachetitle = 0;
 		makeindex(wfp, path, "", indextype, 0);
-		fprintf(wfp, "©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤©¤\n");
+		fprintf(wfp, "â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€\n");
 		fclose(wfp);
 	}
 	return fclose(fp);

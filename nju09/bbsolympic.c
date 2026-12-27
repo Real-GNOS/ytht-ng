@@ -18,7 +18,7 @@ showolympic()
 	char buf[1024];
 	fp = fopen(fname, "rt");
 	if (!fp)
-		http_fatal("无法打开文件");
+		http_fatal("鏃犳硶鎵撳紑鏂囦欢");
 	while (fgets(buf, sizeof (buf), fp)) {
 		if (buf[0] != '#') {
 			fputs(buf, stdout);

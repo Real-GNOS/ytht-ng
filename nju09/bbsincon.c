@@ -11,14 +11,14 @@ bbsincon_main()
 	path_info = getsenv("SCRIPT_URL");
 	path_info = strchr(path_info + 1, '/');
 	if (NULL == path_info)
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	if (!strncmp(path_info, "/boards/", 8))
 		path_info += 8;
 	else
-		http_fatal("´íÎóµÄÎÄ¼şÃû1 %s", path_info);
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å1 %s", path_info);
 	name = strchr(path_info, '/');
 	if (NULL == name)
-		http_fatal("´íÎóµÄÎÄ¼şÃû2");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å2");
 	*(name++) = 0;
 	strtok(name, "+");
 	ptr = strtok(NULL, ""); //Take the rest
@@ -37,11 +37,11 @@ bbsincon_main()
 	strsncpy(board, path_info, sizeof (board));
 	//translate board num to actual board name
 	if (!getboard(board))
-		http_fatal("´íÎóµÄÎÄ¼şÃû3");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å3");
 	if (strncmp(name, "M.", 2) && strncmp(name, "G.", 2))
-		http_fatal("´íÎóµÄ²ÎÊı1");
+		http_fatal("é”™è¯¯çš„å‚æ•°1");
 	if (strstr(name, "..") || strstr(name, "/"))
-		http_fatal("´íÎóµÄ²ÎÊı2");
+		http_fatal("é”™è¯¯çš„å‚æ•°2");
 	snprintf(filename, sizeof (filename), "boards/%s/%s", board, name);
 	sprintf(dir, "boards/%s/.DIR", board);
 	if (cache_header(file_time(filename), 86400))

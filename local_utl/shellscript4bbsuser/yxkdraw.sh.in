@@ -1,18 +1,18 @@
 #!/bin/bash
 #script auto plot and ftp
-#ÏÂÃæÈıĞĞ¶¨ÒåÁËÊ±¼ä
+#ä¸‹é¢ä¸‰è¡Œå®šä¹‰äº†æ—¶é—´
 year=`date +%Y`
 mon=`date +%b`
 day=`date +%d`
-#»ñÈ¡stat.txtÎÄ¼ş£¬ÉÏ´Îcgi-bin/www¸Ä³ÉÁËcgi-bin/bbs½á¹û³ö´íÁË¡­¡­
-#½«Ã¿ÌìÉÏÏß×ÜÈËÊıµÄ×î´óÖµÊäÈëµ½day.txtÎÄ¼ş
+#è·å–stat.txtæ–‡ä»¶ï¼Œä¸Šæ¬¡cgi-bin/wwwæ”¹æˆäº†cgi-bin/bbsç»“æœå‡ºé”™äº†â€¦â€¦
+#å°†æ¯å¤©ä¸Šçº¿æ€»äººæ•°çš„æœ€å¤§å€¼è¾“å…¥åˆ°day.txtæ–‡ä»¶
 echo -n `sort -k2 -n -r @BBS_HOME@/reclog/bbsstatproc.log|sed -n 2p|cut -f2` >>@BBS_HOME@/reclog/day.txt
-#½«Ã¿ÌìÉÏÏß×ÜÈËÊıµÄÆ½¾ùÖµÊäÈëµ½day.txt£¬avg.plÄÚÈİ¼ûºó
+#å°†æ¯å¤©ä¸Šçº¿æ€»äººæ•°çš„å¹³å‡å€¼è¾“å…¥åˆ°day.txtï¼Œavg.plå†…å®¹è§å
 sort -k2 -n -r @BBS_HOME@/reclog/bbsstatproc.log|sed -n 2,241p|cut -f2|@BBS_HOME@/bin/avg.pl>>@BBS_HOME@/reclog/day.txt
-#½«µ±ÌìÈÕÆÚÊäÈëday.txt
+#å°†å½“å¤©æ—¥æœŸè¾“å…¥day.txt
 echo $mon" "$day" "$year>>@BBS_HOME@/reclog/day.txt
-#½«µ±Ììstat.txt±£´æµ½oldÄ¿Â¼
+#å°†å½“å¤©stat.txtä¿å­˜åˆ°oldç›®å½•
 mkdir -p @BBS_HOME@/statbak/
 cp @BBS_HOME@/reclog/bbsstatproc.log @BBS_HOME@/statbak/$year"_"$mon"_"$day.txt
-#»­Í¼
+#ç”»å›¾
 gnuplot<@BBS_HOME@/etc/day.plt

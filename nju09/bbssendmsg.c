@@ -14,7 +14,7 @@ bbssendmsg_main()
 	html_header(1);
 	changemode(MSG);
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜ·¢Ñ¶Ï¢, ÇëÏÈµÇÂ¼£¡");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½å‘è®¯æ¯, è¯·å…ˆç™»å½•ï¼");
 	strsncpy(destid, getparm("destid"), 13);
 	strsncpy(msg, getparm("msg"), MAX_MSG_SIZE);
 	direct_reply = atoi(getparm("dr"));
@@ -28,36 +28,36 @@ bbssendmsg_main()
 		printf("%s\n", buf3);
 		printf("<form name=form0 action=bbssendmsg method=post>"
 		       "<input type=hidden name=destpid value=%d>"
-		       "ËÍÑ¶Ï¢¸ø: <input name=destid maxlength=12 value='%s' size=12><br>"
-		       "Ñ¶Ï¢ÄÚÈİ:\n<br>", destpid, destid);
+		       "é€è®¯æ¯ç»™: <input name=destid maxlength=12 value='%s' size=12><br>"
+		       "è®¯æ¯å†…å®¹:\n<br>", destpid, destid);
 		printf("<table><tr><td><textarea name=msg rows=7 cols=76 wrap=physical>"
 		       "%s" "</textarea></td><td>", nohtml(void1(msg)));
 		print_emote_table("form0", "msg");
 		printf("</td></tr></table><br>"
-		       "<input type=submit value=È·ÈÏ width=6></form>");
+		       "<input type=submit value=ç¡®è®¤ width=6></form>");
 		http_quit();
 	}
 	if (checkmsgbuf(msg))
-		http_fatal("ÏûÏ¢Ì«³¤ÁË£¿×î¶à11ĞĞ(Ã¿ĞĞ×î¶à80¸ö×Ö·û)Å¶");
+		http_fatal("æ¶ˆæ¯å¤ªé•¿äº†ï¼Ÿæœ€å¤š11è¡Œ(æ¯è¡Œæœ€å¤š80ä¸ªå­—ç¬¦)å“¦");
 	usernum = getuser(destid, &u);
 	if (usernum <= 0)
-		http_fatal("´íÎóµÄÕÊºÅ");
+		http_fatal("é”™è¯¯çš„å¸å·");
 	strcpy(destid, u->userid);
 	if (!strcasecmp(destid, currentuser->userid))
-		http_fatal("Äã²»ÄÜ¸ø×Ô¼º·¢Ñ¶Ï¢£¡");
+		http_fatal("ä½ ä¸èƒ½ç»™è‡ªå·±å‘è®¯æ¯ï¼");
 	if (!strcasecmp(destid, "guest") || !strcmp(destid, "SYSOP"))
-		http_fatal("ÎŞ·¨·¢Ñ¶Ï¢¸øÕâ¸öÈË 1");
+		http_fatal("æ— æ³•å‘è®¯æ¯ç»™è¿™ä¸ªäºº 1");
 	if (!((u->userdefine & DEF_ALLMSG)
 	      || ((u->userdefine & DEF_FRIENDMSG)
 		  && inoverride(currentuser->userid, destid, "friends"))))
-		http_fatal("ÎŞ·¨·¢Ñ¶Ï¢¸øÕâ¸öÈË 2");
+		http_fatal("æ— æ³•å‘è®¯æ¯ç»™è¿™ä¸ªäºº 2");
 	if (!strcmp(destid, "SYSOP"))
-		http_fatal("ÎŞ·¨·¢Ñ¶Ï¢¸øÕâ¸öÈË 3");
+		http_fatal("æ— æ³•å‘è®¯æ¯ç»™è¿™ä¸ªäºº 3");
 	if (inoverride(currentuser->userid, destid, "rejects"))
-		http_fatal("ÎŞ·¨·¢Ñ¶Ï¢¸øÕâ¸öÈË 4");
+		http_fatal("æ— æ³•å‘è®¯æ¯ç»™è¿™ä¸ªäºº 4");
 	if (get_unreadcount(destid) > MAXMESSAGE)
 		http_fatal
-		    ("¶Ô·½ÉĞÓĞÒ»Ğ©Ñ¶Ï¢Î´´¦Àí£¬ÇëÉÔºòÔÙ·¢»ò¸øËû(Ëı)Ğ´ĞÅ...");
+		    ("å¯¹æ–¹å°šæœ‰ä¸€äº›è®¯æ¯æœªå¤„ç†ï¼Œè¯·ç¨å€™å†å‘æˆ–ç»™ä»–(å¥¹)å†™ä¿¡...");
 	printf("<body>\n");
 	ui = queryUIndex(usernum, NULL, destpid, &pos);
 	if (ui == NULL)
@@ -70,25 +70,25 @@ bbssendmsg_main()
 		if (send_msg
 		    (currentuser->userid, pos - 1, destid,
 		     destpid, msg, offline) == 1)
-			    printf("ÒÑ¾­°ïÄãËÍ³ö%sÏûÏ¢, %d", offline ? "ÀëÏß" : "", pos);
+			    printf("å·²ç»å¸®ä½ é€å‡º%sæ¶ˆæ¯, %d", offline ? "ç¦»çº¿" : "", pos);
 		else
-			printf("·¢ËÍÏûÏ¢Ê§°Ü");
+			printf("å‘é€æ¶ˆæ¯å¤±è´¥");
 		printf("<script>top.fmsg.location='bbsgetmsg'</script>\n");
 		if (!direct_reply) {
 			printf
-			    ("<br><form name=form1><input name=b1 type=button onclick='history.go(-2)' value='[·µ»Ø]'>");
+			    ("<br><form name=form1><input name=b1 type=button onclick='history.go(-2)' value='[è¿”å›]'>");
 			printf("</form>");
 		}
 		http_quit();
 	}
 	if (send_msg(currentuser->userid, 0,destid, destpid, msg, 1) == 1)
-		printf("ÒÑ¾­°ïÄãËÍ³öÀëÏßÏûÏ¢");
+		printf("å·²ç»å¸®ä½ é€å‡ºç¦»çº¿æ¶ˆæ¯");
 	else
-		printf("·¢ËÍÏûÏ¢Ê§°Ü");
+		printf("å‘é€æ¶ˆæ¯å¤±è´¥");
 	printf("<script>top.fmsg.location='bbsgetmsg'</script>\n");
 	if (!direct_reply) {
 		printf
-		    ("<br><form name=form1><input name=b1 type=button onclick='history.go(-2)' value='[·µ»Ø]'>");
+		    ("<br><form name=form1><input name=b1 type=button onclick='history.go(-2)' value='[è¿”å›]'>");
 		printf("</form>");
 	}
 	http_quit();

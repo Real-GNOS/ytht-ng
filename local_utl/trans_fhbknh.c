@@ -49,7 +49,7 @@ transfh(struct fileheader *nfh, struct oldfileheader *fh)
 
 	if (fh->sizebyte >= 255)
 		fh->sizebyte--;
-	nfh->sizebyte = fh->sizebyte + 1;	//ÈÃnfh->sizebyte=0±íÊ¾´óÐ¡Î´Öª°É
+	nfh->sizebyte = fh->sizebyte + 1;	//è®©nfh->sizebyte=0è¡¨ç¤ºå¤§å°æœªçŸ¥å§
 	nfh->staravg50 = fh->star_avg * 50;
 	nfh->hasvoted = fh->hasvoted;
 	nfh->deltime = fh->accessed[11];

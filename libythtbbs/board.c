@@ -239,7 +239,7 @@ deltopfile(int bnum, int num)	//bnum starts from 0, num starts from 0
 }
 
 int
-updateintro(int bnum, char *filename)	//¸üĞÂ WWW °æÃæ¼ò½é£¬bnum starts from 0
+updateintro(int bnum, char *filename)	//æ›´æ–° WWW ç‰ˆé¢ç®€ä»‹ï¼Œbnum starts from 0
 {
 	struct boardaux baux;
 	int fd, i;

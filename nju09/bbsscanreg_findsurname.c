@@ -24,14 +24,14 @@ bbsscanreg_findsurname_main()
 	if (surname[0] == 0) {
 		/* no input, ask for it */
 		printf("<form name=form1 method=post action=bbsscanreg_findsurname>\n");
-		printf("ÇëÊäÈëÒª²éÑ¯µÄĞÕÊÏ: <input type=text name=surname size=10> <input type=submit value=²éÑ¯></form></body></html>\n");
+		printf("è¯·è¾“å…¥è¦æŸ¥è¯¢çš„å§“æ°: <input type=text name=surname size=10> <input type=submit value=æŸ¥è¯¢></form></body></html>\n");
 		printf("<script>document.form1.surname.focus();</script>\n");
 		return 0;
 	}
 	fp = fopen(SURNAME_FILEPATH, "r");
 	if (!fp)
-		http_fatal("Êı¾İÎÄ¼ş´íÎó£¡ÎŞ·¨²éÑ¯£¡");
-	printf("²éÑ¯½á¹û<hr>\n");
+		http_fatal("æ•°æ®æ–‡ä»¶é”™è¯¯ï¼æ— æ³•æŸ¥è¯¢ï¼");
+	printf("æŸ¥è¯¢ç»“æœ<hr>\n");
 	while (fgets(buf, 256, fp)) {
 		if (!strncmp(surname, buf, len)) {
 			printf("<b>%s</b><br>\n", buf);
@@ -42,7 +42,7 @@ bbsscanreg_findsurname_main()
 	fclose(fp);
 	if (!find)
 		printf("<i>&lt;none&gt;</i><br>\n");
-	printf("<a href=bbsscanreg_findsurname>¼ÌĞø²éÑ¯</a></body></html>\n");
+	printf("<a href=bbsscanreg_findsurname>ç»§ç»­æŸ¥è¯¢</a></body></html>\n");
 	return 0;
 }
 

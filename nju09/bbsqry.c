@@ -15,19 +15,19 @@ bbsqry_main()
 	if (!userid[0])
 		strsncpy(userid, getparm("userid"), 13);
 	printf("<body><center>");
-	printf("%s -- ²éÑ¯ÍøÓÑ<hr>\n", BBSNAME);
+	printf("%s -- æŸ¥è¯¢ç½‘å‹<hr>\n", BBSNAME);
 	if (userid[0] == 0) {
 		printf("<form name=qry action=bbsqry>\n");
 		printf
-		    ("ÇëÊäÈëÓÃ»§Ãû: <input name=userid maxlength=12 size=12>\n");
-		printf("<input type=submit value=²éÑ¯ÓÃ»§>\n");
+		    ("è¯·è¾“å…¥ç”¨æˆ·å: <input name=userid maxlength=12 size=12>\n");
+		printf("<input type=submit value=æŸ¥è¯¢ç”¨æˆ·>\n");
 		printf("</form><hr>\n");
 		printf("<script>document.qry.userid.focus();</script>");
 		http_quit();
 	}
 	if (getuser(userid, &x) <= 0) {
-		printf("²»¿ÉÄÜ£¬¿Ï¶¨ÊÇÄãÇÃ´íÁË£¬¸ù±¾Ã»ÕâÈË°¡");
-		printf("<p><a href=javascript:history.go(-1)>¿ìËÙ·µ»Ø</a>");
+		printf("ä¸å¯èƒ½ï¼Œè‚¯å®šæ˜¯ä½ æ•²é”™äº†ï¼Œæ ¹æœ¬æ²¡è¿™äººå•Š");
+		printf("<p><a href=javascript:history.go(-1)>å¿«é€Ÿè¿”å›</a>");
 		http_quit();
 	}
 	printf("</center><pre>\n");
@@ -37,35 +37,35 @@ bbsqry_main()
 		printf("</center></td></tr></table>");
 	}
 	printf("<b><font size=+1>%s</font></b> (<font class=gre>%s</font>) "
-	       "¹²ÉÏÕ¾ <font class=gre>%d</font> ´Î£¬"
-	       "·¢±íÎÄÕÂ <font class=gre>%d</font> Æª\n",
+	       "å…±ä¸Šç«™ <font class=gre>%d</font> æ¬¡ï¼Œ"
+	       "å‘è¡¨æ–‡ç«  <font class=gre>%d</font> ç¯‡\n",
 	       x->userid, x->username, x->numlogins, x->numposts);
 //      show_special(x->userid);
 
 	in.s_addr = x->lasthost & 0x0000ffff;
 	printf
-	    ("ÉÏ´ÎÔÚ <font color=green>%s</font> ´Ó <font color=green>%s</font> µ½±¾Õ¾Ò»ÓÎ¡£<br>",
+	    ("ä¸Šæ¬¡åœ¨ <font color=green>%s</font> ä» <font color=green>%s</font> åˆ°æœ¬ç«™ä¸€æ¸¸ã€‚<br>",
 	     Ctime(x->lastlogin), inet_ntoa(in));
 	mails(userid, &tmp2);
-	printf("ĞÅÏä£º[<font color=green>%s</font>]£¬", tmp2 ? "¡Ñ" : "  ");
+	printf("ä¿¡ç®±ï¼š[<font color=green>%s</font>]ï¼Œ", tmp2 ? "âŠ™" : "  ");
 	if (!strcasecmp(x->userid, currentuser->userid)) {
 		printf
-		    ("¾­ÑéÖµ£º[<font color=green>%d</font>](<font color=olive>%s</font>) ",
+		    ("ç»éªŒå€¼ï¼š[<font color=green>%d</font>](<font color=olive>%s</font>) ",
 		     countexp(x), cuserexp(countexp(x)));
 		printf
-		    ("±íÏÖÖµ£º[<font color=green>%d</font>](<font color=olive>%s</font>) ",
+		    ("è¡¨ç°å€¼ï¼š[<font color=green>%d</font>](<font color=olive>%s</font>) ",
 		     countperf(x), cperf(countperf(x)));
 	}
 	if (x->dieday) {
 		printf
-		    ("<br>ÒÑ¾­Àë¿ªÁËÈËÊÀ,ÎØÎØ...<br>»¹ÓĞ [<b>%d</b>] Ìì¾ÍÒª×ªÊÀÍ¶Ì¥ÁË<br>",
+		    ("<br>å·²ç»ç¦»å¼€äº†äººä¸–,å‘œå‘œ...<br>è¿˜æœ‰ [<b>%d</b>] å¤©å°±è¦è½¬ä¸–æŠ•èƒäº†<br>",
 		     countlife(x));
 	} else {
-		printf("ÉúÃüÁ¦£º[<font color=red>%d</font>]¡£<br>",
+		printf("ç”Ÿå‘½åŠ›ï¼š[<font color=red>%d</font>]ã€‚<br>",
 		       countlife(x));
 		if (x->userlevel & PERM_BOARDS) {
 			int i;
-			printf("µ£ÈÎ°æÎñ£º");
+			printf("æ‹…ä»»ç‰ˆåŠ¡ï¼š");
 			for (i = 0; i < MAXBOARD && i < shm_bcache->number; i++)
 				bm_printboard(&shm_bcache->bcache[i],
 					      x->userid);
@@ -73,11 +73,11 @@ bbsqry_main()
 		}
 		if (!show_onlinestate(userid)) {
 			printf
-			    ("Ä¿Ç°²»ÔÚÕ¾ÉÏ, ÉÏ´ÎÀëÕ¾Ê±¼ä [<font color=blue>%s</font>]\n\n",
+			    ("ç›®å‰ä¸åœ¨ç«™ä¸Š, ä¸Šæ¬¡ç¦»ç«™æ—¶é—´ [<font color=blue>%s</font>]\n\n",
 			     (x->lastlogout >=
 			      x->lastlogin) ? Ctime(x->
 						    lastlogout) :
-			     "ÒòÔÚÏßÉÏ»ò²»Õı³£¶ÏÏß²»Ïê");
+			     "å› åœ¨çº¿ä¸Šæˆ–ä¸æ­£å¸¸æ–­çº¿ä¸è¯¦");
 		}
 	}
 	printf("\n");
@@ -99,19 +99,19 @@ bbsqry_main()
 		}
 		fclose(fp);
 	} else {
-		printf("<font color=teal>Ã»ÓĞ¸öÈËËµÃ÷µµ</font><br>");
+		printf("<font color=teal>æ²¡æœ‰ä¸ªäººè¯´æ˜æ¡£</font><br>");
 	}
 
 	printf("</td></tr></table>");
 	printf
-	    ("<br><br><a href=bbspstmail?userid=%s&title=Ã»Ö÷Ìâ>[ÊéµÆĞõÓï]</a> ",
+	    ("<br><br><a href=bbspstmail?userid=%s&title=æ²¡ä¸»é¢˜>[ä¹¦ç¯çµ®è¯­]</a> ",
 	     x->userid);
-	printf("<a href=bbssendmsg?destid=%s>[·¢ËÍÑ¶Ï¢]</a> ", x->userid);
-	printf("<a href=bbsfadd?userid=%s>[¼ÓÈëºÃÓÑ]</a> ", x->userid);
-	printf("<a href=bbsfdel?userid=%s>[É¾³ıºÃÓÑ]</a> ", x->userid);
+	printf("<a href=bbssendmsg?destid=%s>[å‘é€è®¯æ¯]</a> ", x->userid);
+	printf("<a href=bbsfadd?userid=%s>[åŠ å…¥å¥½å‹]</a> ", x->userid);
+	printf("<a href=bbsfdel?userid=%s>[åˆ é™¤å¥½å‹]</a> ", x->userid);
 	if (x->userlevel & PERM_SPECIAL8) {
 		printf
-		    ("<a href=bbs0an?path=/groups/GROUP_0/Personal_Corpus/%c/%s>[¸öÈËÎÄ¼¯]</a> ",
+		    ("<a href=bbs0an?path=/groups/GROUP_0/Personal_Corpus/%c/%s>[ä¸ªäººæ–‡é›†]</a> ",
 		     mytoupper(x->userid[0]), x->userid);
 	}
 	sethomefile(filename, x->userid, "B/config");
@@ -121,8 +121,8 @@ bbsqry_main()
 	}
 	printf("<hr>");
 	printf("<center><form name=qry action=bbsqry>\n");
-	printf("ÇëÊäÈëÓÃ»§Ãû: <input name=userid maxlength=12 size=12>\n");
-	printf("<input type=submit value=²éÑ¯ÓÃ»§>\n");
+	printf("è¯·è¾“å…¥ç”¨æˆ·å: <input name=userid maxlength=12 size=12>\n");
+	printf("<input type=submit value=æŸ¥è¯¢ç”¨æˆ·>\n");
 	printf("</form><hr>\n");
 	printf("</body>\n");
 	http_quit();
@@ -144,7 +144,7 @@ show_special(char *id2)
 			break;
 		if (!strcmp(id1, id2))
 			printf
-			    (" <font color=red>¡ï</font><font color=olive>%s</font><font color=red>¡ï</font>",
+			    (" <font color=red>â˜…</font><font color=olive>%s</font><font color=red>â˜…</font>",
 			     name);
 	}
 	fclose(fp);
@@ -180,7 +180,7 @@ show_onlinestate(char *userid)
 			continue;
 		num++;
 		if (num == 1)
-			printf("Ä¿Ç°ÔÚÕ¾ÉÏ, ×´Ì¬ÈçÏÂ:\n");
+			printf("ç›®å‰åœ¨ç«™ä¸Š, çŠ¶æ€å¦‚ä¸‹:\n");
 		if (uentp->invisible)
 			printf("<font color=olive>C</font>");
 		printf("<font color=%s>%s</font> ",

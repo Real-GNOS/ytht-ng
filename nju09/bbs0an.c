@@ -68,7 +68,7 @@ bbs0an_main()
 	if (len && path[len - 1] == '/')
 		path[len - 1] = 0;
 	if (strstr(path, "..") || strstr(path, "./") || strstr(path, "//"))
-		http_fatal("´ËÄ¿Â¼²»´æÔÚ");
+		http_fatal("æ­¤ç›®å½•ä¸å­˜åœ¨");
 	snprintf(names, PATHLEN, "0Announce%s/.Names", path);
 	strcpy(papath, path);
 	ptr = strrchr(papath, '/');
@@ -81,29 +81,29 @@ bbs0an_main()
 	strsncpy(board, getbfroma(path), 32);
 	brd = getboard2(board);
 	if (board[0] && (!brd || !has_read_perm_x(currentuser, brd)))
-		http_fatal("Ä¿Â¼²»´æÔÚ£¬»òÕßÊÇÒ»¸ö¾ãÀÖ²¿°æÃæ");
+		http_fatal("ç›®å½•ä¸å­˜åœ¨ï¼Œæˆ–è€…æ˜¯ä¸€ä¸ªä¿±ä¹éƒ¨ç‰ˆé¢");
 	fp = fopen(names, "r");
 	if (fp == 0)
-		http_fatal("Ä¿Â¼²»´æÔÚ");
+		http_fatal("ç›®å½•ä¸å­˜åœ¨");
 	if (anc_readtitle(fp, title, sizeof (title))) {
 		fclose(fp);
-		http_fatal("´íÎóµÄÄ¿Â¼");
+		http_fatal("é”™è¯¯çš„ç›®å½•");
 	}
 	if (anc_hidetitle(title)) {
 		fclose(fp);
-		http_fatal("Ä¿Â¼²»´æÔÚ");
+		http_fatal("ç›®å½•ä¸å­˜åœ¨");
 	}
 	if (board[0])
 		printboardtop(brd, 6, NULL);
 	else
-		printf(BBSNAME "--¾«»ªÇø<br>");
+		printf(BBSNAME "--ç²¾ååŒº<br>");
 	title[38] = 0;
 	printf("<br><font class=f3><b>%s</b></font>",
 	       nohtml(void1(strrtrim(title))));
 	printhr();
 	printf("<table border=1>\n");
 	printf
-	    ("<tr><td>±àºÅ</td><td>±êÌâ</td><td>ÕûÀíÈË</td><td>ÈÕÆÚ</td></tr>");
+	    ("<tr><td>ç¼–å·</td><td>æ ‡é¢˜</td><td>æ•´ç†äºº</td><td>æ—¥æœŸ</td></tr>");
 	while (!anc_readitem(fp, file, sizeof (file), title, sizeof (title))) {
 		char *id;
 		if (anc_hidetitle(title))
@@ -127,7 +127,7 @@ bbs0an_main()
 		printf("<tr><td>%d</td>", index);
 		snprintf(buf, sizeof (buf), "0Announce%s%s", path, file);
 		if (!file_exist(buf)) {
-			printf("<td>[´íÎó] %s</td>", void1(titlestr(title)));
+			printf("<td>[é”™è¯¯] %s</td>", void1(titlestr(title)));
 		} else if (file_isdir(buf)) {
 			printf
 			    ("<td><img src=/dir.gif> <a href=bbs0an?path=%s%s>%s</a></td>",
@@ -148,23 +148,23 @@ bbs0an_main()
 	fclose(fp);
 	printf("</table>");
 	if (index <= 0) {
-		printf("<br>&lt;&lt; Ä¿Ç°Ã»ÓĞÎÄÕÂ &gt;&gt;\n");
+		printf("<br>&lt;&lt; ç›®å‰æ²¡æœ‰æ–‡ç«  &gt;&gt;\n");
 	}
 	if (papath[0])
-		printf("<br>[<a href=bbs0an?path=%s>·µ»ØÉÏÒ»²ãÄ¿Â¼</a>] ",
+		printf("<br>[<a href=bbs0an?path=%s>è¿”å›ä¸Šä¸€å±‚ç›®å½•</a>] ",
 		       papath);
 	else
 		printf
-		    ("<br>[<a href='javascript:history.go(-1)'>·µ»ØÉÏÒ»Ò³</a>] ");
+		    ("<br>[<a href='javascript:history.go(-1)'>è¿”å›ä¸Šä¸€é¡µ</a>] ");
 	if (board[0]) {
-		printf("[<a href=bbsdoc?B=%d>±¾ÌÖÂÛÇø</a>] ", getbnumx(brd));
+		printf("[<a href=bbsdoc?B=%d>æœ¬è®¨è®ºåŒº</a>] ", getbnumx(brd));
 #if 0
 		printf
-		    ("¾«»ªÇøÏÂÔØ[<a href=\"ftp://x." MY_BBS_DOMAIN
-		     "/X/%s.tgz\">tgz¸ñÊ½</a>]", board);
+		    ("ç²¾ååŒºä¸‹è½½[<a href=\"ftp://x." MY_BBS_DOMAIN
+		     "/X/%s.tgz\">tgzæ ¼å¼</a>]", board);
 		printf
 		    ("[<a href=\"ftp://x." MY_BBS_DOMAIN
-		     "/X/chm/%s.chm\">chm¸ñÊ½</a>]", board);
+		     "/X/chm/%s.chm\">chmæ ¼å¼</a>]", board);
 #endif
 	}
 	printSoukeForm();

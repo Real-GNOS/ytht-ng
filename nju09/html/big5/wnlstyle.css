@@ -91,7 +91,7 @@ a.copyright:hover {
 span.title{
 	width: 80%;
 	letter-spacing: 5pt;
-    font-family: ∂¬≈È, Impact, Times New Roman;
+    font-family: Â†µÁ†∞, Impact, Times New Roman;
     font-size: 36pt;
     font-weight: bold;
     text-align : center;
@@ -162,7 +162,7 @@ span#world{
 td#WordClock select{
 	WIDTH: 240px;
 	BACKGROUND-COLOR: #bcc496;
-	FONT-FAMILY:ß∫≈È;
+	FONT-FAMILY:–®Á†∞;
 }
 
 td#Calendar{
@@ -174,7 +174,7 @@ td#Calendar{
 }
 
 td#Calendar TR.HEADER1{
-	FONT-FAMILY: Georgia, ∂¬≈È;
+	FONT-FAMILY: Georgia, Â†µÁ†∞;
 	BACKGROUND: #800080;
 	COLOR: #FFFFFF;
 	FONT-SIZE: 12PT;
@@ -185,7 +185,7 @@ td#Calendar TR.HEADER1 TD{
 }
 
 td#Calendar SPAN#GZ{
-	FONT-FAMILY: Georgia, ∂¬≈È;
+	FONT-FAMILY: Georgia, Â†µÁ†∞;
 	TEXT-ALIGN: LEFT;
 	color: #ffff00;
 	FONT-SIZE: 14PT;

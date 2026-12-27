@@ -1,4 +1,4 @@
-//	È«¾Ö±äÁ¿
+//	å…¨å±€å˜é‡
 var title;
 var path;
 var tgzfile;
@@ -11,7 +11,7 @@ var cygwin;
 var compile;
 var erasetemp;
 
-//	¶ÁÈ¡×ÊÔ´£¬²¢Ìî³äĞÅÏ¢
+//	è¯»å–èµ„æºï¼Œå¹¶å¡«å……ä¿¡æ¯
 function getFilteredResource(index, title, dirname, filename)
 {
 	var text = getResource(index);
@@ -24,14 +24,14 @@ function getFilteredResource(index, title, dirname, filename)
 	return text;
 }
 
-//	ÊÔÍ¼´ÓÎÄ¼şÖĞ¶Á³öbbsµÄ±êÌâ
+//	è¯•å›¾ä»æ–‡ä»¶ä¸­è¯»å‡ºbbsçš„æ ‡é¢˜
 function ExtractFileTitle(f)
 {
 	var c = 0;
 	while ((!f.AtEndOfStream)&&(c<20)) {
 		var line = f.ReadLine();
 		line = line.replace(/&nbsp;/ig, "");
-		var filetitle = line.match(/±ê  Ìâ:(.*?)\s*(?:\n|\r)/i);
+		var filetitle = line.match(/æ ‡  é¢˜:(.*?)\s*(?:\n|\r)/i);
 		if (filetitle&&(filetitle.length==2)) {
 			return filetitle[1];
 		}
@@ -40,22 +40,22 @@ function ExtractFileTitle(f)
 	return null;
 }
 
-//	µ÷Õû±êµã·ûºÅ
+//	è°ƒæ•´æ ‡ç‚¹ç¬¦å·
 function AdjustPunc(text)
 {
-	text = text.replace(/£¿/g, "?");
-	text = text.replace(/£¨/g, "(");
-	text = text.replace(/£©/g, ")");
-	text = text.replace(/£¡/g, "!");
-	text = text.replace(/£¬/g, ",");
-	text = text.replace(/¡£/g, ".");
-	text = text.replace(/£º/g, ":");
-	text = text.replace(/¡¡/g, " ");
+	text = text.replace(/ï¼Ÿ/g, "?");
+	text = text.replace(/ï¼ˆ/g, "(");
+	text = text.replace(/ï¼‰/g, ")");
+	text = text.replace(/ï¼/g, "!");
+	text = text.replace(/ï¼Œ/g, ",");
+	text = text.replace(/ã€‚/g, ".");
+	text = text.replace(/ï¼š/g, ":");
+	text = text.replace(/ã€€/g, " ");
 	text = text.replace(/\s{2,}/, " ");
 	return text;
 }
 
-//	°ÑË÷ÒıĞÅÏ¢¼ÓÈë×Öµä
+//	æŠŠç´¢å¼•ä¿¡æ¯åŠ å…¥å­—å…¸
 function _StoreToIndexDict(thekey, title, filename)
 {
 	if (!indexdict.Exists(thekey)) {
@@ -68,10 +68,10 @@ function _StoreToIndexDict(thekey, title, filename)
 function StoreToIndexDict(title, filename)
 {
 	title = AdjustPunc(title);
-	var t = title.replace(/(zz)|(×ªÔØ)|Re:|["¡°¡±¡¶¡·\?!:,]/ig, " ");
-	t = t.replace(/µÚ.*ÕÂ|µÚ.*½Ú|µÚ.*²¿|\([0123456789Ö®Ò»¶şÈıËÄÎåÁùÆß°Ë¾ÅÊ®°Ù]+\)/ig, " ");
+	var t = title.replace(/(zz)|(è½¬è½½)|Re:|["â€œâ€ã€Šã€‹\?!:,]/ig, " ");
+	t = t.replace(/ç¬¬.*ç« |ç¬¬.*èŠ‚|ç¬¬.*éƒ¨|\([0123456789ä¹‹ä¸€äºŒä¸‰å››äº”å…­ä¸ƒå…«ä¹åç™¾]+\)/ig, " ");
 	t = t.replace(/[\(\)]/ig, " ");
-	t = t.replace(/(?:\s+|^)(?:The|of|is|to|bm|¹ØÓÚ|×÷Õß|Ö®|Ò»|½éÉÜ|ÆÀ|µÄ|Ğø)(?:\s+|$)/ig, " ");
+	t = t.replace(/(?:\s+|^)(?:The|of|is|to|bm|å…³äº|ä½œè€…|ä¹‹|ä¸€|ä»‹ç»|è¯„|çš„|ç»­)(?:\s+|$)/ig, " ");
 	var m = t.match(/\s*.+?(?:\s+|$)/ig);
 	if (m==null) {
 		_StoreToIndexDict(title, title, filename);
@@ -84,7 +84,7 @@ function StoreToIndexDict(title, filename)
 	}
 }
 
-//	µİ¹éÉú³ÉÄ¿Â¼ÎÄ¼ş
+//	é€’å½’ç”Ÿæˆç›®å½•æ–‡ä»¶
 function MakeFolderContent(hhc, folder, localfolder)
 {
 	if (!fso.FileExists(folder.Path+'/index.html'))
@@ -92,18 +92,18 @@ function MakeFolderContent(hhc, folder, localfolder)
 
 	hhc.Write(getFilteredResource("hhc_folderhead"));
 
-	//	´ÓhtmlÎÄ¼şÖĞÌáÈ¡Ä¿Â¼
+	//	ä»htmlæ–‡ä»¶ä¸­æå–ç›®å½•
 	if (!quiet)
 	WScript.Echo(localfolder);
 	var index = fso.OpenTextFile(folder.Path+'/index.html', ForReading, false);
 	var text = index.ReadAll();
 	index.Close();
 	index = null;
-	var m = text.match(/\s*\d*\s*\[(?:Ä¿Â¼|ÎÄ¼ş)\]\s*<a href='.*?'>.*?\s*<\/a>.*?/ig);
+	var m = text.match(/\s*\d*\s*\[(?:ç›®å½•|æ–‡ä»¶)\]\s*<a href='.*?'>.*?\s*<\/a>.*?/ig);
    	if (m!=null) {
 		for (var i = 0; i < m.length; ++i)
 		{
-			var item = m[i].match(/\s*\d*\s*\[(Ä¿Â¼|ÎÄ¼ş)\]\s*<a href='(.*?)'>(.*?)\s*<\/a>(.*?)/i);
+			var item = m[i].match(/\s*\d*\s*\[(ç›®å½•|æ–‡ä»¶)\]\s*<a href='(.*?)'>(.*?)\s*<\/a>(.*?)/i);
 			var classtype = item[1];
 			var filename = item[2];
 			var title = item[3];
@@ -111,14 +111,14 @@ function MakeFolderContent(hhc, folder, localfolder)
 			if (!fso.FileExists(folder.Path+"/"+filename))
 				continue;
 
-			//	ÌáÈ¡³öÒ»Ïî£¬´¦Àí±êÌâ
-			if (classtype=="Ä¿Â¼") {
+			//	æå–å‡ºä¸€é¡¹ï¼Œå¤„ç†æ ‡é¢˜
+			if (classtype=="ç›®å½•") {
 				var titlem = title.match(/^(.*?)(\s{2,})\(BM:\s+\w+\)$/i);
 				if (titlem!=null) {
 					title = titlem[1];
 				}
-			} else if (classtype=="ÎÄ¼ş") {
-				//	ÅĞ¶Ï±êÌâÊÇ·ñÍêÕû£¬·ñÔò³¢ÊÔ´ÓÎÄ¼şÖĞÌáÈ¡ÍêÕûµÄ±êÌâ
+			} else if (classtype=="æ–‡ä»¶") {
+				//	åˆ¤æ–­æ ‡é¢˜æ˜¯å¦å®Œæ•´ï¼Œå¦åˆ™å°è¯•ä»æ–‡ä»¶ä¸­æå–å®Œæ•´çš„æ ‡é¢˜
 				var titlem = title.match(/^(.*?)(\s{2,})(?:\w+|\(BM:\s+\w+\))$/i);
 				if (titlem==null) {
 					var tf = fso.OpenTextFile(folder.Path+"/"+filename, ForReading, false);
@@ -133,15 +133,15 @@ function MakeFolderContent(hhc, folder, localfolder)
 				}
 			} else {
 			}
-			//	Ğ´Èëhhc
+			//	å†™å…¥hhc
 			hhc.Write(getFilteredResource("hhc_object", title, dirname, localfolder+"/"+filename));
 
 			if (makeindex)
-			{	//	¼ÇÈëindexdict
+			{	//	è®°å…¥indexdict
 				StoreToIndexDict(title, localfolder+"/"+filename);
 			}
 
-			if ((classtype=="Ä¿Â¼")&&(fso.FolderExists(folder.Path+'/'+fso.GetParentFolderName(filename)))) {	//	µİ?
+			if ((classtype=="ç›®å½•")&&(fso.FolderExists(folder.Path+'/'+fso.GetParentFolderName(filename)))) {	//	é€’?
 				MakeFolderContent(hhc, fso.GetFolder(folder.Path+'/'+fso.GetParentFolderName(filename)), localfolder+'/'+fso.GetParentFolderName(filename));
 			}
 		}
@@ -150,7 +150,7 @@ function MakeFolderContent(hhc, folder, localfolder)
 }
 
 
-//	¼ì²éÃüÁîĞĞ²ÎÊı
+//	æ£€æŸ¥å‘½ä»¤è¡Œå‚æ•°
 function  CheckArguments()
 {
 	path = WScript.Arguments.Named.Item("d");
@@ -187,7 +187,7 @@ function  CheckArguments()
 
 	if ((path==null)&&(tgzfile==null))
 	{
-		WScript.Echo("ÕÒ²»µ½ÎÄ¼ş»òÄ¿Â¼");
+		WScript.Echo("æ‰¾ä¸åˆ°æ–‡ä»¶æˆ–ç›®å½•");
 		WScript.Quit(1);
 	}
 
@@ -195,16 +195,16 @@ function  CheckArguments()
 }
 
 ///////////////////////////////////////////////
-//	Ö÷³ÌĞò
+//	ä¸»ç¨‹åº
 ///////////////////////////////////////////////
 
 CheckArguments();
 
 if (tgzfile!=null)
-{	//	×Ô¶¯½âÑ¹
-	//	²éÕÒcygwin
+{	//	è‡ªåŠ¨è§£å‹
+	//	æŸ¥æ‰¾cygwin
 	shell.Environment("Process")("PATH") = shell.Environment("Process")("PATH")+";.;";
-	//	½âÑ¹
+	//	è§£å‹
 	var _tgzfile = tgzfile;
 //	_tgzfile = _tgzfile.replace(/\\/g, "\\\\");
 //	_tgzfile = _tgzfile.replace(/([A-Za-z]):/);
@@ -229,7 +229,7 @@ if (tgzfile!=null)
 
 	if (path==null)
 	{
-		WScript.Echo("ÕÒ²»µ½ÎÄ¼ş»òÄ¿Â¼");
+		WScript.Echo("æ‰¾ä¸åˆ°æ–‡ä»¶æˆ–ç›®å½•");
 		WScript.Quit(1);
 	}
 
@@ -239,19 +239,19 @@ if (tgzfile!=null)
 WScript.Echo("Analysis ", path);
 
 try 
-{	//	ÕÒ³ö¸Ã°å¿éµÄ±êÌâ
+{	//	æ‰¾å‡ºè¯¥æ¿å—çš„æ ‡é¢˜
 	var index = fso.OpenTextFile(path+"/index.html", ForReading, false);
 	var index_text = index.ReadAll();
 	index.Close();
 	index = null;
 	var temptitle = index_text.match(/<TITLE>(.*?)\s*<\/TITLE>/i);
 	if (temptitle.length==0) {
-		WScript.Echo("ÕÒ²»µ½±êÌâ");
+		WScript.Echo("æ‰¾ä¸åˆ°æ ‡é¢˜");
 		WScript.Quit(1);
 	}
 	title = temptitle[1];
 
-	//	È¥µôBMĞÅÏ¢
+	//	å»æ‰BMä¿¡æ¯
 	temptitle = index_text.match(/<TITLE>\s*(.*?)\s*\(.*\)\s*<\/TITLE>/i);
 	if (temptitle) {
 		title = temptitle[1];
@@ -264,7 +264,7 @@ catch(e)
 }
 
 try 
-{	//	Éú³Éhhp¹¤³ÌÎÄ¼ş
+{	//	ç”Ÿæˆhhpå·¥ç¨‹æ–‡ä»¶
 	var hhp = fso.CreateTextFile(path+"/"+dirname+".hhp", true);
 	if (makeindex&&makesearch) {
 		hhp.Write(getFilteredResource("hhp_file_if", title, dirname));
@@ -286,7 +286,7 @@ catch(e)
 
 indexdict = new ActiveXObject("Scripting.Dictionary"); 
 
-{	//	Éú³ÉhhcÄ¿Â¼ÎÄ¼ş
+{	//	ç”Ÿæˆhhcç›®å½•æ–‡ä»¶
 	var hhc = fso.CreateTextFile(path+"/"+dirname+".hhc", true);
 	hhc.Write(getFilteredResource("hhc_head", title, dirname));
 	hhc.Write(getFilteredResource("hhc_folderhead"));
@@ -301,7 +301,7 @@ indexdict = new ActiveXObject("Scripting.Dictionary");
 }
 
 if (makeindex)
-{	//	Éú³ÉhhkÎÄ¼ş
+{	//	ç”Ÿæˆhhkæ–‡ä»¶
 	var hhk = fso.CreateTextFile(path+"/"+dirname+".hhk", true);
 	hhk.Write(getFilteredResource("hhk_head"));
 
@@ -325,7 +325,7 @@ if (makeindex)
 }
 
 if (compile)
-{	//	³¢ÊÔ±àÒë
+{	//	å°è¯•ç¼–è¯‘
 	var hhcfile = shell.Environment("Process")("ProgramFiles")+"\\HTML Help Workshop\\hhc.exe";
 	if (!fso.FileExists(hhcfile))
 	{
@@ -348,7 +348,7 @@ if (compile)
 		{
 			WScript.Echo("Erase", path);
 			if (erasetemp)
-			{	//	Çå³ıÁÙÊ±ÎÄ¼ş
+			{	//	æ¸…é™¤ä¸´æ—¶æ–‡ä»¶
 				fso.DeleteFolder(path, true);
 			}
 		}

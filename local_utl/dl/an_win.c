@@ -59,7 +59,7 @@ char *outname;
 	char buf[2 * BUFSIZ], wbuf[1024 * 16 + 2];
 
 	if (strstr(outname, "..") != NULL) {
-		errlog("uudecode: ·Ç·¨ÎÄ¼şÃû!%s", outname);
+		errlog("uudecode: éæ³•æ–‡ä»¶å!%s", outname);
 		return -999;
 	}
 
@@ -315,38 +315,38 @@ filetohtml(char *from, char *to, int no, int isdir, int depth)
 				if (pic)
 					fprintf
 					    (fw,
-					     "¸½Í¼:\r\n<img src=\"%d/%s\"></img>\r\n",
+					     "é™„å›¾:\r\n<img src=\"%d/%s\"></img>\r\n",
 					     no, name);
 				else
 					fprintf(fw,
-						"¸½¼ş:\r\n<a href=\"%d/%s\">%s</a>\r\n",
+						"é™„ä»¶:\r\n<a href=\"%d/%s\">%s</a>\r\n",
 						no, name, name);
 
 				break;
 			case -1:
 			case -11:
 				fprintf(fw,
-					"ÕâÊÇÒ»¸ö¸½¼ş,µ«ÊÇÎŞ·¨½¨Á¢Ä¿Â¼!\r\n");
+					"è¿™æ˜¯ä¸€ä¸ªé™„ä»¶,ä½†æ˜¯æ— æ³•å»ºç«‹ç›®å½•!\r\n");
 				break;
 			case -2:
 			case -12:
-				fprintf(fw, "ÕâÊÇÒ»¸ö¸½¼ş,µ«ÊÇÎÄ¼şÃû¹ı³¤!\r\n");
+				fprintf(fw, "è¿™æ˜¯ä¸€ä¸ªé™„ä»¶,ä½†æ˜¯æ–‡ä»¶åè¿‡é•¿!\r\n");
 				break;
 			case -3:
-				fprintf(fw, "ÕâÊÇÒ»¸ö¸½¼ş,µ«ÊÇ½âÂëÊ§°Ü!\r\n");
+				fprintf(fw, "è¿™æ˜¯ä¸€ä¸ªé™„ä»¶,ä½†æ˜¯è§£ç å¤±è´¥!\r\n");
 				break;
 			}
 		} else
 			htmlline(fw, buf);
 	}
-	fprintf(fw, "<center><a href=javascript:history.go(-1)>·µ»Ø</a>");
+	fprintf(fw, "<center><a href=javascript:history.go(-1)>è¿”å›</a>");
 	if (no > 1)
-		fprintf(fw, "&nbsp;<a href=./%d%s>ÉÏÒ»Ïî</a>", no - 1,
+		fprintf(fw, "&nbsp;<a href=./%d%s>ä¸Šä¸€é¡¹</a>", no - 1,
 			isdir ? "/index.html" : ".html");
-	fprintf(fw, "&nbsp;<a href=./index.html>»Øµ½Ä¿Â¼</a>&nbsp;<a href=");
+	fprintf(fw, "&nbsp;<a href=./index.html>å›åˆ°ç›®å½•</a>&nbsp;<a href=");
 	for (i = 1; i < depth; i++)
 		fprintf(fw, "../");
-	fprintf(fw, "./index.html>Ê×Ò³</a>");
+	fprintf(fw, "./index.html>é¦–é¡µ</a>");
 	fclose(fr);
 	return fw;
 }
@@ -362,7 +362,7 @@ main(int n, char *arg[])
 	printf("process %s\n", board);
 	sprintf(dir, dl_path "/html");
 	my_mkdir(dir);
-	sprintf(tmp, "Ò»ËúºıÍ¿BBS ¾«»ªÇø");
+	sprintf(tmp, "ä¸€å¡Œç³Šæ¶‚BBS ç²¾ååŒº");
 	do_index(".", dir, tmp, 1, 0);
 	return 0;
 }
@@ -425,7 +425,7 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 						sprintf(path22, "%s/%d", path2,
 							no);
 						fprintf(fp2,
-							"%4d  [Ä¿Â¼] <a href='%d/index.html'>",
+							"%4d  [ç›®å½•] <a href='%d/index.html'>",
 							no, no);
 						sprintf(genbuf, "%-50.50s",
 							title);
@@ -435,7 +435,7 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 							       (path00)));
 						if (lastfp != NULL) {
 							fprintf(lastfp,
-								"&nbsp;<a href=%s/%d/index.html>ÏÂÒ»Ïî</a></center></body></html>\r\n",
+								"&nbsp;<a href=%s/%d/index.html>ä¸‹ä¸€é¡¹</a></center></body></html>\r\n",
 								lastisdir ? ".."
 								: ".", no);
 							fclose(lastfp);
@@ -451,7 +451,7 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 						no);
 					if (lastfp != NULL) {
 						fprintf(lastfp,
-							"&nbsp;<a href=%s/%d.html>ÏÂÒ»Ïî</a></center></body></html>\r\n",
+							"&nbsp;<a href=%s/%d.html>ä¸‹ä¸€é¡¹</a></center></body></html>\r\n",
 							lastisdir ? ".." : ".",
 							no);
 						fclose(lastfp);
@@ -461,7 +461,7 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 						       lastisdir, depth);
 					lastisdir = 0;
 					fprintf(fp2,
-						"%4d  [ÎÄ¼ş] <a href='%d.html'>",
+						"%4d  [æ–‡ä»¶] <a href='%d.html'>",
 						no, no);
 					sprintf(genbuf, "%-50.50s", title);
 					htmlline(fp2, genbuf);
@@ -477,18 +477,18 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 		fclose(fp);
 	}
 	fprintf(fp2,
-		"<hr width=560><a href=http://ytht.net><font color=green>Ò»ËúºıÍ¿ BBS</font></a>&nbsp;&nbsp;1999-2004.9.13&nbsp;&nbsp;</center></pre>\r\n");
+		"<hr width=560><a href=http://ytht.net><font color=green>ä¸€å¡Œç³Šæ¶‚ BBS</font></a>&nbsp;&nbsp;1999-2004.9.13&nbsp;&nbsp;</center></pre>\r\n");
 	fprintf(fp2, "<center>");
-	fprintf(fp2, "<a href=javascript:history.go(-1)>·µ»Ø</a>");
+	fprintf(fp2, "<a href=javascript:history.go(-1)>è¿”å›</a>");
 	if (depth > 1) {
 		if (thisno > 1)
-			fprintf(fp2, "&nbsp;<a href=../%d%s>ÉÏÒ»Ïî</a>",
+			fprintf(fp2, "&nbsp;<a href=../%d%s>ä¸Šä¸€é¡¹</a>",
 				thisno - 1, isdir ? "/index.html" : ".html");
 		fprintf(fp2,
-			"&nbsp;<a href=../index.html>»Øµ½Ä¿Â¼</a>&nbsp;<a href=");
+			"&nbsp;<a href=../index.html>å›åˆ°ç›®å½•</a>&nbsp;<a href=");
 		for (m = 1; m < depth; m++)
 			fprintf(fp2, "../");
-		fprintf(fp2, "index.html>Ê×Ò³</a>");
+		fprintf(fp2, "index.html>é¦–é¡µ</a>");
 	}
 	depth--;
 	if (depth)
@@ -571,7 +571,7 @@ char *outname;
 	char buf[2 * BUFSIZ], wbuf[1024 * 16 + 2];
 
 	if (strstr(outname, "..") != NULL) {
-		errlog("uudecode: ·Ç·¨ÎÄ¼şÃû!%s", outname);
+		errlog("uudecode: éæ³•æ–‡ä»¶å!%s", outname);
 		return -999;
 	}
 
@@ -823,38 +823,38 @@ filetohtml(char *from, char *to, int no, int isdir, int depth)
 				if (pic)
 					fprintf
 					    (fw,
-					     "¸½Í¼:\r\n<img src=\"%d/%s\"></img>\r\n",
+					     "é™„å›¾:\r\n<img src=\"%d/%s\"></img>\r\n",
 					     no, name);
 				else
 					fprintf(fw,
-						"¸½¼ş:\r\n<a href=\"%d/%s\">%s</a>\r\n",
+						"é™„ä»¶:\r\n<a href=\"%d/%s\">%s</a>\r\n",
 						no, name, name);
 
 				break;
 			case -1:
 			case -11:
 				fprintf(fw,
-					"ÕâÊÇÒ»¸ö¸½¼ş,µ«ÊÇÎŞ·¨½¨Á¢Ä¿Â¼!\r\n");
+					"è¿™æ˜¯ä¸€ä¸ªé™„ä»¶,ä½†æ˜¯æ— æ³•å»ºç«‹ç›®å½•!\r\n");
 				break;
 			case -2:
 			case -12:
-				fprintf(fw, "ÕâÊÇÒ»¸ö¸½¼ş,µ«ÊÇÎÄ¼şÃû¹ı³¤!\r\n");
+				fprintf(fw, "è¿™æ˜¯ä¸€ä¸ªé™„ä»¶,ä½†æ˜¯æ–‡ä»¶åè¿‡é•¿!\r\n");
 				break;
 			case -3:
-				fprintf(fw, "ÕâÊÇÒ»¸ö¸½¼ş,µ«ÊÇ½âÂëÊ§°Ü!\r\n");
+				fprintf(fw, "è¿™æ˜¯ä¸€ä¸ªé™„ä»¶,ä½†æ˜¯è§£ç å¤±è´¥!\r\n");
 				break;
 			}
 		} else
 			htmlline(fw, buf);
 	}
-	fprintf(fw, "<center><a href=javascript:history.go(-1)>·µ»Ø</a>");
+	fprintf(fw, "<center><a href=javascript:history.go(-1)>è¿”å›</a>");
 	if (no > 1)
-		fprintf(fw, "&nbsp;<a href=./%d%s>ÉÏÒ»Ïî</a>", no - 1,
+		fprintf(fw, "&nbsp;<a href=./%d%s>ä¸Šä¸€é¡¹</a>", no - 1,
 			isdir ? "/index.html" : ".html");
-	fprintf(fw, "&nbsp;<a href=./index.html>»Øµ½Ä¿Â¼</a>&nbsp;<a href=");
+	fprintf(fw, "&nbsp;<a href=./index.html>å›åˆ°ç›®å½•</a>&nbsp;<a href=");
 	for (i = 1; i < depth; i++)
 		fprintf(fw, "../");
-	fprintf(fw, "./index.html>Ê×Ò³</a>");
+	fprintf(fw, "./index.html>é¦–é¡µ</a>");
 	fclose(fr);
 	return fw;
 }
@@ -870,7 +870,7 @@ main(int n, char *arg[])
 	printf("process %s\n", board);
 	sprintf(dir, dl_path "/html");
 	my_mkdir(dir);
-	sprintf(tmp, "Ò»ËúºıÍ¿BBS ¾«»ªÇø");
+	sprintf(tmp, "ä¸€å¡Œç³Šæ¶‚BBS ç²¾ååŒº");
 	do_index(".", dir, tmp, 1, 0);
 	return 0;
 }
@@ -932,7 +932,7 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 						    || strstr(title, "<HIDE>"))
 							continue;
 						fprintf(fp2,
-							"%4d  [Ä¿Â¼] <a href='%d/index.html'>",
+							"%4d  [ç›®å½•] <a href='%d/index.html'>",
 							no, no);
 						sprintf(genbuf, "%-40.40s",
 							title);
@@ -942,7 +942,7 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 							       (path00)));
 						if (lastfp != NULL) {
 							fprintf(lastfp,
-								"&nbsp;<a href=%s/%d/index.html>ÏÂÒ»Ïî</a></center></body></html>\r\n",
+								"&nbsp;<a href=%s/%d/index.html>ä¸‹ä¸€é¡¹</a></center></body></html>\r\n",
 								lastisdir ? ".."
 								: ".", no);
 							fclose(lastfp);
@@ -958,7 +958,7 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 						no);
 					if (lastfp != NULL) {
 						fprintf(lastfp,
-							"&nbsp;<a href=%s/%d.html>ÏÂÒ»Ïî</a></center></body></html>\r\n",
+							"&nbsp;<a href=%s/%d.html>ä¸‹ä¸€é¡¹</a></center></body></html>\r\n",
 							lastisdir ? ".." : ".",
 							no);
 						fclose(lastfp);
@@ -968,7 +968,7 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 						       lastisdir, depth);
 					lastisdir = 0;
 					fprintf(fp2,
-						"%4d  [ÎÄ¼ş] <a href='%d.html'>",
+						"%4d  [æ–‡ä»¶] <a href='%d.html'>",
 						no, no);
 					sprintf(genbuf, "%-40.40s", title);
 					htmlline(fp2, genbuf);
@@ -984,18 +984,18 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 		fclose(fp);
 	}
 	fprintf(fp2,
-		"<hr width=560><a href=http://ytht.net><font color=green>Ò»ËúºıÍ¿ BBS</font></a>&nbsp;&nbsp;1999-2002&nbsp;&nbsp;</center></pre>\r\n");
+		"<hr width=560><a href=http://ytht.net><font color=green>ä¸€å¡Œç³Šæ¶‚ BBS</font></a>&nbsp;&nbsp;1999-2002&nbsp;&nbsp;</center></pre>\r\n");
 	fprintf(fp2, "<center>");
-	fprintf(fp2, "<a href=javascript:history.go(-1)>·µ»Ø</a>");
+	fprintf(fp2, "<a href=javascript:history.go(-1)>è¿”å›</a>");
 	if (depth > 1) {
 		if (thisno > 1)
-			fprintf(fp2, "&nbsp;<a href=../%d%s>ÉÏÒ»Ïî</a>",
+			fprintf(fp2, "&nbsp;<a href=../%d%s>ä¸Šä¸€é¡¹</a>",
 				thisno - 1, isdir ? "/index.html" : ".html");
 		fprintf(fp2,
-			"&nbsp;<a href=../index.html>»Øµ½Ä¿Â¼</a>&nbsp;<a href=");
+			"&nbsp;<a href=../index.html>å›åˆ°ç›®å½•</a>&nbsp;<a href=");
 		for (m = 1; m < depth; m++)
 			fprintf(fp2, "../");
-		fprintf(fp2, "index.html>Ê×Ò³</a>");
+		fprintf(fp2, "index.html>é¦–é¡µ</a>");
 	}
 	depth--;
 	if (depth)
@@ -1078,7 +1078,7 @@ char *outname;
 	char buf[2 * BUFSIZ], wbuf[1024 * 16 + 2];
 
 	if (strstr(outname, "..") != NULL) {
-		errlog("uudecode: ·Ç·¨ÎÄ¼şÃû!%s", outname);
+		errlog("uudecode: éæ³•æ–‡ä»¶å!%s", outname);
 		return -999;
 	}
 
@@ -1330,38 +1330,38 @@ filetohtml(char *from, char *to, int no, int isdir, int depth)
 				if (pic)
 					fprintf
 					    (fw,
-					     "¸½Í¼:\r\n<img src=\"%d/%s\"></img>\r\n",
+					     "é™„å›¾:\r\n<img src=\"%d/%s\"></img>\r\n",
 					     no, name);
 				else
 					fprintf(fw,
-						"¸½¼ş:\r\n<a href=\"%d/%s\">%s</a>\r\n",
+						"é™„ä»¶:\r\n<a href=\"%d/%s\">%s</a>\r\n",
 						no, name, name);
 
 				break;
 			case -1:
 			case -11:
 				fprintf(fw,
-					"ÕâÊÇÒ»¸ö¸½¼ş,µ«ÊÇÎŞ·¨½¨Á¢Ä¿Â¼!\r\n");
+					"è¿™æ˜¯ä¸€ä¸ªé™„ä»¶,ä½†æ˜¯æ— æ³•å»ºç«‹ç›®å½•!\r\n");
 				break;
 			case -2:
 			case -12:
-				fprintf(fw, "ÕâÊÇÒ»¸ö¸½¼ş,µ«ÊÇÎÄ¼şÃû¹ı³¤!\r\n");
+				fprintf(fw, "è¿™æ˜¯ä¸€ä¸ªé™„ä»¶,ä½†æ˜¯æ–‡ä»¶åè¿‡é•¿!\r\n");
 				break;
 			case -3:
-				fprintf(fw, "ÕâÊÇÒ»¸ö¸½¼ş,µ«ÊÇ½âÂëÊ§°Ü!\r\n");
+				fprintf(fw, "è¿™æ˜¯ä¸€ä¸ªé™„ä»¶,ä½†æ˜¯è§£ç å¤±è´¥!\r\n");
 				break;
 			}
 		} else
 			htmlline(fw, buf);
 	}
-	fprintf(fw, "<center><a href=javascript:history.go(-1)>·µ»Ø</a>");
+	fprintf(fw, "<center><a href=javascript:history.go(-1)>è¿”å›</a>");
 	if (no > 1)
-		fprintf(fw, "&nbsp;<a href=./%d%s>ÉÏÒ»Ïî</a>", no - 1,
+		fprintf(fw, "&nbsp;<a href=./%d%s>ä¸Šä¸€é¡¹</a>", no - 1,
 			isdir ? "/index.html" : ".html");
-	fprintf(fw, "&nbsp;<a href=./index.html>»Øµ½Ä¿Â¼</a>&nbsp;<a href=");
+	fprintf(fw, "&nbsp;<a href=./index.html>å›åˆ°ç›®å½•</a>&nbsp;<a href=");
 	for (i = 1; i < depth; i++)
 		fprintf(fw, "../");
-	fprintf(fw, "./index.html>Ê×Ò³</a>");
+	fprintf(fw, "./index.html>é¦–é¡µ</a>");
 	fclose(fr);
 	return fw;
 }
@@ -1377,7 +1377,7 @@ main(int n, char *arg[])
 	printf("process %s\n", board);
 	sprintf(dir, dl_path "/html");
 	my_mkdir(dir);
-	sprintf(tmp, "Ò»ËúºıÍ¿BBS ¾«»ªÇø");
+	sprintf(tmp, "ä¸€å¡Œç³Šæ¶‚BBS ç²¾ååŒº");
 	do_index(".", dir, tmp, 1, 0);
 	return 0;
 }
@@ -1439,7 +1439,7 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 						    || strstr(title, "<HIDE>"))
 							continue;
 						fprintf(fp2,
-							"%4d  [Ä¿Â¼] <a href='%d/index.html'>",
+							"%4d  [ç›®å½•] <a href='%d/index.html'>",
 							no, no);
 						sprintf(genbuf, "%-40.40s",
 							title);
@@ -1449,7 +1449,7 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 							       (path00)));
 						if (lastfp != NULL) {
 							fprintf(lastfp,
-								"&nbsp;<a href=%s/%d/index.html>ÏÂÒ»Ïî</a></center></body></html>\r\n",
+								"&nbsp;<a href=%s/%d/index.html>ä¸‹ä¸€é¡¹</a></center></body></html>\r\n",
 								lastisdir ? ".."
 								: ".", no);
 							fclose(lastfp);
@@ -1465,7 +1465,7 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 						no);
 					if (lastfp != NULL) {
 						fprintf(lastfp,
-							"&nbsp;<a href=%s/%d.html>ÏÂÒ»Ïî</a></center></body></html>\r\n",
+							"&nbsp;<a href=%s/%d.html>ä¸‹ä¸€é¡¹</a></center></body></html>\r\n",
 							lastisdir ? ".." : ".",
 							no);
 						fclose(lastfp);
@@ -1475,7 +1475,7 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 						       lastisdir, depth);
 					lastisdir = 0;
 					fprintf(fp2,
-						"%4d  [ÎÄ¼ş] <a href='%d.html'>",
+						"%4d  [æ–‡ä»¶] <a href='%d.html'>",
 						no, no);
 					sprintf(genbuf, "%-40.40s", title);
 					htmlline(fp2, genbuf);
@@ -1491,18 +1491,18 @@ do_index(char *path0, char *path2, char *title0, int thisno, int isdir)
 		fclose(fp);
 	}
 	fprintf(fp2,
-		"<hr width=560><a href=http://ytht.net><font color=green>Ò»ËúºıÍ¿ BBS</font></a>&nbsp;&nbsp;1999-2002&nbsp;&nbsp;</center></pre>\r\n");
+		"<hr width=560><a href=http://ytht.net><font color=green>ä¸€å¡Œç³Šæ¶‚ BBS</font></a>&nbsp;&nbsp;1999-2002&nbsp;&nbsp;</center></pre>\r\n");
 	fprintf(fp2, "<center>");
-	fprintf(fp2, "<a href=javascript:history.go(-1)>·µ»Ø</a>");
+	fprintf(fp2, "<a href=javascript:history.go(-1)>è¿”å›</a>");
 	if (depth > 1) {
 		if (thisno > 1)
-			fprintf(fp2, "&nbsp;<a href=../%d%s>ÉÏÒ»Ïî</a>",
+			fprintf(fp2, "&nbsp;<a href=../%d%s>ä¸Šä¸€é¡¹</a>",
 				thisno - 1, isdir ? "/index.html" : ".html");
 		fprintf(fp2,
-			"&nbsp;<a href=../index.html>»Øµ½Ä¿Â¼</a>&nbsp;<a href=");
+			"&nbsp;<a href=../index.html>å›åˆ°ç›®å½•</a>&nbsp;<a href=");
 		for (m = 1; m < depth; m++)
 			fprintf(fp2, "../");
-		fprintf(fp2, "index.html>Ê×Ò³</a>");
+		fprintf(fp2, "index.html>é¦–é¡µ</a>");
 	}
 	depth--;
 	if (depth)

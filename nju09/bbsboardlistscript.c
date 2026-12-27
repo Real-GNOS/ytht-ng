@@ -106,7 +106,7 @@ oneboardscript(struct boardmem *brd)
 
 	ptr = userid_str(bm2str(bmbuf, &(brd->header)));
 	if (!*ptr)
-		printf("'ÉÐÎÞ°æÖ÷',");
+		printf("'å°šæ— ç‰ˆä¸»',");
 	else
 		printf("'%s',", ptr);
 	printf("'%s ',", scriptstr(boardaux->intro));
@@ -123,7 +123,7 @@ oneboardscript(struct boardmem *brd)
 		for (i = 0; i < limit; i++) {
 			struct lastmark *lm = &boardaux->lastmark[i];
 			printf("new alm(%d,'%s%s','%s')",
-			       lm->thread, (lm->marked) ? "¡ï" : "¡¤",
+			       lm->thread, (lm->marked) ? "â˜…" : "Â·",
 			       scriptstr(lm->title), lm->authors);
 			if (i < limit - 1)
 				printf(",");

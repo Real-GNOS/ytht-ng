@@ -1,6 +1,6 @@
 #ifndef __UTMP_H
 #define __UTMP_H
-#define CLUB_SIZE      4	/* 4 * sizeof(int) ÎªÍêÈ« close clubÊıÄ¿ÉÏÏŞ */
+#define CLUB_SIZE      4	/* 4 * sizeof(int) ä¸ºå®Œå…¨ close clubæ•°ç›®ä¸Šé™ */
 #define MAXFRIENDS (200)
 #define MAXREJECTS (32)
 

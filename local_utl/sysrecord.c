@@ -39,10 +39,10 @@ char *filepath, *filepath2, *nboard, *posttitle;
 		return;
 	}
 
-	fprintf(of, "·¢ĞÅÈË: deliver (×Ô¶¯·¢ĞÅÏµÍ³), ĞÅÇø: %s\n", nboard);
-	fprintf(of, "±ê  Ìâ: %s\n", posttitle);
-	fprintf(of, "·¢ĞÅÕ¾: ×Ô¶¯·¢ĞÅÏµÍ³ (%24.24s)\n\n", ctime(&now));
-	fprintf(of, "¡¾´ËÆªÎÄÕÂÊÇÓÉ×Ô¶¯·¢ĞÅÏµÍ³ËùÕÅÌù¡¿\n\n");
+	fprintf(of, "å‘ä¿¡äºº: deliver (è‡ªåŠ¨å‘ä¿¡ç³»ç»Ÿ), ä¿¡åŒº: %s\n", nboard);
+	fprintf(of, "æ ‡  é¢˜: %s\n", posttitle);
+	fprintf(of, "å‘ä¿¡ç«™: è‡ªåŠ¨å‘ä¿¡ç³»ç»Ÿ (%24.24s)\n\n", ctime(&now));
+	fprintf(of, "ã€æ­¤ç¯‡æ–‡ç« æ˜¯ç”±è‡ªåŠ¨å‘ä¿¡ç³»ç»Ÿæ‰€å¼ è´´ã€‘\n\n");
 	while (fgets(buf, 256, inf) != NULL)
 		fprintf(of, "%s", buf);
 	fclose(inf);
@@ -100,7 +100,7 @@ char *filename, *owner, *nboard, *posttitle;
 
 	if (search_record
 	    (MY_BBS_HOME "/" BOARDS, &fh, sizeof (fh), cmpbnames, nboard) <= 0) {
-		printf("%s ÌÖÂÛÇøÕÒ²»µ½", nboard);
+		printf("%s è®¨è®ºåŒºæ‰¾ä¸åˆ°", nboard);
 		return -1;
 	}
 	post_cross(filename, nboard, posttitle, owner);
@@ -118,7 +118,7 @@ char *title;
 
 	sprintf(fname, "tmp/security.%s", owner);
 	if ((se = fopen(fname, "w")) != NULL) {
-		fprintf(se, "ÏµÍ³°²È«¼ÇÂ¼ÏµÍ³\n\033[1mÔ­Òò£º%s\033[m\n", str);
+		fprintf(se, "ç³»ç»Ÿå®‰å…¨è®°å½•ç³»ç»Ÿ\n\033[1måŸå› ï¼š%s\033[m\n", str);
 		fclose(se);
 		postfile(fname, owner, "syssecurity", title);
 		unlink(fname);

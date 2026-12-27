@@ -96,12 +96,12 @@ indb(char *ptr, int n)
 	return db;
 }
 
-//measureLine È¡µÃÒ»¸öÏÔÊ¾ĞĞµÄÄÚÈİ, ×î´óÏÔÊ¾¿í¶È maxwidth, ·µ»ØÖµÎª×Ö½ÚÊı
-//p0 ËùÖ¸ÏòÄÚÈİÈô°üº¬ '\n', '\r' ×Ö·û, Ôò measureLine ²»»á¿ç¹ıÕâĞ©×Ö·û.
-//Èô p0 ËùÖ¸Ïò×Ö·û´®°üº¬ '\t', »á¶Ô '\t' ½øĞĞ¿í¶È½âÊÍ.
-//cutmode = 0: ÇĞ¶Ïµ½ÉÏÒ»´ÊÊ×, µ«ÊÇÈç¹û´ÊÊ×ÔÚ 0, Ôò²»»Øµ½´ÊÊ×
-//cutmode = 1: ÇĞ¶Ï»Øµ½ÉÏÒ»´ÊÊ×, ²»¹Ü´ÊÊ×ÊÇ·ñÔÚ 0
-//cutmode = 2: ²»°´ÕÕ´ÊÇĞ¶Ï
+//measureLine å–å¾—ä¸€ä¸ªæ˜¾ç¤ºè¡Œçš„å†…å®¹, æœ€å¤§æ˜¾ç¤ºå®½åº¦ maxwidth, è¿”å›å€¼ä¸ºå­—èŠ‚æ•°
+//p0 æ‰€æŒ‡å‘å†…å®¹è‹¥åŒ…å« '\n', '\r' å­—ç¬¦, åˆ™ measureLine ä¸ä¼šè·¨è¿‡è¿™äº›å­—ç¬¦.
+//è‹¥ p0 æ‰€æŒ‡å‘å­—ç¬¦ä¸²åŒ…å« '\t', ä¼šå¯¹ '\t' è¿›è¡Œå®½åº¦è§£é‡Š.
+//cutmode = 0: åˆ‡æ–­åˆ°ä¸Šä¸€è¯é¦–, ä½†æ˜¯å¦‚æœè¯é¦–åœ¨ 0, åˆ™ä¸å›åˆ°è¯é¦–
+//cutmode = 1: åˆ‡æ–­å›åˆ°ä¸Šä¸€è¯é¦–, ä¸ç®¡è¯é¦–æ˜¯å¦åœ¨ 0
+//cutmode = 2: ä¸æŒ‰ç…§è¯åˆ‡æ–­
 int
 measureLine(char *p0, int size, int maxwidth, int cutmode, int *width)
 {
@@ -140,7 +140,7 @@ measureLine(char *p0, int size, int maxwidth, int cutmode, int *width)
 			db = 0;
 			lastspace = i + 1;
 		}
-		//ÕâÀïÓ¦¸ÃÖ»ÓĞ w == maxwidth, ²»»á·¢Éú w > maxwidth
+		//è¿™é‡Œåº”è¯¥åªæœ‰ w == maxwidth, ä¸ä¼šå‘ç”Ÿ w > maxwidth
 		if (w >= maxwidth) {
 			if (db) {
 				*width = w - 1;
@@ -235,7 +235,7 @@ reflow(struct textLine *ln, int tillend)
 			if (nextln->next)
 				nextln->next->prev = ln;
 			keepSelect(ln);
-			*ln = *nextln;	//curline ¿ÉÄÜÕıÖ¸Ïò ln, ËùÒÔÊÍ·Å nextln ¶ø²»ÊÇ ln
+			*ln = *nextln;	//curline å¯èƒ½æ­£æŒ‡å‘ ln, æ‰€ä»¥é‡Šæ”¾ nextln è€Œä¸æ˜¯ ln
 			free(nextln);
 			ln->changed = 1;
 			continue;
@@ -243,7 +243,7 @@ reflow(struct textLine *ln, int tillend)
 		len = min(MAXLINELEN - ln->len, nextln->len);
 		if (len) {
 			memcpy(ln->text + ln->len, nextln->text, len);
-			//´ÓÏÂÒ»ĞĞ×¥È¡µÄ×Ö·ûÊı
+			//ä»ä¸‹ä¸€è¡ŒæŠ“å–çš„å­—ç¬¦æ•°
 			len =
 			    measureLine(ln->text, ln->len + len, MAXLINELEN, 0,
 					&i) - ln->len;
@@ -338,16 +338,16 @@ editMsgLine(struct edit *edit)
 		ck = 0;
 	}
 	move(t_lines - 1, 0);
-	prints("\033[1;33;44m¡¾%s¡¿",
-	       havenewmail ? "\033[5;32mĞÅ\033[m\033[1;33;44m" : "  ");
-	prints("¡¾%s¡¿",
+	prints("\033[1;33;44mã€%sã€‘",
+	       havenewmail ? "\033[5;32mä¿¡\033[m\033[1;33;44m" : "  ");
+	prints("ã€%sã€‘",
 	       have_msg_unread ? "\033[5;32mMSG\033[m\033[1;33;44m" : "   ");
-	prints(" \033[31mCtrl-Q\033[33m Çó¾È ");
+	prints(" \033[31mCtrl-Q\033[33m æ±‚æ•‘ ");
 	prints
-	    ("×´Ì¬ [\033[32m%s\033[33m][\033[32m%d\033[33m,\033[32m%d\033[33m][\033[32m%s\033[33m][\033[32m%s\033[33m] ",
+	    ("çŠ¶æ€ [\033[32m%s\033[33m][\033[32m%d\033[33m,\033[32m%d\033[33m][\033[32m%s\033[33m][\033[32m%s\033[33m] ",
 	     edit->overwrite ? "Rep" : "Ins", edit->line + 1,
 	     edit->col + 1, "X", editview ? " " : "~");
-	prints("Ê±¼ä\033[1;33;44m¡¾\033[1;32m%16s\033[33m¡¿     \033[m",
+	prints("æ—¶é—´\033[1;33;44mã€\033[1;32m%16s\033[33mã€‘     \033[m",
 	       Ctime(now_t));
 }
 
@@ -432,7 +432,7 @@ preview(struct edit *edit)
 	edit->redrawall = 1;
 	move(t_lines - 1, 0);
 	prints
-	    ("\033[1;33;44mÒÑÏÔÊ¾²ÊÉ«±à¼­³É¹û£¬Çë°´ÈÎÒâ¼ü·µ»Ø±à¼­»­Ãæ...\033[0m");
+	    ("\033[1;33;44må·²æ˜¾ç¤ºå½©è‰²ç¼–è¾‘æˆæœï¼Œè¯·æŒ‰ä»»æ„é”®è¿”å›ç¼–è¾‘ç”»é¢...\033[0m");
 	igetkey();
 }
 
@@ -457,10 +457,10 @@ editSelect(struct edit *edit)
 	}
 	if (!ln) {
 #if 0
-		//ÕâÀïÏÈ´¦ÀíÒ»ÏÂ»òĞíµÄ´úÂë´íÎó, Ô­ÔòÉÏ, Èç¹ûÓĞ±»Ñ¡ÔñµÄÇøÓò, 
-		//¾ÍÓ¦¸ÃÓĞ selected = 1 µÄĞĞ´æÔÚ
+		//è¿™é‡Œå…ˆå¤„ç†ä¸€ä¸‹æˆ–è®¸çš„ä»£ç é”™è¯¯, åŸåˆ™ä¸Š, å¦‚æœæœ‰è¢«é€‰æ‹©çš„åŒºåŸŸ, 
+		//å°±åº”è¯¥æœ‰ selected = 1 çš„è¡Œå­˜åœ¨
 		if (hasmark) {
-			errlog("´íÎóµÄ selected ±ê¼Ç!");
+			errlog("é”™è¯¯çš„ selected æ ‡è®°!");
 			ln = edit->firstline;
 			while (ln) {
 				if (ln->selected) {
@@ -471,12 +471,12 @@ editSelect(struct edit *edit)
 			}
 		}
 #endif
-		//Ñ¡Ôñµ±Ç°ĞĞ
+		//é€‰æ‹©å½“å‰è¡Œ
 		edit->curline->selected = 1;
 		edit->curline->changed = 1;
 		return;
 	}
-	//Èç¹ûÔÚÑ¡ÔñÇøÓòµÄÁìÍ·ĞĞ½øĞĞ²Ù×÷, ÔòÈ¡ÏûÑ¡ÔñÇø
+	//å¦‚æœåœ¨é€‰æ‹©åŒºåŸŸçš„é¢†å¤´è¡Œè¿›è¡Œæ“ä½œ, åˆ™å–æ¶ˆé€‰æ‹©åŒº
 	if (ln == edit->curline) {
 		while (ln && ln->selected) {
 			ln->selected = 0;
@@ -485,11 +485,11 @@ editSelect(struct edit *edit)
 		}
 		return;
 	}
-	//Èç¹ûÁìÍ·ĞĞÔÚ curline Ö®ºó             
+	//å¦‚æœé¢†å¤´è¡Œåœ¨ curline ä¹‹å             
 	if (passed) {
 		ln2 = edit->curline;
 		while (!ln2->selected) {
-			ln2->selected = 2;	//²»ÊÇÁìÍ·ĞĞ, ¸³ÖµÎª 2
+			ln2->selected = 2;	//ä¸æ˜¯é¢†å¤´è¡Œ, èµ‹å€¼ä¸º 2
 			ln2->changed = 1;
 			ln2 = ln2->next;
 		}
@@ -501,7 +501,7 @@ editSelect(struct edit *edit)
 		}
 		return;
 	}
-	//Èç¹ûµ±Ç°ĞĞÔÚÁìÍ·ĞĞÖ®ºó
+	//å¦‚æœå½“å‰è¡Œåœ¨é¢†å¤´è¡Œä¹‹å
 	ln = ln->next;
 	while (1) {
 		if (!ln->selected) {
@@ -547,7 +547,7 @@ deleteSelect(struct edit *edit)
 	}
 	if (!ln)
 		return;
-	//½« curline ÒÆ¹ıÀ´, ·ñÔò reflow »áÓĞÎÊÌâµÃ
+	//å°† curline ç§»è¿‡æ¥, å¦åˆ™ reflow ä¼šæœ‰é—®é¢˜å¾—
 	if (!passed) {
 		while (edit->curline != ln) {
 			edit->curline = edit->curline->prev;
@@ -592,7 +592,7 @@ copySelect(struct edit *edit)
 	}
 }
 
-//¶Ô¼´½«É¾³ıµÄĞĞ£¬Èç¹û¸ÃĞĞÎª±»Ñ¡ÔñÇøµÄÊ×ĞĞ£¬ÔòÒª½«Ê×ĞĞ±ê¼Ç×ªÒÆ
+//å¯¹å³å°†åˆ é™¤çš„è¡Œï¼Œå¦‚æœè¯¥è¡Œä¸ºè¢«é€‰æ‹©åŒºçš„é¦–è¡Œï¼Œåˆ™è¦å°†é¦–è¡Œæ ‡è®°è½¬ç§»
 static void
 keepSelect(struct textLine *ln)
 {
@@ -615,9 +615,9 @@ insertToFile(struct edit *edit)
 	if (!ln) {
 		ln = edit->firstline;
 		full = 1;
-		ptr = "°ÑÕûÆªÎÄÕÂĞ´Èë¼ôÌù²¾µÚ¼¸Ò³? (0-7) (Q È¡Ïû) [0]: ";
+		ptr = "æŠŠæ•´ç¯‡æ–‡ç« å†™å…¥å‰ªè´´ç°¿ç¬¬å‡ é¡µ? (0-7) (Q å–æ¶ˆ) [0]: ";
 	} else
-		ptr = "°Ñ±ê¼Ç¿éĞ´Èë¼ôÌù²¾µÚ¼¸Ò³? (0-7) (Q È¡Ïû) [0]: ";
+		ptr = "æŠŠæ ‡è®°å—å†™å…¥å‰ªè´´ç°¿ç¬¬å‡ é¡µ? (0-7) (Q å–æ¶ˆ) [0]: ";
 	getdata(t_lines - 1, 0, ptr, ans, 2, DOECHO, YEA);
 	if (ans[0] == 'Q')
 		return;
@@ -631,7 +631,7 @@ insertToFile(struct edit *edit)
 	fp = fopen(filename, "w");
 	if (!fp) {
 		move(t_lines - 1, 0);
-		prints("ÎŞ·¨´ò¿ª¼ôÌù²¾µÚ %s Ò³£¡\t\t\t", ans);
+		prints("æ— æ³•æ‰“å¼€å‰ªè´´ç°¿ç¬¬ %s é¡µï¼\t\t\t", ans);
 		igetkey();
 		return;
 	}
@@ -643,7 +643,7 @@ insertToFile(struct edit *edit)
 	}
 	fclose(fp);
 	move(t_lines - 1, 0);
-	prints("ÒÑĞ´Èë¼ôÌù²¾µÚ %s Ò³¡£\t\t\t", ans);
+	prints("å·²å†™å…¥å‰ªè´´ç°¿ç¬¬ %s é¡µã€‚\t\t\t", ans);
 	igetkey();
 }
 
@@ -653,7 +653,7 @@ insertFromFile(struct edit *edit)
 	char ans[3], ch, filename[STRLEN];
       struct mmapfile mf = { ptr:NULL };
 	int n;
-	getdata(t_lines - 1, 0, "µ¼Èë¼ôÌù²¾µÚ¼¸Ò³? (0-7) (Q È¡Ïû) [0]: ", ans,
+	getdata(t_lines - 1, 0, "å¯¼å…¥å‰ªè´´ç°¿ç¬¬å‡ é¡µ? (0-7) (Q å–æ¶ˆ) [0]: ", ans,
 		2, DOECHO, YEA);
 	if (ans[0] == 'Q')
 		return;
@@ -682,7 +682,7 @@ insertFromFile(struct edit *edit)
 	MMAP_END mmapfile(NULL, &mf);
 	redraw(edit);
 	move(t_lines - 1, 0);
-	prints("ÒÑµ¼Èë¼ôÌù²¾µÚ %s Ò³¡£\t\t\t", ans);
+	prints("å·²å¯¼å…¥å‰ªè´´ç°¿ç¬¬ %s é¡µã€‚\t\t\t", ans);
 	igetkey();
 }
 
@@ -698,7 +698,7 @@ doEditESCKey(struct edit *edit, int arg)
 	case 'B':
 		move(t_lines - 1, 0);
 		prints
-		    ("\033[1;33;44m±³¾°ÑÕÉ«? 0)ºÚ 1)ºì 2)ÂÌ 3)»Æ 4)ÉîÀ¶ 5)·Ûºì 6)Ç³À¶ 7)°×\033[0m");
+		    ("\033[1;33;44mèƒŒæ™¯é¢œè‰²? 0)é»‘ 1)çº¢ 2)ç»¿ 3)é»„ 4)æ·±è“ 5)ç²‰çº¢ 6)æµ…è“ 7)ç™½\033[0m");
 		i = igetkey() - '0';
 		if (i < 0 || i > 7)
 			break;
@@ -708,7 +708,7 @@ doEditESCKey(struct edit *edit, int arg)
 	case 'F':
 		move(t_lines - 1, 0);
 		prints
-		    ("\033[1;33;44mÇ°¾°ÑÕÉ«? 0)ºÚ 1)ºì 2)ÂÌ 3)»Æ 4)ÉîÀ¶ 5)·Ûºì 6)Ç³À¶ 7)°×\033[0m");
+		    ("\033[1;33;44må‰æ™¯é¢œè‰²? 0)é»‘ 1)çº¢ 2)ç»¿ 3)é»„ 4)æ·±è“ 5)ç²‰çº¢ 6)æµ…è“ 7)ç™½\033[0m");
 		i = igetkey() - '0';
 		if (i < 0 || i > 7)
 			break;
@@ -923,7 +923,7 @@ doEditKey(struct edit *edit, int key)
 			break;
 		}
 		doEditKey(edit, KEY_LEFT);
-		//¼ÌĞøÖ´ĞĞ KEY_DEL
+		//ç»§ç»­æ‰§è¡Œ KEY_DEL
 	case Ctrl('D'):
 	case KEY_DEL:
 		edit->curline->changed = 1;
@@ -1155,7 +1155,7 @@ searchStr(struct edit *edit)
 {
 	char tmp[STRLEN];
 	tmp[0] = '\0';
-	getdata(t_lines - 1, 0, "ËÑÑ°×Ö´®: ", tmp, 65, DOECHO, 0);
+	getdata(t_lines - 1, 0, "æœå¯»å­—ä¸²: ", tmp, 65, DOECHO, 0);
 	if (tmp[0] == '\0')
 		return;
 	else
@@ -1208,7 +1208,7 @@ gotoline(struct edit *edit)
 	int line, linecur, gline;
 	int i;
 	tmp[0] = '\0';
-	getdata(t_lines - 1, 0, "Ìø×ªµ½ÄÄĞĞ: ", tmp, 10, DOECHO, 0);
+	getdata(t_lines - 1, 0, "è·³è½¬åˆ°å“ªè¡Œ: ", tmp, 10, DOECHO, 0);
 	if (tmp[0] == '\0')
 		return;
 	gline = atoi(tmp);
@@ -1285,7 +1285,7 @@ int i;
 }
 
 /* ----------------------------------------------------- */
-/* ±à¼­´¦Àí£ºÖ÷³ÌÊ½¡¢¼üÅÌ´¦Àí				 */
+/* ç¼–è¾‘å¤„ç†ï¼šä¸»ç¨‹å¼ã€é”®ç›˜å¤„ç†				 */
 /* ----------------------------------------------------- */
 
 /* input tool */
@@ -1293,45 +1293,45 @@ static void
 input_tools(struct edit *edit)
 {
 	const char *msg =
-	    "ÄÚÂëÊäÈë¹¤¾ß: 1.¼Ó¼õ³Ë³ı  2.Ò»¶şÈıËÄ  3.£Á£Â£Ã£Ä  4.ºáÊúĞ±»¡ £¿[Q]";
+	    "å†…ç è¾“å…¥å·¥å…·: 1.åŠ å‡ä¹˜é™¤  2.ä¸€äºŒä¸‰å››  3.ï¼¡ï¼¢ï¼£ï¼¤  4.æ¨ªç«–æ–œå¼§ ï¼Ÿ[Q]";
 	const char *ansi1[7][10] = {
-		{"£«", "£­", "¡Á", "¡Â", "¡À", "¡ß", "¡à", "¡Ê", "¡Ô", "¡Ø"},
-		{"¡Æ", "¡Ç", "¡È", "¡É", "¡Ò", "¡Ó", "¡Ã", "¡Ä", "¡Å", "¡Ë"},
-		{"¡Õ", "¡Ö", "¡×", "¡Ù", "¡Ú", "¡Û", "¡Ü", "¡İ", "¡Ş", "¡Ï"},
-		{"¡²", "¡³", "£¨", "£©", "¡´", "¡µ", "¡¶", "¡·", "¡¸", "¡¹"},
-		{"¡º", "¡»", "¡¼", "¡½", "¡¾", "¡¿", "£Û", "£İ", "£û", "£ı"},
-		{"¦à", "¦á", "¦â", "¦ã", "¦ä", "¦å", "¦æ", "¦ç", "¦è", "¦é"},
-		{"¦ê", "¦ë", "¦î", "¦ï", "¦ğ", "¦ñ", "¡®", "¡¯", "¡°", "¡±"}
+		{"ï¼‹", "ï¼", "Ã—", "Ã·", "Â±", "âˆµ", "âˆ´", "âˆˆ", "â‰¡", "âˆ"},
+		{"âˆ‘", "âˆ", "âˆª", "âˆ©", "âˆ«", "âˆ®", "âˆ¶", "âˆ§", "âˆ¨", "âˆ·"},
+		{"â‰Œ", "â‰ˆ", "âˆ½", "â‰ ", "â‰®", "â‰¯", "â‰¤", "â‰¥", "âˆ", "âˆ "},
+		{"ã€”", "ã€•", "ï¼ˆ", "ï¼‰", "ã€ˆ", "ã€‰", "ã€Š", "ã€‹", "ã€Œ", "ã€"},
+		{"ã€", "ã€", "ã€–", "ã€—", "ã€", "ã€‘", "ï¼»", "ï¼½", "ï½›", "ï½"},
+		{"ï¸µ", "ï¸¶", "ï¸¹", "ï¸º", "ï¸¿", "ï¹€", "ï¸½", "ï¸¾", "ï¹", "ï¹‚"},
+		{"ï¹ƒ", "ï¹„", "ï¸»", "ï¸¼", "ï¸·", "ï¸¸", "â€˜", "â€™", "â€œ", "â€"}
 	};
 
 	const char *ansi2[7][10] = {
-		{"¢±", "¢²", "¢³", "¢´", "¢µ", "¢¶", "¢·", "¢¸", "¢¹", "¢º"},
-		{"¢»", "¢¼", "¢½", "¢¾", "¢¿", "¢À", "¢Á", "¢Â", "¢Ã", "¢Ä"},
-		{"¢Å", "¢Æ", "¢Ç", "¢È", "¢É", "¢Ê", "¢Ë", "¢Ì", "¢Í", "¢Î"},
-		{"¢Ù", "¢Ú", "¢Û", "¢Ü", "¢İ", "¢Ş", "¢ß", "¢à", "¢á", "¢â"},
-		{"¢å", "¢æ", "¢ç", "¢è", "¢é", "¢ê", "¢ë", "¢ì", "¢í", "¢î"},
-		{"¢¡", "¢¢", "¢£", "¢¤", "¢¥", "¢¦", "¢§", "¢¨", "¢©", "¢ª"},
-		{"¢ñ", "¢ò", "¢ó", "¢ô", "¢õ", "¢ö", "¢÷", "¢ø", "¢ù", "¢ú"},
+		{"â’ˆ", "â’‰", "â’Š", "â’‹", "â’Œ", "â’", "â’", "â’", "â’", "â’‘"},
+		{"â’’", "â’“", "â’”", "â’•", "â’–", "â’—", "â’˜", "â’™", "â’š", "â’›"},
+		{"â‘´", "â‘µ", "â‘¶", "â‘·", "â‘¸", "â‘¹", "â‘º", "â‘»", "â‘¼", "â‘½"},
+		{"â‘ ", "â‘¡", "â‘¢", "â‘£", "â‘¤", "â‘¥", "â‘¦", "â‘§", "â‘¨", "â‘©"},
+		{"ãˆ ", "ãˆ¡", "ãˆ¢", "ãˆ£", "ãˆ¤", "ãˆ¥", "ãˆ¦", "ãˆ§", "ãˆ¨", "ãˆ©"},
+		{"â…°", "â…±", "â…²", "â…³", "â…´", "â…µ", "â…¶", "â…·", "â…¸", "â…¹"},
+		{"â… ", "â…¡", "â…¢", "â…£", "â…¤", "â…¥", "â…¦", "â…§", "â…¨", "â…©"},
 	};
 
 	const char *ansi3[7][10] = {
-		{"¦¡", "¦¢", "¦£", "¦¤", "¦¥", "¦¦", "¦§", "¦¨", "¦©", "¦ª"},
-		{"¦«", "¦¬", "¦­", "¦®", "¦¯", "¦°", "¦±", "¦²", "¦³", "¦´"},
-		{"¦µ", "¦¶", "¦·", "¦¸", "¦Á", "¦Â", "¦Ã", "¦Ä", "¦Å", "¦Æ"},
-		{"¦Ç", "¦È", "¦É", "¦Ê", "¦Ë", "¦Ì", "¦Í", "¦Î", "¦Ï", "¦Ğ"},
-		{"¦Ñ", "¦Ò", "¦Ó", "¦Ô", "¦Õ", "¦Ö", "¦×", "¦×", "¦Ø", "©J"},
-		{"©Y", "©K", "©L", "©M", "©N", "©O", "©P", "©‰", "©Š", "©‹"},
-		{"©Œ", "©", "©", "©", "©", "©‘", "©’", "©“", "©”", "©•"}
+		{"Î‘", "Î’", "Î“", "Î”", "Î•", "Î–", "Î—", "Î˜", "Î™", "Îš"},
+		{"Î›", "Îœ", "Î", "Î", "ÎŸ", "Î ", "Î¡", "Î£", "Î¤", "Î¥"},
+		{"Î¦", "Î§", "Î¨", "Î©", "Î±", "Î²", "Î³", "Î´", "Îµ", "Î¶"},
+		{"Î·", "Î¸", "Î¹", "Îº", "Î»", "Î¼", "Î½", "Î¾", "Î¿", "Ï€"},
+		{"Ï", "Ïƒ", "Ï„", "Ï…", "Ï†", "Ï‡", "Ïˆ", "Ïˆ", "Ï‰", "ã"},
+		{"â„¡", "ã", "ãœ", "ã", "ã", "ã¡", "ã„", "ã€¾", "â¿°", "â¿±"},
+		{"â¿²", "â¿³", "â¿´", "â¿µ", "â¿¶", "â¿·", "â¿¸", "â¿¹", "â¿º", "â¿»"}
 	};
 
 	const char *ansi4[7][10] = {
-		{"¨x", "¨y", "¨z", "¨{", "¨|", "¨}", "¨~", "¨€", "¨", "¨‚"},
-		{"¨ƒ", "¨„", "¨…", "¨†", "¨‡", "¨ˆ", "¨u", "¨v", "¨w", "¡ù"},
-		{"©¤", "©¦", "©°", "©´", "©¸", "©¼", "©À", "©È", "©Ğ", "©Ø"},
-		{"©à", "¨I", "¨J", "¨K", "¨L", "¡ú", "¡û", "¡ü", "¡ı", "¡Ì"},
-		{"¨‹", "¨Œ", "¨", "¨", "¨", "¨", "¨q", "¨r", "¨s", "¨t"},
-		{"¡á", "¡â", "¨‘", "¨’", "©–", "¡ò", "¡ş", "¨H", "¡æ", "©I"},
-		{"¡î", "¡ï", "¡ó", "¡ô", "¡õ", "¡ö", "¡÷", "¡ø", "¡ğ", "¡ñ"}
+		{"â–", "â–‚", "â–ƒ", "â–„", "â–…", "â–†", "â–‡", "â–ˆ", "â–‰", "â–Š"},
+		{"â–‹", "â–Œ", "â–", "â–", "â–", "â–“", "â•±", "â•²", "â•³", "â€»"},
+		{"â”€", "â”‚", "â”Œ", "â”", "â””", "â”˜", "â”œ", "â”¤", "â”¬", "â”´"},
+		{"â”¼", "â†–", "â†—", "â†˜", "â†™", "â†’", "â†", "â†‘", "â†“", "âˆš"},
+		{"â–¼", "â–½", "â—¢", "â—£", "â—¥", "â—¤", "â•­", "â•®", "â•¯", "â•°"},
+		{"â™‚", "â™€", "â˜‰", "âŠ•", "ã€‡", "â—", "ã€“", "â„‰", "â„ƒ", "ãŠ£"},
+		{"â˜†", "â˜…", "â—‡", "â—†", "â–¡", "â– ", "â–³", "â–²", "â—‹", "â—"}
 	};
 
 	char buf[128], tmp[5];
@@ -1366,12 +1366,12 @@ input_tools(struct edit *edit)
 	for (;;) {
 		buf[0] = '\0';
 
-		sprintf(buf, "µÚ%dÒ³:", page + 1);
+		sprintf(buf, "ç¬¬%dé¡µ:", page + 1);
 		for (i = 0; i < 10; i++) {
 			sprintf(tmp, "%d%s%s ", i, ".", show[page][i]);
 			strcat(buf, tmp);
 		}
-		strcat(buf, "(P:ÉÏ  N:ÏÂ)[Q]\0");
+		strcat(buf, "(P:ä¸Š  N:ä¸‹)[Q]\0");
 		move(t_lines - 1, 0);
 		clrtoeol();
 		prints("%s", buf);
@@ -1426,27 +1426,27 @@ int deliver;
 	}
 	save_title[STRLEN - 10] = '\0';
 	bp = getbcache(currboard);
-	//ÕâÀïbp»á²»´æÔÚÃ´£¿fp»¹ÔÚÄÇ¸öÄ¿Â¼ÀïÄØ°¡
-	//ÓĞÊ±ºò¾Í²»»á´æÔÚ°¡,±ÈÈçÎÒÉ¾³ıÁË°æÃæ µ«ÊÇÄ¿Â¼»¹ÔÚ...
+	//è¿™é‡Œbpä¼šä¸å­˜åœ¨ä¹ˆï¼Ÿfpè¿˜åœ¨é‚£ä¸ªç›®å½•é‡Œå‘¢å•Š
+	//æœ‰æ—¶å€™å°±ä¸ä¼šå­˜åœ¨å•Š,æ¯”å¦‚æˆ‘åˆ é™¤äº†ç‰ˆé¢ ä½†æ˜¯ç›®å½•è¿˜åœ¨...
 	if (bp)
 		noname = bp->header.flag & ANONY_FLAG;
 	if (in_mail)
-		fprintf(fp, "¼ÄĞÅÈË: %s (%s)\n", uid, uname);
+		fprintf(fp, "å¯„ä¿¡äºº: %s (%s)\n", uid, uname);
 	else {
-		fprintf(fp, "·¢ĞÅÈË: %s (%s), ĞÅÇø: %s\n",
+		fprintf(fp, "å‘ä¿¡äºº: %s (%s), ä¿¡åŒº: %s\n",
 			(noname
 			 && header.chk_anony) ? "Anonymous" : uid, (noname
 								    &&
 								    header.
 								    chk_anony) ?
-			"ÎÒÊÇÄäÃûÌìÊ¹" : uname, currboard);
+			"æˆ‘æ˜¯åŒ¿åå¤©ä½¿" : uname, currboard);
 	}
-	fprintf(fp, "±ê  Ìâ: %s\n", save_title);
-	fprintf(fp, "·¢ĞÅÕ¾: %s (%24.24s), %s", MY_BBS_NAME, ctime(&now),
-		local_article ? "±¾Õ¾(" MY_BBS_DOMAIN ")" : "×ªĞÅ("
+	fprintf(fp, "æ ‡  é¢˜: %s\n", save_title);
+	fprintf(fp, "å‘ä¿¡ç«™: %s (%24.24s), %s", MY_BBS_NAME, ctime(&now),
+		local_article ? "æœ¬ç«™(" MY_BBS_DOMAIN ")" : "è½¬ä¿¡("
 		MY_BBS_DOMAIN ")");
 	if (in_mail)
-		fprintf(fp, "\nÀ´  Ô´: %s", fromhost);
+		fprintf(fp, "\næ¥  æº: %s", fromhost);
 	fprintf(fp, "\n\n");
 	return 0;
 }
@@ -1508,7 +1508,7 @@ valid_article(struct edit *edit, char *pmt, char *abort)
 				if (strcmp(p->text, "--") == 0)
 					sig = 1;
 				else if (ch != ':' && ch != '>' && ch != '=' &&
-					 !strstr(p->text, "µÄ´ó×÷ÖĞÌáµ½: ¡¿")) {
+					 !strstr(p->text, "çš„å¤§ä½œä¸­æåˆ°: ã€‘")) {
 					lines++;
 					len += p->len;
 				}
@@ -1520,12 +1520,12 @@ valid_article(struct edit *edit, char *pmt, char *abort)
 		if (lines < total * 0.35 - MAXSIGLINES) {
 			move(y, 0);
 			prints
-			    ("×¢Òâ£º±¾ÆªÎÄÕÂµÄÒıÑÔ¹ı³¤, ½¨ÒéÄúÉ¾µôÒ»Ğ©²»±ØÒªµÄÒıÑÔ.\n");
+			    ("æ³¨æ„ï¼šæœ¬ç¯‡æ–‡ç« çš„å¼•è¨€è¿‡é•¿, å»ºè®®æ‚¨åˆ æ‰ä¸€äº›ä¸å¿…è¦çš„å¼•è¨€.\n");
 			y += 3;
 		}
 		if (len < 40 || lines < 1) {
 			move(y, 0);
-			prints("×¢Òâ£º±¾ÆªÎÄÕÂ¹ıÓÚ¼ò¶Ì, ÏµÍ³ÈÏÎªÊÇ¹àË®ÎÄÕÂ.\n");
+			prints("æ³¨æ„ï¼šæœ¬ç¯‡æ–‡ç« è¿‡äºç®€çŸ­, ç³»ç»Ÿè®¤ä¸ºæ˜¯çŒæ°´æ–‡ç« .\n");
 			y += 3;
 		}
 	}
@@ -1546,26 +1546,26 @@ write_file(struct edit *edit, char *filename, int saveheader, int modifyheader)
 	clear();
 
 	save_stat = local_article;
-	//local_article: -1 ²»×ªĞÅ°æÃæ  0 ×ªĞÅ°æÃæÄ¬ÈÏ²»×ªĞÅ  1 ×ªĞÅ
+	//local_article: -1 ä¸è½¬ä¿¡ç‰ˆé¢  0 è½¬ä¿¡ç‰ˆé¢é»˜è®¤ä¸è½¬ä¿¡  1 è½¬ä¿¡
 	if (uinfo.mode != CCUGOPHER) {
 		if (uinfo.mode == POSTING) {
 			if (local_article == 1)
 				strcpy(p_buf,
-				       "(L)²»×ªĞÅ, (S)·¢±í, (R)²»¿É»Ø¸´, (A)È¡Ïû, (T)¸ü¸Ä±êÌâ or (E)ÔÙ±à¼­? [L]: ");
+				       "(L)ä¸è½¬ä¿¡, (S)å‘è¡¨, (R)ä¸å¯å›å¤, (A)å–æ¶ˆ, (T)æ›´æ”¹æ ‡é¢˜ or (E)å†ç¼–è¾‘? [L]: ");
 			else {
 				if (local_article == -1)
 					strcpy(p_buf,
-					       "(L)²»×ªĞÅ, (R)²»¿É»Ø¸´, (A)È¡Ïû, (T)¸ü¸Ä±êÌâ or (E)ÔÙ±à¼­? [L]: ");
+					       "(L)ä¸è½¬ä¿¡, (R)ä¸å¯å›å¤, (A)å–æ¶ˆ, (T)æ›´æ”¹æ ‡é¢˜ or (E)å†ç¼–è¾‘? [L]: ");
 				else
 					strcpy(p_buf,
-					       "(S)·¢±í, (L)²»×ªĞÅ£¬(R)²»¿É»Ø¸´, (A)È¡Ïû, (T)¸ü¸Ä±êÌâ or (E)ÔÙ±à¼­? [S]: ");
+					       "(S)å‘è¡¨, (L)ä¸è½¬ä¿¡ï¼Œ(R)ä¸å¯å›å¤, (A)å–æ¶ˆ, (T)æ›´æ”¹æ ‡é¢˜ or (E)å†ç¼–è¾‘? [S]: ");
 			}
 		} else if (uinfo.mode == SMAIL)
 			strcpy(p_buf,
-			       "(S)¼Ä³ö, (A)È¡Ïû, or (E)ÔÙ±à¼­? [S]: ");
+			       "(S)å¯„å‡º, (A)å–æ¶ˆ, or (E)å†ç¼–è¾‘? [S]: ");
 		else
 			strcpy(p_buf,
-			       "(S)´¢´æµµ°¸, (A)·ÅÆú±à¼­, (E)¼ÌĞø±à¼­? [S]: ");
+			       "(S)å‚¨å­˜æ¡£æ¡ˆ, (A)æ”¾å¼ƒç¼–è¾‘, (E)ç»§ç»­ç¼–è¾‘? [S]: ");
 		valid_article(edit, p_buf, abort);
 
 		if ((local_article == 0)
@@ -1586,7 +1586,7 @@ write_file(struct edit *edit, char *filename, int saveheader, int modifyheader)
 //		struct stat stbuf;
 		clear();
 		if (uinfo.mode != CCUGOPHER) {
-			prints("È¡Ïû...\n");
+			prints("å–æ¶ˆ...\n");
 			refresh();
 			sleep(1);
 		}
@@ -1601,9 +1601,9 @@ write_file(struct edit *edit, char *filename, int saveheader, int modifyheader)
 		   && (abort[0] == 't' || abort[0] == 'T')) {
 		char buf[STRLEN];
 		move(1, 0);
-		prints("¾É±êÌâ: %s", save_title);
+		prints("æ—§æ ‡é¢˜: %s", save_title);
 		sprintf(buf, "%s", save_title);
-		getdata(2, 0, "ĞÂ±êÌâ: ", buf, 50, DOECHO, NA);
+		getdata(2, 0, "æ–°æ ‡é¢˜: ", buf, 50, DOECHO, NA);
 		if (strcmp(save_title, buf) && strlen(buf) != 0) {
 			strncpy(save_title, buf, STRLEN);
 		}
@@ -1617,14 +1617,14 @@ write_file(struct edit *edit, char *filename, int saveheader, int modifyheader)
 			abort_bbs();
 		}
 		if (!strncmp(filename, "2nd/", 4)) {
-			sprintf(genbuf, "%s(%s), ·¢²¼ĞÅÏ¢Ê±ip: %s\n\n",
+			sprintf(genbuf, "%s(%s), å‘å¸ƒä¿¡æ¯æ—¶ip: %s\n\n",
 				currentuser->userid, currentuser->username,
 				fromhost);
 			fputs(genbuf, fp);
 		} else if (saveheader)
 			write_header(fp, 0);
-		/* Added by deardragon 1999.11.13 ½ûÖ¹ĞŞ¸ÄÎÄÕÂÍ·²¿ĞÅÏ¢ */
-		/* Èç¹ûÊÇĞŞ¸ÄÎÄÕÂ, ÔòÔÚ±£´æÊ±, »Ö¸´ÎÄÕÂÍ·ĞÅÏ¢. */
+		/* Added by deardragon 1999.11.13 ç¦æ­¢ä¿®æ”¹æ–‡ç« å¤´éƒ¨ä¿¡æ¯ */
+		/* å¦‚æœæ˜¯ä¿®æ”¹æ–‡ç« , åˆ™åœ¨ä¿å­˜æ—¶, æ¢å¤æ–‡ç« å¤´ä¿¡æ¯. */
 		/* Patched by lepton 2002.11.23 */
 		else if (!modifyheader)
 			keepoldheader(fp, RESTOREHEADER);
@@ -1672,8 +1672,8 @@ keep_fail_post()
 static int
 editOrigin(struct textLine *ln)
 {
-	char *str = ":£®" MY_BBS_NAME " " MY_BBS_DOMAIN;
-	char *str1 = ":£®" MY_BBS_NAME " http://" MY_BBS_DOMAIN;
+	char *str = ":ï¼" MY_BBS_NAME " " MY_BBS_DOMAIN;
+	char *str1 = ":ï¼" MY_BBS_NAME " http://" MY_BBS_DOMAIN;
 	if (uinfo.mode != EDIT)
 		return 0;
 	if (!ln)

@@ -8,17 +8,17 @@ bbsattach_main()
 	path_info = getsenv("SCRIPT_URL");
 	path_info = strchr(path_info + 1, '/');
 	if (NULL == path_info)
-		http_fatal("错误的文件名");
+		http_fatal("閿欒鐨勬枃浠跺悕");
 	if (!strncmp(path_info, "/attach/", 8))
 		path_info += 8;
 	else
-		http_fatal("错误的文件名");
+		http_fatal("閿欒鐨勬枃浠跺悕");
 	ptr = strchr(path_info, '/');
 	if (NULL == ptr)
-		http_fatal("错误的文件名");
+		http_fatal("閿欒鐨勬枃浠跺悕");
 	*ptr = 0;
 	a = get_cgi_applet(path_info);
 	if (NULL == a)
-		http_fatal("错误的文件名");
+		http_fatal("閿欒鐨勬枃浠跺悕");
 	return (*(a->main)) ();
 }

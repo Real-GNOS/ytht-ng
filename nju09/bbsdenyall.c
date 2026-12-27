@@ -8,19 +8,19 @@ bbsdenyall_main()
 	struct boardmem *brd;
 	html_header(1);
 	if (!loginok)
-		http_fatal("ÄúÉĞÎ´µÇÂ¼, ÇëÏÈµÇÂ¼");
+		http_fatal("æ‚¨å°šæœªç™»å½•, è¯·å…ˆç™»å½•");
 	changemode(READING);
 	getparmboard(board, sizeof(board));
 	if (!(brd = getboard(board)))
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	if (!has_BM_perm(currentuser, brd))
-		http_fatal("ÄãÎŞÈ¨½øĞĞ±¾²Ù×÷");
+		http_fatal("ä½ æ— æƒè¿›è¡Œæœ¬æ“ä½œ");
 	loaddenyuser(board);
 	printf("<center>\n");
-	printf("%s -- ±»·âÓÃ»§Ãûµ¥ [ÌÖÂÛÇø: %s]<hr><br>\n", BBSNAME, board);
-	printf("±¾°æ¹²ÓĞ %d ÈË±»·â<br>", denynum);
+	printf("%s -- è¢«å°ç”¨æˆ·åå• [è®¨è®ºåŒº: %s]<hr><br>\n", BBSNAME, board);
+	printf("æœ¬ç‰ˆå…±æœ‰ %d äººè¢«å°<br>", denynum);
 	printf
-	    ("<table border=1><tr><td>ĞòºÅ<td>ÓÃ»§ÕÊºÅ<td>±»·âÔ­Òò<td>Ô­¶¨½â·âÈÕÆÚ<td>¹ÜÀí\n");
+	    ("<table border=1><tr><td>åºå·<td>ç”¨æˆ·å¸å·<td>è¢«å°åŸå› <td>åŸå®šè§£å°æ—¥æœŸ<td>ç®¡ç†\n");
 	for (i = 0; i < denynum; i++) {
 		printf("<tr><td>%d", i + 1);
 		printf("<td><a href=bbsqry?userid=%s>%s</a>", denyuser[i].id,
@@ -28,15 +28,15 @@ bbsdenyall_main()
 		printf("<td>%s\n", nohtml(denyuser[i].exp));
 		printf("<td>%s\n", Ctime(denyuser[i].free_time) + 4);
 		printf
-		    ("<td>[<a onclick='return confirm(\"È·Êµ½â·âÂğ?\")' href=bbsdenydel?B=%d&userid=%s>½â·â</a>]",
+		    ("<td>[<a onclick='return confirm(\"ç¡®å®è§£å°å—?\")' href=bbsdenydel?B=%d&userid=%s>è§£å°</a>]",
 		     getbnumx(brd), denyuser[i].id);
 	}
 	printf("</table><hr>\n");
 	printf
-	    ("[<a href=bbsdenyadd?B=%d>Éè¶¨ĞÂµÄ²»¿ÉPOSTÓÃ»§</a>]</center>\n",
+	    ("[<a href=bbsdenyadd?B=%d>è®¾å®šæ–°çš„ä¸å¯POSTç”¨æˆ·</a>]</center>\n",
 	     getbnumx(brd));
 	printf
-	    ("<p><center><a href=bbstdoc?B=%d>·µ»Ø°æÃæ</a></center>", getbnumx(brd));
+	    ("<p><center><a href=bbstdoc?B=%d>è¿”å›ç‰ˆé¢</a></center>", getbnumx(brd));
 	http_quit();
 	return 0;
 }

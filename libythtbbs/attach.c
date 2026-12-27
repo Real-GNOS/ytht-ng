@@ -152,7 +152,7 @@ insertattachments_byfile(char *filename, char *tmpfile, char *userid)
 		if ((ptr1 = strchr(ptr, '/')))
 			*ptr1 = 0;
 
-		ptr1 = strrtrim(ptr);	//È¥µôÄ©Î²µÄ¿Õ¸ñµÈ
+		ptr1 = strrtrim(ptr);	//å»æ‰æœ«å°¾çš„ç©ºæ ¼ç­‰
 		ptr1 = strrchr(ptr1, ' ');
 		if (!ptr1)
 			continue;
@@ -257,7 +257,7 @@ decode_attach(char *filename, char *path)
 	while (1) {
 		if (fgets(buf, 500, fp) == 0)
 			break;
-		if (isa && (!strcmp(buf, "\r\n") || !strcmp(buf, "\n")))	//¸½¼şÖ®ºóÍÌÒ»¸ö¿ÕĞĞ
+		if (isa && (!strcmp(buf, "\r\n") || !strcmp(buf, "\n")))	//é™„ä»¶ä¹‹ååä¸€ä¸ªç©ºè¡Œ
 			continue;
 		base64 = isa = 0;
 		if (!strncmp(buf, "begin 644", 10)) {
@@ -296,7 +296,7 @@ copyfile_attach(char *source, char *target)
 	while (1) {
 		if (fgets(buf, 500, fpr) == 0)
 			break;
-		if (isa && (!strcmp(buf, "\r\n") || !strcmp(buf, "\n")))	//¸½¼şÖ®ºóÍÌÒ»¸ö¿ÕĞĞ
+		if (isa && (!strcmp(buf, "\r\n") || !strcmp(buf, "\n")))	//é™„ä»¶ä¹‹ååä¸€ä¸ªç©ºè¡Œ
 			continue;
 		base64 = isa = 0;
 		if (!strncmp(buf, "begin 644", 10)) {

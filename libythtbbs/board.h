@@ -7,13 +7,13 @@
 #define BMNUM 16
 struct boardheader {		/* This structure is used to hold data in */
 	char filename[24];	/* the BOARDS files */
-	char title[24];
+	char title[48];
 	int clubnum;
 	unsigned level;
 	char flag;
 	char secnumber1;
 	char secnumber2;
-	char type[5];
+	char type[17];
 	char bm[BMNUM][IDLEN + 1];
 	int hiretime[BMNUM];
 	int board_ctime;
@@ -23,7 +23,7 @@ struct boardheader {		/* This structure is used to hold data in */
 	unsigned char limitchar;	//upper limit/100
 	char flag2;
 	char nouse[2];
-	char unused[156];
+	char unused[120];
 };
 
 struct boardmem {		/* used for caching files and boards */
@@ -44,7 +44,7 @@ struct boardmem {		/* used for caching files and boards */
 
 struct hottopic {
 	int thread;
-	int num;		//ÌÖÂÛÈËÊı
+	int num;		//è®¨è®ºäººæ•°
 	char title[60];
 };
 
@@ -53,12 +53,12 @@ struct lastmark {
 	char marked;
 	char nouse[3];
 	char title[60];
-	char authors[60];	//¿ÉÄÜÓĞ¶à×÷Õß
+	char authors[60];	//å¯èƒ½æœ‰å¤šä½œè€…
 };
 
 struct relateboard {
 	char filename[24];
-	char title[24];
+	char title[48];
 };
 
 #define MAXHOTTOPIC 5
@@ -66,7 +66,7 @@ struct relateboard {
 #define MAXTOPFILE 5
 #define MAXRELATE 6
 
-struct boardaux {		/* used to save lastmark/hottopic/ÖÃµ× */
+struct boardaux {		/* used to save lastmark/hottopic/ç½®åº• */
 	int nhottopic;
 	struct hottopic hottopic[MAXHOTTOPIC];
 	int nlastmark;

@@ -11,7 +11,7 @@ add_content(char *board, struct fileheader *fh)
 	if (NULL == fp)
 		return;
 	keepoldheader(fp, SKIPHEADER);
-	printf("\nÊ±¼ä: %s", ctime((time_t *) & (fh->filetime)));
+	printf("\næ—¶é—´: %s", ctime((time_t *) & (fh->filetime)));
 	while (fgets(fn, sizeof (fn), fp)) {
 		if (!strcmp(fn, "--\n") || !strcmp(fn, "\n"))
 			break;

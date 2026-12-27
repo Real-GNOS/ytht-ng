@@ -8,7 +8,7 @@
 #include "winmine.h"
 
 #define WINMINEPATH MY_BBS_HOME "/etc/winmine/"
-int a[32][18];			//À×
+int a[32][18];			//é›·
 int m[32][18];			//marked
 int o[32][18];			//opened
 char topID[20][20], topFROM[20][20], prize[20][3];
@@ -97,7 +97,7 @@ wininit(int x1, int y1)
 	}
 }
 
-/* Ë«¼ü */
+/* åŒé”® */
 void
 dblclick(int x, int y)
 {
@@ -113,7 +113,7 @@ dblclick(int x, int y)
 			windig(dx, dy);
 }
 
-/* ×ó¼ü */
+/* å·¦é”® */
 void
 windig(int x, int y)
 {
@@ -135,7 +135,7 @@ windig(int x, int y)
 	}
 }
 
-/* ÏÔÊ¾[x][y]´¦ */
+/* æ˜¾ç¤º[x][y]å¤„ */
 void
 winsh(int x, int y)
 {
@@ -143,26 +143,26 @@ winsh(int x, int y)
 	winsh0(x, y);
 }
 
-/* Í¬ÉÏ, ¼Ó¿ìËÙ¶È */
+/* åŒä¸Š, åŠ å¿«é€Ÿåº¦ */
 void
 winsh0(int x, int y)
 {
 	int c, d;
 	static char word[9][10] = {
-		"¡¤", "£±", "£²", "£³", "£´", "£µ", "£¶", "£·", "£¸"
+		"Â·", "ï¼‘", "ï¼’", "ï¼“", "ï¼”", "ï¼•", "ï¼–", "ï¼—", "ï¼˜"
 	};
 	static int cc[9] = { 38, 37, 32, 31, 33, 35, 36, 40, 39 };
 	char buf[100];
 	if (!o[x][y] && !m[x][y]) {
-		prints("¡ù");
+		prints("â€»");
 		return;
 	}
 	if (m[x][y]) {
-		prints("¡ñ");
+		prints("â—");
 		return;
 	}
 	if (a[x][y]) {
-		prints("[1;31mÀ×[m");
+		prints("[1;31mé›·[m");
 		return;
 	}
 	c = num_mine_beside(x, y);
@@ -198,13 +198,13 @@ winloop()
 		if (c == 259 && x < 30)
 			x++;
 		move(0, 20);
-		sprintf(buf, "Ê±¼ä: %d ", (int) (time(0) - t0));
+		sprintf(buf, "æ—¶é—´: %d ", (int) (time(0) - t0));
 		prints(buf);
 		move(40, 20);
-		sprintf(buf, "±ê¼Ç: %d ", marked);
+		sprintf(buf, "æ ‡è®°: %d ", marked);
 		prints(buf);
 		move(0, 22);
-		sprintf(buf, "×ø±ê: %3d, %3d", x, y);
+		sprintf(buf, "åæ ‡: %3d, %3d", x, y);
 		prints(buf);
 		move(x * 2 - 2, y - 1);
 		if (c == 'h' || c == 'H')
@@ -230,7 +230,7 @@ winloop()
 		}
 		if (checkwin() == 1) {
 			move(0, 22);
-			prints("×£ºØÄã£¡Äã³É¹¦ÁË£¡                    ");
+			prints("ç¥è´ºä½ ï¼ä½ æˆåŠŸäº†ï¼                    ");
 			{
 				char buf[100];
 				sprintf(buf, "finished in %d s.",
@@ -243,7 +243,7 @@ winloop()
 		}
 		if (gameover) {
 			move(0, 22);
-			prints("ºÜÒÅº¶£¬ÄãÊ§°ÜÁË... ÔÙÀ´Ò»´Î°É£¡    ");
+			prints("å¾ˆé—æ†¾ï¼Œä½ å¤±è´¥äº†... å†æ¥ä¸€æ¬¡å§ï¼    ");
 			{
 				char buf[100];
 				sprintf(buf, "failed in %d s.",
@@ -288,7 +288,7 @@ winrefresh()
 	clear();
 	move(0, 23);
 	prints
-	    ("[1;32mÉ¨À×[mfor bbs v1.00 by zhch.nju 00.3, press '[1;32mh[m' to get help, '[1;32m^C[m') to exit.");
+	    ("[1;32mæ‰«é›·[mfor bbs v1.00 by zhch.nju 00.3, press '[1;32mh[m' to get help, '[1;32m^C[m') to exit.");
 	for (y = 1; y <= 16; y++) {
 		move(0, y - 1);
 		for (x = 1; x <= 30; x++)
@@ -302,20 +302,20 @@ winhelp()
 {
 	clear();
 	prints
-	    ("==»¶Ó­À´[1;35m" MY_BBS_NAME
-	     "[mÍæ¼üÅÌÉ¨À×ÓÎÏ·==\r\n---------------------------------\\r\n\r\n");
-	prints("Íæ·¨ºÜ¼òµ¥£¬ºÍ[1;34mwindows[mÏÂµÄÊó±êÉ¨À×²î²»¶à.\r\n");
+	    ("==æ¬¢è¿æ¥[1;35m" MY_BBS_NAME
+	     "[mç©é”®ç›˜æ‰«é›·æ¸¸æˆ==\r\n---------------------------------\\r\n\r\n");
+	prints("ç©æ³•å¾ˆç®€å•ï¼Œå’Œ[1;34mwindows[mä¸‹çš„é¼ æ ‡æ‰«é›·å·®ä¸å¤š.\r\n");
 	prints
-	    ("  '[1;32mA[m'¼üµÄ×÷ÓÃÏàµ±ÓÚÊó±êµÄ×ó¼ü¼°Ë«»÷µÄ×÷ÓÃ£¬ ³ÌĞò¸ù¾İÄãµã»÷µÄÎ»ÖÃ\r\n");
-	prints("  ×Ô¶¯ÅĞ¶ÏÒª½øĞĞÄÄÖÖ²Ù×÷¡£\r\n");
-	prints("  '[1;32mS[m'¼üÔòÏàµ±ÓÚÊó±êÓÒ¼üµÄ¹¦ÄÜ, ¿ÉÓÃÀ´±êÀ×.\r\n");
-	prints("  '[1;32mH[m'¼üÓÃÀ´ÏÔÊ¾±¾°ïÖúĞÅÏ¢.\r\n");
-	prints("  '[1;32mQ[m'¼üÍË³öÓÎÏ·.\r\n");
-	prints("  µ±ÆÁÄ»ÂÒµôÊ±£¬¿ÉÓÃ'[1;32mD[m'¿ÉÓÃÀ´Ë¢ĞÂÆÁÄ»¡£\r\n");
+	    ("  '[1;32mA[m'é”®çš„ä½œç”¨ç›¸å½“äºé¼ æ ‡çš„å·¦é”®åŠåŒå‡»çš„ä½œç”¨ï¼Œ ç¨‹åºæ ¹æ®ä½ ç‚¹å‡»çš„ä½ç½®\r\n");
+	prints("  è‡ªåŠ¨åˆ¤æ–­è¦è¿›è¡Œå“ªç§æ“ä½œã€‚\r\n");
+	prints("  '[1;32mS[m'é”®åˆ™ç›¸å½“äºé¼ æ ‡å³é”®çš„åŠŸèƒ½, å¯ç”¨æ¥æ ‡é›·.\r\n");
+	prints("  '[1;32mH[m'é”®ç”¨æ¥æ˜¾ç¤ºæœ¬å¸®åŠ©ä¿¡æ¯.\r\n");
+	prints("  '[1;32mQ[m'é”®é€€å‡ºæ¸¸æˆ.\r\n");
+	prints("  å½“å±å¹•ä¹±æ‰æ—¶ï¼Œå¯ç”¨'[1;32mD[m'å¯ç”¨æ¥åˆ·æ–°å±å¹•ã€‚\r\n");
 	prints
-	    ("½¨ÒéÓÃ[1;32mNetterm[mÀ´Íæ(µ±È»njutermÒ²¿ÉÒÔ,:)),[1;32mtelnet[mĞ§¹û²»ÊÇÌ«ºÃ\r\n");
-	prints("µÚÒ»´Îµã»÷Ò»¶¨»á¿ªÒ»Æ¬£¬ºÜÊæ·ş°É¡£\r\n");
-	prints("ÊìÁ·ºó£¬ËÙ¶È»¹ÊÇºÜ¿ìµÄ£¬¼¸ºõ¿ÉÒÔ´ïµ½Êó±êÉ¨À×µÄËÙ¶È.\r\n");
+	    ("å»ºè®®ç”¨[1;32mNetterm[mæ¥ç©(å½“ç„¶njutermä¹Ÿå¯ä»¥,:)),[1;32mtelnet[mæ•ˆæœä¸æ˜¯å¤ªå¥½\r\n");
+	prints("ç¬¬ä¸€æ¬¡ç‚¹å‡»ä¸€å®šä¼šå¼€ä¸€ç‰‡ï¼Œå¾ˆèˆ’æœå§ã€‚\r\n");
+	prints("ç†Ÿç»ƒåï¼Œé€Ÿåº¦è¿˜æ˜¯å¾ˆå¿«çš„ï¼Œå‡ ä¹å¯ä»¥è¾¾åˆ°é¼ æ ‡æ‰«é›·çš„é€Ÿåº¦.\r\n");
 	pressanykey();
 	winrefresh();
 }
@@ -363,9 +363,9 @@ win_showrec()
 	win_loadrec();
 	clear();
 	prints
-	    ("[44;37m                         -" MY_BBS_NAME " BBS É¨À×ÅÅĞĞ°ñ-                               \r\n[m");
+	    ("[44;37m                         -" MY_BBS_NAME " BBS æ‰«é›·æ’è¡Œæ¦œ-                               \r\n[m");
 	prints
-	    ("[41m Ãû´Î       Ãû×Ö        ºÄÊ±                      À´×Ô                     ³é½±[m\r\n");
+	    ("[41m åæ¬¡       åå­—        è€—æ—¶                      æ¥è‡ª                     æŠ½å¥–[m\r\n");
 	for (n = 0; n <= 19; n++) {
 		sprintf(buf, "[1;37m%3d[32m%13s[0;37m%12d[m%29s\033[33m%20s\r\n", n + 1,
 			topID[n], topT[n], topFROM[n], prize[n]);
@@ -387,7 +387,7 @@ win_checkrec(int dt)
 			if (dt < topT[n]) {
 				topT[n] = dt;
 				strsncpy(topFROM[n], fromhost, sizeof(topFROM[0]));
-				strcpy(prize[n], "Î´");
+				strcpy(prize[n], "æœª");
 				win_sort();
 			}
 			return;
@@ -396,7 +396,7 @@ win_checkrec(int dt)
 		strsncpy(topID[19], userid, sizeof(topID[0]));
 		topT[19] = dt;
 		strsncpy(topFROM[19], fromhost, sizeof(topFROM[0]));
-		strcpy(prize[19], "Î´");
+		strcpy(prize[19], "æœª");
 		win_sort();
 		return;
 	}
@@ -427,7 +427,7 @@ win_sort()
 	}
 	win_saverec();
 	clear();
-	prints("×£ºØ! ÄúË¢ĞÂÁË×Ô¼ºµÄ¼ÍÂ¼!\r\n");
+	prints("ç¥è´º! æ‚¨åˆ·æ–°äº†è‡ªå·±çš„çºªå½•!\r\n");
 	pressanykey();
 	win_showrec();
 }

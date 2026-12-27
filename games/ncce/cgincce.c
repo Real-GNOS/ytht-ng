@@ -116,7 +116,7 @@ main(int argn, char **argv)
 	     CHARSET);
 	printf("<script>function sf(){document.l.w.focus();}</script>");
 	printf("</head><body><form action=cgincce method=get name=l>"
-	       "<label for='w'>¿Æ¼¼´Êµä: </label>"
+	       "<label for='w'>ç§‘æŠ€è¯å…¸: </label>"
 	       "<input name=w type=input value=%s> "
 	       "<input type=submit value=Search></form>"
 	       "<script>sf();</script>", nohtml(w));

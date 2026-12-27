@@ -71,13 +71,13 @@ char card;
   wmove(stdscr,THROW_Y,THROW_X);
   wprintw(stdscr,"%s ",player[table[sit]].name);
   if(sit==card_owner)
-    wprintw(stdscr,"×ÔÃş");
+    wprintw(stdscr,"è‡ªæ‘¸");
   else
   {
-    wprintw(stdscr,"ºúÅÆ");
+    wprintw(stdscr,"èƒ¡ç‰Œ");
     wmove(stdscr,THROW_Y,THROW_X+19);
     wprintw(stdscr,"%s ",player[table[card_owner]].name);
-    wprintw(stdscr,"·ÅÇ¹");
+    wprintw(stdscr,"æ”¾æª");
   }
   set_color(33,40);
   j=1;
@@ -87,7 +87,7 @@ char card;
     if(card_comb[max_index].tai_score[i])
     {
       wmove(stdscr,THROW_Y+j,THROW_X+k);
-      wprintw(stdscr,"%-10s%2d Ì¨",tai[i].name,
+      wprintw(stdscr,"%-10s%2d å°",tai[i].name,
               card_comb[max_index].tai_score[i]);
       j++;
       if(j==7)
@@ -97,19 +97,19 @@ char card;
       }
     }
   }
-  if(card_comb[max_index].tai_score[52])  /* Á¬×¯ */
+  if(card_comb[max_index].tai_score[52])  /* è¿åº„ */
   {
     wmove(stdscr,THROW_Y+j,THROW_X+k);
     if(info.cont_dealer<10)
-      wprintw(stdscr,"Á¬%sÀ­%s  %2d Ì¨",number_item[info.cont_dealer],
+      wprintw(stdscr,"è¿%sæ‹‰%s  %2d å°",number_item[info.cont_dealer],
               number_item[info.cont_dealer],info.cont_dealer*2);
     else
-      wprintw(stdscr,"Á¬%2dÀ­%2d  %2d Ì¨",info.cont_dealer,info.cont_dealer,
+      wprintw(stdscr,"è¿%2dæ‹‰%2d  %2d å°",info.cont_dealer,info.cont_dealer,
               info.cont_dealer*2);
   }
   set_color(31,40);
   wmove(stdscr,THROW_Y+6,THROW_X+26);
-  wprintw(stdscr,"¹² %2d Ì¨",card_comb[max_index].tai_sum);
+  wprintw(stdscr,"å…± %2d å°",card_comb[max_index].tai_sum);
   if((sit==card_owner && sit!=info.dealer) || 
      (sit!=card_owner && card_owner==info.dealer))   
   {
@@ -117,18 +117,18 @@ char card;
       {
         wmove(stdscr,THROW_Y+7,THROW_X+15);
         if(info.cont_dealer<10)
-          wprintw(stdscr,"×¯¼Ò Á¬%sÀ­%s %2d Ì¨",number_item[info.cont_dealer],
+          wprintw(stdscr,"åº„å®¶ è¿%sæ‹‰%s %2d å°",number_item[info.cont_dealer],
                   number_item[info.cont_dealer],card_comb[max_index].tai_sum+1
                   +info.cont_dealer*2);
         else
-          wprintw(stdscr,"×¯¼Ò Á¬%2dÀ­%2d %2d Ì¨",info.cont_dealer,
+          wprintw(stdscr,"åº„å®¶ è¿%2dæ‹‰%2d %2d å°",info.cont_dealer,
                   info.cont_dealer,card_comb[max_index].tai_sum+1+
                   info.cont_dealer*2);
       }
       else
       {
         wmove(stdscr,THROW_Y+7,THROW_X+24);
-        wprintw(stdscr,"×¯¼Ò %2d Ì¨",
+        wprintw(stdscr,"åº„å®¶ %2d å°",
         card_comb[max_index].tai_sum+1);
       }
   }
@@ -146,7 +146,7 @@ char card;
   show_newcard(sit,4);
   return_cursor();
   /* Process money */
-  if(sit==card_owner)  /* ×ÔÃş */
+  if(sit==card_owner)  /* è‡ªæ‘¸ */
   {
     for(i=1;i<=4;i++)
     {
@@ -163,7 +163,7 @@ char card;
       }
     }
   }
-  else       /* ±ğÈË·ÅÇ¹ */
+  else       /* åˆ«äººæ”¾æª */
   { 
     if(card_owner==info.dealer)
       change_money[card_owner]=-(info.base_value+(card_comb[max_index].tai_sum+
@@ -190,11 +190,11 @@ char card;
   set_color(37,40);
   clear_screen_area(THROW_Y,THROW_X,8,34);
   attron(A_BOLD);
-  wmvaddstr(stdscr,THROW_Y+1,THROW_X+12,"½ğ ¶î Í³ ¼Æ");
+  wmvaddstr(stdscr,THROW_Y+1,THROW_X+12,"é‡‘ é¢ ç»Ÿ è®¡");
   for(i=1;i<=4;i++)
   {
     wmove(stdscr,THROW_Y+2+i,THROW_X);
-    wprintw(stdscr,"%s¼Ò£º%7ld %c %7ld = %7ld",sit_name[i],
+    wprintw(stdscr,"%så®¶ï¼š%7ld %c %7ld = %7ld",sit_name[i],
             player[table[i]].money, (change_money[i]<0) ? '-' : '+',
             (change_money[i]<0) ? -change_money[i] : change_money[i],
             player[table[i]].money+change_money[i]);
@@ -390,16 +390,16 @@ char id,kind,card1,card2,card3;
     switch((sit-my_sit+4)%4)
     {
       case 0:
-        wmvaddstr(stdscr,INDEX_Y,INDEX_X+i*6,"¸Ü");
+        wmvaddstr(stdscr,INDEX_Y,INDEX_X+i*6,"æ ");
         break;
       case 1:
-        wmvaddstr(stdscr,INDEX_Y1-i*3-1,INDEX_X1-2,"¸Ü");
+        wmvaddstr(stdscr,INDEX_Y1-i*3-1,INDEX_X1-2,"æ ");
         break;
       case 2:
-        wmvaddstr(stdscr,INDEX_Y2+2,INDEX_X2-i*6-2,"¸Ü");
+        wmvaddstr(stdscr,INDEX_Y2+2,INDEX_X2-i*6-2,"æ ");
         break;
       case 3:
-        wmvaddstr(stdscr,INDEX_Y3+i*3+1,INDEX_X3+4,"¸Ü");
+        wmvaddstr(stdscr,INDEX_Y3+i*3+1,INDEX_X3+4,"æ ");
         break;
     }
     attroff(A_REVERSE);
@@ -411,16 +411,16 @@ char id,kind,card1,card2,card3;
     case 0:
       show_card(20,INDEX_X+(16-pool[my_sit].num)*2+4,INDEX_Y+1,1);
       wrefresh(stdscr);
-      wmvaddstr(stdscr,INDEX_Y,INDEX_X+(16-pool[my_sit].num)*2-2,"©°");
+      wmvaddstr(stdscr,INDEX_Y,INDEX_X+(16-pool[my_sit].num)*2-2,"â”Œ");
       if(kind==KANG || kind==11)
       {
         attron(A_REVERSE);
-        wmvaddstr(stdscr,INDEX_Y,INDEX_X+(16-pool[my_sit].num)*2,"¸Ü");
+        wmvaddstr(stdscr,INDEX_Y,INDEX_X+(16-pool[my_sit].num)*2,"æ ");
         attroff(A_REVERSE);
       }
       else
-        wmvaddstr(stdscr,INDEX_Y,INDEX_X+(16-pool[my_sit].num)*2,"©¤");
-      wmvaddstr(stdscr,INDEX_Y,INDEX_X+(16-pool[my_sit].num)*2+2,"©´  ");
+        wmvaddstr(stdscr,INDEX_Y,INDEX_X+(16-pool[my_sit].num)*2,"â”€");
+      wmvaddstr(stdscr,INDEX_Y,INDEX_X+(16-pool[my_sit].num)*2+2,"â”  ");
       wrefresh(stdscr);
       if(kind==11)
         card1=card3=30;
@@ -429,16 +429,16 @@ char id,kind,card1,card2,card3;
       show_card(card3,INDEX_X+(16-pool[my_sit].num)*2+2,INDEX_Y+1,1);
       break;
     case 1:
-      wmvaddstr(stdscr,INDEX_Y1-(16-pool[sit].num)-2,INDEX_X1-2,"©°");
+      wmvaddstr(stdscr,INDEX_Y1-(16-pool[sit].num)-2,INDEX_X1-2,"â”Œ");
       if(kind==KANG || kind==11)
       {
         attron(A_REVERSE);
-        wmvaddstr(stdscr,INDEX_Y1-(16-pool[sit].num)-1,INDEX_X1-2,"¸Ü");
+        wmvaddstr(stdscr,INDEX_Y1-(16-pool[sit].num)-1,INDEX_X1-2,"æ ");
         attroff(A_REVERSE);
       }
       else
-        wmvaddstr(stdscr,INDEX_Y1-(16-pool[sit].num)-1,INDEX_X1-2,"©¦");
-      wmvaddstr(stdscr, INDEX_Y1-(16-pool[sit].num), INDEX_X1-2,"©¸");
+        wmvaddstr(stdscr,INDEX_Y1-(16-pool[sit].num)-1,INDEX_X1-2,"â”‚");
+      wmvaddstr(stdscr, INDEX_Y1-(16-pool[sit].num), INDEX_X1-2,"â””");
       wrefresh(stdscr);
       if(kind==11)
         card1=card2=card3=40;
@@ -447,18 +447,18 @@ char id,kind,card1,card2,card3;
       show_card(card3,INDEX_X1,INDEX_Y1-(16-pool[sit].num)-2,0);
       break;
     case 2:
-      wmvaddstr(stdscr,INDEX_Y2+2,INDEX_X2-(16-pool[sit].num)*2-2,"©¸");
+      wmvaddstr(stdscr,INDEX_Y2+2,INDEX_X2-(16-pool[sit].num)*2-2,"â””");
       if(kind==KANG || kind==11)
       {
         attron(A_REVERSE);
-        wmvaddstr(stdscr,INDEX_Y2+2,INDEX_X2-(16-pool[sit].num)*2,"¸Ü");
+        wmvaddstr(stdscr,INDEX_Y2+2,INDEX_X2-(16-pool[sit].num)*2,"æ ");
         attroff(A_REVERSE);
       }
       else
-        wmvaddstr(stdscr,INDEX_Y2+2,INDEX_X2-(16-pool[sit].num)*2,"©¤");
+        wmvaddstr(stdscr,INDEX_Y2+2,INDEX_X2-(16-pool[sit].num)*2,"â”€");
       if(kind==11)
         card1=card2=card3=30;
-      wmvaddstr(stdscr,INDEX_Y2+2,INDEX_X2-(16-pool[sit].num)*2+2,"©¼");
+      wmvaddstr(stdscr,INDEX_Y2+2,INDEX_X2-(16-pool[sit].num)*2+2,"â”˜");
       wrefresh(stdscr);
       show_card(20,INDEX_X2-(16-pool[sit].num)*2-4,INDEX_Y2,1);
       show_card(card1,INDEX_X2-(16-pool[sit].num)*2+2,INDEX_Y2,1);
@@ -466,18 +466,18 @@ char id,kind,card1,card2,card3;
       show_card(card3,INDEX_X2-(16-pool[sit].num)*2-2,INDEX_Y2,1);
       break;
     case 3:
-      wmvaddstr(stdscr, INDEX_Y3+(16-pool[sit].num), INDEX_X3+4,"©´");
+      wmvaddstr(stdscr, INDEX_Y3+(16-pool[sit].num), INDEX_X3+4,"â”");
       if(kind==KANG || kind==11)
       {
         attron(A_REVERSE);
-        wmvaddstr(stdscr,INDEX_Y3+(16-pool[sit].num)+1,INDEX_X3+4,"¸Ü");
+        wmvaddstr(stdscr,INDEX_Y3+(16-pool[sit].num)+1,INDEX_X3+4,"æ ");
         attroff(A_REVERSE);
       }
       else
-        wmvaddstr(stdscr,INDEX_Y3+(16-pool[sit].num)+1,INDEX_X3+4,"©¦");
+        wmvaddstr(stdscr,INDEX_Y3+(16-pool[sit].num)+1,INDEX_X3+4,"â”‚");
       if(kind==11)
         card1=card2=card3=40;
-      wmvaddstr(stdscr,INDEX_Y3+(16-pool[sit].num)+2,INDEX_X3+4,"©¼");
+      wmvaddstr(stdscr,INDEX_Y3+(16-pool[sit].num)+2,INDEX_X3+4,"â”˜");
       wrefresh(stdscr);
       show_card(card1,INDEX_X3,INDEX_Y3+(16-pool[sit].num),0);
       show_card(card2,INDEX_X3,INDEX_Y3+(16-pool[sit].num)+1,0);

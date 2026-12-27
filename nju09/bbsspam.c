@@ -12,30 +12,30 @@ bbsspam_main()
 	int ret;
 
 	if ((!loginok || isguest) && (!tempuser)) 
-		http_fatal("ÄúÉĞÎ´µÇÂ¼, ÇëÏÈµÇÂ¼");
+		http_fatal("æ‚¨å°šæœªç™»å½•, è¯·å…ˆç™»å½•");
 	html_header(1);
 	changemode(RMAIL);
 	printf("<body><center>\n");
-	printf("%s -- À¬»øĞÅ¼şÁĞ±í [Ê¹ÓÃÕß: %s]\n", BBSNAME, currentuser->userid);
+	printf("%s -- åƒåœ¾ä¿¡ä»¶åˆ—è¡¨ [ä½¿ç”¨è€…: %s]\n", BBSNAME, currentuser->userid);
 	yctx = yspam_init("127.0.0.1");
 	ret = yspam_getallspam(yctx, currentuser->userid, &sh, &spamnum);
 	yspam_fini(yctx);
 	if (ret < 0 && ret != -YSPAM_ERR_NOSUCHMAIL) {
 		if (sh)
 			free(sh);
-		http_fatal("ÄÚ²¿´íÎó 1");
+		http_fatal("å†…éƒ¨é”™è¯¯ 1");
 	}
-	printf("¹²ÓĞ %d ·âÀ¬»øÓÊ¼ş", spamnum);
+	printf("å…±æœ‰ %d å°åƒåœ¾é‚®ä»¶", spamnum);
 	printf("<table>");
 	printf
-	    ("<tr><td>ĞòºÅ</td><td>·¢ĞÅÈË</td><td>ÈÕÆÚ</td><td>ĞÅ¼ş±êÌâ</td></tr>\n");
+	    ("<tr><td>åºå·</td><td>å‘ä¿¡äºº</td><td>æ—¥æœŸ</td><td>ä¿¡ä»¶æ ‡é¢˜</td></tr>\n");
 	sh1 = sh;
 	for (num = 1; num <= spamnum; num++) {
 		mid = ((unsigned long long)ntohl(sh1->mailid_high) << 32) + ntohl(sh1->mailid_low);
 		sprintf(midbuf, "%llu", mid);
 		printf("<tr><td>%d</td><td>%s</td><td>%12.12s</td><td><a href=bbsspamcon?id=%s&magic=%d>", num, void1(titlestr(sh1->sender)), Ctime(ntohl(sh1->time)) + 4, midbuf, ntohl(sh1->magic));
 		if (sh1->title[0] == 0)
-			printf("ÎŞÌâ");
+			printf("æ— é¢˜");
 		else
 			printf("%s", void1(titlestr(sh1->title)));
 		printf("</a></td></tr>");

@@ -633,7 +633,7 @@ char *menu_name;
 	extern int refscreen;
 	struct smenuitem *pm;
 	struct menupos *pos;
-	char *cmdprompt = "Ŀǰѡ��";
+	char *cmdprompt = "目前选择：";
 	int size, now;
 	int cmdplen, cmd, i;
 
@@ -668,7 +668,7 @@ char *menu_name;
 				now = 0;
 		}
 		move(pos[now].line, pos[now].col);
-		prints("��");
+		prints("◆");
 		move(1, cmdplen);
 		prints("[%-12s]", sysconf_ptr(pm[now].name_off));
 		clrtoeol();

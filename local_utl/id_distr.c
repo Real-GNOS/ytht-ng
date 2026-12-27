@@ -27,7 +27,7 @@ main()
 	struct userec u;
 	int i, j, k, fd = open(PASSFILE, O_RDONLY);
 	struct bbsinfo bbsinfo;
-	char *ptr = "Ô½¼×ÈıÇ§";
+	char *ptr = "è¶Šç”²ä¸‰åƒ";
 	if (initbbsinfo(&bbsinfo) < 0)
 		return -1;
 	if (fd < 0)

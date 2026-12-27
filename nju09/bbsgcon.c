@@ -13,17 +13,17 @@ bbsgcon_main()
 	strsncpy(file, getparm2("F", "file"), 32);
 	num = atoi(getparm("num")) - 1;
 	if ((brd = getboard(board)) == NULL)
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	if (strncmp(file, "M.", 2) && strncmp(file, "G.", 2))
-		http_fatal("´íÎóµÄ²ÎÊı1");
+		http_fatal("é”™è¯¯çš„å‚æ•°1");
 	if (strstr(file, "..") || strstr(file, "/"))
-		http_fatal("´íÎóµÄ²ÎÊı2");
+		http_fatal("é”™è¯¯çš„å‚æ•°2");
 	sprintf(dir, "boards/%s/.DIGEST", board);
 	filetime = atoi(file + 2);
 	sprintf(filename, "boards/%s/%s", board, file);
 	ret = get_fileheader_records(dir, filetime, num, 0, x, index, 3);
 	if (ret == -1)
-		http_fatal("ÎÄÕÂ²»´æÔÚ»òÒÑ±»É¾³ı");
+		http_fatal("æ–‡ç« ä¸å­˜åœ¨æˆ–å·²è¢«åˆ é™¤");
 	num = index[1];
 	if (*getparm("attachname") == '/') {
 		showbinaryattach(filename);
@@ -33,24 +33,24 @@ bbsgcon_main()
 	check_msg();
 	changemode(READING);
 	printf("<body><div class=swidth><center>\n");
-	printWhere(brd, "ÔÄ¶ÁÎÄÕª");
-	printf("<div class=hright><a href=gdoc?B=%d&S=%d>·µ»ØÎÄÕªÁĞ±í</a>"
+	printWhere(brd, "é˜…è¯»æ–‡æ‘˜");
+	printf("<div class=hright><a href=gdoc?B=%d&S=%d>è¿”å›æ–‡æ‘˜åˆ—è¡¨</a>"
 	       "</div><div class=wline3></div><br>", getbnumx(brd), num - 5);
 	showcon(filename);
 	if (index[0] != NA_INDEX) {
-		printf("[<a href=bbsgcon?B=%d&file=%s&num=%d>ÉÏÒ»Æª</a>]",
+		printf("[<a href=bbsgcon?B=%d&file=%s&num=%d>ä¸Šä¸€ç¯‡</a>]",
 		       getbnumx(brd), fh2fname(&(x[0])), index[0] + 1);
 	}
-	printf("[<a href=bbsgdoc?B=%d&S=%d>±¾ÌÖÂÛÇø</a>]", getbnumx(brd),
+	printf("[<a href=bbsgdoc?B=%d&S=%d>æœ¬è®¨è®ºåŒº</a>]", getbnumx(brd),
 	       num - 5);
 	if (index[2] != NA_INDEX) {
-		printf("[<a href=bbsgcon?B=%d&file=%s&num=%d>ÏÂÒ»Æª</a>]",
+		printf("[<a href=bbsgcon?B=%d&file=%s&num=%d>ä¸‹ä¸€ç¯‡</a>]",
 		       getbnumx(brd), fh2fname(&(x[2])), index[2] + 1);
 	}
 	ptr = x[1].title;
 	if (!strncmp(ptr, "Re: ", 4))
 		ptr += 4;
-	printf("[<a href='bbstfind?B=%d&th=%d'>Í¬Ö÷ÌâÔÄ¶Á</a>]\n",
+	printf("[<a href='bbstfind?B=%d&th=%d'>åŒä¸»é¢˜é˜…è¯»</a>]\n",
 	       getbnumx(brd), x[1].thread);
 	printf("</center></div></body>\n");
 	http_quit();

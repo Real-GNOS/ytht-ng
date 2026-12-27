@@ -10,23 +10,23 @@ printdocform(char *cginame, int bnum)
 void
 noreadperm(char *board, char *cginame)
 {
-	printf("¸ÃÌÖÂÛÇø¿ÉÄÜÊÇÒ»¸ö¾ãÀÖ²¿°æÃæ£¬Ö»ÓĞ¾ãÀÖ²¿³ÉÔ±¿ÉÒÔ·ÃÎÊ¡£ĞèÒª");
+	printf("è¯¥è®¨è®ºåŒºå¯èƒ½æ˜¯ä¸€ä¸ªä¿±ä¹éƒ¨ç‰ˆé¢ï¼Œåªæœ‰ä¿±ä¹éƒ¨æˆå‘˜å¯ä»¥è®¿é—®ã€‚éœ€è¦");
 	if (!loginok || isguest) {
-		printf("µÇÂ¼£¬²¢");
+		printf("ç™»å½•ï¼Œå¹¶");
 	}
-	printf("Ïò°æÖ÷·¢ĞÅÉêÇë¼ÓÈë¸Ã¾ãÀÖ²¿¡£<p>");
-	printf("<p><a href=javascript:history.go(-1)>¿ìËÙ·µ»Ø</a>");
+	printf("å‘ç‰ˆä¸»å‘ä¿¡ç”³è¯·åŠ å…¥è¯¥ä¿±ä¹éƒ¨ã€‚<p>");
+	printf("<p><a href=javascript:history.go(-1)>å¿«é€Ÿè¿”å›</a>");
 	http_quit();
 }
 
-//°ÉleptonµÄÕâ¸ö´úÂëĞ´³ÉÒ»¸öº¯Êı
+//å§leptonçš„è¿™ä¸ªä»£ç å†™æˆä¸€ä¸ªå‡½æ•°
 void
 nosuchboard(char *board, char *cginame)
 {
 	int i, j = 0;
 	char buf[128];
 	int closed = 0;
-	printf("Ã»ÓĞÕâ¸öÌÖÂÛÇø°¡£¬¿ÉÄÜµÄÑ¡Ôñ:<p>");
+	printf("æ²¡æœ‰è¿™ä¸ªè®¨è®ºåŒºå•Šï¼Œå¯èƒ½çš„é€‰æ‹©:<p>");
 	printf("<table width=300>");
 	board = strtrim(board);
 	for (i = 0; i < MAXBOARD && i < shm_bcache->number; i++) {
@@ -50,11 +50,11 @@ nosuchboard(char *board, char *cginame)
 	printf("</table>");
 	if (!j)
 		printf
-		    ("à¸£¿ÎÒÕæµÄ°ïÄãÕÒÁË£¬ÄãÄÇ¸öÌÖÂÛÇøÒ»¶¨ÊäÈë´íÁË, Ã»ÓĞ½Ğ×ö \"%s\" µÄÌÖÂÛÇø°¡",
+		    ("å–”ï¼Ÿæˆ‘çœŸçš„å¸®ä½ æ‰¾äº†ï¼Œä½ é‚£ä¸ªè®¨è®ºåŒºä¸€å®šè¾“å…¥é”™äº†, æ²¡æœ‰å«åš \"%s\" çš„è®¨è®ºåŒºå•Š",
 		     board);
 	if (j == 1 && !closed)
 		redirect(buf);
-	printf("<p><a href=javascript:history.go(-1)>¿ìËÙ·µ»Ø</a>");
+	printf("<p><a href=javascript:history.go(-1)>å¿«é€Ÿè¿”å›</a>");
 	http_quit();
 }
 
@@ -83,7 +83,7 @@ printrelatedboard(char *board)
 	if (!boardaux || !boardaux->nrelate)
 		return;
 	printf("<div class=wline3></div>");
-	printf("À´Õâ¸ö°æÃæµÄÈË»¹È¥ÒÔÏÂ°æÃæ:");
+	printf("æ¥è¿™ä¸ªç‰ˆé¢çš„äººè¿˜å»ä»¥ä¸‹ç‰ˆé¢:");
 	for (i = 0; i < boardaux->nrelate; i++) {
 		printf(" <a href=doc?B=%d>&lt;%s&gt;</a>",
 		       getbnum(boardaux->relate[i].filename),
@@ -100,16 +100,16 @@ printWhere(struct boardmem *x, char *str)
 	printf("<script>checkFrame();</script>");
 	for (i = 0; x->header.sec1[i]; i++) {
 		strsncpy(buf, x->header.sec1, i + 2);
-		printf("<a href=boa?secstr=%s class=blk>%s</a> ¡ú ",
+		printf("<a href=boa?secstr=%s class=blk>%s</a> â†’ ",
 		       buf, nohtml(getsectree(buf)->title));
 	}
 	printf("<a href=home?B=%d class=blk>%s(%s)</a> ", getbnumx(x),
 	       nohtml(x->header.title), x->header.filename);
 	if (!str)
-		printf(" (<a href=brdadd?B=%d class=blk>Ô¤¶¨</a>)",
+		printf(" (<a href=brdadd?B=%d class=blk>é¢„å®š</a>)",
 		       getbnumx(x));
 	else
-		printf("¡ú %s", str);
+		printf("â†’ %s", str);
 	printf("</div>");
 }
 
@@ -121,13 +121,13 @@ printboardtop(struct boardmem *x, int num, char *infostr)
 	char bmbuf[IDLEN * 4 + 4];
 	char sbmbuf[IDLEN * 12 + 12];
 	printWhere(x, NULL);
-	printf("<div class=hright>°æÖ÷[%s]",
+	printf("<div class=hright>ç‰ˆä¸»[%s]",
 	       userid_str(bm2str(bmbuf, &(x->header))));
 	if (x->ban)
 		printf("<a href=bbsshowfile?F=banAlert class=red>%s!!!</a>",
 		       (x->ban == 1) ? "" : "<b>");
 	if (strlen(sbm2str(sbmbuf, &(x->header)))) {
-		printf("<br>Ğ¡°æÖ÷[%s]", userid_str(sbmbuf));
+		printf("<br>å°ç‰ˆä¸»[%s]", userid_str(sbmbuf));
 	}
 	printf("</div>");
 	printf("<center><font size=+2>%s</font></center>", void1(titlestr(x->header.title)));
@@ -144,7 +144,7 @@ printboardtop(struct boardmem *x, int num, char *infostr)
 	       x->hasnotes || has_BM_perm(currentuser, x));
 }
 
-// start ´Ó 1 ¿ªÊ¼
+// start ä» 1 å¼€å§‹
 int
 getdocstart(int total, int lines)
 {
@@ -167,15 +167,15 @@ void
 bbsdoc_helper(char *cgistr, int start, int total, int lines)
 {
 	if (start > 1)
-		printf("<a href=%s&S=%d>ÉÏÒ»Ò³</a> ", cgistr, start - lines);
+		printf("<a href=%s&S=%d>ä¸Šä¸€é¡µ</a> ", cgistr, start - lines);
 	else
-		printf("ÉÏÒ»Ò³ ");
+		printf("ä¸Šä¸€é¡µ ");
 	if (start < total - lines + 1)
-		printf("<a href=%s&S=%d>ÏÂÒ»Ò³</a> ", cgistr, start + lines);
+		printf("<a href=%s&S=%d>ä¸‹ä¸€é¡µ</a> ", cgistr, start + lines);
 	else
-		printf("ÏÂÒ»Ò³ ");
+		printf("ä¸‹ä¸€é¡µ ");
 	printf
-	    ("<a href=# onclick='javascript:{location=location;return false;}' class=blu>Ë¢ĞÂ</a> ");
+	    ("<a href=# onclick='javascript:{location=location;return false;}' class=blu>åˆ·æ–°</a> ");
 }
 
 #if 0
@@ -229,19 +229,19 @@ bbsdoc_main()
 	start = getdocstart(total + boardaux->ntopfile, w_info->t_lines);
 	brc_initial(currentuser->userid, board);
 	printf("</head><body>\n<nobr><center>");
-	sprintf(genbuf, "ÎÄÕÂ%dÆª", total);
+	sprintf(genbuf, "æ–‡ç« %dç¯‡", total);
 	printboardtop(x1, 3, genbuf);
 	printboardhot(x1);
 	printf("<table cellSpacing=0 cellPadding=2>\n");
 	printf
-	    ("<tr class=docbgcolor><td>ĞòºÅ</td><td>×´Ì¬</td><td>×÷Õß</td><td>"
-	     "Ê±¼ä</td><td>±êÌâ</td><td>ĞÇ¼¶</td></tr>\n");
+	    ("<tr class=docbgcolor><td>åºå·</td><td>çŠ¶æ€</td><td>ä½œè€…</td><td>"
+	     "æ—¶é—´</td><td>æ ‡é¢˜</td><td>æ˜Ÿçº§</td></tr>\n");
 	MMAP_TRY {
 		mmapfile(dir, &mf);
 		total = mf.size / sizeof (struct fileheader);
 		if (total <= 0) {
 			printf
-			    ("<tr><td colspan=6><h3>±¾ÌÖÂÛÇøÄ¿Ç°Ã»ÓĞÎÄÕÂ</h3></td></tr>");
+			    ("<tr><td colspan=6><h3>æœ¬è®¨è®ºåŒºç›®å‰æ²¡æœ‰æ–‡ç« </h3></td></tr>");
 		}
 		printf("<script>docItemInit('%d',%d,%d);", getbnumx(x1), start,
 		       (int) now_t);
@@ -288,7 +288,7 @@ bbsdoc_main()
 	MMAP_END mmapfile(NULL, &mf);
 	printf("</script>\n");
 	if (i < w_info->t_lines) {
-		//ÏÔÊ¾ÖÃ¶¥ÎÄÕÂ
+		//æ˜¾ç¤ºç½®é¡¶æ–‡ç« 
 		for (j = 0; j < boardaux->ntopfile; j++) {
 			struct fileheader *tfh = &boardaux->topfile[j];
 			char buf[STRLEN];
@@ -299,7 +299,7 @@ bbsdoc_main()
 				picNew = "<img src=/new.gif>";
 
 			printf
-			    ("<tr><td colspan=2><b>[ÌáÊ¾]</b></td><td>%s</td><td>%6.6s</td>",
+			    ("<tr><td colspan=2><b>[æç¤º]</b></td><td>%s</td><td>%6.6s</td>",
 			     userid_str(fh2owner(tfh)),
 			     (Ctime(tfh->filetime) + 4));
 			strncpy(title, tfh->title, 60);
@@ -307,7 +307,7 @@ bbsdoc_main()
 			printf
 			    ("<td colspan=3><a href=bbstopcon?B=%d&F=%s>%s%s</a>%s%s</td></tr>",
 			     getbnumx(x1), fh2fname(tfh),
-			     strncmp(title, "Re: ", 4) ? "¡ğ " : "",
+			     strncmp(title, "Re: ", 4) ? "â—‹ " : "",
 			     void1(titlestr(title)),
 			     size_str(bytenum(tfh->sizebyte)), picNew);
 		}
@@ -316,10 +316,10 @@ bbsdoc_main()
 	printf("</table>");
 	printhr();
 	docinfostr(x1, 0, has_BM_perm(currentuser, x1));
-	printf(" <a href=pst?B=%d class=red>ÎÒÒª·¢±íÎÄÕÂ£¡</a> \n",
+	printf(" <a href=pst?B=%d class=red>æˆ‘è¦å‘è¡¨æ–‡ç« ï¼</a> \n",
 	       getbnumx(x1));
-	printf("<a href=bfind?B=%d>°æÄÚ²éÑ¯</a> ", getbnumx(x1));
-	printf("<a href=clear?B=%d&S=%d>Çå³ıÎ´¶Á</a> ", getbnumx(x1), start);
+	printf("<a href=bfind?B=%d>ç‰ˆå†…æŸ¥è¯¢</a> ", getbnumx(x1));
+	printf("<a href=clear?B=%d&S=%d>æ¸…é™¤æœªè¯»</a> ", getbnumx(x1), start);
 	sprintf(genbuf, "doc?B=%d", getbnumx(x1));
 	bbsdoc_helper(genbuf, start, total + boardaux->ntopfile,
 		      w_info->t_lines);
@@ -335,9 +335,9 @@ size_str(int size)
 {
 	static char buf[256];
 	if (size < 1000) {
-		sprintf(buf, "(<font class=tea>%d×Ö</font>)", size);
+		sprintf(buf, "(<font class=tea>%då­—</font>)", size);
 	} else {
-		sprintf(buf, "(<font class=red>%d.%dÇ§×Ö</font>)", size / 1000,
+		sprintf(buf, "(<font class=red>%d.%dåƒå­—</font>)", size / 1000,
 			(size / 100) % 10);
 	}
 	return buf;
@@ -348,7 +348,7 @@ short_Ctime(time_t t)
 {
 	char *ptr = Ctime(t) + 4;
 	ptr[12] = 0;
-	//¶Ô20Ğ¡Ê±ÄÚµÃ½øĞĞËõ¶Ì
+	//å¯¹20å°æ—¶å†…å¾—è¿›è¡Œç¼©çŸ­
 //      if (now_t - t < 20 * 3600)
 	ptr += 7;
 	return ptr;
@@ -358,16 +358,16 @@ void
 docinfostr(struct boardmem *brd, int mode, int haspermm)
 {
 	if (mode == 0)
-		printf("[Ò»°ãÄ£Ê½ <a href=tdoc?B=%d>Ö÷ÌâÄ£Ê½</a>",
+		printf("[ä¸€èˆ¬æ¨¡å¼ <a href=tdoc?B=%d>ä¸»é¢˜æ¨¡å¼</a>",
 		       getbnumx(brd));
 	else
-		printf("[<a href=doc?B=%d>Ò»°ãÄ£Ê½</a> Ö÷ÌâÄ£Ê½",
+		printf("[<a href=doc?B=%d>ä¸€èˆ¬æ¨¡å¼</a> ä¸»é¢˜æ¨¡å¼",
 		       getbnumx(brd));
 	if (haspermm) {
 		if (mode == 2)
-			printf(" ¹ÜÀíÄ£Ê½");
+			printf(" ç®¡ç†æ¨¡å¼");
 		else
-			printf(" <a href=mdoc?B=%d>¹ÜÀíÄ£Ê½</a>",
+			printf(" <a href=mdoc?B=%d>ç®¡ç†æ¨¡å¼</a>",
 			       getbnumx(brd));
 	}
 	printf("]");

@@ -25,7 +25,7 @@ bbsselstyle_main()
 	}
 	html_header(1);
 	check_msg();
-	printf("<body><center><br><h2>Ñ¡Ôñ½çÃæ·ç¸ñ</h2><table>");
+	printf("<body><center><br><h2>é€‰æ‹©ç•Œé¢é£æ ¼</h2><table>");
 	for (i = 0; i < NWWWSTYLE; i++) {
 		addextraparam(name, sizeof (name), 0, i);
 		printf("<tr><td><li><a");
@@ -42,7 +42,7 @@ bbsselstyle_main()
 	}
 	if (strcmp(currentuser->userid, "guest"))
 		printf
-		    ("<tr><td><li><a href=bbsdefcss>¶¨Òå×Ô¼ºµÄ½çÃæ</a></td></tr>");
+		    ("<tr><td><li><a href=bbsdefcss>å®šä¹‰è‡ªå·±çš„ç•Œé¢</a></td></tr>");
 	printf("</table></body>");
 	http_quit();
 	return 0;

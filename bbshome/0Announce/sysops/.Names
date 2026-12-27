@@ -1,15 +1,15 @@
 #
-# Title=ÏĞÈËÃâ½øÇø - ÏŞÕ¾³¤½øÈë               (BM: SYSOPS)
+# Title=é—²äººå…è¿›åŒº - é™ç«™é•¿è¿›å…¥               (BM: SYSOPS)
 #
-Name=Firebird BBS 2.5M ÊÖ²á                 SYSOP 
+Name=Firebird BBS 2.5M æ‰‹å†Œ                 SYSOP 
 Path=~/Firebird-25M
 Numb=1
 #
-Name=±¾Õ¾¹ÜÀíÕßÊÖ²á                         SYSOP 
+Name=æœ¬ç«™ç®¡ç†è€…æ‰‹å†Œ                         SYSOP 
 Path=~/admin-manual
 Numb=2
 #
-Name=ÏµÍ³¼ÇÂ¼Çø¾«»ª
+Name=ç³»ç»Ÿè®°å½•åŒºç²¾å
 Path=~/syssecurity
 Numb=3
 #

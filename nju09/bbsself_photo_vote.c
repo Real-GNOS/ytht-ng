@@ -28,13 +28,13 @@ int
 bbsself_photo_vote_main()
 {
 #ifndef SELF_PHOTO_VOTE
-	http_fatal("ÒÑ¾­½áÊøÁË!");
+	http_fatal("å·²ç»ç»“æŸäº†!");
 	return 0;
 #else
 	int vote_type, type, score, item, oldscore;
 	html_header(1);
 	if (!loginok || isguest) {
-		printf("´Ò´Ò¹ı¿Í²»ÄÜÍ¶Æ±,ÇëÏÈµÇÂ¼!<br><br>");
+		printf("åŒ†åŒ†è¿‡å®¢ä¸èƒ½æŠ•ç¥¨,è¯·å…ˆç™»å½•!<br><br>");
 		printf("<script>openlog();</script>");
 		return 0;
 	}
@@ -44,15 +44,15 @@ bbsself_photo_vote_main()
 	item = atoi(getparm("i") + 3);
 	changemode(VOTING);
 	if (!USERPERM(currentuser, PERM_VOTE))
-		http_fatal("¶Ô²»Æğ£¬ÄúÎŞÈ¨Í¶Æ±");
+		http_fatal("å¯¹ä¸èµ·ï¼Œæ‚¨æ— æƒæŠ•ç¥¨");
 	if (score < 0 || score > 10)
-		http_fatal("¶Ô²»Æğ, Õâ¸ö·ÖÊıÌ«¹îÒìÁË!");
+		http_fatal("å¯¹ä¸èµ·, è¿™ä¸ªåˆ†æ•°å¤ªè¯¡å¼‚äº†!");
 	oldscore = set_score(type, vote_type, item, currentuser->userid, score);
 	if (oldscore >= 0)
-		printf("Äú°ÑÄú¶ÔÕâÕÅÕÕÆ¬µÄÆÀ¼Û´Ó%sÀïÃæµÄ%d·Ö¸Ä±äÎª%d·Ö",
+		printf("æ‚¨æŠŠæ‚¨å¯¹è¿™å¼ ç…§ç‰‡çš„è¯„ä»·ä»%sé‡Œé¢çš„%dåˆ†æ”¹å˜ä¸º%dåˆ†",
 		       self_an_vote_ctype[vote_type], oldscore, score);
 	else
-		printf("ÄÚ²¿´íÎó,ÇëÁªÏµÏµÍ³Î¬»¤!");
+		printf("å†…éƒ¨é”™è¯¯,è¯·è”ç³»ç³»ç»Ÿç»´æŠ¤!");
 	printf("<script>setTimeout(\"close()\",1500);</script>");
 	return 0;
 #endif

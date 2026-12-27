@@ -13,34 +13,34 @@ bbsman_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("ÇëÏÈµÇÂ¼");
+		http_fatal("è¯·å…ˆç™»å½•");
 	changemode(READING);
 	getparmboard(board, sizeof(board));
 	mode = atoi(getparm("mode"));
 	brd = getboard(board);
 	if (brd == 0)
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	if (!has_BM_perm(currentuser, brd))
-		http_fatal("ÄãÎŞÈ¨·ÃÎÊ±¾Ò³");
+		http_fatal("ä½ æ— æƒè®¿é—®æœ¬é¡µ");
 	if (mode <= 0 || mode > 5)
-		http_fatal("´íÎóµÄ²ÎÊı");
+		http_fatal("é”™è¯¯çš„å‚æ•°");
 	printf("<table>");
 	cbuf = "none_op";
 
 	sprintf(dir, "boards/%s/.DIR", board);
 	size = file_size(dir);
 	if (!size)
-		http_fatal("¿ÕÌÖÂÛÇø");
+		http_fatal("ç©ºè®¨è®ºåŒº");
 	fd = open(dir, O_RDWR);
 	if (fd < 0)
-		http_fatal("¿ÕÌÖÂÛÇø");
+		http_fatal("ç©ºè®¨è®ºåŒº");
 	MMAP_TRY {
 		data =
 		    mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
 		close(fd);
 		if (data == (void *) -1) {
 			MMAP_UNTRY;
-			http_fatal("ÎŞ·¨¶ÁÈ¡ÎÄÕÂÁĞ±í");
+			http_fatal("æ— æ³•è¯»å–æ–‡ç« åˆ—è¡¨");
 		}
 		last = 0;
 		for (i = 0; i < parm_num && i < 40; i++) {
@@ -78,11 +78,11 @@ bbsman_main()
 		munmap(data, size);
 	}
 	if (total <= 0)
-		printf("ÇëÏÈÑ¡¶¨ÎÄÕÂ<br>\n");
+		printf("è¯·å…ˆé€‰å®šæ–‡ç« <br>\n");
 	snprintf(tbuf, sizeof (tbuf), "WWW batch %s on board %s,total %d",
 		 cbuf, board, total);
 	securityreport(tbuf, tbuf);
-	printf("<br><a href=bbsmdoc?B=%d>·µ»Ø¹ÜÀíÄ£Ê½</a>", getbnumx(brd));
+	printf("<br><a href=bbsmdoc?B=%d>è¿”å›ç®¡ç†æ¨¡å¼</a>", getbnumx(brd));
 	http_quit();
 	return 0;
 }
@@ -99,7 +99,7 @@ do_del(char *board, char *file)
 	sprintf(path, "boards/%s/%s", board, file);
 	fp = fopen(dir, "r");
 	if (fp == 0)
-		http_fatal("´íÎóµÄ²ÎÊı");
+		http_fatal("é”™è¯¯çš„å‚æ•°");
 	while (1) {
 		if (fread(&f, sizeof (struct fileheader), 1, fp) <= 0)
 			break;
@@ -108,7 +108,7 @@ do_del(char *board, char *file)
 			cancelpost(board, id, &f, !strcmp(id, f.owner));
 			updatelastpost(board);
 			fclose(fp);
-			printf("<tr><td>%s  <td>±êÌâ:%s <td>É¾³ı³É¹¦.\n",
+			printf("<tr><td>%s  <td>æ ‡é¢˜:%s <td>åˆ é™¤æˆåŠŸ.\n",
 			       fh2owner(&f), nohtml(f.title));
 			tracelog("%s del %s %s %s", currentuser->userid, board,
 				 fh2owner(&f), f.title);
@@ -117,7 +117,7 @@ do_del(char *board, char *file)
 		num++;
 	}
 	fclose(fp);
-	printf("<tr><td><td>%s<td>ÎÄ¼ş²»´æÔÚ.\n", file);
+	printf("<tr><td><td>%s<td>æ–‡ä»¶ä¸å­˜åœ¨.\n", file);
 	return -1;
 }
 
@@ -143,7 +143,7 @@ do_set(char *dirptr, int size, char *file, int flag, char *board)
 			f->accessed = 0;
 		nm = f->accessed & FH_MARKED;
 		ng = f->accessed & FH_DIGEST;
-		printf("<tr><td>%s<td>±êÌâ:%s<td>±ê¼Ç³É¹¦.\n",
+		printf("<tr><td>%s<td>æ ‡é¢˜:%s<td>æ ‡è®°æˆåŠŸ.\n",
 		       fh2owner(f), nohtml(f->title));
 		if ((!om) && (nm))
 			tracelog("%s mark %s %s %s", currentuser->userid, board,
@@ -159,6 +159,6 @@ do_set(char *dirptr, int size, char *file, int flag, char *board)
 				 board, fh2owner(f), f->title);
 		return 0;
 	}
-	printf("<td><td><td>%s<td>ÎÄ¼ş²»´æÔÚ.\n", file);
+	printf("<td><td><td>%s<td>æ–‡ä»¶ä¸å­˜åœ¨.\n", file);
 	return -1;
 }

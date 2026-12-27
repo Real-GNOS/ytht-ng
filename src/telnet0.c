@@ -101,13 +101,13 @@ proc(char *server, int port)
 	fd = socket(PF_INET, SOCK_STREAM, IPPROTO_TCP);
 
 	if (connect(fd, (struct sockaddr *) &blah, 16) < 0) {
-		write(1, "Ã»ÓĞÁ¬ÉÏàŞ :(\n", strlen("Ã»ÓĞÁ¬ÉÏàŞ :(\n"));
+		write(1, "æ²¡æœ‰è¿ä¸Šå™¢ :(\n", strlen("æ²¡æœ‰è¿ä¸Šå™¢ :(\n"));
 		return;
 	}
 	signal(SIGALRM, SIG_IGN);
 	if (0 >
-	    write(1, "Á¬½ÓÉÏÁË, µÈ´ıÏìÓ¦...\n",
-		  strlen("Á¬½ÓÉÏÁË, µÈ´ıÏìÓ¦...\n")))
+	    write(1, "è¿æ¥ä¸Šäº†, ç­‰å¾…å“åº”...\n",
+		  strlen("è¿æ¥ä¸Šäº†, ç­‰å¾…å“åº”...\n")))
 		return;
 	tv.tv_sec = 360;
 	tv.tv_usec = 0;

@@ -103,7 +103,7 @@ printheader()
 		return;
 	printf("Content-type: text/html\n\n<HTML><HEAD>"
 	       "<META HTTP-EQUIV='content-type' CONTENT='text/html; charset=GB2312'>"
-	       "</HEAD><BODY bgcolor=#f0f4f0><br>%s IP地址查询<hr>",
+	       "</HEAD><BODY bgcolor=#f0f4f0><br>%s IP鍦板潃鏌ヨ<hr>",
 	       MY_BBS_NAME);
 	r = 1;
 }
@@ -119,7 +119,7 @@ main()
 	printheader();
 	get_load(load);
 	if (load[0] > 2.5) {
-		printf("系统负载过高，请稍后再试\n");
+		printf("绯荤粺璐熻浇杩囬珮锛岃绋嶅悗鍐嶈瘯\n");
 		return 0;
 	}
 	strsncpy(buf, getsenv("QUERY_STRING"), sizeof (buf));
@@ -136,7 +136,7 @@ main()
 	printf("<form action='cgifreeip'>\n");
 	printf("<input type=hidden name=type value=1>");
 	printf
-	    ("域名或IP地址: <input type=text name=ip maxlength=50 value='%s'>\n",
+	    ("鍩熷悕鎴朓P鍦板潃: <input type=text name=ip maxlength=50 value='%s'>\n",
 	     nohtml(ip));
 	printf("<input type=submit>");
 	printf("</form>\n");

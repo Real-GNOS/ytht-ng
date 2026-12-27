@@ -9,7 +9,7 @@ bbsmail_main()
 	char *ptr;
 	struct fileheader x;
 	if (!loginok || isguest)
-		http_fatal("ÄúÉĞÎ´µÇÂ¼, ÇëÏÈµÇÂ¼");
+		http_fatal("æ‚¨å°šæœªç™»å½•, è¯·å…ˆç™»å½•");
 	sprintf(dir, "mail/%c/%s/.DIR", mytoupper(currentuser->userid[0]),
 		currentuser->userid);
 	html_header(1);
@@ -34,7 +34,7 @@ bbsmail_main()
 	}\
 </script>");
 	printf("</head><body><center>\n");
-	printf("%s -- ĞÅ¼şÁĞ±í [Ê¹ÓÃÕß: %s] [ĞÅÏäÈİÁ¿: %dk, ÒÑÓÃ¿Õ¼ä: %dk]\n",
+	printf("%s -- ä¿¡ä»¶åˆ—è¡¨ [ä½¿ç”¨è€…: %s] [ä¿¡ç®±å®¹é‡: %dk, å·²ç”¨ç©ºé—´: %dk]\n",
 	       BBSNAME, currentuser->userid, max_mailsize(currentuser), get_mailsize(currentuser));
 	if ((ptr=check_mailperm(currentuser)))
 		printf("<script>alert('%s')</script>\n", ptr);
@@ -43,7 +43,7 @@ bbsmail_main()
 		http_fatal("too many mails");
 	if (!total) {
 		printf
-		    ("Ä¿Ç°»¹Ã»ÓĞÈÎºÎĞÅ¼ş<br><br>[<a href=bbspstmail>·¢ËÍĞÅ¼ş</a>]");
+		    ("ç›®å‰è¿˜æ²¡æœ‰ä»»ä½•ä¿¡ä»¶<br><br>[<a href=bbspstmail>å‘é€ä¿¡ä»¶</a>]");
 		http_quit();
 		return 0;
 	}
@@ -51,11 +51,11 @@ bbsmail_main()
 
 	fp = fopen(dir, "r");
 	if (fp == 0)
-		http_fatal("ÎŞ·¨´ò¿ªÄ¿Â¼ÎÄ¼ş, ÇëÍ¨ÖªÏµÍ³Î¬»¤");
+		http_fatal("æ— æ³•æ‰“å¼€ç›®å½•æ–‡ä»¶, è¯·é€šçŸ¥ç³»ç»Ÿç»´æŠ¤");
 	printhr();
 	printf("<form action=bbsdelmail name=maillist><table>\n");
 	printf
-	    ("<tr><td></td><td>ĞòºÅ</td><td>×´Ì¬</td><td>·¢ĞÅÈË</td><td>ÈÕÆÚ</td><td>ĞÅ¼ş±êÌâ</td></tr>\n");
+	    ("<tr><td></td><td>åºå·</td><td>çŠ¶æ€</td><td>å‘ä¿¡äºº</td><td>æ—¥æœŸ</td><td>ä¿¡ä»¶æ ‡é¢˜</td></tr>\n");
 	fseek(fp, (start - 1) * sizeof (struct fileheader), SEEK_SET);
 	for (i = 0; i < w_info->t_lines; i++) {
 		int type = 'N';
@@ -75,30 +75,30 @@ bbsmail_main()
 		printf("<td><a href=bbsmailcon?file=%s&num=%d>", fh2fname(&x),
 		       i + start);
 		if (strncmp("Re: ", x.title, 4))
-			printf("¡ï ");
+			printf("â˜… ");
 		printf("%s", nohtml(void1(x.title)));
 		printf("</a></td></tr>\n");
 	}
 	printf("</table>");
 	fclose(fp);
 	printhr();
-	printf("[ĞÅ¼ş×ÜÊı: %d] ", total);
-	printf("[<input type=\"checkbox\" name=\"all\" value=1 onclick=selectall()>Ñ¡Ôñ±¾Ò³È«²¿ÓÊ¼ş] ");
+	printf("[ä¿¡ä»¶æ€»æ•°: %d] ", total);
+	printf("[<input type=\"checkbox\" name=\"all\" value=1 onclick=selectall()>é€‰æ‹©æœ¬é¡µå…¨éƒ¨é‚®ä»¶] ");
 	printf("<input type=hidden name=spam value=0>");
 	printf
-	    ("[<a onclick='return confirm(\"ÄãÕæµÄÒªÉ¾³ıÕâĞ©ĞÅ¼şÂğ?\")'"
-	     " href='javascript:document.maillist.submit()'>É¾³ıÑ¡ÖĞµÄÓÊ¼ş</a>] ");
+	    ("[<a onclick='return confirm(\"ä½ çœŸçš„è¦åˆ é™¤è¿™äº›ä¿¡ä»¶å—?\")'"
+	     " href='javascript:document.maillist.submit()'>åˆ é™¤é€‰ä¸­çš„é‚®ä»¶</a>] ");
 	printf
-	    ("[<a onclick='return confirm(\"ÄãÕæµÄÈÏÎª±»Ñ¡ÖĞµÄĞÅ¼ş¶¼ÊÇÀ¬»øÓÊ¼şÂğ? Èç¹û²»ÊÇÇëÊ¹ÓÃÉ¾³ıĞÅ¼ş¹¦ÄÜ\")'"
-	     " href='javascript:document.maillist.spam.value=1;document.maillist.submit()'>À¬»øÓÊ¼ş</a>] ");
-	printf("[<a href=bbspstmail>·¢ËÍĞÅ¼ş</a>] ");
+	    ("[<a onclick='return confirm(\"ä½ çœŸçš„è®¤ä¸ºè¢«é€‰ä¸­çš„ä¿¡ä»¶éƒ½æ˜¯åƒåœ¾é‚®ä»¶å—? å¦‚æœä¸æ˜¯è¯·ä½¿ç”¨åˆ é™¤ä¿¡ä»¶åŠŸèƒ½\")'"
+	     " href='javascript:document.maillist.spam.value=1;document.maillist.submit()'>åƒåœ¾é‚®ä»¶</a>] ");
+	printf("[<a href=bbspstmail>å‘é€ä¿¡ä»¶</a>] ");
 	if (total > w_info->t_lines)
 		printf
-		    ("<a href=mail?S=1>µÚÒ»Ò³</a> <a href=mail?S=-100>×îºóÒ»Ò³</a> ");
+		    ("<a href=mail?S=1>ç¬¬ä¸€é¡µ</a> <a href=mail?S=-100>æœ€åä¸€é¡µ</a> ");
 	bbsdoc_helper("bbsmail?", start, total, w_info->t_lines);
 	printf("</form>\n");
 	printf
-	    ("<form><input type=submit value=Ìø×ªµ½> µÚ <input style='height:20px' type=text name=start size=3> ·â</form></body>");
+	    ("<form><input type=submit value=è·³è½¬åˆ°> ç¬¬ <input style='height:20px' type=text name=start size=3> å°</form></body>");
 	http_quit();
 	return 0;
 }

@@ -129,7 +129,7 @@ char buf[256];
 	tmpnum = countperf(currentuser);
 	sprintf(perf, "%d", tmpnum);
 	strcpy(ccperf, cperf(tmpnum));
-	sprintf(alltime, "%ldÐ¡Ê±%ld·ÖÖÓ",
+	sprintf(alltime, "%ldå°æ—¶%ldåˆ†é’Ÿ",
 		(long int) (currentuser->stay / 3600),
 		(long int) ((currentuser->stay / 60) % 60));
 	sprintf(rgtday, "%24.24s", ctime(&(currentuser->firstlogin)));

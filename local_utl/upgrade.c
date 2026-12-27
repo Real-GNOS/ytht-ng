@@ -6,10 +6,10 @@ struct FB2000userec {		/* Structure used to hold information in */
 	char lasthost[16];
 	unsigned int numlogins;
 	unsigned int numposts;
-	unsigned int medals;	/* ½±ÕÂÊý */
-	unsigned int money;	/* ½ðÇ® */
-	unsigned int inbank;	/* ´æ¿î */
-	time_t banktime;	/* ´æÈëÊ±¼ä */
+	unsigned int medals;	/* å¥–ç« æ•° */
+	unsigned int money;	/* é‡‘é’± */
+	unsigned int inbank;	/* å­˜æ¬¾ */
+	time_t banktime;	/* å­˜å…¥æ—¶é—´ */
 	char flags[2];
 #ifdef ENCPASSLEN
 	char passwd[ENCPASSLEN];
@@ -22,7 +22,7 @@ struct FB2000userec {		/* Structure used to hold information in */
 	char reginfo[STRLEN - 16];
 	unsigned int userlevel;
 	time_t lastlogin;
-	time_t lastlogout;	/* ×î½üÀëÏßÊ±¼ä */
+	time_t lastlogout;	/* æœ€è¿‘ç¦»çº¿æ—¶é—´ */
 	time_t stay;
 	char realname[NAMELEN];
 	char address[STRLEN];

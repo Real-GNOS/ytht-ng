@@ -24,7 +24,7 @@ print HHP "Display compile progress=Yes\n";
 print HHP "Enhanced decompilation=Yes\n";
 print HHP "Index file=\n";
 print HHP "Full-text search=Yes\n";
-print HHP "Language=0x804 中文(中国)\n";
+print HHP "Language=0x804 涓枃(涓浗)\n";
 print HHP "Title=$title\n\n";
 print HHP "[WINDOWS]\n";
 print HHP "main=,\"$boardname.hhc\",,\"index.html\",,,,,,0x3520,,0x387e,,,,,,,,0\n\n";
@@ -71,12 +71,12 @@ sub MakeFolderContent
 	open $myinput, "< $filename" or return;
 	print HHC "<UL>\n";
 	while (<$myinput>) {
-		if (/\s*\d*\s*\[目录\]\s*<a href='(.*?)\/index.html'>(.*?)\s*<\/a>.*?/ig) {
+		if (/\s*\d*\s*\[鐩綍\]\s*<a href='(.*?)\/index.html'>(.*?)\s*<\/a>.*?/ig) {
 			$classtype = 1;
 			$newfn = $1;
 			$newtitle = $2;
 		}
-		elsif (/\s*\d*\s*\[文件\]\s*<a href='(.*?)'>(.*?)\s*<\/a>.*?/ig) {
+		elsif (/\s*\d*\s*\[鏂囦欢\]\s*<a href='(.*?)'>(.*?)\s*<\/a>.*?/ig) {
 			$classtype = 2;
 			$newfn = $1;
 			$newtitle = $2;

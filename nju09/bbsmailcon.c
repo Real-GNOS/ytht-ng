@@ -8,16 +8,16 @@ bbsmailcon_main()
 	struct fileheader x;
 	int num, total = 0;
 	if ((!loginok || isguest) && (!tempuser))
-		http_fatal("ÇëÏÈµÇÂ¼%d", tempuser);
+		http_fatal("è¯·å…ˆç™»å½•%d", tempuser);
 	//if (tempuser) http_fatal("user %d", tempuser);
 	changemode(RMAIL);
 	strsncpy(file, getparm("file"), 32);
 	num = atoi(getparm("num")) - 1;
 	id = currentuser->userid;
 	if (strncmp(file, "M.", 2))
-		http_fatal("´íÎóµÄ²ÎÊı1");
+		http_fatal("é”™è¯¯çš„å‚æ•°1");
 	if (strstr(file, "..") || strstr(file, "/"))
-		http_fatal("´íÎóµÄ²ÎÊı2");
+		http_fatal("é”™è¯¯çš„å‚æ•°2");
 	sprintf(path, "mail/%c/%s/%s", mytoupper(id[0]), id, file);
 	if (*getparm("attachname") == '/') {
 		showbinaryattach(path);
@@ -27,7 +27,7 @@ bbsmailcon_main()
 		sprintf(dir, "mail/%c/%s/.DIR", mytoupper(id[0]), id);
 		total = file_size(dir) / sizeof (x);
 		if (total <= 0)
-			http_fatal("´íÎóµÄ²ÎÊı3 %s", dir);
+			http_fatal("é”™è¯¯çš„å‚æ•°3 %s", dir);
 		fp = fopen(dir, "r+");
 		if (fp == 0)
 			http_fatal("dir error2");
@@ -40,39 +40,39 @@ bbsmailcon_main()
 	html_header(1);
 	check_msg();
 	printf("<body><center>\n");
-	printf("%s -- ÔÄ¶ÁĞÅ¼ş [Ê¹ÓÃÕß: %s]<hr>\n", BBSNAME, id);
+	printf("%s -- é˜…è¯»ä¿¡ä»¶ [ä½¿ç”¨è€…: %s]<hr>\n", BBSNAME, id);
 	if (!tempuser) {
-		printf("</center>±êÌâ: %s<br>", void1(titlestr(x.title)));
-		printf("·¢ĞÅÈË: %s<br>", titlestr(x.owner));
+		printf("</center>æ ‡é¢˜: %s<br>", void1(titlestr(x.title)));
+		printf("å‘ä¿¡äºº: %s<br>", titlestr(x.owner));
 	}
 	if (loginok && !isguest && !(currentuser->userlevel & PERM_LOGINOK) &&
-	    !tempuser && !strncmp(x.title, "<×¢²áÊ§°Ü>", 10)
+	    !tempuser && !strncmp(x.title, "<æ³¨å†Œå¤±è´¥>", 10)
 	    && !has_fill_form(currentuser->userid))
 		printf
-		    ("--&gt;<a href=bbsform><font color=RED size=+1>ÖØĞÂÌîĞ´×¢²áµ¥</font></a>&lt;--\n<br>  <input type=button value=²é¿´°ïÖú onclick=\"javascript:{open('/reghelp.html','winreghelp','width=600,height=460,resizeable=yes,scrollbars=yes');}\"><br>");
+		    ("--&gt;<a href=bbsform><font color=RED size=+1>é‡æ–°å¡«å†™æ³¨å†Œå•</font></a>&lt;--\n<br>  <input type=button value=æŸ¥çœ‹å¸®åŠ© onclick=\"javascript:{open('/reghelp.html','winreghelp','width=600,height=460,resizeable=yes,scrollbars=yes');}\"><br>");
 	printf("<center>");
 	sprintf(path, "mail/%c/%s/%s", mytoupper(id[0]), id, file);
 	showcon(path);
 	if (!tempuser && num != -1) {
 		printf
-		    ("[<a onclick='return confirm(\"ÄãÕæµÄÒªÉ¾³ıÕâ·âĞÅÂğ?\")' href=bbsdelmail?file=%s>É¾³ı</a>]",
+		    ("[<a onclick='return confirm(\"ä½ çœŸçš„è¦åˆ é™¤è¿™å°ä¿¡å—?\")' href=bbsdelmail?file=%s>åˆ é™¤</a>]",
 		     file);
 		printf
-		    ("[<a onclick='return confirm(\"ÄãÕæµÄÈÏÎªÕâ·âĞÅÊÇÀ¬»øÓÊ¼şÂğ? Èç¹û²»ÊÇ£¬ÇëÊ¹ÓÃÉ¾³ıĞÅ¼ş¹¦ÄÜ\")' href=bbsdelmail?spam=1&file=%s>À¬»øÓÊ¼ş</a>]",
+		    ("[<a onclick='return confirm(\"ä½ çœŸçš„è®¤ä¸ºè¿™å°ä¿¡æ˜¯åƒåœ¾é‚®ä»¶å—? å¦‚æœä¸æ˜¯ï¼Œè¯·ä½¿ç”¨åˆ é™¤ä¿¡ä»¶åŠŸèƒ½\")' href=bbsdelmail?spam=1&file=%s>åƒåœ¾é‚®ä»¶</a>]",
 		     file);
-		printf("[<a href=bbsfwdmail?F=%s>×ª¼Ä</a>]", fh2fname(&x));
-		printf("[<a href=bbscccmail?F=%s>×ªÌù</a>]", fh2fname(&x));
+		printf("[<a href=bbsfwdmail?F=%s>è½¬å¯„</a>]", fh2fname(&x));
+		printf("[<a href=bbscccmail?F=%s>è½¬è´´</a>]", fh2fname(&x));
 		if (num > 0) {
 			fseek(fp, sizeof (x) * (num - 1), SEEK_SET);
 			fread(&x, sizeof (x), 1, fp);
-			printf("[<a href=bbsmailcon?file=%s&num=%d>ÉÏÒ»Æª</a>]",
+			printf("[<a href=bbsmailcon?file=%s&num=%d>ä¸Šä¸€ç¯‡</a>]",
 			       fh2fname(&x), num);
 		}
-		printf("[<a href=bbsmail>·µ»ØĞÅ¼şÁĞ±í</a>]");
+		printf("[<a href=bbsmail>è¿”å›ä¿¡ä»¶åˆ—è¡¨</a>]");
 		if (num < total - 1) {
 			fseek(fp, sizeof (x) * (num + 1), SEEK_SET);
 			fread(&x, sizeof (x), 1, fp);
-			printf("[<a href=bbsmailcon?file=%s&num=%d>ÏÂÒ»Æª</a>]",
+			printf("[<a href=bbsmailcon?file=%s&num=%d>ä¸‹ä¸€ç¯‡</a>]",
 			       fh2fname(&x), num + 2);
 		}
 		if (num >= 0 && num < total) {
@@ -86,7 +86,7 @@ bbsmailcon_main()
 				    ("<script>top.f4.location.reload();</script>");
 			}
 		}
-		printf("[<a href='bbspstmail?file=%s&num=%d&reply=1'>»ØĞÅ</a>]",
+		printf("[<a href='bbspstmail?file=%s&num=%d&reply=1'>å›ä¿¡</a>]",
 		       fh2fname(&x), num + 1);
 		fclose(fp);
 	}

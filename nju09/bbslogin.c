@@ -45,7 +45,7 @@ bbslogin_main()
 		ipmask = 8;
 	}
 	if (!strcmp(MY_BBS_ID, "YTHT") && !strcmp(id, "guest")) {
-		http_fatal("ÇëÊäÈëÓÃ»§ÃûºÍÃÜÂëÒÔµÇÂ¼¡£");
+		http_fatal("è¯·è¾“å…¥ç”¨æˆ·åå’Œå¯†ç ä»¥ç™»å½•ã€‚");
 	}
 	if (strcmp(id, "guest")) {
 		ipmask = extandipmask(ipmask, getparm("lastip1"), realfromhost);
@@ -53,26 +53,26 @@ bbslogin_main()
 	}
 	if ((uid = getuser(id, &x)) <= 0) {
 		printf("%s<br>", id);
-		http_fatal("´íÎóµÄÊ¹ÓÃÕßÕÊºÅ");
+		http_fatal("é”™è¯¯çš„ä½¿ç”¨è€…å¸å·");
 	}
 	strcpy(id, x->userid);
 	if (strcasecmp(id, "guest")) {
 		if (checkbansite(realfromhost)) {
 			http_fatal
-			    ("¶Ô²»Æğ, ±¾Õ¾²»»¶Ó­À´×Ô [%s] µÄµÇÂ¼. <br>ÈôÓĞÒÉÎÊ, ÇëÓëSYSOPÁªÏµ.",
+			    ("å¯¹ä¸èµ·, æœ¬ç«™ä¸æ¬¢è¿æ¥è‡ª [%s] çš„ç™»å½•. <br>è‹¥æœ‰ç–‘é—®, è¯·ä¸SYSOPè”ç³».",
 			     realfromhost);
 		}
 		if (userbansite(x->userid, realfromhost))
-			http_fatal("±¾IDÒÑÉèÖÃ½ûÖ¹´Ó%sµÇÂ¼", realfromhost);
+			http_fatal("æœ¬IDå·²è®¾ç½®ç¦æ­¢ä»%sç™»å½•", realfromhost);
 		if (!checkpasswd(x->passwd, x->salt, pw)) {
 			logattempt(x->userid, realfromhost, "WWW", now_t);
 			http_fatal
-			    ("ÃÜÂë´íÎó£¬ÈçÓĞÒÉÎÊÇëÁªÏµÕ¾Îñ×é£¬Ìá¹©×¢²á×ÊÁÏÕÒ»ØÃÜÂë");
+			    ("å¯†ç é”™è¯¯ï¼Œå¦‚æœ‰ç–‘é—®è¯·è”ç³»ç«™åŠ¡ç»„ï¼Œæä¾›æ³¨å†Œèµ„æ–™æ‰¾å›å¯†ç ");
 		}
 		if (!user_perm(x, PERM_BASIC))
 			http_fatal
-			    ("ÓÉÓÚ±¾ÕÊºÅÃû³Æ²»·ûºÏÕÊºÅ¹ÜÀí°ì·¨£¬ÒÑ¾­±»¹ÜÀíÔ±½ûÖ¹¼ÌĞøÉÏÕ¾¡£<br>ÇëÓÃÆäËûÕÊºÅµÇÂ¼ÔÚ <font color=red>"
-			     DEFAULTBOARD "</font> °æÑ¯ÎÊ.");
+			    ("ç”±äºæœ¬å¸å·åç§°ä¸ç¬¦åˆå¸å·ç®¡ç†åŠæ³•ï¼Œå·²ç»è¢«ç®¡ç†å‘˜ç¦æ­¢ç»§ç»­ä¸Šç«™ã€‚<br>è¯·ç”¨å…¶ä»–å¸å·ç™»å½•åœ¨ <font color=red>"
+			     DEFAULTBOARD "</font> ç‰ˆè¯¢é—®.");
 		if (file_has_word(MY_BBS_HOME "/etc/prisonor", x->userid)) {
 			if (x->inprison == 0) {
 				memcpy(&tmpu, x, sizeof (tmpu));
@@ -80,10 +80,10 @@ bbslogin_main()
 				tmpu.dieday = 2;
 				updateuserec(&tmpu, 0);
 			}
-			http_fatal("°²ĞÄ¸ÄÔì£¬²»ÒªºúÄÖ");
+			http_fatal("å®‰å¿ƒæ”¹é€ ï¼Œä¸è¦èƒ¡é—¹");
 		}
 		if (x->dieday)
-			http_fatal("ËÀÁË?»¹Òª×öÊ²Ã´? :)");
+			http_fatal("æ­»äº†?è¿˜è¦åšä»€ä¹ˆ? :)");
 		t = x->lastlogin;
 		memcpy(&tmpu, x, sizeof (tmpu));
 		if (tmpu.salt == 0) {
@@ -106,7 +106,7 @@ bbslogin_main()
 			}
 		}
 		if (abs(t - now_t) < 5) {
-			http_fatal("Á½´ÎµÇÂ¼¼ä¸ô¹ıÃÜ!");
+			http_fatal("ä¸¤æ¬¡ç™»å½•é—´éš”è¿‡å¯†!");
 		}
 
 		if (x->lasthost != from_addr.s_addr) {
@@ -205,7 +205,7 @@ wwwlogin(struct userec *user, int ipmask)
 	if (strcasecmp(user->userid, "guest") && count_uindex(uid) >= 3) {
 		flock(fd, LOCK_UN);
 		close(fd);
-		http_fatal("ÄúÒÑ¾­µÇÂ¼ÁËÈı¸öÕÊºÅ,²»ÄÜÔÙµÇÂ¼ÁË");
+		http_fatal("æ‚¨å·²ç»ç™»å½•äº†ä¸‰ä¸ªå¸å·,ä¸èƒ½å†ç™»å½•äº†");
 	}
 	bzero(&u, sizeof (struct user_info));
 	u.active = 1;
@@ -240,7 +240,7 @@ wwwlogin(struct userec *user, int ipmask)
 		flock(fd, LOCK_UN);
 		close(fd);
 		http_fatal
-		    ("±§Ç¸£¬Ä¿Ç°ÔÚÏßÓÃ»§ÊıÒÑ´ïÉÏÏŞ%d£¬ÎŞ·¨µÇÂ¼¡£ÇëÉÔºóÔÙÀ´¡£",
+		    ("æŠ±æ­‰ï¼Œç›®å‰åœ¨çº¿ç”¨æˆ·æ•°å·²è¾¾ä¸Šé™%dï¼Œæ— æ³•ç™»å½•ã€‚è¯·ç¨åå†æ¥ã€‚",
 		     MAXACTIVERUN);
 	}
 	flock(fd, LOCK_UN);
@@ -299,8 +299,8 @@ check_multi(char *id, int uid)
 	if (uid <= 0 || uid > MAXUSERS)
 		return NULL;
 	if (strcasecmp(id, "guest")) {
-		//ÕâÖÖËã·¨, wwwlogin±ØĞëÏŞÖÆµÇÂ¼´°¿ÚÊıÄ¿, ·ñÔò
-		//ÉÏÏßÃûµ¥»á±»ÇáÒ×³å±¬
+		//è¿™ç§ç®—æ³•, wwwloginå¿…é¡»é™åˆ¶ç™»å½•çª—å£æ•°ç›®, å¦åˆ™
+		//ä¸Šçº¿åå•ä¼šè¢«è½»æ˜“å†²çˆ†
 		for (i = 0; i < 6; i++) {
 			uent = uindexshm->user[uid - 1][i] - 1;
 			if (uent < 0)

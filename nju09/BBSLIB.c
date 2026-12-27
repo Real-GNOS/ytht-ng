@@ -14,13 +14,13 @@ char needcgi[STRLEN];
 char rframe[STRLEN];
 
 struct wwwstyle wwwstyle[NWWWSTYLE] = {
-	{"À¶É«ÃÎÏë(Ğ¡×ÖÌå)", CSSPATH "bbssg.css", CSSPATH "left.css"},
-	{"À¶É«ÃÎÏë(´ó×ÖÌå)", CSSPATH "bbslg.css", CSSPATH "leftlg.css"},
-	{"ºì·Û¼ÑÈË(Ğ¡×ÖÌå)", CSSPATH "bbssm.css", CSSPATH "leftsm.css"},
-	{"ºì·Û¼ÑÈË(´ó×ÖÌå)", CSSPATH "bbslm.css", CSSPATH "leftlm.css"},
-	{"¾Å¾ÅÄêµÄ»ØÒä(Ğ¡×ÖÌå)", CSSPATH "bbss99.css", CSSPATH "lefts99.css"},
-	{"¾Å¾ÅÄêµÄ»ØÒä(´ó×ÖÌå)", CSSPATH "bbsl99.css", CSSPATH "leftl99.css"},
-	//{"×Ô¶¨ÒåµÄ½çÃæ", "bbsucss/ubbs.css", "bbsucss/uleft.css"}
+	{"è“è‰²æ¢¦æƒ³(å°å­—ä½“)", CSSPATH "bbssg.css", CSSPATH "left.css"},
+	{"è“è‰²æ¢¦æƒ³(å¤§å­—ä½“)", CSSPATH "bbslg.css", CSSPATH "leftlg.css"},
+	{"çº¢ç²‰ä½³äºº(å°å­—ä½“)", CSSPATH "bbssm.css", CSSPATH "leftsm.css"},
+	{"çº¢ç²‰ä½³äºº(å¤§å­—ä½“)", CSSPATH "bbslm.css", CSSPATH "leftlm.css"},
+	{"ä¹ä¹å¹´çš„å›å¿†(å°å­—ä½“)", CSSPATH "bbss99.css", CSSPATH "lefts99.css"},
+	{"ä¹ä¹å¹´çš„å›å¿†(å¤§å­—ä½“)", CSSPATH "bbsl99.css", CSSPATH "leftl99.css"},
+	//{"è‡ªå®šä¹‰çš„ç•Œé¢", "bbsucss/ubbs.css", "bbsucss/uleft.css"}
 };
 struct wwwstyle *currstyle = wwwstyle;
 int wwwstylenum = 0;
@@ -43,7 +43,7 @@ const struct UBB2ANSI ubb[] = {
 	{"bcolor=purple", "\033[45m"},
 	{"bcolor=cyan", "\033[46m"},
 	{"bcolor=black", "\033[47m"},
-/* ÑÕÉ«µÄ±êÇ©±ØĞëÔÚ´ËÖ®Ç°ÉèÖÃ£¬ÆäËû±êÇ©ÔÚ´ËÖ®ºóÉèÖÃ£¬ÎªÁËÌá¸ßĞ§ÂÊ */
+/* é¢œè‰²çš„æ ‡ç­¾å¿…é¡»åœ¨æ­¤ä¹‹å‰è®¾ç½®ï¼Œå…¶ä»–æ ‡ç­¾åœ¨æ­¤ä¹‹åè®¾ç½®ï¼Œä¸ºäº†æé«˜æ•ˆç‡ */
 	{"/color", "\033[m"},
 	{"highlight", "\033[1m"},
 	{"normal", "\033[2m"},
@@ -93,9 +93,9 @@ int lastcolor = 37;
 int useubb = 1;
 int noansi = 0;
 
-int usedMath = 0;		//±¾Ò³ÃæÖĞÔø¾­Ê¹ÓÃÊıÑ§¹«Ê½
-int usingMath = 0;		//µ±Ç°ÎÄÕÂ£¨µ±Ç°hsprintf·½Ê½£©ÔÚÊ¹ÓÃÊıÑ§¹«Ê½
-int withinMath = 0;		//ÕıÔÚÊıÑ§¹«Ê½ÖĞ
+int usedMath = 0;		//æœ¬é¡µé¢ä¸­æ›¾ç»ä½¿ç”¨æ•°å­¦å…¬å¼
+int usingMath = 0;		//å½“å‰æ–‡ç« ï¼ˆå½“å‰hsprintfæ–¹å¼ï¼‰åœ¨ä½¿ç”¨æ•°å­¦å…¬å¼
+int withinMath = 0;		//æ­£åœ¨æ•°å­¦å…¬å¼ä¸­
 
 int loginok = 0;
 int isguest = 0;
@@ -151,11 +151,11 @@ file_has_word(char *file, char *word)
 int
 junkboard(char *board)
 {
-	// Çë×Ô¶¨Òåjunkboard.
+	// è¯·è‡ªå®šä¹‰junkboard.
 	return file_has_word("etc/junkboards", board);
 }
 
-//ÒòÎªIEµÄbug, IE µÄtextarea²»ÄÜÕıÈ·´¦Àí&nbsp;
+//å› ä¸ºIEçš„bug, IE çš„textareaä¸èƒ½æ­£ç¡®å¤„ç†&nbsp;
 char *
 nohtml_textarea(const char *s)
 {
@@ -250,9 +250,9 @@ http_fatal(char *fmt, ...)
 	va_end(ap);
 	buf[1023] = 0;
 	html_header(1);
-	printf("<br>´íÎó! %s! <br><br>\n", buf);
-	fputs("<a href=javascript:history.go(-1)>¿ìËÙ·µ»ØÉÏÒ»²½</a>", stdout);
-	//fputs("<BR><BR><BR><BR><a href=\"/\" target=_top> »Øµ½½øÕ¾Ò³Ãæ</a>", stdout);
+	printf("<br>é”™è¯¯! %s! <br><br>\n", buf);
+	fputs("<a href=javascript:history.go(-1)>å¿«é€Ÿè¿”å›ä¸Šä¸€æ­¥</a>", stdout);
+	//fputs("<BR><BR><BR><BR><a href=\"/\" target=_top> å›åˆ°è¿›ç«™é¡µé¢</a>", stdout);
 	http_quit();
 }
 
@@ -596,7 +596,7 @@ fhhprintf(FILE * output, char *fmt, ...)
 		fqhprintf(output, buf);
 		return 0;
 	}
-	if (!strncmp(s, "±ê  Ìâ:", 7)) {
+	if (!strncmp(s, "æ ‡  é¢˜:", 7)) {
 		fqhprintf(output, buf);
 		return 0;
 	}
@@ -746,7 +746,7 @@ url_parse()
 		strsncpy(name, getparm("SESSION"), sizeof (name));
 	}
 	if (!strncmp(url, "/" SMAGIC, sizeof (SMAGIC))) {
-		//¼æÈİ telnet
+		//å…¼å®¹ telnet
 		if (!name[1]) {
 			snprintf(name, STRLEN, "%s", url + sizeof (SMAGIC));
 			p = strchr(name, '/');
@@ -925,7 +925,7 @@ parm_init_parseformdata(char *buf, int len, char *boundary)
 			ptr = strchr(parmFile, '\"');
 			if (ptr)
 				*ptr = 0;
-			//IE ¾¹È»ËÍÈ«Â·¾¶Ãû¸ø·şÎñÆ÷£¬Ì«ÓŞ´ÀÁË£¡
+			//IE ç«Ÿç„¶é€å…¨è·¯å¾„åç»™æœåŠ¡å™¨ï¼Œå¤ªæ„šè ¢äº†ï¼
 			if ((ptr = strrchr(parmFile, '\\')))
 				parmFile = ptr + 1;
 			//errlog("name=%s filename=%s %s", parmName, parmFile, strtrim(parmName));
@@ -1235,7 +1235,7 @@ user_init(struct userec **x, struct user_info **y, unsigned char *ub)
 	*x = guestrec;
 	*y = NULL;
 	if (strlen(ub) < 33) {
-		if (strlen(ub) >= 8) {	//´Ó telnet À´µÄÁÙÊ±ÓÃ»§
+		if (strlen(ub) >= 8) {	//ä» telnet æ¥çš„ä¸´æ—¶ç”¨æˆ·
 			i = myatoi(ub, 3);
 			uid = myatoi(ub + 3, 4);
 			strcpy(sessionid, ub + 7);
@@ -1301,7 +1301,7 @@ user_init(struct userec **x, struct user_info **y, unsigned char *ub)
 		goto OUT_INIT;
 	if (!strcasecmp((*y)->userid, "new"))
 		goto OUT_INIT;
-	if (now_t - u_info->lasttime > 18 * 60 || u_info->wwwinfo.iskicked)	//18·ÖÖÓÊÇÁôÏÂÒ»¸ö´°¿Ú,·ÀÖ¹Ò»¸öu_info±»Ë¢ĞÂÎª0Á½´Î
+	if (now_t - u_info->lasttime > 18 * 60 || u_info->wwwinfo.iskicked)	//18åˆ†é’Ÿæ˜¯ç•™ä¸‹ä¸€ä¸ªçª—å£,é˜²æ­¢ä¸€ä¸ªu_infoè¢«åˆ·æ–°ä¸º0ä¸¤æ¬¡
 		goto OUT_INIT;
 	else
 		u_info->lasttime = now_t;
@@ -1336,10 +1336,10 @@ post_imail(char *userid, char *title, char *file, char *id,
 	char *ptr;
 
 	if (strlen(userid) > 100)
-		http_fatal("´íÎóµÄÊÕĞÅÈËµØÖ·");
+		http_fatal("é”™è¯¯çš„æ”¶ä¿¡äººåœ°å€");
 	for (ptr = userid; *ptr; ptr++) {
 		if (strchr(";~|`!$#%%&^*()'\"<>?/ ", *ptr) || !isprint(*ptr))
-			http_fatal("´íÎóµÄÊÕĞÅÈËµØÖ·");
+			http_fatal("é”™è¯¯çš„æ”¶ä¿¡äººåœ°å€");
 	}
 
 	return bbs_sendmail_noansi(file, title, userid, id);
@@ -1411,7 +1411,7 @@ post_mail(char *userid, char *title, char *file, char *id,
 		return -1;
 	fputs("\n--\n", fp);
 	sig_append(fp, id, sig);
-	fprintf(fp, "\033[m\033[1;%dm¡ù À´Ô´:£®%s %s [FROM: %.20s]\033[m\n",
+	fprintf(fp, "\033[m\033[1;%dmâ€» æ¥æº:ï¼%s %s [FROM: %.20s]\033[m\n",
 		31 + rand() % 7, BBSNAME, "http://" MY_BBS_DOMAIN, ip);
 	fclose(fp);
 	mail_file(file, userid, title, id);
@@ -1451,9 +1451,9 @@ post_article_1984(char *board, char *title, char *file, char *id,
 		return -1;
 	fp2 = fopen(file, "r");
 	fprintf(fp,
-		"·¢ĞÅÈË: %s (%s), ĞÅÇø: %s\n±ê  Ìâ: %s\n·¢ĞÅÕ¾: %s (%24.24s), %s)\n\n",
+		"å‘ä¿¡äºº: %s (%s), ä¿¡åŒº: %s\næ ‡  é¢˜: %s\nå‘ä¿¡ç«™: %s (%24.24s), %s)\n\n",
 		id, nickname, board, title, BBSNAME, Ctime(now_t),
-		outgoing ? "×ªĞÅ(" MY_BBS_DOMAIN : "±¾Õ¾(" MY_BBS_DOMAIN);
+		outgoing ? "è½¬ä¿¡(" MY_BBS_DOMAIN : "æœ¬ç«™(" MY_BBS_DOMAIN);
 	if (fp2 != 0) {
 		while (1) {
 			int retv;
@@ -1466,7 +1466,7 @@ post_article_1984(char *board, char *title, char *file, char *id,
 	}
 	fprintf(fp, "\n--\n");
 	sig_append(fp, id, sig);
-	fprintf(fp, "\033[m\033[1;%dm¡ù À´Ô´:£®%s %s [FROM: %.20s]\033[m\n",
+	fprintf(fp, "\033[m\033[1;%dmâ€» æ¥æº:ï¼%s %s [FROM: %.20s]\033[m\n",
 		31 + rand() % 7, BBSNAME, "http://" MY_BBS_DOMAIN, ip);
 	fclose(fp);
 	sprintf(buf3, "%s/M.%d.A", buf, t);
@@ -1560,9 +1560,9 @@ post_article(char *board, char *title, char *file, char *id,
 		return -1;
 	fp2 = fopen(file, "r");
 	fprintf(fp,
-		"·¢ĞÅÈË: %s (%s), ĞÅÇø: %s\n±ê  Ìâ: %s\n·¢ĞÅÕ¾: %s (%24.24s), %s)\n\n",
+		"å‘ä¿¡äºº: %s (%s), ä¿¡åŒº: %s\næ ‡  é¢˜: %s\nå‘ä¿¡ç«™: %s (%24.24s), %s)\n\n",
 		id, nickname, board, title, BBSNAME, Ctime(now_t),
-		outgoing ? "×ªĞÅ(" MY_BBS_DOMAIN : "±¾Õ¾(" MY_BBS_DOMAIN);
+		outgoing ? "è½¬ä¿¡(" MY_BBS_DOMAIN : "æœ¬ç«™(" MY_BBS_DOMAIN);
 	if (fp2 != 0) {
 		while (1) {
 			int retv;
@@ -1575,7 +1575,7 @@ post_article(char *board, char *title, char *file, char *id,
 	}
 	fprintf(fp, "\n--\n");
 	sig_append(fp, id, sig);
-	fprintf(fp, "\033[m\033[1;%dm¡ù À´Ô´:£®%s %s [FROM: %.20s]\033[m\n",
+	fprintf(fp, "\033[m\033[1;%dmâ€» æ¥æº:ï¼%s %s [FROM: %.20s]\033[m\n",
 		31 + rand() % 7, BBSNAME, "http://" MY_BBS_DOMAIN, ip);
 	fclose(fp);
 	sprintf(buf3, "boards/%s/M.%d.A", board, t);
@@ -1605,9 +1605,9 @@ securityreport(char *title, char *content)
 	sprintf(fname, "bbstmpfs/tmp/security.%s.%05d", currentuser->userid,
 		getpid());
 	if ((se = fopen(fname, "w")) != NULL) {
-		fprintf(se, "ÏµÍ³°²È«¼ÇÂ¼ÏµÍ³\nÔ­Òò£º\n%s\n", content);
-		fprintf(se, "ÒÔÏÂÊÇ²¿·Ö¸öÈË×ÊÁÏ\n");
-		fprintf(se, "¹âÁÙ»úÆ÷: %s", realfromhost);
+		fprintf(se, "ç³»ç»Ÿå®‰å…¨è®°å½•ç³»ç»Ÿ\nåŸå› ï¼š\n%s\n", content);
+		fprintf(se, "ä»¥ä¸‹æ˜¯éƒ¨åˆ†ä¸ªäººèµ„æ–™\n");
+		fprintf(se, "å…‰ä¸´æœºå™¨: %s", realfromhost);
 		fclose(se);
 		post_article("syssecurity", title, fname, currentuser->userid,
 			     currentuser->username, realfromhost, -1, 0, 0,
@@ -1642,7 +1642,7 @@ has_BM_perm(struct userec *user, struct boardmem *x)
 	return chk_BM(user, &(x->header), 0);
 }
 
-//ÊÇ·ñ¿ÉÒÔÔÄ¶Á°æÃæÎÄÕÂ  
+//æ˜¯å¦å¯ä»¥é˜…è¯»ç‰ˆé¢æ–‡ç«   
 int
 has_read_perm(struct userec *user, char *board)
 {
@@ -1652,7 +1652,7 @@ has_read_perm(struct userec *user, char *board)
 int
 has_read_perm_x(struct userec *user, struct boardmem *x)
 {
-	/* °æÃæ²»´æÔÚ·µ»Ø0, pºÍz°æÃæ·µ»Ø1, ÓĞÈ¨ÏŞ°æÃæ·µ»Ø1. */
+	/* ç‰ˆé¢ä¸å­˜åœ¨è¿”å›0, på’Œzç‰ˆé¢è¿”å›1, æœ‰æƒé™ç‰ˆé¢è¿”å›1. */
 	char fn[256];
 	if (x == 0)
 		return 0;
@@ -1673,7 +1673,7 @@ has_read_perm_x(struct userec *user, struct boardmem *x)
 	return 0;
 }
 
-//ÊÇ·ñ¿ÉÒÔ¿´µ½°æÃæÃû³Æ£»²»Ò»¶¨¿ÉÒÔ¿´µ½°æÃæÎÄÕÂ
+//æ˜¯å¦å¯ä»¥çœ‹åˆ°ç‰ˆé¢åç§°ï¼›ä¸ä¸€å®šå¯ä»¥çœ‹åˆ°ç‰ˆé¢æ–‡ç« 
 int
 has_view_perm(struct userec *user, char *board)
 {
@@ -1683,7 +1683,7 @@ has_view_perm(struct userec *user, char *board)
 int
 has_view_perm_x(struct userec *user, struct boardmem *x)
 {
-	/* °æÃæ²»´æÔÚ·µ»Ø0, pºÍz°æÃæ·µ»Ø1, ÓĞÈ¨ÏŞ°æÃæ·µ»Ø1. */
+	/* ç‰ˆé¢ä¸å­˜åœ¨è¿”å›0, på’Œzç‰ˆé¢è¿”å›1, æœ‰æƒé™ç‰ˆé¢è¿”å›1. */
 	char fn[256];
 	if (x == 0)
 		return 0;
@@ -1804,7 +1804,7 @@ has_post_perm(struct userec *user, struct boardmem *x)
 	if (!user_perm(user, PERM_POST))
 		return 0;
 	if (!strcasecmp(x->header.filename, "Arbitration"))
-		return 1;	//·âÈ«Õ¾²»°üº¬Arbitration
+		return 1;	//å°å…¨ç«™ä¸åŒ…å«Arbitration
 	if (file_has_word("deny_users", user->userid))
 		return 0;
 	if (!(x->header.level & PERM_NOZAP) && x->header.level
@@ -2313,7 +2313,7 @@ fdisplay_attach(FILE * output, FILE * fp, char *currline, char *nowfile)
 
 	download = attachdecode(FCGI_ToFILE(fp), nowfile, attachfile);
 	if (download == NULL) {
-		fprintf(output, "²»ÄÜÕıÈ·½âÂëµÄ¸½¼şÄÚÈİ...");
+		fprintf(output, "ä¸èƒ½æ­£ç¡®è§£ç çš„é™„ä»¶å†…å®¹...");
 		return;
 	}
 	if ((ext = strrchr(attachfile, '.')) != NULL) {
@@ -2337,12 +2337,12 @@ fdisplay_attach(FILE * output, FILE * fp, char *currline, char *nowfile)
 	case 1:
 		fprintf
 		    (output,
-		     "%d ¸½Í¼: %s (%ld ×Ö½Ú)<br><img src='/attach/%s'></img>",
+		     "%d é™„å›¾: %s (%ld å­—èŠ‚)<br><img src='/attach/%s'></img>",
 		     ++ano, attachfile, size, download);
 		break;
 	case 2:
 		fprintf(output,
-			"%d Flash¶¯»­: <a href='/attach/%s'>%s</a> (%ld ×Ö½Ú)<br>"
+			"%d FlashåŠ¨ç”»: <a href='/attach/%s'>%s</a> (%ld å­—èŠ‚)<br>"
 			"<OBJECT><PARAM NAME='MOVIE' VALUE='/attach/%s'>"
 			"<EMBED SRC='/attach/%s'></EMBED></OBJECT>",
 			++ano, download, attachfile, size, download, download);
@@ -2350,7 +2350,7 @@ fdisplay_attach(FILE * output, FILE * fp, char *currline, char *nowfile)
 	default:
 		fprintf
 		    (output,
-		     "%d ¸½¼ş: <a href='/attach/%s'>%s</a> (%ld ×Ö½Ú)",
+		     "%d é™„ä»¶: <a href='/attach/%s'>%s</a> (%ld å­—èŠ‚)",
 		     ++ano, download, attachfile, size);
 	}
 	if (quote_quote)
@@ -2749,24 +2749,24 @@ void
 printubb(const char *form, const char *textarea)
 {
 	printf
-	    ("Ê¹ÓÃUBB CODE<input type=checkbox name=useubb checked>&nbsp;<a href=home/boards/BBSHelp/html/ubb/ubbintro.htm target=_blank>UBB¼ò½é</a>\n");
+	    ("ä½¿ç”¨UBB CODE<input type=checkbox name=useubb checked>&nbsp;<a href=home/boards/BBSHelp/html/ubb/ubbintro.htm target=_blank>UBBç®€ä»‹</a>\n");
 	printf
-	    ("<br>Ç°¾°É«:<select onchange='javascript:document.%s.%s.value+=this.value;document.%s.%s.focus();'><option value='[/color]' selected>Ä¬ÈÏ<option value='[color=black]'>ºÚÉ«</option></option><option value='[color=red]'>ºìÉ«</option><option value='[color=green]'>ÂÌÉ«</option><option value='[color=yellow]'>»ÆÉ«</option><option value='[color=blue]'>À¶É«</option><option value='[color=purple]'>×ÏÉ«</option><option value='[color=cyan]'>ÇàÉ«</option><option value='[color=white]'>°×É«</option></select>\n",
+	    ("<br>å‰æ™¯è‰²:<select onchange='javascript:document.%s.%s.value+=this.value;document.%s.%s.focus();'><option value='[/color]' selected>é»˜è®¤<option value='[color=black]'>é»‘è‰²</option></option><option value='[color=red]'>çº¢è‰²</option><option value='[color=green]'>ç»¿è‰²</option><option value='[color=yellow]'>é»„è‰²</option><option value='[color=blue]'>è“è‰²</option><option value='[color=purple]'>ç´«è‰²</option><option value='[color=cyan]'>é’è‰²</option><option value='[color=white]'>ç™½è‰²</option></select>\n",
 	     form, textarea, form, textarea);
 	printf
-	    ("&nbsp;±³¾°É«:<select onchange='javascript:document.%s.%s.value+=this.value;document.%s.%s.focus();'><option value='[/color]' selected>Ä¬ÈÏ<option value='[bcolor=black]'>ºÚÉ«</option></option><option value='[bcolor=red]'>ºìÉ«</option><option value='[bcolor=green]'>ÂÌÉ«</option><option value='[bcolor=yellow]'>»ÆÉ«</option><option value='[bcolor=blue]'>À¶É«</option><option value='[bcolor=purple]'>×ÏÉ«</option><option value='[bcolor=cyan]'>ÇàÉ«</option><option value='[bcolor=white]'>°×É«</option></select>\n",
+	    ("&nbsp;èƒŒæ™¯è‰²:<select onchange='javascript:document.%s.%s.value+=this.value;document.%s.%s.focus();'><option value='[/color]' selected>é»˜è®¤<option value='[bcolor=black]'>é»‘è‰²</option></option><option value='[bcolor=red]'>çº¢è‰²</option><option value='[bcolor=green]'>ç»¿è‰²</option><option value='[bcolor=yellow]'>é»„è‰²</option><option value='[bcolor=blue]'>è“è‰²</option><option value='[bcolor=purple]'>ç´«è‰²</option><option value='[bcolor=cyan]'>é’è‰²</option><option value='[bcolor=white]'>ç™½è‰²</option></select>\n",
 	     form, textarea, form, textarea);
 	printf
-	    ("&nbsp;ÁÁ¶È:<select onchange='javascript:document.%s.%s.value+=this.value;document.%s.%s.focus();'><option value='[normal]' selected>Ä¬ÈÏÁÁ¶È</option><option value='[highlight]'>¸ßÁÁ¶È</option></select>\n",
+	    ("&nbsp;äº®åº¦:<select onchange='javascript:document.%s.%s.value+=this.value;document.%s.%s.focus();'><option value='[normal]' selected>é»˜è®¤äº®åº¦</option><option value='[highlight]'>é«˜äº®åº¦</option></select>\n",
 	     form, textarea, form, textarea);
 	printf
-	    ("&nbsp;<b>B</b>:<select onchange='javascript:document.%s.%s.value+=this.value;document.%s.%s.focus();'><option value='[/bold]' selected>³£¹æ</option><option value='[bold]'>¼Ó´Ö</option></select>\n",
+	    ("&nbsp;<b>B</b>:<select onchange='javascript:document.%s.%s.value+=this.value;document.%s.%s.focus();'><option value='[/bold]' selected>å¸¸è§„</option><option value='[bold]'>åŠ ç²—</option></select>\n",
 	     form, textarea, form, textarea);
 	printf
-	    ("&nbsp;<i>I</i>:<select onchange='javascript:document.%s.%s.value+=this.value;document.%s.%s.focus();'><option value='[/italic]' selected>³£¹æ</option><option value='[italic]'>Ğ±Ìå</option></select>\n",
+	    ("&nbsp;<i>I</i>:<select onchange='javascript:document.%s.%s.value+=this.value;document.%s.%s.focus();'><option value='[/italic]' selected>å¸¸è§„</option><option value='[italic]'>æ–œä½“</option></select>\n",
 	     form, textarea, form, textarea);
 	printf
-	    ("&nbsp;<u>U</u>:<select onchange='javascript:document.%s.%s.value+=this.value;document.%s.%s.focus();'><option value='[/underline]' selected>³£¹æ</option><option value='[underline]'>µ×Ïß</option></select>\n",
+	    ("&nbsp;<u>U</u>:<select onchange='javascript:document.%s.%s.value+=this.value;document.%s.%s.focus();'><option value='[/underline]' selected>å¸¸è§„</option><option value='[underline]'>åº•çº¿</option></select>\n",
 	     form, textarea, form, textarea);
 }
 

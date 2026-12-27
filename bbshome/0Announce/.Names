@@ -1,19 +1,19 @@
 #
-# Title=Ò»ËúºıÍ¿ BBS ¾«»ªÇø¹«²¼À¸
+# Title=ä¸€å¡Œç³Šæ¶‚ BBS ç²¾ååŒºå…¬å¸ƒæ 
 #
-Name=±¾Õ¾Ê¹ÓÃÕßÊÖ²á
+Name=æœ¬ç«™ä½¿ç”¨è€…æ‰‹å†Œ
 Path=~/usermanual
 Numb=1
 #
-Name=ÌÖÂÛÇø¾«»ª
+Name=è®¨è®ºåŒºç²¾å
 Path=~/groups
 Numb=2
 #
-Name=±¾Õ¾¸÷ÀàÊı¾İÍ³¼Æ
+Name=æœ¬ç«™å„ç±»æ•°æ®ç»Ÿè®¡
 Path=~/bbslist
 Numb=3
 #
-Name=ÏĞÈËÃâ½øÇø - ÏŞÕ¾³¤½øÈë               (BM: SYSOPS)
+Name=é—²äººå…è¿›åŒº - é™ç«™é•¿è¿›å…¥               (BM: SYSOPS)
 Path=~/sysops
 Numb=4
 #

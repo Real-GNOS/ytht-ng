@@ -25,8 +25,8 @@ do_dict()
 	newtCenteredWindow(70, 20, NULL);
 
 	newtPushHelpLine
-	    ("输入要查找的词，回车确定，上下键滚动，^C退出，^X清除");
-	label = newtLabel(2, 1, "请输入要查找的词");
+	    ("杈撳叆瑕佹煡鎵剧殑璇嶏紝鍥炶溅纭畾锛屼笂涓嬮敭婊氬姩锛宆C閫�鍑猴紝^X娓呴櫎");
+	label = newtLabel(2, 1, "璇疯緭鍏ヨ鏌ユ壘鐨勮瘝");
 	entry = newtEntry(2, 2, "", 40, (void *) &entryValue,
 			  NEWT_FLAG_SCROLL | NEWT_FLAG_RETURNEXIT);
 	text = newtTextbox(2, 3, 66, 17, NEWT_FLAG_WRAP | NEWT_FLAG_SCROLL);
@@ -60,7 +60,7 @@ int
 main(int argn, char **argv)
 {
 	printf("\033[H\033[2J\033[m");
-	printf("使用cterm的请键入'c', 其它终端回车即可");
+	printf("浣跨敤cterm鐨勮閿叆'c', 鍏跺畠缁堢鍥炶溅鍗冲彲");
 	fflush(stdout);
 	if ('c' == getchar())
 		setenv("TERM", "ansi", 1);
@@ -68,7 +68,7 @@ main(int argn, char **argv)
 		setenv("TERM", "vt100", 1);
 	newtInit();
 	newtCls();
-	newtDrawRootText(0, 0, "科技辞典 1.0");
+	newtDrawRootText(0, 0, "绉戞妧杈炲吀 1.0");
 	do_dict();
 	newtFinished();
 	return 0;

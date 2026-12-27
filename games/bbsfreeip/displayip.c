@@ -28,21 +28,21 @@ display_ip(char *ip)
 	}
 	i.s_addr = addr;
 	if (addr == -1) {
-		printf("\n´íÎóµÄµØÖ·\n");
+		printf("\né”™è¯¯çš„åœ°å€\n");
 		return -1;
 	}
 	/*
 	if (is_free(addr)) {
 		printf
-		    ("\n\n¸ù¾İCERNET 2002Äê4ÔÂÃâ·ÑIPÁĞ±í\n%s(%s)ÊÇÒ»¸öÃâ·Ñip.\n\n",
+		    ("\n\næ ¹æ®CERNET 2002å¹´4æœˆå…è´¹IPåˆ—è¡¨\n%s(%s)æ˜¯ä¸€ä¸ªå…è´¹ip.\n\n",
 		     ip, inet_ntoa(i));
 	} else {
 		printf
-		    ("\n\n¸ù¾İCERNET 2002Äê4ÔÂÃâ·ÑIPÁĞ±í\n%s(%s)²»ÊÇÃâ·Ñip.\n\n",
+		    ("\n\næ ¹æ®CERNET 2002å¹´4æœˆå…è´¹IPåˆ—è¡¨\n%s(%s)ä¸æ˜¯å…è´¹ip.\n\n",
 		     ip, inet_ntoa(i));
 	}*/
 	if (mmapfile(MY_BBS_HOME "/etc/ip_arrange_sort.txt", &mf) < 0) {
-		printf("\nÄÚ²¿´íÎó\n");
+		printf("\nå†…éƒ¨é”™è¯¯\n");
 		return -1;
 	}
 	ipa =( struct ip_s *) mf.ptr;

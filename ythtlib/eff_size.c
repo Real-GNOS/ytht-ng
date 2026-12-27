@@ -31,9 +31,9 @@ eff_size(char *file)
 			break;
 		if (!strncmp(buf, ": ", 2))
 			continue;
-		if (!strncmp(buf, "¡¾ ÔÚ ", 4))
+		if (!strncmp(buf, "ã€ åœ¨ ", 4))
 			continue;
-		if (strstr(buf, "¡ù À´Ô´:£®"))
+		if (strstr(buf, "â€» æ¥æº:ï¼"))
 			continue;
 		for (i = 0; buf[i]; i++)
 			if (buf[i] < 0)

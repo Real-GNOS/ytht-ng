@@ -1,5 +1,5 @@
 #include "bbslib.h"
-static char *vote_type[] = { "ÊÇ·Ç", "µ¥Ñ¡", "¸´Ñ¡", "Êı×Ö", "ÎÊ´ğ" };
+static char *vote_type[] = { "æ˜¯é", "å•é€‰", "å¤é€‰", "æ•°å­—", "é—®ç­”" };
 int addtofile();
 
 int
@@ -18,10 +18,10 @@ bbsvote_main()
 	char *date, *tmp1, *tmp2;
 	char flagname[STRLEN];
 	char logname[STRLEN];
-	int voted_flag;		//ÓÃ»§ÊÇ·ñÍ¶¹ı¸ÃÏîÆ±
-	int num_voted;		//Õâ¸öÊÇÓĞ¶àÉÙÈËÍ¶¹ıÆ±
-	int num_of_vote;	//Õâ¸öÊÇ¿ªÆôµÄÍ¶Æ±Êı
-	int votenum;		//Õâ¸öÊÇÓÃ»§Ñ¡Ôñ½øĞĞµÚ¼¸¸öÍ¶Æ±
+	int voted_flag;		//ç”¨æˆ·æ˜¯å¦æŠ•è¿‡è¯¥é¡¹ç¥¨
+	int num_voted;		//è¿™ä¸ªæ˜¯æœ‰å¤šå°‘äººæŠ•è¿‡ç¥¨
+	int num_of_vote;	//è¿™ä¸ªæ˜¯å¼€å¯çš„æŠ•ç¥¨æ•°
+	int votenum;		//è¿™ä¸ªæ˜¯ç”¨æˆ·é€‰æ‹©è¿›è¡Œç¬¬å‡ ä¸ªæŠ•ç¥¨
 	int votevalue = 0;
 	int procvote;
 	time_t closedate;
@@ -34,16 +34,16 @@ bbsvote_main()
 	procvote = atoi(getparm("procvote"));
 	printf("<body><center>");
 	if (!loginok || isguest) {
-		printf("´Ò´Ò¹ı¿Í²»ÄÜÍ¶Æ±,ÇëÏÈµÇÂ¼!<br><br>");
+		printf("åŒ†åŒ†è¿‡å®¢ä¸èƒ½æŠ•ç¥¨,è¯·å…ˆç™»å½•!<br><br>");
 		printf("<script>openlog();</script>");
 		http_quit();
 	}
 	if (!USERPERM(currentuser, PERM_VOTE))
-		http_fatal("¶Ô²»Æğ£¬ÄúÎŞÈ¨Í¶Æ±");
+		http_fatal("å¯¹ä¸èµ·ï¼Œæ‚¨æ— æƒæŠ•ç¥¨");
 	x = getboard(board);
 	if (!x || !has_vote_perm(currentuser, x))
-		http_fatal("¶Ô²»Æğ£¬ÄúÎŞÈ¨Í¶Æ±");
-	printf("<a href=bbsdoc?B=%d><h2>%sÌÖÂÛÇø</h2></a></center>",
+		http_fatal("å¯¹ä¸èµ·ï¼Œæ‚¨æ— æƒæŠ•ç¥¨");
+	printf("<a href=bbsdoc?B=%d><h2>%sè®¨è®ºåŒº</h2></a></center>",
 	       getbnumx(x), board);
 	changemode(VOTING);
 	if (votenum == 0) {
@@ -52,16 +52,16 @@ bbsvote_main()
 		    (stat(controlfile, &st) ==
 		     -1) ? 0 : st.st_size / sizeof (struct votebal);
 		if (num_of_vote == 0)
-			http_fatal("±§Ç¸, Ä¿Ç°²¢Ã»ÓĞÈÎºÎÍ¶Æ±¾ÙĞĞ¡£");
+			http_fatal("æŠ±æ­‰, ç›®å‰å¹¶æ²¡æœ‰ä»»ä½•æŠ•ç¥¨ä¸¾è¡Œã€‚");
 		fp = fopen(controlfile, "r");
 		printf("<center><table border=1><tr>");
-		printf("<td>±àºÅ</td>");
-		printf("<td>¿ªÆôÍ¶Æ±ÏäÕß</td>");
-		printf("<td>¿ªÆôÈÕ</td>");
-		printf("<td>Í¶Æ±Ö÷Ìâ</td>");
-		printf("<td>Àà±ğ</td>");
-		printf("<td>ÌìÊı</td>");
-		printf("<td>ÈËÊı</td>");
+		printf("<td>ç¼–å·</td>");
+		printf("<td>å¼€å¯æŠ•ç¥¨ç®±è€…</td>");
+		printf("<td>å¼€å¯æ—¥</td>");
+		printf("<td>æŠ•ç¥¨ä¸»é¢˜</td>");
+		printf("<td>ç±»åˆ«</td>");
+		printf("<td>å¤©æ•°</td>");
+		printf("<td>äººæ•°</td>");
 		printf("</tr>");
 		for (i = 1; i <= num_of_vote; i++) {
 			fread(&ent, sizeof (struct votebal), 1, fp);
@@ -86,16 +86,16 @@ bbsvote_main()
 		}
 		printf("</table></center>");
 		fclose(fp);
-		printf("<p><a href=javascript:history.go(-1)>·µ»ØÉÏÒ»Ò³</a>");
+		printf("<p><a href=javascript:history.go(-1)>è¿”å›ä¸Šä¸€é¡µ</a>");
 	} else {
 		sprintf(controlfile, "vote/%s/%s", board, "control");
 		num_of_vote =
 		    (stat(controlfile, &st) ==
 		     -1) ? 0 : st.st_size / sizeof (struct votebal);
 		if (num_of_vote == 0)
-			http_fatal("±§Ç¸, Ä¿Ç°²¢Ã»ÓĞÈÎºÎÍ¶Æ±¾ÙĞĞ¡£");
+			http_fatal("æŠ±æ­‰, ç›®å‰å¹¶æ²¡æœ‰ä»»ä½•æŠ•ç¥¨ä¸¾è¡Œã€‚");
 		if (votenum > num_of_vote)
-			http_fatal("²ÎÊı´íÎó");
+			http_fatal("å‚æ•°é”™è¯¯");
 		fp = fopen(controlfile, "r");
 		printf("<table width=600>");
 		fseek(fp, sizeof (struct votebal) * (votenum - 1), 0);
@@ -103,19 +103,19 @@ bbsvote_main()
 		fclose(fp);
 		//add by gluon for sm_vote
 		if (!(currentuser->userlevel & PERM_LOGINOK))
-			http_fatal("¶Ô²»Æğ, Äú»¹Ã»ÓĞÍ¨¹ı×¢²áÄØ");
+			http_fatal("å¯¹ä¸èµ·, æ‚¨è¿˜æ²¡æœ‰é€šè¿‡æ³¨å†Œå‘¢");
 		if (currvote.flag & VOTE_FLAG_LIMITED) {
 			int retv = valid_voter(board, currentuser->userid);
 			if (retv == 0 || retv == -1) {
-				http_fatal("¶Ô²»Æğ,ÄúÃ»ÓĞÑ¡¾ÙÈ¨");
+				http_fatal("å¯¹ä¸èµ·,æ‚¨æ²¡æœ‰é€‰ä¸¾æƒ");
 			}
 		}
 		if (currentuser->firstlogin >= currvote.opendate - 7 * 86400)
 			http_fatal
-			    ("¶Ô²»Æğ, Äú×¢²á»¹Ã»Âú7ÌìÕâ¸öÍ¶Æ±¾Í¿ªÁË, Ã»ÓĞ×Ê¸ñÍ¶Æ±\n");
+			    ("å¯¹ä¸èµ·, æ‚¨æ³¨å†Œè¿˜æ²¡æ»¡7å¤©è¿™ä¸ªæŠ•ç¥¨å°±å¼€äº†, æ²¡æœ‰èµ„æ ¼æŠ•ç¥¨\n");
 		if ((currvote.flag & VOTE_FLAG_LIMITIP)
 		    && invalid_voteIP(realfromhost))
-			http_fatal("¶Ô²»Æğ,Äú´Ó´©ËóÕ¾¶øÀ´,Ã»ÓĞÍ¶Æ±È¨\n");
+			http_fatal("å¯¹ä¸èµ·,æ‚¨ä»ç©¿æ¢­ç«™è€Œæ¥,æ²¡æœ‰æŠ•ç¥¨æƒ\n");
 		sprintf(flagname, "vote/%s/flag.%d", board,
 			(int) currvote.opendate);
 		num_voted =
@@ -145,22 +145,22 @@ bbsvote_main()
 			date = ctime(&currvote.opendate) + 4;
 			closedate =
 			    currvote.opendate + currvote.maxdays * 86400;
-			printf("Í¶Æ±Ö÷ÌâÊÇ %s<br>",
+			printf("æŠ•ç¥¨ä¸»é¢˜æ˜¯ %s<br>",
 			       void1(nohtml(currvote.title)));
-			printf("Í¶Æ±ÀàĞÍÊÇ %s<br>",
+			printf("æŠ•ç¥¨ç±»å‹æ˜¯ %s<br>",
 			       vote_type[currvote.type - 1]);
-			printf("Í¶Æ±½«ÓÚ %s ½áÊø<br>", ctime(&closedate));
-			printf("Í¶Æ±ÈËIDµÈ½«%s<br>",
-			       (currvote.flag & VOTE_FLAG_OPENED) ? "¹«¿ª" :
-			       "²»¹«¿ª");
+			printf("æŠ•ç¥¨å°†äº %s ç»“æŸ<br>", ctime(&closedate));
+			printf("æŠ•ç¥¨äººIDç­‰å°†%s<br>",
+			       (currvote.flag & VOTE_FLAG_OPENED) ? "å…¬å¼€" :
+			       "ä¸å…¬å¼€");
 			if (currvote.type != VOTE_ASKING)
-				printf("Äú¿ÉÒÔÍ¶%dÆ±<br>", currvote.maxtkt);
-			printf("<hr>Í¶Æ±ËµÃ÷:<br>");
+				printf("æ‚¨å¯ä»¥æŠ•%dç¥¨<br>", currvote.maxtkt);
+			printf("<hr>æŠ•ç¥¨è¯´æ˜:<br>");
 			sprintf(buf, "vote/%s/desc.%d", board,
 				(int) currvote.opendate);
 			fp = fopen(buf, "r");
 			if (fp == 0)
-				http_fatal("Í¶Æ±ËµÃ÷¶ªÊ§");
+				http_fatal("æŠ•ç¥¨è¯´æ˜ä¸¢å¤±");
 			while (1) {
 				if (fgets(buf1, sizeof (buf1), fp) == 0)
 					break;
@@ -231,7 +231,7 @@ bbsvote_main()
 				    ("<input type=hidden name=procvote value=1>");
 				break;
 			case VOTE_VALUE:
-				printf("ÇëÊäÈëÒ»¸öÖµ£º");
+				printf("è¯·è¾“å…¥ä¸€ä¸ªå€¼ï¼š");
 				printf
 				    ("<input type=text name=votevalue value=%d><br>",
 				     uservote.voted);
@@ -243,28 +243,28 @@ bbsvote_main()
 				    ("<input type=hidden name=procvote value=5>");
 				break;
 			default:
-				http_fatal("Ã»ÓĞÕâÖÖÀàĞÍµÄÍ¶Æ±°¡");
+				http_fatal("æ²¡æœ‰è¿™ç§ç±»å‹çš„æŠ•ç¥¨å•Š");
 			}
-			printf("<p>ÇëÁôÏÂÄúµÄ½¨Òé(×î¶àÈıĞĞÓĞĞ§)<br>");
+			printf("<p>è¯·ç•™ä¸‹æ‚¨çš„å»ºè®®(æœ€å¤šä¸‰è¡Œæœ‰æ•ˆ)<br>");
 			printf("<textarea name=sug rows=3 cols=79 wrap=off>");
 			printf("%s\n", nohtml(void1(uservote.msg[0])));
 			printf("%s\n", nohtml(void1(uservote.msg[1])));
 			printf("%s\n", nohtml(void1(uservote.msg[2])));
 			printf("</textarea><br>");
-			printf("<input type=submit name=Submit value=Í¶ÏÂÈ¥>");
+			printf("<input type=submit name=Submit value=æŠ•ä¸‹å»>");
 			printf
-			    ("<input type=reset name=Submit2 value=ÎÒÔÙ¸Ä¸Ä>");
+			    ("<input type=reset name=Submit2 value=æˆ‘å†æ”¹æ”¹>");
 			printf("</form>");
 		} else {
 			if (procvote != currvote.type)
-				http_fatal("faint£¬ÄãÔõÃ´¿ÉÒÔÕâÃ´¸É?");
+				http_fatal("faintï¼Œä½ æ€ä¹ˆå¯ä»¥è¿™ä¹ˆå¹²?");
 			switch (procvote) {
 			case 2:	//VOTE_SINGLE
 				votevalue = 1;
 				votevalue <<= atoi(getparm("votesingle")) - 1;
 				if (atoi(getparm("votesingle")) >
 				    currvote.totalitems + 1)
-					http_fatal("²ÎÊı´íÎó");
+					http_fatal("å‚æ•°é”™è¯¯");
 				aborted = (votevalue == uservote.voted);
 				break;
 			case 3:	//VOTE_MULTI
@@ -279,7 +279,7 @@ bbsvote_main()
 				aborted = (votevalue == uservote.voted);
 				if (j > currvote.maxtkt) {
 					sprintf(buf,
-						"°¡£¬ËµºÃÁË×î¶àÖ»ÄÜÍ¶%d¸öµÄ",
+						"å•Šï¼Œè¯´å¥½äº†æœ€å¤šåªèƒ½æŠ•%dä¸ªçš„",
 						currvote.maxtkt);
 					http_fatal(buf);
 				}
@@ -289,7 +289,7 @@ bbsvote_main()
 				votevalue <<= atoi(getparm("voteyn")) - 1;
 				if (atoi(getparm("voteyn")) >
 				    currvote.totalitems + 1)
-					http_fatal("²ÎÊı´íÎó");
+					http_fatal("å‚æ•°é”™è¯¯");
 				aborted = (votevalue == uservote.voted);
 				break;
 			case 4:	//VOTE_VALUE
@@ -297,7 +297,7 @@ bbsvote_main()
 				    ((votevalue = atoi(getparm("votevalue"))) ==
 				     uservote.voted);
 				if (votevalue > currvote.maxtkt) {
-					sprintf(buf, "ËµºÃÁË×î¶àÖ»ÄÜÌî%dµÄ°¡",
+					sprintf(buf, "è¯´å¥½äº†æœ€å¤šåªèƒ½å¡«%dçš„å•Š",
 						currvote.maxtkt);
 					http_fatal(buf);
 				}
@@ -305,7 +305,7 @@ bbsvote_main()
 				//              case 5: //VOTE_ASKING
 			}
 			if (aborted == YEA) {
-				printf("±£Áô ¡¾%s¡¿Ô­À´µÄµÄÍ¶Æ±¡£<p>",
+				printf("ä¿ç•™ ã€%sã€‘åŸæ¥çš„çš„æŠ•ç¥¨ã€‚<p>",
 				       currvote.title);
 			} else {
 				fp = fopen(flagname, "r+");
@@ -355,7 +355,7 @@ bbsvote_main()
 					flock(fileno(fp), LOCK_UN);
 					fclose(fp);
 				}
-				printf("<p>ÒÑ¾­°ïÄúÍ¶ÈëÆ±ÏäÖĞ...</p>");
+				printf("<p>å·²ç»å¸®æ‚¨æŠ•å…¥ç¥¨ç®±ä¸­...</p>");
 				if (!strcmp(board, "SM_Election")) {
 					sprintf(buf, "%s %s %s",
 						currentuser->userid,
@@ -364,7 +364,7 @@ bbsvote_main()
 					addtofile(MY_BBS_HOME "/vote.log", buf);
 				}
 			}
-			printf("<a href=javascript:history.go(-3)>·µ»Ø</a>");
+			printf("<a href=javascript:history.go(-3)>è¿”å›</a>");
 		}
 	}
 	http_quit();

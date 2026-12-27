@@ -4,9 +4,9 @@
 
 int eff_size_isjunk = 0;
 static const char junkstr[] =
-    "¶¥Ò»ÏÂ" "|¶¥ÉÏÊ®´ó" "|¶¥!" "|¶¥£¡" "|¶¥°¡" "|¶¥Å¶" "|¶¥Ñ½" "|ÎÒ¶¥" "|TMD"
-    "|¶¥Âğ" "|¿ñ¶¥" "|¶¥~" "|¶¥Ò»¸ö" "|^ *¶¥ *\r*$" "|^ *¿¿" "|¿¿!" "|¿¿£¡"
-    "|^ *kao" "|ÔŞÒ»¸ö" "|^ *ding *\r*$" "|^ *re *\r*$" "|£¡£¡£¡$" "|!!!";
+    "é¡¶ä¸€ä¸‹" "|é¡¶ä¸Šåå¤§" "|é¡¶!" "|é¡¶ï¼" "|é¡¶å•Š" "|é¡¶å“¦" "|é¡¶å‘€" "|æˆ‘é¡¶" "|TMD"
+    "|é¡¶å—" "|ç‹‚é¡¶" "|é¡¶~" "|é¡¶ä¸€ä¸ª" "|^ *é¡¶ *\r*$" "|^ *é " "|é !" "|é ï¼"
+    "|^ *kao" "|èµä¸€ä¸ª" "|^ *ding *\r*$" "|^ *re *\r*$" "|ï¼ï¼ï¼$" "|!!!";
 static int
 mem_eff_size(char *ptr0, int size0)
 {
@@ -40,11 +40,11 @@ mem_eff_size(char *ptr0, int size0)
 			if (!strncmp(ml.text, ": ", 2))
 				continue;
 		}
-		if (ml.len > 4 && !strncmp(ml.text, "¡¾ ÔÚ", 5)
-		    && memmem(ml.text, ml.len, "µÄ´ó×÷ÖĞÌáµ½: ¡¿", 16))
+		if (ml.len > 4 && !strncmp(ml.text, "ã€ åœ¨", 5)
+		    && memmem(ml.text, ml.len, "çš„å¤§ä½œä¸­æåˆ°: ã€‘", 16))
 			continue;
-		if (memmem(ml.text, ml.len, "¡ù À´Ô´:£®", 10) ||
-		    memmem(ml.text, ml.len, "¡ù ĞŞ¸Ä:£®", 10))
+		if (memmem(ml.text, ml.len, "â€» æ¥æº:ï¼", 10) ||
+		    memmem(ml.text, ml.len, "â€» ä¿®æ”¹:ï¼", 10))
 			continue;
 		for (i = 0; i < ml.len; i++) {
 			if (ml.text[i] < 0)
@@ -68,7 +68,7 @@ mem_eff_size(char *ptr0, int size0)
 	regfree(&reg);
 	if (size > 40)
 		eff_size_isjunk = 0;
-//²»Ïë×Ô¶¯¼ÓÉ¾³ı±ê¼ÇµÄ»°£¬¸³Öµ eff_size_isjunk Îª 0
+//ä¸æƒ³è‡ªåŠ¨åŠ åˆ é™¤æ ‡è®°çš„è¯ï¼Œèµ‹å€¼ eff_size_isjunk ä¸º 0
 #if 1
 	eff_size_isjunk = 0;
 #endif 
@@ -104,7 +104,7 @@ getdocauthor(char *filename, char *author, int len)
 	while (i++ < 5) {
 		if (!fgets(buf, sizeof (buf), fp))
 			break;
-		if (strncmp(buf, "¼ÄĞÅÈË: ", 8) && strncmp(buf, "·¢ĞÅÈË: ", 8))
+		if (strncmp(buf, "å¯„ä¿¡äºº: ", 8) && strncmp(buf, "å‘ä¿¡äºº: ", 8))
 			continue;
 		ptr = buf + 8;
 		f1 = strsep(&ptr, " ,\n\r\t");
@@ -145,9 +145,9 @@ keepoldheader(FILE * fp, int dowhat)
 			    || !strcmp(tmpbuf[i - 1], "\r\n") || i > 4)
 				break;
 		}
-		if (i < 4 || (strncmp(tmpbuf[0], "·¢ĞÅÈË: ", 8) &&
-			      strncmp(tmpbuf[0], "¼ÄĞÅÈË: ", 8)) ||
-		    strncmp(tmpbuf[1], "±ê  Ìâ: ", 8)) {
+		if (i < 4 || (strncmp(tmpbuf[0], "å‘ä¿¡äºº: ", 8) &&
+			      strncmp(tmpbuf[0], "å¯„ä¿¡äºº: ", 8)) ||
+		    strncmp(tmpbuf[1], "æ ‡  é¢˜: ", 8)) {
 			fseek(fp, 0, SEEK_SET);
 			i = 0;
 			goto RET1;

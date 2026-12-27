@@ -1,4 +1,4 @@
-//查找和删除过期的board目录下的.DIR衍生产物     yuhuan  2002/7/11
+//鏌ユ壘鍜屽垹闄よ繃鏈熺殑board鐩綍涓嬬殑.DIR琛嶇敓浜х墿     yuhuan  2002/7/11
 
 #include "bbs.h"
 #define MAXFILE 5000

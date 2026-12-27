@@ -9,7 +9,7 @@ bbsmypic_main()
 	strsncpy(userid, getparm2("U", "userid"), sizeof (userid));
 	if (getuser(userid, &x) <= 0) {
 		html_header(1);
-		printf("°¡£¬Ã»Õâ¸öÈË°¡£¿£¡");
+		printf("å•Šï¼Œæ²¡è¿™ä¸ªäººå•Šï¼Ÿï¼");
 		http_quit();
 	}
 	sethomefile(filename, x->userid, "mypic");
@@ -19,7 +19,7 @@ bbsmypic_main()
 	MMAP_TRY {
 		if (mmapfile(filename, &mf)) {
 			MMAP_UNTRY;
-			http_fatal("´íÎóµÄÎÄ¼şÃû");
+			http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 		}
 		printf("Content-type: %s\r\n", get_mime_type("mypic.gif"));
 		printf("Content-Length: %d\r\n\r\n", mf.size);
@@ -73,9 +73,9 @@ printmypicbox(char *userid)
 	else
 		printf("<img src=/defaultmypic.gif>");
 	printf("</center><font class=f1>");
-	printf("ÎÄÕÂ£º%d<br>ÉúÃü£º%d", x->numposts, countlife(x));
-	printf("<br>¾­Ñé£º%d(%s)", countexp(x), cuserexp(countexp(x)));
-	printf("<br>±íÏÖ£º%d(%s)", countperf(x), cperf(countperf(x)));
+	printf("æ–‡ç« ï¼š%d<br>ç”Ÿå‘½ï¼š%d", x->numposts, countlife(x));
+	printf("<br>ç»éªŒï¼š%d(%s)", countexp(x), cuserexp(countexp(x)));
+	printf("<br>è¡¨ç°ï¼š%d(%s)", countperf(x), cperf(countperf(x)));
 	printf("</font></div>");
 #endif
 	return 0;

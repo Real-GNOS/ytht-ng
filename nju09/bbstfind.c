@@ -16,22 +16,22 @@ bbstfind_main()
 	thread = atoi(getparm("th"));
 	x1 = getboard(board);
 	if (x1 == 0)
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	sprintf(buf, "bbsman?B=%d&mode=1", getbnumx(x1));
 	sprintf(dir, "boards/%s/.DIR", board);
 	MMAP_TRY {
 		if (mmapfile(dir, &mf) == -1) {
 			MMAP_UNTRY;
-			http_fatal("´íÎóµÄÌÖÂÛÇø");
+			http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 		}
 		if (mf.size == 0) {
 			MMAP_UNTRY;
 			mmapfile(NULL, &mf);
-			http_fatal("±¾ÌÖÂÛÇøÄ¿Ç°Ã»ÓĞÎÄÕÂ");
+			http_fatal("æœ¬è®¨è®ºåŒºç›®å‰æ²¡æœ‰æ–‡ç« ");
 		}
 		numrecords = mf.size / sizeof (struct fileheader);
 		brc_initial(currentuser->userid, board);
-		printf("<body><center>%s -- Í¬Ö÷Ìâ²éÕÒ [ÌÖÂÛÇø: %s (%s)]<br>",
+		printf("<body><center>%s -- åŒä¸»é¢˜æŸ¥æ‰¾ [è®¨è®ºåŒº: %s (%s)]<br>",
 		       BBSNAME, void1(titlestr(x1->header.title)), board);
 		if (thread != 0) {
 			i = Search_Bin((struct fileheader*)mf.ptr, thread, 0, numrecords - 1);
@@ -48,14 +48,14 @@ bbstfind_main()
 				continue;
 			if (total == 0) {
 				printf
-				    ("<a href=bbsdoc?B=%d&start=%d>±¾ÌÖÂÛÇø</a> ",
+				    ("<a href=bbsdoc?B=%d&start=%d>æœ¬è®¨è®ºåŒº</a> ",
 				     getbnumx(x1), (i > 4) ? (i - 4) : 1);
 				printf
-				    ("<a href=bbstcon?B=%d&start=%d&th=%d>±¾Ö÷ÌâÈ«²¿Õ¹¿ª</a> ",
+				    ("<a href=bbstcon?B=%d&start=%d&th=%d>æœ¬ä¸»é¢˜å…¨éƒ¨å±•å¼€</a> ",
 				     getbnumx(x1), i, thread);
 				printf
-				    ("<table border=1><tr><td>±àºÅ</td><td>×´Ì¬</td><td>×÷Õß</td>"
-				     "<td>ÈÕÆÚ</td><td>±êÌâ¡¡¡¡¡¡¡¡¡¡&nbsp;</td><td>ĞÇ¼¶</td></tr>\n");
+				    ("<table border=1><tr><td>ç¼–å·</td><td>çŠ¶æ€</td><td>ä½œè€…</td>"
+				     "<td>æ—¥æœŸ</td><td>æ ‡é¢˜ã€€ã€€ã€€ã€€ã€€&nbsp;</td><td>æ˜Ÿçº§</td></tr>\n");
 			}
 			printf("<tr><td>%d</td><td>%s</td>", i + 1,
 			       flag_str2(x->accessed, !brc_un_read(x)));
@@ -73,7 +73,7 @@ bbstfind_main()
 			     nohtml(x->title));
 			if (x->sizebyte)
 				printf(" %s", size_str(bytenum(x->sizebyte)));
-			printf("</td><td class=%s>%d/%dÈË</td></tr>\n",
+			printf("</td><td class=%s>%d/%däºº</td></tr>\n",
 			       x->staravg50 ? "red" : "blk", x->staravg50 / 50,
 			       x->hasvoted);
 			total++;
@@ -85,17 +85,17 @@ bbstfind_main()
 		total = 0;
 	}
 	MMAP_END mmapfile(NULL, &mf);
-	printf("</table><hr>\n¹²ÕÒµ½ %d Æª \n", total);
+	printf("</table><hr>\nå…±æ‰¾åˆ° %d ç¯‡ \n", total);
 	printf
-	    ("<a href=bbsdoc?B=%d&start=%d>±¾ÌÖÂÛÇø</a> ",
+	    ("<a href=bbsdoc?B=%d&start=%d>æœ¬è®¨è®ºåŒº</a> ",
 	     getbnumx(x1), (start > 5) ? (start - 5) : 1);
 	if (total > 0) {
 		printf
-		    ("<a href=bbstcon?B=%d&start=%d&th=%d>±¾Ö÷ÌâÈ«²¿Õ¹¿ª</a> ",
+		    ("<a href=bbstcon?B=%d&start=%d&th=%d>æœ¬ä¸»é¢˜å…¨éƒ¨å±•å¼€</a> ",
 		     getbnumx(x1), start - 1, thread);
 		if (has_BM_perm(currentuser, x1))
 			printf
-			    ("<a onclick='return confirm(\"È·¶¨Í¬Ö÷ÌâÈ«²¿É¾³ı?\")' href=%s>Í¬Ö÷ÌâÉ¾³ı</a>",
+			    ("<a onclick='return confirm(\"ç¡®å®šåŒä¸»é¢˜å…¨éƒ¨åˆ é™¤?\")' href=%s>åŒä¸»é¢˜åˆ é™¤</a>",
 			     buf);}
 	http_quit();
 	return 0;

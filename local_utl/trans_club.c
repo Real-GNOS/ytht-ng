@@ -18,7 +18,7 @@ main()
 				ob.flag |= CLUBLEVEL_FLAG;
                 	} else {
 				ob.flag |= CLOSECLUB_FLAG;
-				printf("%s Îª closeclub£¬ÊÇ·ñ×ª»»Îª°ë¿ª·Åcloseclub?", ob.filename);
+				printf("%s ä¸º closeclubï¼Œæ˜¯å¦è½¬æ¢ä¸ºåŠå¼€æ”¾closeclub?", ob.filename);
 				scanf("%s", buf);
 				printf("\n");
 				if (buf[0]=='y' || buf[0]=='Y') {

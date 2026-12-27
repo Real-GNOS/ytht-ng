@@ -62,7 +62,7 @@ trytoinsert(char *board, struct boardtop *bt)
 int
 _topn(struct boardheader *bh)
 {
-	//´Ó bh ÀïÃæÕÒµ½TOPN¸öthread
+	//ä» bh é‡Œé¢æ‰¾åˆ°TOPNä¸ªthread
 	int size = sizeof (struct fileheader), total;
 	int i, j, k, *usernum;
 	struct mmapfile mf;
@@ -84,25 +84,25 @@ _topn(struct boardheader *bh)
 	sprintf(path, "boards/%s", bh->filename);
 	sprintf(topnfilename, "%s/%s", path, TOPFN);
 	unlink(topnfilename);
-	if ((bh->flag & CLUB_FLAG) || bh->level != 0)	//ÌØÊâ°æÃæ
+	if ((bh->flag & CLUB_FLAG) || bh->level != 0)	//ç‰¹æ®Šç‰ˆé¢
 		return 0;
 	MMAP_TRY {
 		if (mmapfile(DOTDIR, &mf) == -1) {
 			errlog("open .DIR error, %s\n", DOTDIR);
 			MMAP_RETURN(0);
 		}
-		if (mf.size == 0) {	//¿Õ°æÃæ
+		if (mf.size == 0) {	//ç©ºç‰ˆé¢
 			mmapfile(NULL, &mf);
 			MMAP_RETURN(0);
 		}
-		total = mf.size / size - 1;	//¹² 0 - total ÌõÄ¿
+		total = mf.size / size - 1;	//å…± 0 - total æ¡ç›®
 		start =
 		    Search_Bin((struct fileheader *) mf.ptr, now_t - 86400, 0,
 			       total);
 		if (start < 0) {
 			start = -(start + 1);
 		}
-		if (start > total) {	//Ã»ÓĞĞÂÎÄÕÂ
+		if (start > total) {	//æ²¡æœ‰æ–°æ–‡ç« 
 			mmapfile(NULL, &mf);
 			MMAP_RETURN(0);
 		}
@@ -226,7 +226,7 @@ _topn(struct boardheader *bh)
 		fprintf(fp,
 			"<tr><td><font color=red>HOT</font></td><td><a href=bbsnt?B=%d&th=%d>%s",
 			getbnum(bh->filename), bt1->thread, nohtml(void1(bt1->title)));
-		fprintf(fp, "</a></td><td>[ÌÖÂÛÈËÊı:%d] </td></tr>\n ",
+		fprintf(fp, "</a></td><td>[è®¨è®ºäººæ•°:%d] </td></tr>\n ",
 			bt1->unum);
 	}
 	if (k)
@@ -260,15 +260,15 @@ html_topten(int mode, char *file)
 		errlog("topten write error");
 		exit(1);
 	}
-	fprintf(fp, "<body><center>%s -- ½ñÈÕÊ®´óÈÈÃÅ»°Ìâ\n<hr>\n",
+	fprintf(fp, "<body><center>%s -- ä»Šæ—¥åå¤§çƒ­é—¨è¯é¢˜\n<hr>\n",
 		MY_BBS_NAME);
 	fprintf(fp, "<table border=1>\n");
 	fprintf
 	    (fp,
-	     "<tr><td>Ãû´Î</td><td>ÌÖÂÛÇø</td><td>±êÌâ</td><td>×÷Õß</td><td>ÈËÊı</td></tr>\n");
+	     "<tr><td>åæ¬¡</td><td>è®¨è®ºåŒº</td><td>æ ‡é¢˜</td><td>ä½œè€…</td><td>äººæ•°</td></tr>\n");
 	for (j = 0; j < 10 && bt->unum != 0; j++, bt++) {
 		fprintf(fp,
-			"<tr><td>µÚ %d Ãû</td><td><a href=bbshome?B=%d>%s</a></td>"
+			"<tr><td>ç¬¬ %d å</td><td><a href=bbshome?B=%d>%s</a></td>"
 			"<td><a href='bbsnt?B=%d&th=%d'>%s</a></td><td>"
 			"<a href='qry?U=%s'>%s</a></td><td>%d</td></tr>\n",
 			j + 1, getbnum(bt->board), bt->board, getbnum(bt->board), bt->thread,
@@ -298,13 +298,13 @@ telnet_topten(int mode, char *file)
 		exit(1);
 	}
 	fprintf(fp,
-		"                \033[1;34m-----\033[37m=====\033[41m ±¾ÈÕÊ®´óÈÈÃÅ»°Ìâ \033[40m=====\033[34m-----\033[0m\n\n");
+		"                \033[1;34m-----\033[37m=====\033[41m æœ¬æ—¥åå¤§çƒ­é—¨è¯é¢˜ \033[40m=====\033[34m-----\033[0m\n\n");
 	for (j = 0; j < 10 && bt->unum != 0; j++, bt++) {
 		strcpy(buf, ctime(&(bt->lasttime)));
 		buf[20] = '\0';
 		p = buf + 4;
 		fprintf(fp,
-			"\033[1;37mµÚ\033[1;31m%3d\033[37m Ãû \033[37mĞÅÇø : \033[33m%-16s\033[37m¡¾\033[32m%s\033[37m¡¿\033[33m%-13s\033[36m%4d\033[37m ÈË\n     \033[37m±êÌâ : \033[1;44;37m%-60.60s\033[40m\n",
+			"\033[1;37mç¬¬\033[1;31m%3d\033[37m å \033[37mä¿¡åŒº : \033[33m%-16s\033[37mã€\033[32m%s\033[37mã€‘\033[33m%-13s\033[36m%4d\033[37m äºº\n     \033[37mæ ‡é¢˜ : \033[1;44;37m%-60.60s\033[40m\n",
 			j + 1, bt->board, p, bt->firstowner, bt->unum, bt->title);
 	}
 	fclose(fp);
@@ -380,7 +380,7 @@ main(int argc, char **argv)
 		telnet_topten(1, "etc/dayf");
 		html_topten(0, "wwwtmp/topten");
 		html_topten(1, "wwwtmp/ctopten");
-		//ÒªexitÁË£¬ÎÒ¾Í²»freeÁË£¬ºÇºÇ
+		//è¦exitäº†ï¼Œæˆ‘å°±ä¸freeäº†ï¼Œå‘µå‘µ
 	}
 	return 0;
 }

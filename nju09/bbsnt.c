@@ -18,14 +18,14 @@ bbsnt_main()
 	thread = atoi(getparm("th"));
 	printf("</head><body><div class=swidth>\n");
 	if ((x1 = getboard(board)) == NULL)
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	start = atoi(getparm("start"));
 	brc_initial(currentuser->userid, board);
 	sprintf(dir, "boards/%s/.DIR", board);
 	MMAP_TRY {
 		if (mmapfile(dir, &mf) == -1) {
 			MMAP_UNTRY;
-			http_fatal("Ä¿Â¼´íÎó");
+			http_fatal("ç›®å½•é”™è¯¯");
 		}
 		total = mf.size / sizeof (struct fileheader);
 		if (start <= 0 || start > total) {
@@ -37,9 +37,9 @@ bbsnt_main()
 		} else {
 			start--;
 		}
-		printWhere(x1, "Ö÷ÌâÎÄÕÂÔÄ¶Á");
+		printWhere(x1, "ä¸»é¢˜æ–‡ç« é˜…è¯»");
 		printf
-		    ("<div class=hright><a href=bbsdoc?B=%d&start=%d>»ØÎÄÕÂÁĞ±í</a></div><br>",
+		    ("<div class=hright><a href=bbsdoc?B=%d&start=%d>å›æ–‡ç« åˆ—è¡¨</a></div><br>",
 		     getbnumx(x1), start - 4);
 
 		x = (struct fileheader *) (mf.ptr +
@@ -49,7 +49,7 @@ bbsnt_main()
 				continue;
 			}
 			printf
-			    ("<div class=title>»°Ìâ£º%s</div><div class=wline3></div>",
+			    ("<div class=title>è¯é¢˜ï¼š%s</div><div class=wline3></div>",
 			     void1(titlestr(x->title)));
 			show_file(x1, x, num, 0);
 			found = 1;
@@ -60,13 +60,13 @@ bbsnt_main()
 
 		if (found) {
 			char *lasttitle = "";
-			printf("¸úÌù ");
+			printf("è·Ÿè´´ ");
 			printf
-			    ("<a href=bbstcon?B=%d&start=%d&th=%d>ËùÓĞ¸úÌùÈ«²¿Õ¹¿ª</a> ",
+			    ("<a href=bbstcon?B=%d&start=%d&th=%d>æ‰€æœ‰è·Ÿè´´å…¨éƒ¨å±•å¼€</a> ",
 			     getbnumx(x1), num, thread);
 			printf
-			    ("<table border=1><tr><td>±àºÅ</td><td>×´Ì¬</td><td>×÷Õß</td>"
-			     "<td>ÈÕÆÚ</td><td>±êÌâ¡¡¡¡¡¡¡¡¡¡&nbsp;</td><td>ĞÇ¼¶</td></tr>\n");
+			    ("<table border=1><tr><td>ç¼–å·</td><td>çŠ¶æ€</td><td>ä½œè€…</td>"
+			     "<td>æ—¥æœŸ</td><td>æ ‡é¢˜ã€€ã€€ã€€ã€€ã€€&nbsp;</td><td>æ˜Ÿçº§</td></tr>\n");
 #if 1
 			printf("<script>docItemInit('%d',0,%d);\n",
 			       getbnumx(x1), (int) now_t);
@@ -94,7 +94,7 @@ bbsnt_main()
 				if (x->sizebyte)
 					printf(" %s",
 					       size_str(bytenum(x->sizebyte)));
-				printf("</td><td class=%s>%d/%dÈË</td></tr>\n",
+				printf("</td><td class=%s>%d/%däºº</td></tr>\n",
 				       x->staravg50 ? "red" : "blk",
 				       x->staravg50 / 50, x->hasvoted);
 #else
@@ -115,10 +115,10 @@ bbsnt_main()
 #endif
 			printf("</table><br>\n");
 			if (otnum) {
-				printf("±¾°æÆäËûÖ÷Ìâ<br>");
+				printf("æœ¬ç‰ˆå…¶ä»–ä¸»é¢˜<br>");
 				printf("<table border=1>\n");
 				printf
-				    ("<tr><td>×÷Õß</td><td>ÈÕÆÚ</td><td>±êÌâ</td></tr>\n");
+				    ("<tr><td>ä½œè€…</td><td>æ—¥æœŸ</td><td>æ ‡é¢˜</td></tr>\n");
 				for (num = 0; num < otnum; num++) {
 					printf("<tr><td>%s</td>",
 					       userid_str(fh2owner
@@ -127,7 +127,7 @@ bbsnt_main()
 					       Ctime(other_thread
 						     [num]->filetime) + 4);
 					printf
-					    ("<td><a href=bbsnt?B=%d&th=%d>¡ğ %s </a></td></tr>\n",
+					    ("<td><a href=bbsnt?B=%d&th=%d>â—‹ %s </a></td></tr>\n",
 					     getbnumx(x1),
 					     other_thread[num]->thread,
 					     void1(titlestr
@@ -142,16 +142,16 @@ bbsnt_main()
 	}
 	MMAP_END mmapfile(NULL, &mf);
 	if (found == -1) {
-		printf("ÎÄ¼şÁĞ±í¸üĞÂÀıÍâ, Çë"
-		       "<a href=# onclick='javascript:{location=location;return false;}'>Ë¢ĞÂ</a>"
+		printf("æ–‡ä»¶åˆ—è¡¨æ›´æ–°ä¾‹å¤–, è¯·"
+		       "<a href=# onclick='javascript:{location=location;return false;}'>åˆ·æ–°</a>"
 		       "<script>setTimeout('location.reload()', 1000);</script>");
 		http_quit();
 		return 0;
 	}
 	if (found == 0)
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
-	printf("[<a href='javascript:history.go(-1)'>·µ»ØÉÏÒ»Ò³</a>]");
-	printf("[<a href=bbsdoc?B=%d&start=%d>±¾ÌÖÂÛÇø</a>]<hr>", getbnumx(x1),
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
+	printf("[<a href='javascript:history.go(-1)'>è¿”å›ä¸Šä¸€é¡µ</a>]");
+	printf("[<a href=bbsdoc?B=%d&start=%d>æœ¬è®¨è®ºåŒº</a>]<hr>", getbnumx(x1),
 	       start - 4);
 	printrelatedboard(board);
 	processMath();

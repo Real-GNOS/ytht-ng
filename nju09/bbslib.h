@@ -68,7 +68,7 @@ extern char rframe[STRLEN];
 extern time_t thisversion;
 extern struct bbsinfo bbsinfo;
 
-void getsalt(char *salt);	//生成密码加密用两字节salt
+void getsalt(char *salt);	//鐢熸垚瀵嗙爜鍔犲瘑鐢ㄤ袱瀛楄妭salt
 int junkboard(char *board);
 
 extern int loginok;
@@ -201,7 +201,7 @@ void http_fatal(char *fmt, ...) __attribute__((format(printf, 1, 2)));
 int hprintf(char *fmt, ...) __attribute__((format(printf, 1, 2)));
 #undef FCGI_printf
 
-//outstr: 输出一个常量字符串
+//outstr: 杈撳嚭涓�涓父閲忓瓧绗︿覆
 #define printstr(x) fwrite(x, sizeof(x)-1, 1, stdout)
 
 #ifndef MAKE_PROTO

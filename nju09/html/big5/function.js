@@ -12,7 +12,7 @@ function checkFrame()
 {
 	if(self.location!=top.location) return;
 	var d=document.location.href;
-	document.writeln("<a href=bbsindex?t=1&b="+d.substring(d.lastIndexOf('/')+1,d.length)+" class=blu>Åã¥Ü§¹¾ã¬É­±</a> ");
+	document.writeln("<a href=bbsindex?t=1&b="+d.substring(d.lastIndexOf('/')+1,d.length)+" class=blu>é™ªãƒœĞ§ä¿±îƒ¤î„ª</a> ");
 }
 function openlog()
 {
@@ -21,12 +21,12 @@ function openlog()
 function eva(board, file) {
 var s;
 	s=" [<a href='eva?B="+board +"&amp;F="+file+"&amp;star=";
-	document.writeln("³ßÅw³o­Ó¤å³¹»ò? ³o­Ó¤å³¹"+s+"1'>¤£¿ù</a>]"+s+"3'>«Ü¦n</a>]"+s+"5'>³»¤@¤U!</a>]");
+	document.writeln("å°ºèˆ§ç¡‚î…Œã‚…å½»æˆ–? ç¡‚î…Œã‚…å½»"+s+"1'>ãƒå²¿</a>]"+s+"3'>î‚™î›”</a>]"+s+"5'>éƒ´î—¦î—»!</a>]");
 }
 function docform(a, b){
-	document.writeln("<table border=0 cellspacing=0 cellpading=0><tr><td><form name=docform1 action="+a+"><a href="+a+"?B="+b+"&S=1>²Ä¤@­¶</a> <a href="+a+"?B="+b+"&S=-100>³Ì«á¤@­¶</a> <input type=hidden name=B value="+b+"><input type=submit value=Âà¨ì>²Ä<input type=text name=start size=4>½g</form></td><td><form name=docform2 action="+a+"><input type=submit value=Âà¨ì><input type=text name=B size=7>°Q½×°Ï</form></td></tr></table>");
+	document.writeln("<table border=0 cellspacing=0 cellpading=0><tr><td><form name=docform1 action="+a+"><a href="+a+"?B="+b+"&S=1>æî—¦î„¯</a> <a href="+a+"?B="+b+"&S=-100>ç¨‹î‚î—¦î„¯</a> <input type=hidden name=B value="+b+"><input type=submit value=é”£îŸ>æ<input type=text name=start size=4>çµ</form></td><td><form name=docform2 action="+a+"><input type=submit value=é”£îŸ><input type=text name=B size=7>ç™šé˜¶è·‹</form></td></tr></table>");
 }
-//tabsÅã¥Üª©­±¿ï¶µ¥d
+//tabsé™ªãƒœî€ˆî„ªåŒ¡å…œî™ª
 function atab(cgi, highlight, str)
 {
 	var tdclass, lnkclass;
@@ -44,23 +44,23 @@ function tabs(board, num, hasindexpage, hasbacknumber, ancpath, infostr, inboard
 {
 	document.writeln("<div style='clear:both'></div><table width=100% cellspacing=0 border=0 cellpadding=0><tr><td valign=bottom><table width=100% border=0 cellspacing=0 cellpadding=3><tr><td class=sec0>&nbsp;</td>");
 	if(hasindexpage!=0)
-		atab("home?B="+board, false, "¶iª©­¶­±");
+		atab("home?B="+board, false, "ç§ˆî€ˆî„¯î„ª");
 	if(hasnotes!=0)
-		atab("not?B="+board, num==1, "³Æ§Ñ¿ı");
-	atab("doc?B="+board, num==3, "°Q½×°Ï");
-	atab("gdoc?B="+board, num==4, "¤åºK°Ï");
+		atab("not?B="+board, num==1, "ç§°Ğ°é­");
+	atab("doc?B="+board, num==3, "ç™šé˜¶è·‹");
+	atab("gdoc?B="+board, num==4, "ã‚…ç¯•è·‹");
 	if(hasbacknumber!=0)
-		atab("bknsel?B="+board, num==5, "¹L¥Z°Ï");
-	atab("0an?path="+ancpath, num==6, "ºëµØ°Ï");
+		atab("bknsel?B="+board, num==5, "ç­î™ è·‹");
+	atab("0an?path="+ancpath, num==6, "å¼˜åœ°è·‹");
 	document.writeln("</td></tr></table></td><td width=80% align=right class=sec0 valign=bottom>");
-	document.writeln(""+infostr+" ¦b½u"+inboard+"¤H");
+	document.writeln(""+infostr+" î›ˆçµ¬"+inboard+"î—®");
 	if(hasvote)
-		document.writeln(" <a href=vote?B="+board+" class=red>§ë²¼¤¤!</a> ");
+		document.writeln(" <a href=vote?B="+board+" class=red>Ñ‰å¸ƒã„!</a> ");
 	document.writeln("</td></tr>"+
 		"<tr class=hrcolor><td colspan=2><img height=2 src=/small.gif width=1></td></tr></table>");
 }
 
-//¥´¦L¤å³¹¦Cªí±ø¥Ø
+//ã‚´îš²ã‚…å½»îš©îŒå…µãƒ˜
 var monthStr = new Array("January","February","March","April","May","June","July","August","September", "October","November","December");
 var board ="";
 var num = 1;
@@ -71,9 +71,9 @@ var perpage = 12;
 function sizeStr(size)
 {	
 	if(size<1000)
-		return "<span style='font-size:80%'>(<font class=tea>"+size+"¦r</font>)</span>";
+		return "<span style='font-size:80%'>(<font class=tea>"+size+"î›˜</font>)</span>";
 	return "<span style='font-size:80%'>(<font class=red>"+Math.floor(size/1000)+"."
-		+Math.floor(size/100)%10+"¤d¦r</font>)</span>";
+		+Math.floor(size/100)%10+"î˜Šî›˜</font>)</span>";
 }
 
 function shortDate(sec)
@@ -136,15 +136,15 @@ function titleStr(title)
 	title = aStr(title);
 	if(title.substr(0,4)=="Re: ")
 		return title;
-	return "¡³ "+title;
+	return "ã€• "+title;
 }
 
 function evaStr(star, neval)
 {
 	if(star)
-		return "<font class=red><nobr>"+star+"/"+neval+"¤H</nobr></font>";
+		return "<font class=red><nobr>"+star+"/"+neval+"î—®</nobr></font>";
 	else
-		return "<nobr>0/0¤H</nobr>"
+		return "<nobr>0/0î—®</nobr>"
 }
 
 function docItemInit(aboard, firstnum, anowt)
@@ -230,19 +230,19 @@ function thItem(num, thread, count, title, firstOwner, firstTime, lastOwner, las
 	document.writeln(s);
 }
 
-//page ±q1¶}©l
+//page çœ–1ç§¨ï¹
 function printThreadDocPages(url, page, total)
 {
 	//total = 50;
 	var url2=url+"&P=";
-	var s="<div class=pages><table><tr><td><nobr>²Ä"+page+"­¶ ¦@"+total+"­¶</nobr></td><td>";
+	var s="<div class=pages><table><tr><td><nobr>æ"+page+"î„¯ îš¦"+total+"î„¯</nobr></td><td>";
 	var end = Math.min(page+6, total);
 	var start=Math.max(end-13,1);
 	end=Math.min(start+13,total);
 	var p="<img src=/small.gif border=0 alt='' width=4pt />";
 	var p1="<img src=/small.gif border=0 alt='' width=1pt />";
-	if(start>1) s+="<nobr><a href="+url2+1+"><b>&laquo;</b>²Ä¤@</a></nobr>";
-	if(page>1) s+=p1+"<a href="+url2+(page-1)+">&lt;¤W­¶</a>";
+	if(start>1) s+="<nobr><a href="+url2+1+"><b>&laquo;</b>æî—¦</a></nobr>";
+	if(page>1) s+=p1+"<a href="+url2+(page-1)+">&lt;î—½î„¯</a>";
 	for(var i=start;i<=end;i++) {
 		if(i!=page)
 			s+=p1+"<nobr><a href="+url2+i+">"+p+i+p+"</a></nobr>";
@@ -250,19 +250,19 @@ function printThreadDocPages(url, page, total)
 			s+=p1+"<nobr><a href="+url2+i+"><b><u>"+p+i+p+"</u></b></a></nobr>";
 	}
 	if(page<total)
-		s+=p1+"<nobr><a href="+url2+(page+1)+">¤U­¶&gt;</a></nobr>";
+		s+=p1+"<nobr><a href="+url2+(page+1)+">î—»î„¯&gt;</a></nobr>";
 	if(end<total)
-		s+=p1+"<nobr><a href="+url2+0+">³Ì«á<b>&raquo;</b></a></nobr>";
+		s+=p1+"<nobr><a href="+url2+0+">ç¨‹î‚<b>&raquo;</b></a></nobr>";
 	if(start>1||end<total)
 		s+=p1+"<form style='margin:0;display:inline' method=post action="+url+"><input type=text name=P size=2 /></form>";
 	s+="</td></tr></table></div>";
 	document.writeln(s);
 }
 
-//¥´¦L¾ÉÅª±ø¥Ø
+//ã‚´îš²æ—§å¼„å…µãƒ˜
 function btb(sec, sectitle)
 {
-	document.write('<table cellpadding=2 cellspacing=0 border=0 width=100%><tr class=tb2_blk><td width=15><font class=star>¡¹</font></td><td><a href=boa?secstr='+sec+' class=blk><B>' + aStr(sectitle) +'</B> &gt;&gt;more</td></tr>');
+	document.write('<table cellpadding=2 cellspacing=0 border=0 width=100%><tr class=tb2_blk><td width=15><font class=star>ã€</font></td><td><a href=boa?secstr='+sec+' class=blk><B>' + aStr(sectitle) +'</B> &gt;&gt;more</td></tr>');
 }
 
 function etb()
@@ -272,7 +272,7 @@ function etb()
 
 function itb(board, boardtitle, thread, title)
 {
-	document.write('<tr><td valign=top>¡E</td><td><a href=bbsnt?B='+board+'&th='+thread+'>'+aStr(title)+
+	document.write('<tr><td valign=top>î“‹</td><td><a href=bbsnt?B='+board+'&th='+thread+'>'+aStr(title)+
 			'</a> <font class=f1>&lt;<a href=home?B='+board+' class=blk>'+aStr(boardtitle)+
 			'</a>&gt;</font></td></tr>');
 }
@@ -280,11 +280,11 @@ function itb(board, boardtitle, thread, title)
 function ltb(sec, list)
 {
 	var i, count = list.length/2;
-	var l = '<tr><td valign=top>¡E</td><td class=f1>';
+	var l = '<tr><td valign=top>î“‹</td><td class=f1>';
 	for(i=0;i<count;i++) {
 		l += '<nobr>&lt;<a href=home?B='+list[i*2]+' class=blk>'+aStr(list[i*2+1])+'</a>&gt;</nobr> ';
 	}
-	l+='<a href=boa?secstr='+sec+' class=blk>¡K</a></td></tr>';
+	l+='<a href=boa?secstr='+sec+' class=blk>î“‘</a></td></tr>';
 	document.write(l);
 }
 
@@ -681,7 +681,7 @@ saferDoc(str)
 	return str;
 }
 
-//·s¾ÉÅª
+//ç©æ—§å¼„
 function
 cmpBoardName(abrd1, abrd2)
 {
@@ -696,7 +696,7 @@ cmpBoardScore(abrd1, abrd2)
 {
 	if(abrd1.isclose!=abrd2.isclose)
 		return abrd1.isclose-abrd2.isclose;
-	return abrd2.score-abrd1.score; //°f§Ç±Æ¦C
+	return abrd2.score-abrd1.score; //ç™´î¥é€¼îš©
 }
 
 function
@@ -704,12 +704,12 @@ lm2str(bl)
 {
 	var lm=bl.lastmark, retv='';
 	if(bl.isclose==1)
-		return '<font class=gry>«Ê³¬­Ñ¼Ö³¡</font>';
+		return '<font class=gry>î‚‡è¶…î…Šè´¾åœº</font>';
 	if(bl.isclose==2)
-		retv+='<b>¥»ª©¥uÅª</b><br>';
+		retv+='<b>ã‚»î€ˆî™»å¼„</b><br>';
 	for(var i=0;i<lm.length;i++)
 		retv+='<a href=bbsnt?B='+bl.bnum+'&th='+lm[i].th+'>'+lm[i].title+'</a>'
-		 +' <font class=f1>§@ªÌ['+qryLink(lm[i].author)+']</font><br>';
+		 +' <font class=f1>îœ†î€«['+qryLink(lm[i].author)+']</font><br>';
 	if(retv.length==0)
 		return '&nbsp;';
 	return retv;
@@ -734,9 +734,9 @@ oneBoard(bl)
 	 +'<center><a href=home?B='+bl.bnum+'><img border=0 alt="" src='+icon
 	 +' onload="javascript:if(this.width>180)this.width=180;if(this.height>100)this.height=100;">'
 	 +'</a></center>'+a
-	 +'<font class=f1>¤H®ğ¡R'+bl.score+'</font> &nbsp;'
-	 +'<font class=f1>¤å³¹¼Æ¡R'+bl.total+'</font><br>'
-	 +'<font class=f1>ª©¥D¡R'+bl.bm+'</font><br>'
+	 +'<font class=f1>î—®î‡‡î“˜'+bl.score+'</font> &nbsp;'
+	 +'<font class=f1>ã‚…å½»è®¡î“˜'+bl.total+'</font><br>'
+	 +'<font class=f1>î€ˆî™Šî“˜'+bl.bm+'</font><br>'
 	 +'</td><td valign=top><div class=colortb1 style="line-height:1.3"><font class=f1>'+bl.intro+'</font></div>'
 	 +'<div style="line-height:1.3">'+lm2str(bl)+'</div>'
 	 +'</td></tr>';
@@ -759,7 +759,7 @@ boardIndex(bl)
 {
 	if(bl.length<5)
 		return '';
-	var retv="<fieldset><legend align=center>ª©­±¯Á¤Ş</legend><div align=left class=f1>";
+	var retv="<fieldset><legend align=center>î€ˆî„ªî‡¶ã¾</legend><div align=left class=f1>";
 	bl.sort(cmpBoardName);
 	for(var i=0; i<bl.length;i++) {
 		retv+='<a href=#'+bl[i].board+'>'+bl[i].board+'</a><br>';
@@ -820,9 +820,9 @@ unchooseBoard(bl, list)
 function
 replaceGreek(str)
 {
-	return str.replace(/\\Lambda/g,'£N').replace(/\\gamma/g,'£^')
-	.replace(/\\delta/g,'£_').replace(/\\Upsilon/g,'£W').replace(/\\Sigma/g,'£U')
-	.replace(/\\pm/g,'¡Ó').replace(/\\circ/g,'¢X').replace(/\\bigcirc/g,'¡³')
+	return str.replace(/\\Lambda/g,'î–”').replace(/\\gamma/g,'î–¤')
+	.replace(/\\delta/g,'î–¥').replace(/\\Upsilon/g,'î–').replace(/\\Sigma/g,'î–›')
+	.replace(/\\pm/g,'âˆ®').replace(/\\circ/g,'î”¾').replace(/\\bigcirc/g,'ã€•')
 	.replace(/\\ast/g, '*');
 }
 
@@ -831,10 +831,10 @@ NoFontMessage()
 {
 	document.writeln('<CENTER><DIV STYLE="padding: 10; border-style: solid; border-width:3;'
 	+' border-color: #DD0000; background-color: #FFF8F8; width: 75%; text-align: left">'
-	+'<SMALL><FONT COLOR="#AA0000"><B>´£¥Ü:</B>\n'
-	+'¨S¯à¦b±zªº¾÷¾¹¤W§ä¨ì TeX ¼Æ¾Ç¦rÅé¡M¦]¦¹¥»­¶ªº¤½¦¡¥i¯à¬İ°_¨Ó¨Ã¤£¥¿½T/¬üÆ[¡C'
-	+'½Ğ¤U¸ü¦w¸Ë <a href=http://www.math.union.edu/~dpvc/jsMath/download/TeX-fonts.zip>TeX-fonts.zip</a>¡M'
-	+'©ÎªÌ¨ì <A HREF="http://www.math.union.edu/locate/jsMath/" TARGET="_blank">jsMath Home Page</a> ¬d¬İ¸Ô²Ó«H®§¡C'
+	+'<SMALL><FONT COLOR="#AA0000"><B>çŸ—ãƒœ:</B>\n'
+	+'âŠ¿îˆ•î›ˆçœ¤î€™è¯€ç«Ÿî—½Ñ‚îŸ TeX è®¡å©î›˜ç °î““î›ƒî…ã‚»î„¯î€™ãÎ‘î™¯îˆ•îƒ¸ç™¬ã„“îŸ‹ãƒã‚¿çµ‹/î„—èŠ î“‰'
+	+'å«î—»æ›´î›æ† <a href=http://www.math.union.edu/~dpvc/jsMath/download/TeX-fonts.zip>TeX-fonts.zip</a>î““'
+	+'â”ªî€«îŸ <A HREF="http://www.math.union.edu/locate/jsMath/" TARGET="_blank">jsMath Home Page</a> ç©îƒ¸å†ˆç¿çºî…¾î“‰'
 	+'</FONT></SMALL></DIV></CENTER><p><HR><p>');
 }
 
@@ -843,7 +843,7 @@ printMypic(magic,user,t,npost,life,experience,experienceStr,perf,perfStr,hasblog
 {
 	var img, blog='';
 	if(hasblog>0)
-		blog='<br><a href=blogblog?U='+user+'><strong>'+user+' ªº Blog</strong></a>';
+		blog='<br><a href=blogblog?U='+user+'><strong>'+user+' î€™ Blog</strong></a>';
 	if(t<=0)
 		img='/defaultmypic.gif';
 	else
@@ -853,10 +853,10 @@ printMypic(magic,user,t,npost,life,experience,experienceStr,perf,perfStr,hasblog
 	+'<center><img src='+img+' alt="" border=0 '
 	+'onLoad="javascript:if(this.width>120||this.height>160){if(this.width/this.height>0.75)this.width=120;else this.height=160;}">'
 	+'</center></a><font style="font-size:14px">'
-	+'¤å³¹¼Æ¡R'+npost
-	+'<br>¥Í©R¡R'+life
-	+'<br>¸gÅç¡R'+experience+'('+experienceStr+')'
-	+'<br>ªí²{¡R'+perf+'('+perfStr+')'
+	+'ã‚…å½»è®¡î“˜'+npost
+	+'<br>ãƒã‘î“˜'+life
+	+'<br>ç«’å–·î“˜'+experience+'('+experienceStr+')'
+	+'<br>îŒç·î“˜'+perf+'('+perfStr+')'
 	+blog
 	+'</font></div>');
 }

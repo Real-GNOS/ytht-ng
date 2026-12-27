@@ -89,11 +89,11 @@ u_enter()
 		memcpy(&tmpu, currentuser, sizeof (struct userec));
 		tmpu.userdefine &=
 		    ~(DEF_ANIENDLINE | DEF_ACBOARD | DEF_COLOR | DEF_ENDLINE);
-		tmpu.dieday = 2;	//Ëæ±ãÒ»¸ö·Ç¸ºÖµ
+		tmpu.dieday = 2;	//éšä¾¿ä¸€ä¸ªéè´Ÿå€¼
 		tmpu.inprison = 1;
 		updateuserec(&tmpu, usernum);
 	} else {
-		if (currentuser->inprison == 1) {	//Ó¦¸ÃÊÇ¸ö¸Õ·Å³öÀ´µÄÈË
+		if (currentuser->inprison == 1) {	//åº”è¯¥æ˜¯ä¸ªåˆšæ”¾å‡ºæ¥çš„äºº
 			memcpy(&tmpu, currentuser, sizeof (struct userec));
 			tmpu.dieday = 0;
 			updateuserec(&tmpu, usernum);
@@ -318,7 +318,7 @@ multi_user_check()
 	     && !strcmp(currentuser->userid, "peaches"))) {
 		if (heavyload(0)) {
 			prints
-			    ("\033[1;33m±§Ç¸, Ä¿Ç°ÏµÍ³¸ººÉ¹ıÖØ, ÇëÎğÖØ¸² Login¡£\033[m\n");
+			    ("\033[1;33mæŠ±æ­‰, ç›®å‰ç³»ç»Ÿè´Ÿè·è¿‡é‡, è¯·å‹¿é‡è¦† Loginã€‚\033[m\n");
 			refresh();
 			exit(1);
 		}
@@ -335,7 +335,7 @@ multi_user_check()
 		return;
 
 	getdata(t_lines - 1, 0,
-		"\033[1;37mÄúÏëÉ¾³ıÖØ¸´µÄ login Âğ (Y/N)? [N]\033[m", buffer, 4,
+		"\033[1;37mæ‚¨æƒ³åˆ é™¤é‡å¤çš„ login å— (Y/N)? [N]\033[m", buffer, 4,
 		DOECHO, YEA);
 	if (toupper(buffer[0]) != 'Y') {
 		logins = count_uindex_telnet(usernum);
@@ -345,15 +345,15 @@ multi_user_check()
 			scroll();
 			move(t_lines - 2, 0);
 			prints
-			    ("\033[1;33mºÜ±§Ç¸, ÄúÒÑ Telnet Login ÏàÍ¬ÕÊºÅ%d´Î, "
-			     "ÎªÈ·±£ËûÈËÉÏÕ¾È¨Òæ,\n ´ËÁ¬Ïß½«±»È¡Ïû¡£\033[m\n",
+			    ("\033[1;33må¾ˆæŠ±æ­‰, æ‚¨å·² Telnet Login ç›¸åŒå¸å·%dæ¬¡, "
+			     "ä¸ºç¡®ä¿ä»–äººä¸Šç«™æƒç›Š,\n æ­¤è¿çº¿å°†è¢«å–æ¶ˆã€‚\033[m\n",
 			     logins);
 			refresh();
 			exit(1);
 		}
 		return;
 	}
-	//ÒòÎªÎÊ´ğÖ®¼ä¿ÉÒÔ·¢ÉúºÜ¶àÊÂÇé, ÖØĞÂ¶ÁÈ¡
+	//å› ä¸ºé—®ç­”ä¹‹é—´å¯ä»¥å‘ç”Ÿå¾ˆå¤šäº‹æƒ…, é‡æ–°è¯»å–
 	puin = query_uindex(usernum, 0);
 	if (!puin)
 		return;
@@ -479,8 +479,8 @@ timenow=time(NULL);
 strcpy(str,ctime(&timenow));
 str[24]='\0';
 dis=946656000-timenow;
-if(dis>=0) sprintf(str1,"ÏÖÔÚÊÇ %s , ¾à2000Äê»¹ÓĞ%dÃë\n", str, dis);
-else sprintf(str1,"ÏÖÔÚÊÇ %s, ĞÂÊÀ¼ÍÒÑ¾­¿ªÊ¼ÁË%dÃë\n",str,-dis);
+if(dis>=0) sprintf(str1,"ç°åœ¨æ˜¯ %s , è·2000å¹´è¿˜æœ‰%dç§’\n", str, dis);
+else sprintf(str1,"ç°åœ¨æ˜¯ %s, æ–°ä¸–çºªå·²ç»å¼€å§‹äº†%dç§’\n",str,-dis);
 ---------------------------------*/
 
 	if (bbsinfo.utmpshm->activeuser >= MAXACTIVERUN) {
@@ -495,19 +495,19 @@ else sprintf(str1,"ÏÖÔÚÊÇ %s, ĞÂÊÀ¼ÍÒÑ¾­¿ªÊ¼ÁË%dÃë\n",str,-dis);
 
 	move(t_lines - 4, 0);
 	n = getuptime();
-	prints("\033[1;32m»¶Ó­¹âÁÙ\033[1;33m %s\033[32m ", MY_BBS_NAME);
+	prints("\033[1;32mæ¬¢è¿å…‰ä¸´\033[1;33m %s\033[32m ", MY_BBS_NAME);
 	prints
-	    ("Ä¿Ç°ÉÏÕ¾ÈËÊı [\033[36m%d/%d\033[32m] WWWÄäÃû[\033[36m%d\033[32m] ",
+	    ("ç›®å‰ä¸Šç«™äººæ•° [\033[36m%d/%d\033[32m] WWWåŒ¿å[\033[36m%d\033[32m] ",
 	     bbsinfo.utmpshm->activeuser, MAXACTIVERUN,
 	     bbsinfo.utmpshm->wwwguestnum);
-	prints("×ÜÓÃ»§[\033[36m%d\033[32m]\n", usersum());
-	prints("ÏµÍ³³ÖĞøÔËĞĞ [\033[36m%dÌì%dĞ¡Ê±%d·ÖÖÓ\033[32m] ",
+	prints("æ€»ç”¨æˆ·[\033[36m%d\033[32m]\n", usersum());
+	prints("ç³»ç»ŸæŒç»­è¿è¡Œ [\033[36m%då¤©%då°æ—¶%dåˆ†é’Ÿ\033[32m] ",
 	       n / (3600 * 24), n % (3600 * 24) / 3600, n % 3600 / 60);
-	prints("×î¸ßÈËÊı¼ÇÂ¼ [\033[36m%d\033[32m] ", bbsinfo.utmpshm->maxuser);
-	prints("±¾ÈÕ×î¸ßÈËÊı [\033[36m%d\033[32m]\n",
+	prints("æœ€é«˜äººæ•°è®°å½• [\033[36m%d\033[32m] ", bbsinfo.utmpshm->maxuser);
+	prints("æœ¬æ—¥æœ€é«˜äººæ•° [\033[36m%d\033[32m]\n",
 	       bbsinfo.utmpshm->maxtoday);
-	prints("\033[mÊÔÓÃÇëÊäÈë '\033[1;36mguest\033[m', "
-	       "×¢²áÇëÊäÈë '\033[1;31mnew\033[m', "
+	prints("\033[mè¯•ç”¨è¯·è¾“å…¥ '\033[1;36mguest\033[m', "
+	       "æ³¨å†Œè¯·è¾“å…¥ '\033[1;31mnew\033[m', "
 	       "add '.' after YourID to login for BIG5\n");
 #ifndef SSHBBS
 	attempts = 0;
@@ -519,7 +519,7 @@ else sprintf(str1,"ÏÖÔÚÊÇ %s, ĞÂÊÀ¼ÍÒÑ¾­¿ªÊ¼ÁË%dÃë\n",str,-dis);
 		}
 		move(t_lines - 1, 0);
 		clrtoeol();
-		getdata(t_lines - 1, 0, "ÇëÊäÈëÕÊºÅ: ",
+		getdata(t_lines - 1, 0, "è¯·è¾“å…¥å¸å·: ",
 			uid, IDLEN + 1, DOECHO, YEA);
 		scroll();
 		{
@@ -547,7 +547,7 @@ else sprintf(str1,"ÏÖÔÚÊÇ %s, ĞÂÊÀ¼ÍÒÑ¾­¿ªÊ¼ÁË%dÃë\n",str,-dis);
 			break;
 #else
 			prints
-			    ("\033[1;37m±¾ÏµÍ³Ä¿Ç°ÎŞ·¨ÒÔ \033[36mnew\033[37m ×¢²á, ÇëÓÃ\033[36m guest\033[37m ½øÈë...\033[m\n");
+			    ("\033[1;37mæœ¬ç³»ç»Ÿç›®å‰æ— æ³•ä»¥ \033[36mnew\033[37m æ³¨å†Œ, è¯·ç”¨\033[36m guest\033[37m è¿›å…¥...\033[m\n");
 			scroll();
 #endif
 		} else if (*uid == '\0'
@@ -555,7 +555,7 @@ else sprintf(str1,"ÏÖÔÚÊÇ %s, ĞÂÊÀ¼ÍÒÑ¾­¿ªÊ¼ÁË%dÃë\n",str,-dis);
 			move(t_lines - 1, 0);
 			clrtoeol();
 			prints
-			    ("\033[1;31m´íÎóµÄÊ¹ÓÃÕßÕÊºÅ...×¢²áĞÂÕÊºÅÊäÈë new\033[0m\n");
+			    ("\033[1;31mé”™è¯¯çš„ä½¿ç”¨è€…å¸å·...æ³¨å†Œæ–°å¸å·è¾“å…¥ new\033[0m\n");
 			scroll();
 		} else if (strcasecmp(uid, "guest") == 0) {
 			//currentuser->userlevel = 0;
@@ -565,7 +565,7 @@ else sprintf(str1,"ÏÖÔÚÊÇ %s, ĞÂÊÀ¼ÍÒÑ¾­¿ªÊ¼ÁË%dÃë\n",str,-dis);
 			strcpy(fromhost, "999.999.999.999");
 			break;
 		} else if (userbansite(currentuser->userid, realfromhost)) {
-			prints("\033[1;31mÓÃ»§%sÒÑ¾­½ûÖ¹´Ó%s³¢ÊÔµÇÂ¼\033[0m\n",
+			prints("\033[1;31mç”¨æˆ·%så·²ç»ç¦æ­¢ä»%så°è¯•ç™»å½•\033[0m\n",
 			       currentuser->userid, realfromhost);
 			scroll();
 		} else {
@@ -574,7 +574,7 @@ else sprintf(str1,"ÏÖÔÚÊÇ %s, ĞÂÊÀ¼ÍÒÑ¾­¿ªÊ¼ÁË%dÃë\n",str,-dis);
 				    !(currentuser->userdefine & DEF_USEGB);
 			move(t_lines - 1, 0);
 			clrtoeol();
-			getdata(t_lines - 1, 0, "ÇëÊäÈëÃÜÂë: ",
+			getdata(t_lines - 1, 0, "è¯·è¾“å…¥å¯†ç : ",
 				passbuf, PASSLEN, NOECHO, YEA);
 			scroll();
 			if (!checkpasswd
@@ -583,7 +583,7 @@ else sprintf(str1,"ÏÖÔÚÊÇ %s, ĞÂÊÀ¼ÍÒÑ¾­¿ªÊ¼ÁË%dÃë\n",str,-dis);
 					   "", now_t);
 				move(t_lines - 1, 0);
 				clrtoeol();
-				prints("\033[1;31mÃÜÂëÊäÈë´íÎó...\033[m\n");
+				prints("\033[1;31må¯†ç è¾“å…¥é”™è¯¯...\033[m\n");
 				scroll();
 			} else {
 				if (currentuser->salt == 0) {
@@ -598,13 +598,13 @@ else sprintf(str1,"ÏÖÔÚÊÇ %s, ĞÂÊÀ¼ÍÒÑ¾­¿ªÊ¼ÁË%dÃë\n",str,-dis);
 					move(t_lines - 2, 0);
 					clrtoeol();
 					prints
-					    ("\033[1;32mÓÉÓÚ±¾ÕÊºÅÃû³Æ²»·ûºÏÕÊºÅ¹ÜÀí°ì·¨£¬ÒÑ¾­±»¹ÜÀíÔ±½ûÖ¹¼ÌĞøÉÏÕ¾¡£\033[m\n");
+					    ("\033[1;32mç”±äºæœ¬å¸å·åç§°ä¸ç¬¦åˆå¸å·ç®¡ç†åŠæ³•ï¼Œå·²ç»è¢«ç®¡ç†å‘˜ç¦æ­¢ç»§ç»­ä¸Šç«™ã€‚\033[m\n");
 					move(t_lines - 1, 0);
 					clrtoeol();
 					prints
-					    ("\033[1;32mÇëÓÃÆäËûÕÊºÅµÇÂ¼ÔÚ \033[1;36m"
+					    ("\033[1;32mè¯·ç”¨å…¶ä»–å¸å·ç™»å½•åœ¨ \033[1;36m"
 					     DEFAULTBOARD
-					     "\033[1;32m °æÃæ²éÑ¯Ô­Òò \033[0m\n");
+					     "\033[1;32m ç‰ˆé¢æŸ¥è¯¢åŸå›  \033[0m\n");
 					refresh();
 					sleep(5);
 					exit(1);
@@ -615,12 +615,12 @@ else sprintf(str1,"ÏÖÔÚÊÇ %s, ĞÂÊÀ¼ÍÒÑ¾­¿ªÊ¼ÁË%dÃë\n",str,-dis);
 					move(t_lines - 1, 0);
 					clrtoeol();
 					prints
-					    ("\033[1;33m* ÃÜÂë¹ıÓÚ¼òµ¥, ÇëÑ¡ÔñÒ»¸öÒÔÉÏµÄÌØÊâ×ÖÔª.\033[m\n");
+					    ("\033[1;33m* å¯†ç è¿‡äºç®€å•, è¯·é€‰æ‹©ä¸€ä¸ªä»¥ä¸Šçš„ç‰¹æ®Šå­—å…ƒ.\033[m\n");
 					scroll();
 					move(t_lines - 1, 0);
 					clrtoeol();
 					getdata(t_lines - 1, 0,
-						"-°´ <ENTER> ¼ÌĞø", genbuf, 5,
+						"-æŒ‰ <ENTER> ç»§ç»­", genbuf, 5,
 						NOECHO, YEA);
 					scroll();
 				}
@@ -633,13 +633,13 @@ else sprintf(str1,"ÏÖÔÚÊÇ %s, ĞÂÊÀ¼ÍÒÑ¾­¿ªÊ¼ÁË%dÃë\n",str,-dis);
 	if (userbansite(currentuser->userid, realfromhost)) {
 		move(t_lines - 1, 0);
 		clrtoeol();
-		prints("\033[1;31mÓÃ»§%sÒÑ¾­½ûÖ¹´Ó%s³¢ÊÔµÇÂ¼\033[0m\n",
+		prints("\033[1;31mç”¨æˆ·%så·²ç»ç¦æ­¢ä»%så°è¯•ç™»å½•\033[0m\n",
 		       currentuser->userid, realfromhost);
 		exit(0);
 	}
 	move(t_lines - 1, 0);
 	clrtoeol();
-	prints("%s »¶Ó­ÄúÊ¹ÓÃssh·½Ê½·ÃÎÊ %s °´ÈÎÒâ¼ü¼ÌĞø",
+	prints("%s æ¬¢è¿æ‚¨ä½¿ç”¨sshæ–¹å¼è®¿é—® %s æŒ‰ä»»æ„é”®ç»§ç»­",
 	       currentuser->userid, MY_BBS_NAME);
 	*genbuf = egetch();
 #endif
@@ -649,7 +649,7 @@ else sprintf(str1,"ÏÖÔÚÊÇ %s, ĞÂÊÀ¼ÍÒÑ¾­¿ªÊ¼ÁË%dÃë\n",str,-dis);
 	if (file_isfile(buf)) {
 		if (strcasecmp("guest", currentuser->userid))
 			system_mail_file(buf, currentuser->userid,
-					 "²»Õı³£¶ÏÏßËù±£ÁôµÄ²¿·İ...",
+					 "ä¸æ­£å¸¸æ–­çº¿æ‰€ä¿ç•™çš„éƒ¨ä»½...",
 					 currentuser->userid);
 		unlink(buf);
 	}
@@ -679,7 +679,7 @@ notepad_init()
 		return;
 
 	move(t_lines - 1, 0);
-	prints("¶Ô²»Æğ£¬ÏµÍ³×Ô¶¯·¢ĞÅ£¬ÇëÉÔºò.....");
+	prints("å¯¹ä¸èµ·ï¼Œç³»ç»Ÿè‡ªåŠ¨å‘ä¿¡ï¼Œè¯·ç¨å€™.....");
 	refresh();
 
 	//Touch "etc/checknotepad". This should be after the refresh().
@@ -715,7 +715,7 @@ notepad_init()
 		}
 	}
 	fclose(fp);
-	sprintf(notetitle, "[%.10s] ÁôÑÔ°æ¼ÇÂ¼", ctime(&now_t));
+	sprintf(notetitle, "[%.10s] ç•™è¨€ç‰ˆè®°å½•", ctime(&now_t));
 	if (file_isfile("etc/notepad")) {
 		postfile("etc/notepad", "notepad", notetitle, 1);
 		unlink("etc/notepad");
@@ -755,9 +755,9 @@ user_login()
 		ansimore("etc/posts/good10", 0);
 		move(t_lines - 2, 0);
 		prints
-		    ("\033[1;36m¡î ÕâÊÇÄúµÚ \033[33m%d\033[36m ´Î°İ·Ã±¾Õ¾¡£\n",
+		    ("\033[1;36mâ˜† è¿™æ˜¯æ‚¨ç¬¬ \033[33m%d\033[36m æ¬¡æ‹œè®¿æœ¬ç«™ã€‚\n",
 		     currentuser->numlogins + 1);
-		prints("¡î ÉÏ´ÎÁ¬ÏßÊ±¼äÎª \033[33m%s\033[m",
+		prints("â˜† ä¸Šæ¬¡è¿çº¿æ—¶é—´ä¸º \033[33m%s\033[m",
 		       Ctime(currentuser->lastlogin));
 		igetkey();
 	}
@@ -765,11 +765,11 @@ user_login()
 	if (ansimore(fname, NA) != -1) {
 		char ans[3];
 		getdata(t_lines - 1, 0,
-			"ÈçºÎ´¦ÀíÒÔÉÏÃÜÂëÊäÈë´íÎó¼ÇÂ¼ (m) ÓÊ»ØĞÅÏä (r) Çå³ı (c) ¼ÌĞø [c]: ",
+			"å¦‚ä½•å¤„ç†ä»¥ä¸Šå¯†ç è¾“å…¥é”™è¯¯è®°å½• (m) é‚®å›ä¿¡ç®± (r) æ¸…é™¤ (c) ç»§ç»­ [c]: ",
 			ans, 2, DOECHO, YEA);
 		if (ans[0] == 'm' || ans[0] == 'M') {
 			char title[STRLEN];
-			sprintf(title, "[%12.12s] ÃÜÂëÊäÈë´íÎó¼ÇÂ¼",
+			sprintf(title, "[%12.12s] å¯†ç è¾“å…¥é”™è¯¯è®°å½•",
 				ctime(&now) + 4);
 			system_mail_file(fname, currentuser->userid, title,
 					 currentuser->userid);
@@ -783,7 +783,7 @@ user_login()
 		char ans[4];
 		while (1) {
 			getdata(t_lines - 1, 0,
-				"ÔÄ¶ÁÍê±ÏÇëÊäÈë´óĞ´µÄ IC Àë¿ª: ", ans, 3,
+				"é˜…è¯»å®Œæ¯•è¯·è¾“å…¥å¤§å†™çš„ IC ç¦»å¼€: ", ans, 3,
 				DOECHO, YEA);
 			if (!strcmp(ans, "IC"))
 				break;
@@ -809,7 +809,7 @@ user_login()
 	}
 	ISdelrq = clubtest("deleterequest");
 #ifdef REG_EXPIRED
-	/* ppfoong - Ã¿ REG_EXPIRED ÌìÖØĞÂ½øĞĞÉí·İÈ·ÈÏ */
+	/* ppfoong - æ¯ REG_EXPIRED å¤©é‡æ–°è¿›è¡Œèº«ä»½ç¡®è®¤ */
 	if (USERPERM(currentuser, PERM_LOGINOK) &&
 	    strcmp(currentuser->userid, "SYSOP") &&
 	    strcmp(currentuser->userid, "guest")) {
@@ -830,7 +830,7 @@ user_login()
 						expired = 0;
 				}
 			} else
-				expired = 1;	/*  Â©ÍøÖ®Óã??  */
+				expired = 1;	/*  æ¼ç½‘ä¹‹é±¼??  */
 		}
 		if (expired) {
 			strcpy(currentuser->email, "");
@@ -838,7 +838,7 @@ user_login()
 			tmpu.userlevel &= ~(PERM_LOGINOK | PERM_PAGE);
 			info_changed = 1;
 			mail_file("etc/expired", currentuser->userid,
-				  "¸üĞÂ¸öÈË×ÊÁÏËµÃ÷¡£", 1);
+				  "æ›´æ–°ä¸ªäººèµ„æ–™è¯´æ˜ã€‚", 1);
 			setuserfile(fname, "sucessreg");
 			unlink(fname);
 		}
@@ -898,7 +898,7 @@ chk_friend_book()
 	if ((fp = fopen("friendbook", "r")) == NULL)
 		return n;
 	move(5, 0);
-	prints("\033[1mÏµÍ³Ñ°ÈËÃû²áÁĞ±í:\033[m\n\n");
+	prints("\033[1mç³»ç»Ÿå¯»äººåå†Œåˆ—è¡¨:\033[m\n\n");
 	while (fgets(buf, sizeof (buf), fp) != NULL) {
 		char uid[14];
 		char msg[STRLEN];
@@ -914,16 +914,16 @@ chk_friend_book()
 		if (idnum != usernum || idnum <= 0)
 			continue;
 		uin = t_search(uid, NA, 1);
-		sprintf(msg, "%s ÒÑ¾­ÉÏÕ¾¡£", currentuser->userid);
+		sprintf(msg, "%s å·²ç»ä¸Šç«™ã€‚", currentuser->userid);
 		if (!uinfo.invisible && uin != NULL
 		    && !USERDEFINE(currentuser, DEF_NOLOGINSEND)
 		    && do_sendmsg(uin->userid, uin, msg, 2, uin->pid) == 1) {
 			prints
-			    ("\033[1m%s\033[m ÕÒÄã£¬ÏµÍ³ÒÑ¾­¸æËßËûÄãÉÏÕ¾µÄÏûÏ¢¡£\n",
+			    ("\033[1m%s\033[m æ‰¾ä½ ï¼Œç³»ç»Ÿå·²ç»å‘Šè¯‰ä»–ä½ ä¸Šç«™çš„æ¶ˆæ¯ã€‚\n",
 			     uid);
 		} else
 			prints
-			    ("\033[1m%s\033[m ÕÒÄã£¬ÏµÍ³ÎŞ·¨ÁªÂçµ½Ëû£¬ÇëÄã¸úËûÁªÂç¡£\n",
+			    ("\033[1m%s\033[m æ‰¾ä½ ï¼Œç³»ç»Ÿæ— æ³•è”ç»œåˆ°ä»–ï¼Œè¯·ä½ è·Ÿä»–è”ç»œã€‚\n",
 			     uid);
 		n++;
 		del_from_file("friendbook", buf);
@@ -1003,7 +1003,7 @@ char *argv[];
 	if (setjmp(byebye)) {
 		abort_bbs();
 	}
-	set_cpu_limit(MAXACTIVERUN / (2 * 2));	//µÚÒ»¸ö2±íÊ¾Á½cpu,µÚ¶ş¸öÊÇÎªÁË¸øµãÓàÁ¿
+	set_cpu_limit(MAXACTIVERUN / (2 * 2));	//ç¬¬ä¸€ä¸ª2è¡¨ç¤ºä¸¤cpu,ç¬¬äºŒä¸ªæ˜¯ä¸ºäº†ç»™ç‚¹ä½™é‡
 	init_tty();
 #ifndef SSHBBS
 	if (initbbsinfo(&bbsinfo) < 0) {
@@ -1036,7 +1036,7 @@ char *argv[];
 		if (USERPERM(currentuser, PERM_ACCOUNTS)
 		    && file_isfile("new_register")) {
 			prints
-			    ("\033[1;33mÓĞĞÂÊ¹ÓÃÕßÕıÔÚµÈÄúÍ¨¹ı×¢²á×ÊÁÏ¡£\033[m");
+			    ("\033[1;33mæœ‰æ–°ä½¿ç”¨è€…æ­£åœ¨ç­‰æ‚¨é€šè¿‡æ³¨å†Œèµ„æ–™ã€‚\033[m");
 			pressanykey();
 			clear();
 		}
@@ -1072,7 +1072,7 @@ char *argv[];
 	if (strcmp(currentuser->userid, "guest")) {
 		occurredSIGUSR2 = 1;
 	}
-	//ÇåÀípower_select²ĞÓà
+	//æ¸…ç†power_selectæ®‹ä½™
 	atexit(rmpower);
 
 	while (1) {
@@ -1131,14 +1131,14 @@ boardmargin()
 {
 	static char buf[STRLEN];
 	if (selboard)
-		sprintf(buf, "ÌÖÂÛÇø [%s]", currboard);
+		sprintf(buf, "è®¨è®ºåŒº [%s]", currboard);
 	else {
 		strcpy(currboard, DEFAULTBOARD);
 		if (getbnum(currboard)) {
 			selboard = 1;
-			sprintf(buf, "ÌÖÂÛÇø [%s]", currboard);
+			sprintf(buf, "è®¨è®ºåŒº [%s]", currboard);
 		} else
-			sprintf(buf, "Ä¿Ç°²¢Ã»ÓĞÉè¶¨ÌÖÂÛÇø");
+			sprintf(buf, "ç›®å‰å¹¶æ²¡æœ‰è®¾å®šè®¨è®ºåŒº");
 	}
 	return buf;
 }
@@ -1170,7 +1170,7 @@ update_endline()
 	sprintf(buf, "[\033[36m%.12s\033[33m]", currentuser->userid);
 	num_alcounter();
 	prints
-	    ("\033[1;44;33mÊ±¼ä:[\033[36m%16s\033[33m] ÔÚÏß/ÅóÓÑ:[\033[36m%4d\033[33m/\033[1;36m%3d\033[33m] ×´Ì¬:[\033[36m%c%c%c%c%c%c\033[33m] Ê¹ÓÃÕß:%-s\033[m",
+	    ("\033[1;44;33mæ—¶é—´:[\033[36m%16s\033[33m] åœ¨çº¿/æœ‹å‹:[\033[36m%4d\033[33m/\033[1;36m%3d\033[33m] çŠ¶æ€:[\033[36m%c%c%c%c%c%c\033[33m] ä½¿ç”¨è€…:%-s\033[m",
 	     ctime(&now_t), count_users, count_friends,
 	     (uinfo.pager & ALL_PAGER) ? 'P' : 'p',
 	     (uinfo.pager & FRIEND_PAGER) ? 'O' : 'o',
@@ -1192,9 +1192,9 @@ char *title, *mid;
 	int spc1, spc2;
 	note = boardmargin();
 	spc1 = 39 - num_noans_chr(title) - strlen(mid) / 2;
-	spc2 = 40 - strlen(note) - strlen(mid) + strlen(mid) / 2;	//Ö±½Ó¼õstrlen(mid)/2ÓĞÕû³ıÎÊÌâ
+	spc2 = 40 - strlen(note) - strlen(mid) + strlen(mid) / 2;	//ç›´æ¥å‡strlen(mid)/2æœ‰æ•´é™¤é—®é¢˜
 	if (spc1 < 2) {
-		spc2 -= 2 - spc1;	//ecnegrevid: °æÃæ±êÌâĞĞÌ«¿íÏÔÊ¾²»ºÃ
+		spc2 -= 2 - spc1;	//ecnegrevid: ç‰ˆé¢æ ‡é¢˜è¡Œå¤ªå®½æ˜¾ç¤ºä¸å¥½
 		spc1 = 2;
 	}
 	if (spc2 < 2) {
@@ -1214,7 +1214,7 @@ char *title, *mid;
 		prints("\033[1;44;33m%s%s\033[36m%s", title, buf, mid);
 	sprintf(buf, "%*s", spc2, "");
 	prints("%s\033[33m%s\033[m\n", buf, note);
-	//update_endline(); //´ÓÀ´¶¼ÊÇ»­ÁËÈ»ºóÇåµô,ºÎ±Ø»­Ö® ylsdd
+	//update_endline(); //ä»æ¥éƒ½æ˜¯ç”»äº†ç„¶åæ¸…æ‰,ä½•å¿…ç”»ä¹‹ ylsdd
 	move(1, 0);
 }
 
@@ -1224,10 +1224,10 @@ char *title, *prompt;
 {
 	char *middoc;
 	if (chkmail()) {
-		if (!strncmp("[ÌÖÂÛÇøÁĞ±í]", title, 12))
-			middoc = "[ÄúÓĞĞÅ¼ş,Çë°´ w ²é¿´ĞÅ¼ş]";
+		if (!strncmp("[è®¨è®ºåŒºåˆ—è¡¨]", title, 12))
+			middoc = "[æ‚¨æœ‰ä¿¡ä»¶,è¯·æŒ‰ w æŸ¥çœ‹ä¿¡ä»¶]";
 		else
-			middoc = "[ÄúÓĞĞÅ¼ş]";
+			middoc = "[æ‚¨æœ‰ä¿¡ä»¶]";
 	} else
 		middoc = MY_BBS_NAME;
 	showtitle(title, middoc);
@@ -1278,10 +1278,10 @@ tlog_recover()
 	clear();
 	strcpy(genbuf, "");
 	getdata(0, 0,
-		"\033[1;32mÄúÓĞÒ»¸ö²»Õı³£¶ÏÏßËùÁôÏÂÀ´µÄÁÄÌì¼ÇÂ¼, ÄúÒª .. (M) ¼Ä»ØĞÅÏä (Q) ËãÁË£¿[Q]£º\033[m",
+		"\033[1;32mæ‚¨æœ‰ä¸€ä¸ªä¸æ­£å¸¸æ–­çº¿æ‰€ç•™ä¸‹æ¥çš„èŠå¤©è®°å½•, æ‚¨è¦ .. (M) å¯„å›ä¿¡ç®± (Q) ç®—äº†ï¼Ÿ[Q]ï¼š\033[m",
 		genbuf, 2, DOECHO, YEA);
 	if (genbuf[0] == 'M' || genbuf[0] == 'm') {
-		system_mail_file(buf, currentuser->userid, "ÁÄÌì¼ÇÂ¼",
+		system_mail_file(buf, currentuser->userid, "èŠå¤©è®°å½•",
 				 currentuser->userid);
 	}
 	unlink(buf);
@@ -1332,7 +1332,7 @@ Q_Goodbye()
 			setbmstatus(0);
 	}
 	memcpy(&tmpu, currentuser, sizeof (tmpu));
-	//¶à´°¿Ú²»ÖØ¸´¼ÆËãÉÏÕ¾Ê±¼ä. ¼ì²énow_t·ÀÖ¹Ê±ÖÓ±ä»¯µ¼ÖÂ¸ºµÄstay
+	//å¤šçª—å£ä¸é‡å¤è®¡ç®—ä¸Šç«™æ—¶é—´. æ£€æŸ¥now_té˜²æ­¢æ—¶é’Ÿå˜åŒ–å¯¼è‡´è´Ÿçš„stay
 	if (count_uindex(usernum) == 1 && now_t > tmpu.lastlogin)
 		stay = now_t - tmpu.lastlogin;
 	else

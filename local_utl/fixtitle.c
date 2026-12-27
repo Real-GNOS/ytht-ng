@@ -14,7 +14,7 @@ int fix_title(struct fileheader *fh, int *fd) {
 	if (ptr)
 		*ptr=0;
 	while (fgets(buf, 1024, fp)) {
-		if (!strncmp(buf, "±Í  Ã‚", 6)) {
+		if (!strncmp(buf, "Ê†á  È¢ò", 6)) {
 			strncpy(title, buf+8, 60);
 			break;
 		}

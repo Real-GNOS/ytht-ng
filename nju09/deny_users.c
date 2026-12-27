@@ -49,7 +49,7 @@ savedenyuser(char *board)
 			if (exp[m] <= 32 && exp[m] > 0)
 				exp[m] = '.';
 		}
-		fprintf(fp, "%-12s %-40s %2dÔÂ%2dÈÕ½â \033[%um\n",
+		fprintf(fp, "%-12s %-40s %2dæœˆ%2dæ—¥è§£ \033[%um\n",
 			denyuser[i].id, denyuser[i].exp,
 			tmtime->tm_mon + 1, tmtime->tm_mday,
 			denyuser[i].free_time);

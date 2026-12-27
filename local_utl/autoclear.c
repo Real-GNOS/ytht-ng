@@ -1,10 +1,10 @@
-/*    вт╤╞и╬ндо╣мЁ    KCN 1998.12.10 		  */
-/*    ╤ах║~~bbs/etc/autoclearнд╪Чё╛╫╚╟Ежп╧Щфз╣дндуби╬ЁЩ*/
-/*    нд╪Ч╦Яй╫:					  */
-/*       ╟ФцШ    ╠ёаТндубйЩ    ╠ёаТ╤ЮиылЛдз╣дндуб  */
-/*     хГ:test  1000    30                        */
-/*     ╠Мй╬и╬ЁЩtest╟Е╣дндубё╛ндубйЩ╪У╣╫1000ф╙ё╛    */
-/*       ╣╚╡╩и╬ЁЩ╪сg,m╪╟р╩╦Жтбдз╣дндуб             */
+/*    Х┤╙Е┼╗Е┬═Ф√┤ГЁ╩Г╩÷    KCN 1998.12.10 		  */
+/*    Х╞╩Е▐√~~bbs/etc/autoclearФ√┤Д╩╤О╪▄Е╟├Ф²©Д╦╜Х©┤Ф°÷Г └Ф√┤Г╚═Е┬═И≥╓*/
+/*    Ф√┤Д╩╤Ф═╪Е╪▐:					  */
+/*       Г┴┬Е░█    Д©²Г∙≥Ф√┤Г╚═Ф∙╟    Д©²Г∙≥Е╓ Е╟▒Е╓╘Е├┘Г └Ф√┤Г╚═  */
+/*     Е╕┌:test  1000    30                        */
+/*     Х║╗Г╓╨Е┬═И≥╓testФ²©Г └Ф√┤Г╚═О╪▄Ф√┤Г╚═Ф∙╟Е┤▐Е┬╟1000Г╞┤О╪▄    */
+/*       Д╫├Д╦█Е┬═И≥╓Е┼═g,mЕ▐┼Д╦─Д╦╙Ф°┬Е├┘Г └Ф√┤Г╚═             */
 
 #include "bbs.h"
 #include "ythtbbs.h"
@@ -78,7 +78,7 @@ int remain_day;
 			break;
 	}
 	sprintf(information,
-		"й╠╪Дё╨%24.24s\nвт╤╞и╬ндо╣мЁтз%s╟Еи╬ЁЩ%dф╙ндуб║ё\nйёсЮндубйЩё╨%d",
+		"Ф≈╤И≈╢О╪ %24.24s\nХ┤╙Е┼╗Е┬═Ф√┤ГЁ╩Г╩÷Е°╗%sФ²©Е┬═И≥╓%dГ╞┤Ф√┤Г╚═Ц─┌\nЕ┴╘Д╫≥Ф√┤Г╚═Ф∙╟О╪ %d",
 		ctime(&now), boardname, idx2 - idx1, numents - idx2 + idx1);
 	if (idx2 != idx1)
 		for (; idx2 < numents; idx2++, idx1++) {
@@ -115,7 +115,7 @@ main()
 		day_str = strtok(NULL, ": \n\r\t");
 		printf("%s %s %s\n", namep, num_str, day_str);
 		del_old_post(namep, atoi(num_str), atoi(day_str));
-		securityreport("AutoClean", information, "вт╤╞и╬ндо╣мЁ");
+		securityreport("AutoClean", information, "Х┤╙Е┼╗Е┬═Ф√┤ГЁ╩Г╩÷");
 	}
 	fclose(fp);
 	return 0;

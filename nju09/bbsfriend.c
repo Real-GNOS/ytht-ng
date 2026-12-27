@@ -9,11 +9,11 @@ bbsfriend_main()
 	int guestuid;
 	html_header(1);
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿ÍÎŞ·¨²é¿´ºÃÓÑ, ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢æ— æ³•æŸ¥çœ‹å¥½å‹, è¯·å…ˆç™»å½•");
 	check_msg();
 	changemode(FRIEND);
 	printf("<body><center>\n");
-	printf("%s -- ÔÚÏßºÃÓÑÁĞ±í [Ê¹ÓÃÕß: %s]<hr>\n", BBSNAME,
+	printf("%s -- åœ¨çº¿å¥½å‹åˆ—è¡¨ [ä½¿ç”¨è€…: %s]<hr>\n", BBSNAME,
 	       currentuser->userid);
 	guestuid = getuser("guest", NULL);
 	for (i = 0; i < u_info->fnum; i++) {
@@ -47,12 +47,12 @@ bbsfriend_main()
 	}
 	printf("<table border=1>\n");
 	printf
-	    ("<tr><td>ĞòºÅ</td><td>ÓÑ</td><td>Ê¹ÓÃÕß´úºÅ</td><td>Ê¹ÓÃÕßêÇ³Æ</td><td>À´×Ô</td><td>¶¯Ì¬</td><td>·¢´ô</td></tr>\n");
+	    ("<tr><td>åºå·</td><td>å‹</td><td>ä½¿ç”¨è€…ä»£å·</td><td>ä½¿ç”¨è€…æ˜µç§°</td><td>æ¥è‡ª</td><td>åŠ¨æ€</td><td>å‘å‘†</td></tr>\n");
 	qsort(user, total, sizeof (struct user_info *), (void *) cmpuser);
 	for (i = 0; i < total; i++) {
 		int dt = (now_t - user[i]->lasttime) / 60;
 		printf("<tr><td>%d</td>", i + 1);
-		printf("<td>%s</td>", "¡Ì");
+		printf("<td>%s</td>", "âˆš");
 		printf("<td><a href=bbsqry?userid=%s>%s</a></td>",
 		       user[i]->userid, user[i]->userid);
 		printf("<td><a href=bbsqry?userid=%s>%24.24s</a></td>",
@@ -61,7 +61,7 @@ bbsfriend_main()
 		       user[i]->pid == 1 ? 35 : 32, user[i]->from);
 		printf("<td>%s</td>",
 		       user[i]->
-		       invisible ? "ÒşÉíÖĞ..." : ModeType(user[i]->mode));
+		       invisible ? "éšèº«ä¸­..." : ModeType(user[i]->mode));
 		if (dt == 0) {
 			printf("<td></td></tr>\n");
 		} else {
@@ -70,9 +70,9 @@ bbsfriend_main()
 	}
 	printf("</table>\n");
 	if (total == 0)
-		printf("Ä¿Ç°Ã»ÓĞºÃÓÑÔÚÏß");
+		printf("ç›®å‰æ²¡æœ‰å¥½å‹åœ¨çº¿");
 	printf("<hr>");
-	printf("[<a href=bbsfall>È«²¿ºÃÓÑÃû²á</a>]");
+	printf("[<a href=bbsfall>å…¨éƒ¨å¥½å‹åå†Œ</a>]");
 	printf("</center></body>\n");
 	http_quit();
 	return 0;

@@ -27,14 +27,14 @@ backnumbertitle()
 {
 
 	if (chkmail())
-		showtitle("ÔÄ¶Á¹ı¿¯", "[ÄúÓĞĞÅ¼ş,Çë°´ w ²é¿´ĞÅ¼ş]");
+		showtitle("é˜…è¯»è¿‡åˆŠ", "[æ‚¨æœ‰ä¿¡ä»¶,è¯·æŒ‰ w æŸ¥çœ‹ä¿¡ä»¶]");
 	else
-		showtitle("ÔÄ¶Á¹ı¿¯", MY_BBS_NAME);
+		showtitle("é˜…è¯»è¿‡åˆŠ", MY_BBS_NAME);
 	prints
-	    ("Àë¿ª[\033[1;32m¡û\033[m,\033[1;32me\033[m]  Ñ¡Ôñ[\033[1;32m¡ü\033[m,\033[1;32m¡ı\033[m]  ÔÄ¶Á"
-	     "[\033[1;32m¡ú\033[m,\033[1;32mRtn\033[m] ÇóÖú[\033[1;32mh\033[m]\033[m\n");
-	prints("\033[1;44m±àºÅ   %-12s %6s  %-50s\033[m\n", "¿¯µÇÕß", "ÈÕÆÚ",
-	       "±êÌâ");
+	    ("ç¦»å¼€[\033[1;32mâ†\033[m,\033[1;32me\033[m]  é€‰æ‹©[\033[1;32mâ†‘\033[m,\033[1;32mâ†“\033[m]  é˜…è¯»"
+	     "[\033[1;32mâ†’\033[m,\033[1;32mRtn\033[m] æ±‚åŠ©[\033[1;32mh\033[m]\033[m\n");
+	prints("\033[1;44mç¼–å·   %-12s %6s  %-50s\033[m\n", "åˆŠç™»è€…", "æ—¥æœŸ",
+	       "æ ‡é¢˜");
 	clrtobot();
 	return 0;
 }
@@ -75,14 +75,14 @@ char buf[512];
 	if ((ent->accessed & FH_HIDE) && !IScurrBM) {
 		sprintf(buf, " %s%3d\033[m %c %-12.12s %6.6s %c%s%.50s\033[m",
 			same ? c1 : "", num, ' ', "", "", ' ', same ? c1 : "",
-			"-±¾ÎÄÒÑ±»É¾³ı-");
+			"-æœ¬æ–‡å·²è¢«åˆ é™¤-");
 	} else if (!strncmp("Re:", ent->title, 3)) {
 		sprintf(buf, " %s%3d\033[m %c %-12.12s %6.6s %c%s%.50s\033[m",
 			same ? c1 : "", num, type, b2, date, attached,
 			same ? c1 : "", ent->title);
 	} else {
 		sprintf(buf,
-			" %s%3d\033[m %c %-12.12s %6.6s %c%s¡ñ %.47s\033[m",
+			" %s%3d\033[m %c %-12.12s %6.6s %c%sâ— %.47s\033[m",
 			same ? c2 : "", num, type, b2, date, attached,
 			same ? c2 : "", ent->title);
 	}
@@ -104,14 +104,14 @@ char *direct;
 	directfile(notgenbuf, direct, fh2fname(fileinfo));
 	if ((fileinfo->accessed & FH_HIDE) && !IScurrBM) {
 		move(10, 30);
-		prints("¶Ô²»Æğ£¬±¾ÎÄÄÚÈİ±»ÉèÎª²»¿É¶Á£¡");
+		prints("å¯¹ä¸èµ·ï¼Œæœ¬æ–‡å†…å®¹è¢«è®¾ä¸ºä¸å¯è¯»ï¼");
 		pressanykey();
 		return FULLUPDATE;
 	} else
 		ch = ansimore(notgenbuf, NA);
 	move(t_lines - 1, 0);
-	prints("\033[1;44;31m[ÔÄ¶ÁÎÄÕÂ] \033[33m½áÊø Q,¡û©¦ÉÏÒ»·â ¡ü,l©¦"
-	       "ÏÂÒ»·â n, <Space>,<Enter>,¡ı©¦Ö÷ÌâÔÄ¶Á x p \033[m");
+	prints("\033[1;44;31m[é˜…è¯»æ–‡ç« ] \033[33mç»“æŸ Q,â†â”‚ä¸Šä¸€å° â†‘,lâ”‚"
+	       "ä¸‹ä¸€å° n, <Space>,<Enter>,â†“â”‚ä¸»é¢˜é˜…è¯» x p \033[m");
 	//usleep(300000l);
 	if (!
 	    (ch == KEY_RIGHT || ch == KEY_UP || ch == KEY_PGUP
@@ -167,36 +167,36 @@ char *direct;
 }
 
 struct one_key backnumber_comms[] = {
-	{'r', backnumber_read, "ÔÄ¶ÁĞÅ¼ş"},
-	{'i', Save_post, "½«ÎÄÕÂ´æÈëÔİ´æµµ"},
-	{'I', Import_post, "½«ĞÅ¼ş·ÅÈë¾«»ªÇø"},
-	{'x', into_announce, "½øÈë¾«»ªÇø"},
+	{'r', backnumber_read, "é˜…è¯»ä¿¡ä»¶"},
+	{'i', Save_post, "å°†æ–‡ç« å­˜å…¥æš‚å­˜æ¡£"},
+	{'I', Import_post, "å°†ä¿¡ä»¶æ”¾å…¥ç²¾ååŒº"},
+	{'x', into_announce, "è¿›å…¥ç²¾ååŒº"},
 #ifdef INTERNET_EMAIL
-	{'F', forward_post, "×ª¼ÄĞÅ¼ş"},
-	{'U', forward_u_post, "uuencode ×ª¼Ä"},
+	{'F', forward_post, "è½¬å¯„ä¿¡ä»¶"},
+	{'U', forward_u_post, "uuencode è½¬å¯„"},
 #endif
-	{'a', auth_search_down, "ÏòºóËÑË÷×÷Õß"},
-	{'A', auth_search_up, "ÏòÇ°ËÑË÷×÷Õß"},
-	{'/', t_search_down, "ÏòºóËÑË÷±êÌâ"},
-	{'?', t_search_up, "ÏòÇ°ËÑË÷±êÌâ"},
-	{'\'', post_search_down, "ÏòºóËÑË÷ÄÚÈİ"},
-	{'\"', post_search_up, "ÏòÇ°ËÑË÷ÄÚÈİ"},
-	{']', thread_down, "ÏòºóÍ¬Ö÷Ìâ"},
-	{'[', thread_up, "ÏòÇ°Í¬Ö÷Ìâ"},
-	{Ctrl('A'), show_author, "×÷Õß¼ò½é"},
-	{'\\', SR_last, "×îºóÒ»ÆªÍ¬Ö÷ÌâÎÄÕÂ"},
-	{'=', SR_first, "µÚÒ»ÆªÍ¬Ö÷ÌâÎÄÕÂ"},
-	{'L', show_allmsgs, "²é¿´ÏûÏ¢"},
-	{Ctrl('C'), do_cross, "×ªÌùÎÄÕÂ"},
-	{'n', SR_first_new, "Ö÷ÌâÎ´¶ÁµÄµÚÒ»Æª"},
-	{'p', SR_read, "ÏàÍ¬Ö÷ÌâµÄÔÄ¶Á"},
-	{Ctrl('U'), SR_author, "ÏàÍ¬×÷ÕßÔÄ¶Á"},
-	{'h', backnumberhelp, "²é¿´°ïÖú"},
-	{'!', Q_Goodbye, "¿ìËÙÀëÕ¾"},
-	{'S', s_msg, "´«ËÍÑ¶Ï¢"},
-	{'c', t_friends, "²é¿´ºÃÓÑ"},
-	{'d', backnumber_hide, "Òş²ØĞÅ¼ş"},
-	{'C', friend_author, "Ôö¼Ó×÷ÕßÎªºÃÓÑ"},
+	{'a', auth_search_down, "å‘åæœç´¢ä½œè€…"},
+	{'A', auth_search_up, "å‘å‰æœç´¢ä½œè€…"},
+	{'/', t_search_down, "å‘åæœç´¢æ ‡é¢˜"},
+	{'?', t_search_up, "å‘å‰æœç´¢æ ‡é¢˜"},
+	{'\'', post_search_down, "å‘åæœç´¢å†…å®¹"},
+	{'\"', post_search_up, "å‘å‰æœç´¢å†…å®¹"},
+	{']', thread_down, "å‘ååŒä¸»é¢˜"},
+	{'[', thread_up, "å‘å‰åŒä¸»é¢˜"},
+	{Ctrl('A'), show_author, "ä½œè€…ç®€ä»‹"},
+	{'\\', SR_last, "æœ€åä¸€ç¯‡åŒä¸»é¢˜æ–‡ç« "},
+	{'=', SR_first, "ç¬¬ä¸€ç¯‡åŒä¸»é¢˜æ–‡ç« "},
+	{'L', show_allmsgs, "æŸ¥çœ‹æ¶ˆæ¯"},
+	{Ctrl('C'), do_cross, "è½¬è´´æ–‡ç« "},
+	{'n', SR_first_new, "ä¸»é¢˜æœªè¯»çš„ç¬¬ä¸€ç¯‡"},
+	{'p', SR_read, "ç›¸åŒä¸»é¢˜çš„é˜…è¯»"},
+	{Ctrl('U'), SR_author, "ç›¸åŒä½œè€…é˜…è¯»"},
+	{'h', backnumberhelp, "æŸ¥çœ‹å¸®åŠ©"},
+	{'!', Q_Goodbye, "å¿«é€Ÿç¦»ç«™"},
+	{'S', s_msg, "ä¼ é€è®¯æ¯"},
+	{'c', t_friends, "æŸ¥çœ‹å¥½å‹"},
+	{'d', backnumber_hide, "éšè—ä¿¡ä»¶"},
+	{'C', friend_author, "å¢åŠ ä½œè€…ä¸ºå¥½å‹"},
 	{'\0', NULL, ""}
 };
 
@@ -223,13 +223,13 @@ selectbacknumbertitle()
 {
 
 	if (chkmail())
-		showtitle("Ñ¡Ôñ¹ı¿¯", "[ÄúÓĞĞÅ¼ş,Çë°´ w ²é¿´ĞÅ¼ş]");
+		showtitle("é€‰æ‹©è¿‡åˆŠ", "[æ‚¨æœ‰ä¿¡ä»¶,è¯·æŒ‰ w æŸ¥çœ‹ä¿¡ä»¶]");
 	else
-		showtitle("Ñ¡Ôñ¹ı¿¯", MY_BBS_NAME);
+		showtitle("é€‰æ‹©è¿‡åˆŠ", MY_BBS_NAME);
 	prints
-	    ("Àë¿ª[\033[1;32m¡û\033[m,\033[1;32me\033[m]  Ñ¡Ôñ[\033[1;32m¡ü\033[m,\033[1;32m¡ı\033[m]  ÔÄ¶Á[\033[1;32m¡ú\033[m,\033[1;32mRtn\033[m]  ¿ª±ÙĞÂ¹ı¿¯[\033[1;32m^P\033[m]  ÇóÖú[\033[1;32mh\033[m]\033[m\n");
-	prints("\033[1;44m±àºÅ %-12s %6s  %-50s\033[m\n", "°æÃæ", "ÈÕ  ÆÚ",
-	       "±ê  Ìâ");
+	    ("ç¦»å¼€[\033[1;32mâ†\033[m,\033[1;32me\033[m]  é€‰æ‹©[\033[1;32mâ†‘\033[m,\033[1;32mâ†“\033[m]  é˜…è¯»[\033[1;32mâ†’\033[m,\033[1;32mRtn\033[m]  å¼€è¾Ÿæ–°è¿‡åˆŠ[\033[1;32m^P\033[m]  æ±‚åŠ©[\033[1;32mh\033[m]\033[m\n");
+	prints("\033[1;44mç¼–å· %-12s %6s  %-50s\033[m\n", "ç‰ˆé¢", "æ—¥  æœŸ",
+	       "æ ‡  é¢˜");
 	clrtobot();
 	return 0;
 }
@@ -250,7 +250,7 @@ char buf[512];
 		date = "";
 	}
 
-	sprintf(buf, " %3d\033[m %-12.12s %6.6s  ¡ï %.47s\033[m",
+	sprintf(buf, " %3d\033[m %-12.12s %6.6s  â˜… %.47s\033[m",
 		num, ent->boardname, date, ent->title);
 	return buf;
 }
@@ -272,7 +272,7 @@ new_backnumber()
 		return DONOTHING;
 
 	bzero(&bn, sizeof (struct bknheader));
-	getdata(t_lines - 1, 0, "ÊäÈë¹ı¿¯±êÌâ: ", bn.title, 50, DOECHO, YEA);
+	getdata(t_lines - 1, 0, "è¾“å…¥è¿‡åˆŠæ ‡é¢˜: ", bn.title, 50, DOECHO, YEA);
 	if (bn.title[0] == '\0')
 		return FULLUPDATE;
 	now = time(NULL);
@@ -293,7 +293,7 @@ new_backnumber()
 		DOT_DIR);
 	append_record(backnumberboarddir, &bn, sizeof (struct bknheader));
 	sprintf(genbuf, "creat backnumber, %s", currboard);
-	sprintf(content, "%s ´´½¨ %s °æ¹ı¿¯ %s", currentuser->userid, currboard,
+	sprintf(content, "%s åˆ›å»º %s ç‰ˆè¿‡åˆŠ %s", currentuser->userid, currboard,
 		bn.title);
 	securityreport(genbuf, content);
 	return FULLUPDATE;
@@ -310,7 +310,7 @@ char *direct;
 	if (!USERPERM(currentuser, PERM_OBOARDS)
 	    && !USERPERM(currentuser, PERM_SYSOP))
 		return DONOTHING;
-	if (askyn("È·¶¨É¾³ı?", NA, NA) == NA)
+	if (askyn("ç¡®å®šåˆ é™¤?", NA, NA) == NA)
 		return FULLUPDATE;
 	sprintf(dpath, "boards/.backnumbers/%s/%s", currboard,
 		bknh2bknname(bkninfo));
@@ -333,7 +333,7 @@ char *direct;
 	    && !USERPERM(currentuser, PERM_SYSOP))
 		return DONOTHING;
 	strsncpy(buf, bkninfo->title, sizeof(buf));
-	getdata(t_lines - 1, 0, "ĞÂ¹ı¿¯±êÌâ: ", buf, 50, DOECHO, NA);
+	getdata(t_lines - 1, 0, "æ–°è¿‡åˆŠæ ‡é¢˜: ", buf, 50, DOECHO, NA);
 	if (buf[0] != '\0') {
 		strsncpy(bkninfo->title, buf, sizeof (bkninfo->title));
 		substitute_record(direct, bkninfo, sizeof (struct bknheader),
@@ -344,15 +344,15 @@ char *direct;
 }
 
 struct one_key selectbacknumber_comms[] = {
-	{'r', readbacknumber, "ÔÄ¶Á¹ı¿¯"},
-	{'L', show_allmsgs, "²é¿´ÏûÏ¢"},
-	{'h', selbacknumberhelp, "²é¿´°ïÖú"},
-	{'!', Q_Goodbye, "¿ìËÙÀëÕ¾"},
-	{'S', s_msg, "´«ËÍÑ¶Ï¢"},
-	{'c', t_friends, "²é¿´ºÃÓÑ"},
-	{Ctrl('P'), new_backnumber, "¿ªÆôĞÂ¹ı¿¯"},
-	{'T', change_title, "ĞŞ¸Ä¹ı¿¯±êÌâ"},
-	{'D', delete_backnumber, "É¾³ı¹ı¿¯"},
+	{'r', readbacknumber, "é˜…è¯»è¿‡åˆŠ"},
+	{'L', show_allmsgs, "æŸ¥çœ‹æ¶ˆæ¯"},
+	{'h', selbacknumberhelp, "æŸ¥çœ‹å¸®åŠ©"},
+	{'!', Q_Goodbye, "å¿«é€Ÿç¦»ç«™"},
+	{'S', s_msg, "ä¼ é€è®¯æ¯"},
+	{'c', t_friends, "æŸ¥çœ‹å¥½å‹"},
+	{Ctrl('P'), new_backnumber, "å¼€å¯æ–°è¿‡åˆŠ"},
+	{'T', change_title, "ä¿®æ”¹è¿‡åˆŠæ ‡é¢˜"},
+	{'D', delete_backnumber, "åˆ é™¤è¿‡åˆŠ"},
 	{'\0', NULL, ""}
 };
 
@@ -360,7 +360,7 @@ int
 selectbacknumber()
 {
 	char backnumberboarddir[MAXPATHLEN];
-	//ÔİÊ±¶ÔÒ»°ãÓÃ»§¹Ø±Õ¹ı¿¯
+	//æš‚æ—¶å¯¹ä¸€èˆ¬ç”¨æˆ·å…³é—­è¿‡åˆŠ
 	//if (!chk_currBM(currBM) && politics(currboard))
 	//      return 0;
 	sprintf(backnumberboarddir, "boards/.backnumbers/%s", currboard);
@@ -394,7 +394,7 @@ time_t t;
 	sprintf(buf1, "boards/.backnumbers/%s/%s", currboard, DOT_DIR);
 	fd = open(buf1, O_RDONLY);
 	if (fd < 0) {
-		prints("ÉĞÎ´½¨Á¢¹ı¿¯");
+		prints("å°šæœªå»ºç«‹è¿‡åˆŠ");
 		pressanykey();
 		return -1;
 	}

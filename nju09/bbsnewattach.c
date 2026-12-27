@@ -18,38 +18,38 @@ bbsnewattach_main()
  */
 	path_info = strchr(path_info + 1, '/');
 	if (NULL == path_info)
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	if (!strncmp(path_info, "/b/", 3))
 		path_info += 3;
 	else
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	ptr = strchr(path_info, '/');
 	if (NULL == ptr)
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	*ptr = 0;
 	bx = numboard(path_info);
 	if (NULL == bx)
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	if (hideboard_x(bx)) {
 		if (!has_read_perm_x(currentuser, bx)) {
-			http_fatal("´íÎóµÄÎÄ¼şÃû");
+			http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 		}
 	}
 	path_info = ptr + 1;
 	ptr = strchr(path_info, '/');
 	if (NULL == ptr)
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	*ptr = 0;
 	article = path_info;
 	path_info = ptr + 1;
 	ptr = strchr(path_info, '/');
 	if (NULL == ptr)
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	*ptr = 0;
 	if (strncmp(article, "M.", 2) && strncmp(article, "G.", 2))
-		http_fatal("´íÎóµÄ²ÎÊı1");
+		http_fatal("é”™è¯¯çš„å‚æ•°1");
 	if (strstr(article, "..") || strstr(article, "/"))
-		http_fatal("´íÎóµÄ²ÎÊı2");
+		http_fatal("é”™è¯¯çš„å‚æ•°2");
 	pos = atoi(path_info);
 	attachname = ptr + 1;
 
@@ -61,26 +61,26 @@ bbsnewattach_main()
 	MMAP_TRY {
 		if (mmapfile(filename, &mf) < 0) {
 			MMAP_UNTRY;
-			http_fatal("ÎŞ·¨´ò¿ª¸½¼ş 1");
+			http_fatal("æ— æ³•æ‰“å¼€é™„ä»¶ 1");
 			MMAP_RETURN(-1);
 		}
 		if (pos >= mf.size - 4 || pos < 1) {
 			mmapfile(NULL, &mf);
 			MMAP_UNTRY;
-			http_fatal("ÎŞ·¨´ò¿ª¸½¼ş 2");
+			http_fatal("æ— æ³•æ‰“å¼€é™„ä»¶ 2");
 			MMAP_RETURN(-1);
 		}
 		if (mf.ptr[pos - 1] != 0) {
 			mmapfile(NULL, &mf);
 			MMAP_UNTRY;
-			http_fatal("ÎŞ·¨´ò¿ª¸½¼ş 3");
+			http_fatal("æ— æ³•æ‰“å¼€é™„ä»¶ 3");
 			MMAP_RETURN(-1);
 		}
 		size = ntohl(*(unsigned int *) (mf.ptr + pos));
 		if (pos + 4 + size > mf.size) {
 			mmapfile(NULL, &mf);
 			MMAP_UNTRY;
-			http_fatal("ÎŞ·¨´ò¿ª¸½¼ş 4");
+			http_fatal("æ— æ³•æ‰“å¼€é™„ä»¶ 4");
 			MMAP_RETURN(-1);
 		}
 		printf("Content-type: %s\r\n", get_mime_type(attachname));

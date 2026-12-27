@@ -12,7 +12,7 @@ struct olduserec {			/* Structure used to hold information in */
 	time_t dietime;
 	unsigned long int lasthost;
 	char username[NAMELEN];
-	unsigned short numdays;	//Ôø¾­µÇÂ¼µÄÌìÊı
+	unsigned short numdays;	//æ›¾ç»ç™»å½•çš„å¤©æ•°
 	short signature;         //in kilobytes
 	unsigned int numlogins;
 	unsigned int numposts;

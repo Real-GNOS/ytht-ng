@@ -16,33 +16,33 @@ bbsfind_main()
 	day = atoi(getparm("day"));
 	printf("<body>");
 	if (day == 0) {
-		printf("%s -- Õ¾ÄÚÎÄÕÂ²éÑ¯<hr>\n", BBSNAME);
+		printf("%s -- ç«™å†…æ–‡ç« æŸ¥è¯¢<hr>\n", BBSNAME);
 		printf
-		    ("<font color=red>ÓÃ»§²éÑ¯ÇëÊ¹ÓÃ¸÷°æÃæÉÏµÄ °æÄÚ²éÑ¯ ¹¦ÄÜ£¬´Ë²éÑ¯Ö÷Òª¹©¹ÜÀíÈËÔ±Ê¹ÓÃ</font>"
-		     "<br> Ä¿Ç°ÏµÍ³¸ºÔØ %f¡£ÏµÍ³¸ºÔØ³¬¹ı 1.5 »òÕßÉÏÏßÈËÊı³¬¹ı %d Ê±½«²»ÄÜ½øĞĞ²éÑ¯¡£<br>"
-		     "ÏµÍ³¸ºÔØÍ³¼ÆÍ¼ºÍÉÏÏßÈËÊıÍ³¼ÆÍ¼¿ÉÒÔµ½<a href=home?B=bbslists>bbslists°æ</a>²é¿´<br>",
+		    ("<font color=red>ç”¨æˆ·æŸ¥è¯¢è¯·ä½¿ç”¨å„ç‰ˆé¢ä¸Šçš„ ç‰ˆå†…æŸ¥è¯¢ åŠŸèƒ½ï¼Œæ­¤æŸ¥è¯¢ä¸»è¦ä¾›ç®¡ç†äººå‘˜ä½¿ç”¨</font>"
+		     "<br> ç›®å‰ç³»ç»Ÿè´Ÿè½½ %fã€‚ç³»ç»Ÿè´Ÿè½½è¶…è¿‡ 1.5 æˆ–è€…ä¸Šçº¿äººæ•°è¶…è¿‡ %d æ—¶å°†ä¸èƒ½è¿›è¡ŒæŸ¥è¯¢ã€‚<br>"
+		     "ç³»ç»Ÿè´Ÿè½½ç»Ÿè®¡å›¾å’Œä¸Šçº¿äººæ•°ç»Ÿè®¡å›¾å¯ä»¥åˆ°<a href=home?B=bbslists>bbslistsç‰ˆ</a>æŸ¥çœ‹<br>",
 		     *system_load(), ONLINELIMIT);
 		if (!loginok || isguest)
-			printf("<b>Äú»¹Ã»ÓĞµÇÂ¼£¬ÇëÏÈµÇÂ¼ÔÙÊ¹ÓÃ±¾¹¦ÄÜ</b><br>");
+			printf("<b>æ‚¨è¿˜æ²¡æœ‰ç™»å½•ï¼Œè¯·å…ˆç™»å½•å†ä½¿ç”¨æœ¬åŠŸèƒ½</b><br>");
 		printf("<form action=bbsfind>\n");
 		printf
-		    ("ÎÄÕÂ×÷Õß: <input maxlength=12 size=12 type=text name=user> (²»Ìî²éÕÒËùÓĞ×÷Õß)<br>\n");
+		    ("æ–‡ç« ä½œè€…: <input maxlength=12 size=12 type=text name=user> (ä¸å¡«æŸ¥æ‰¾æ‰€æœ‰ä½œè€…)<br>\n");
 		printf
-		    ("±êÌâº¬ÓĞ: <input maxlength=60 size=20 type=text name=title>");
+		    ("æ ‡é¢˜å«æœ‰: <input maxlength=60 size=20 type=text name=title>");
 		printf
 		    (" AND <input maxlength=60 size=20 type=text name=title2><br>\n");
 		printf
-		    ("±êÌâ²»º¬: <input maxlength=60 size=20 type=text name=title3><br>\n");
+		    ("æ ‡é¢˜ä¸å«: <input maxlength=60 size=20 type=text name=title3><br>\n");
 		printf
-		    ("²éÕÒ×î½ü: <input maxlength=5 size=5 type=text name=day value=7> ÌìÒÔÄÚµÄÎÄÕÂ<br><br>\n");
-		printf("<input type=submit value=Ìá½»²éÑ¯></form>\n");
+		    ("æŸ¥æ‰¾æœ€è¿‘: <input maxlength=5 size=5 type=text name=day value=7> å¤©ä»¥å†…çš„æ–‡ç« <br><br>\n");
+		printf("<input type=submit value=æäº¤æŸ¥è¯¢></form>\n");
 	} else {
 		if (*system_load() >= 1.7 || count_online() > ONLINELIMIT)
 			http_fatal
-			    ("ÓÃ»§²éÑ¯ÇëÊ¹ÓÃ¸÷°æÃæÉÏµÄ °æÄÚ²éÑ¯ ¹¦ÄÜ£¬´Ë²éÑ¯Ö÷Òª¹©¹ÜÀíÈËÔ±Ê¹ÓÃ¡£ÏµÍ³¸ºÔØ(%f)»òÉÏÏßÈËÊı(%d)¹ı¸ß, ÇëÔÚÉÏÕ¾ÈËÊı½ÏÉÙµÄÊ±¼ä²éÑ¯( ÏµÍ³¸ºÔØ³¬¹ı 1.5 »òÕßÉÏÏßÈËÊı³¬¹ı %d Ê±²»ÄÜ½øĞĞ²éÑ¯ )",
+			    ("ç”¨æˆ·æŸ¥è¯¢è¯·ä½¿ç”¨å„ç‰ˆé¢ä¸Šçš„ ç‰ˆå†…æŸ¥è¯¢ åŠŸèƒ½ï¼Œæ­¤æŸ¥è¯¢ä¸»è¦ä¾›ç®¡ç†äººå‘˜ä½¿ç”¨ã€‚ç³»ç»Ÿè´Ÿè½½(%f)æˆ–ä¸Šçº¿äººæ•°(%d)è¿‡é«˜, è¯·åœ¨ä¸Šç«™äººæ•°è¾ƒå°‘çš„æ—¶é—´æŸ¥è¯¢( ç³»ç»Ÿè´Ÿè½½è¶…è¿‡ 1.5 æˆ–è€…ä¸Šçº¿äººæ•°è¶…è¿‡ %d æ—¶ä¸èƒ½è¿›è¡ŒæŸ¥è¯¢ )",
 			     *system_load(), count_online(), ONLINELIMIT);
 		if (!loginok || isguest)
-			http_fatal("ÇëÏÈµÇÂ¼ÔÙÊ¹ÓÃ±¾¹¦ÄÜ¡£");
+			http_fatal("è¯·å…ˆç™»å½•å†ä½¿ç”¨æœ¬åŠŸèƒ½ã€‚");
 		search(user, title, title2, title3, day * 86400);
 	}
 	printSoukeForm();
@@ -61,14 +61,14 @@ search(char *id, char *pat, char *pat2, char *pat3, int dt)
 	int start;
       struct mmapfile mf = { ptr:NULL };
 	struct fileheader *x;
-	printf("%s -- Õ¾ÄÚÎÄÕÂ²éÑ¯½á¹û <br>\n", BBSNAME);
-	printf("×÷Õß: %s ", id);
-	printf("±êÌâº¬ÓĞ: '%s' ", nohtml(pat));
+	printf("%s -- ç«™å†…æ–‡ç« æŸ¥è¯¢ç»“æœ <br>\n", BBSNAME);
+	printf("ä½œè€…: %s ", id);
+	printf("æ ‡é¢˜å«æœ‰: '%s' ", nohtml(pat));
 	if (pat2[0])
-		printf("ºÍ '%s' ", nohtml(pat2));
+		printf("å’Œ '%s' ", nohtml(pat2));
 	if (pat3[0])
-		printf("²»º¬ '%s'", nohtml(pat3));
-	printf("Ê±¼ä: %d Ìì<br><hr>\n", dt / 86400);
+		printf("ä¸å« '%s'", nohtml(pat3));
+	printf("æ—¶é—´: %d å¤©<br><hr>\n", dt / 86400);
 	starttime = now_t - dt;
 	if (starttime < 0)
 		starttime = 0;
@@ -130,12 +130,12 @@ search(char *id, char *pat, char *pat2, char *pat3, int dt)
 				continue;
 			printf("</table>\n");
 			printf
-			    ("<br>ÒÔÉÏ%dÆªÀ´×Ô <a href=bbsdoc?B=%d>%s</a><br><br>\n",
+			    ("<br>ä»¥ä¸Š%dç¯‡æ¥è‡ª <a href=bbsdoc?B=%d>%s</a><br><br>\n",
 			     total, getbnumx(&(shm_bcache->bcache[i])), board);
 		}
 		mmapfile(NULL, &mf);
 	}
-	printf("Ò»¹²ÕÒµ½%dÆªÎÄÕÂ·ûºÏ²éÕÒÌõ¼ş<br>\n", sum);
+	printf("ä¸€å…±æ‰¾åˆ°%dç¯‡æ–‡ç« ç¬¦åˆæŸ¥æ‰¾æ¡ä»¶<br>\n", sum);
 	tracelog("%s bbsfind %d", currentuser->userid, sum);
 	return sum;
 }

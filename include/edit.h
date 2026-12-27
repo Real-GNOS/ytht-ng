@@ -29,13 +29,13 @@ struct textLine {
         struct textLine *prev, *next;
         char text[MAXLINELEN + EXTRALEN];
         int len;
-	char br, changed, selected; //selected ±»Ñ¡ÔñÇøÓòµÄÆğÊ¼ĞĞÖµÎª 1, ÆäËü±»Ñ¡ÔñĞĞÖµÎª 2
+	char br, changed, selected; //selected è¢«é€‰æ‹©åŒºåŸŸçš„èµ·å§‹è¡Œå€¼ä¸º 1, å…¶å®ƒè¢«é€‰æ‹©è¡Œå€¼ä¸º 2
 };
 
 struct edit {
         struct textLine *firstline, *curline;
-        int line, col, colcur, linecur; //col: ¹â±êµÄ×Ö½ÚÎ»ÖÃ; colcur: ¶ÔÓ¦µÄÏÔÊ¾Î»ÖÃ
-        int position;           //ÉÏÏÂÒÆ¶¯¹â±êÊ±ÊÔÍ¼È¥µÄÎ»ÖÃ
-        int overwrite;          //¸²¸Ç·½Ê½»òÕß²åÈë·½Ê½
+        int line, col, colcur, linecur; //col: å…‰æ ‡çš„å­—èŠ‚ä½ç½®; colcur: å¯¹åº”çš„æ˜¾ç¤ºä½ç½®
+        int position;           //ä¸Šä¸‹ç§»åŠ¨å…‰æ ‡æ—¶è¯•å›¾å»çš„ä½ç½®
+        int overwrite;          //è¦†ç›–æ–¹å¼æˆ–è€…æ’å…¥æ–¹å¼
         int redrawall;
 };

@@ -41,7 +41,7 @@ main()
 		}
 	}
 	closedir(dirp);
-	printf("个人文集\t访问次数\t累计时间\n");
+	printf("涓汉鏂囬泦\t璁块棶娆℃暟\t绱鏃堕棿\n");
 	for (i = 0; i < 100; i++) {
 		if (pinfotopntime[i].ntime == 0)
 			break;

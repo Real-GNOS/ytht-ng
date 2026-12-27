@@ -23,9 +23,9 @@ require "bbslib.pl";
 
 %SITELIST = (
 "Computer Science & Information Engineering NCTU",
-        "½»´ó×Ê¹¤ News Server",
+        "äº¤å¤§èµ„å·¥ News Server",
 "Dep. Computer Sci. & Information Eng., Chiao Tung Univ., Taiwan, R.O.C",
-        "½»´ó×Ê¹¤ News Server",
+        "äº¤å¤§èµ„å·¥ News Server",
 "",     "(Unknown)"
 );
 
@@ -87,12 +87,12 @@ sub receive_article
     if( $echomail ) {
         open( FN, ">> $echomail" );
         print FN "\n";
-        print FN "·¢ĞÅÈË: $from, ĞÅÇø: $groups\n";
-        print FN "±ê  Ìâ: $subject\n";
-        print FN "·¢ĞÅÕ¾: $site ($date)\n";
-        print FN "×ªĞÅÕ¾: $xpath ($nntphost)\n";
+        print FN "å‘ä¿¡äºº: $from, ä¿¡åŒº: $groups\n";
+        print FN "æ ‡  é¢˜: $subject\n";
+        print FN "å‘ä¿¡ç«™: $site ($date)\n";
+        print FN "è½¬ä¿¡ç«™: $xpath ($nntphost)\n";
     if($posthost){
-        print FN "³ö  ´¦: $posthost\n";
+        print FN "å‡º  å¤„: $posthost\n";
     }
         close( FN );
     }
@@ -114,12 +114,12 @@ sub receive_article
             open( FN, "| $poster post $boardhome > $tmpfile" );
             print FN "${userid}.\n";
             print FN "$subject\n";
-            print FN "·¢ĞÅÈË: $from, ĞÅÇø: $board\n";
-            print FN "±ê  Ìâ: $subject\n";
-            print FN "·¢ĞÅÕ¾: $site ($date)\n";
-            print FN "×ªĞÅÕ¾: $xpath\n";
+            print FN "å‘ä¿¡äºº: $from, ä¿¡åŒº: $board\n";
+            print FN "æ ‡  é¢˜: $subject\n";
+            print FN "å‘ä¿¡ç«™: $site ($date)\n";
+            print FN "è½¬ä¿¡ç«™: $xpath\n";
      if($posthost){
-            print FN "³ö  ´¦: $posthost\n";
+            print FN "å‡º  å¤„: $posthost\n";
      }
             print FN "\n";
             print FN @BODY;
@@ -160,10 +160,10 @@ sub cancel_article
                 $HEAD[ @HEAD ] = $_;
                 chop;
                 $head = substr( $_, 0, 8 );
-                if( $head eq "·¢ĞÅÈË: " ) {
+                if( $head eq "å‘ä¿¡äºº: " ) {
                     $n = rindex( $_, "," );
                     $xfrom = substr( $_, 8, $n - 8 );
-                } elsif( $head eq "×ªĞÅÕ¾: " ) {
+                } elsif( $head eq "è½¬ä¿¡ç«™: " ) {
                     $xpath = substr( $_, 8 );
                 }
             }

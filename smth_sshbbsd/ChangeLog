@@ -258,7 +258,7 @@ Fri Apr 24 19:02:05 1998  Tero Kivinen  <kivinen@ssh.fi>
 	
 	* Small patch for debian linux for sparcs.
 	
-	* Added cray T3E patches from Kaj Mustikkamäki
+	* Added cray T3E patches from Kaj Mustikkamé‹•i
 	(kaj.mustikkamaki@csc.fi).
 	
 	* Added code that will set resource limits under BSD/OS. Patch
@@ -842,7 +842,7 @@ Fri Sep 27 17:14:14 1996  Tomi Salo  <ttsalo@ssh.fi>
 Thu Sep 12 01:06:47 1996  Tomi Salo  <ttsalo@ssh.fi>
 
 	* configure.in,config.h.in: Included SOCKS5 support (from David
-	  Kågedal <davidk@lysator.liu.se>)
+	  KéŒ±edal <davidk@lysator.liu.se>)
 
 Fri Jul 12 09:16:36 1996  Tomi Salo  <ttsalo@ssh.fi>
 

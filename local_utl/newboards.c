@@ -28,7 +28,7 @@ main() {
 	fp = fopen("wwwtmp/newboards.tmp", "w");
 	if (fp == NULL)
 		return -1;
-	fprintf(fp, "<b>ĞÂ¿ª°æÃæ</b><br>");
+	fprintf(fp, "<b>æ–°å¼€ç‰ˆé¢</b><br>");
 	fprintf(fp, "<table cellspacing=0 cellpadding=2>\n");
 	i = 0;
 	ptr1 = ptr;

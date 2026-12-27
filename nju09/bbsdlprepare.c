@@ -8,17 +8,17 @@ bbsdlprepare_main()
 	int done;
 	html_header(1);
 	if (!loginok || isguest)
-		http_fatal("ÄúÉÐÎ´µÇÂ¼, ÇëÏÈµÇÂ¼");
+		http_fatal("æ‚¨å°šæœªç™»å½•, è¯·å…ˆç™»å½•");
 	sprintf(taskfile, "dllist/%s.task", currentuser->userid);
-	printf("<body>¡¡¡¡ÏÖÔÚÌá¹©¸öÈËÎÄ¼¯´ò°ü¸øÓÃ»§±¾ÈËÏÂÔØ¡£"
-	       "ÎÄ¼¯½«ÒÔ rar ¸ñÊ½´ò°ü¡£ÇëÊäÈëµÄ rar ÎÄ¼þ¼ÓÃÜÃÜÂë£¬"
-	       "ÏµÍ³½«Ê¹ÓÃ¸ÃÃÜÂëÉú³É¸öÈËÎÄ¼¯µÄÑ¹ËõÎÄ¼þ %s.***.Personal.rar£¬"
-	       "È»ºóÄú¾Í¿ÉÒÔÏÂÔØ¸ÃÎÄ¼þ£¬²¢ÒÔÉè¶¨µÄÃÜÂë½âÑ¹Ëõ¸ÃÎÄ¼þ¡£"
-	       "´ò°üÎÄ¼þ²»ÊÇ¼´Ê±Éú³ÉµÄ£¬ÐèÒªµÈºò 1 Ð¡Ê±×óÓÒ¡£<br><br>",
+	printf("<body>ã€€ã€€çŽ°åœ¨æä¾›ä¸ªäººæ–‡é›†æ‰“åŒ…ç»™ç”¨æˆ·æœ¬äººä¸‹è½½ã€‚"
+	       "æ–‡é›†å°†ä»¥ rar æ ¼å¼æ‰“åŒ…ã€‚è¯·è¾“å…¥çš„ rar æ–‡ä»¶åŠ å¯†å¯†ç ï¼Œ"
+	       "ç³»ç»Ÿå°†ä½¿ç”¨è¯¥å¯†ç ç”Ÿæˆä¸ªäººæ–‡é›†çš„åŽ‹ç¼©æ–‡ä»¶ %s.***.Personal.rarï¼Œ"
+	       "ç„¶åŽæ‚¨å°±å¯ä»¥ä¸‹è½½è¯¥æ–‡ä»¶ï¼Œå¹¶ä»¥è®¾å®šçš„å¯†ç è§£åŽ‹ç¼©è¯¥æ–‡ä»¶ã€‚"
+	       "æ‰“åŒ…æ–‡ä»¶ä¸æ˜¯å³æ—¶ç”Ÿæˆçš„ï¼Œéœ€è¦ç­‰å€™ 1 å°æ—¶å·¦å³ã€‚<br><br>",
 	       currentuser->userid);
 	if (!file_exist(taskfile)) {
 		printf("<hr>");
-		http_fatal("ÄúÃ»ÓÐ¸öÈËÎÄ¼¯");
+		http_fatal("æ‚¨æ²¡æœ‰ä¸ªäººæ–‡é›†");
 	}
 	action = getparm("action");
 	if (!strcmp(action, "setpass")) {
@@ -39,17 +39,17 @@ trySetDLPass(char *taskfile)
 	p2 = getparm("passverify");
 	printf("<hr>");
 	if (!checkpasswd(currentuser->passwd, currentuser->salt, passwd)) {
-		printf("<font color=red>BBS ÓÃ»§ÃÜÂëÊäÈë²»ÕýÈ·£¡</font><br>");
+		printf("<font color=red>BBS ç”¨æˆ·å¯†ç è¾“å…¥ä¸æ­£ç¡®ï¼</font><br>");
 		return -1;
 	}
 	if (strcmp(p1, p2)) {
 		printf
-		    ("<font color=red>Ñ¹ËõÎÄ¼þÃÜÂëÊäÈë´íÎó£¬ÇëÖØÐÂÊäÈë</font><br>");
+		    ("<font color=red>åŽ‹ç¼©æ–‡ä»¶å¯†ç è¾“å…¥é”™è¯¯ï¼Œè¯·é‡æ–°è¾“å…¥</font><br>");
 		return -1;
 	}
 	savestrvalue(taskfile, "pass", p1);
 	savestrvalue(taskfile, "done", "0");
-	printf("<font color=red>¼ÓÃÜ´ò°üÎÄ¼þµÄÃÜÂëÉèÖÃ³É¹¦£¡</font><br>");
+	printf("<font color=red>åŠ å¯†æ‰“åŒ…æ–‡ä»¶çš„å¯†ç è®¾ç½®æˆåŠŸï¼</font><br>");
 	readstrvalue(taskfile, "rarfile", buf, sizeof (buf));
 	if (*buf) {
 		sprintf(path, HTMPATH "/download/%s", buf);
@@ -62,12 +62,12 @@ trySetDLPass(char *taskfile)
 int
 printSetDLPass()
 {
-	printf("<hr>ÉèÖÃ´ò°üÃÜÂë£¨ÏÖÓÐ´ò°ü½«±»É¾³ý£¬´ò°üÎÄ¼þ½«ÖØÐÂÉú³É£©<br>");
+	printf("<hr>è®¾ç½®æ‰“åŒ…å¯†ç ï¼ˆçŽ°æœ‰æ‰“åŒ…å°†è¢«åˆ é™¤ï¼Œæ‰“åŒ…æ–‡ä»¶å°†é‡æ–°ç”Ÿæˆï¼‰<br>");
 	printf("<form action=bbsdlprepare?action=setpass method=post>"
-	       "BBS ÓÃ»§µÄÃÜÂë<input type=password name=passwd maxlenght=%d size=%d><br>"
-	       "¼ÓÃÜ´ò°üÎÄ¼þ(*.rar)µÄÃÜÂë<input type=password name=pass maxlength=20 size=20><br>"
-	       "ÔÙÊäÈëÒ»´Î¼ÓÃÜÃÜÂë<input type=password name=passverify maxlength=20 size=20><br>"
-	       "<input type=submit value=\"È·¶¨\">"
+	       "BBS ç”¨æˆ·çš„å¯†ç <input type=password name=passwd maxlenght=%d size=%d><br>"
+	       "åŠ å¯†æ‰“åŒ…æ–‡ä»¶(*.rar)çš„å¯†ç <input type=password name=pass maxlength=20 size=20><br>"
+	       "å†è¾“å…¥ä¸€æ¬¡åŠ å¯†å¯†ç <input type=password name=passverify maxlength=20 size=20><br>"
+	       "<input type=submit value=\"ç¡®å®š\">"
 	       "</form>", PASSLEN - 1, PASSLEN - 1);
 	return 0;
 }
@@ -76,31 +76,31 @@ int
 reportStatus(char *taskfile)
 {
 	char buf[512];
-	printf("<hr><font color=green>Ä¿Ç°×´Ì¬£º<br>");
+	printf("<hr><font color=green>ç›®å‰çŠ¶æ€ï¼š<br>");
 	if (readstrvalue(taskfile, "done", buf, sizeof (buf)) >= 0
 	    && *buf == '1') {
 		readstrvalue(taskfile, "rarfile", buf, sizeof (buf));
 		if (!*buf) {
-			printf("ÎÄÕÂ´ò°ü³öÏÖ´íÎó£¬ÇëÍ¨Öª sysop¡£<br>");
+			printf("æ–‡ç« æ‰“åŒ…å‡ºçŽ°é”™è¯¯ï¼Œè¯·é€šçŸ¥ sysopã€‚<br>");
 		} else {
-			printf("´ò°üÒÑ¾­Íê³É£¬ÇëÏÂÔØ¡£<br>");
+			printf("æ‰“åŒ…å·²ç»å®Œæˆï¼Œè¯·ä¸‹è½½ã€‚<br>");
 			printf
-			    ("´ò°üÎÄ¼þÁ¬½Ó£º<a href=/download/%s>ÕâÀï</a><br>",
+			    ("æ‰“åŒ…æ–‡ä»¶è¿žæŽ¥ï¼š<a href=/download/%s>è¿™é‡Œ</a><br>",
 			     buf);
-			printf("Èç¹ûÊ¹ÓÃµÄÊÇ IE ä¯ÀÀÆ÷£¬¶øÇÒ ID °üº¬ºº×Ö£¬"
-			       "²¢ÇÒ·¢ÉúÎÞ·¨ÏÂÔØµÄÏÖÏó£¬ÐèÒªÔÚ IE µÄ²Ëµ¥ÀïÃæÕÒµ½£º<br>"
-			       "¡¡¡¡Tools  =>> Internet Options...  =>>  Advanced =>> Always send URLs as UTF-8<br>"
-			       "È¡ÏûÕâ¸öÑ¡Ïî£¬²¢ÖØÐÂÆô¶¯ IE ä¯ÀÀÆ÷¡£</font><br>");
+			printf("å¦‚æžœä½¿ç”¨çš„æ˜¯ IE æµè§ˆå™¨ï¼Œè€Œä¸” ID åŒ…å«æ±‰å­—ï¼Œ"
+			       "å¹¶ä¸”å‘ç”Ÿæ— æ³•ä¸‹è½½çš„çŽ°è±¡ï¼Œéœ€è¦åœ¨ IE çš„èœå•é‡Œé¢æ‰¾åˆ°ï¼š<br>"
+			       "ã€€ã€€Tools  =>> Internet Options...  =>>  Advanced =>> Always send URLs as UTF-8<br>"
+			       "å–æ¶ˆè¿™ä¸ªé€‰é¡¹ï¼Œå¹¶é‡æ–°å¯åŠ¨ IE æµè§ˆå™¨ã€‚</font><br>");
 
 		}
 		return 1;
 	}
 	if (readstrvalue(taskfile, "pass", buf, sizeof (buf)) >= 0 && *buf) {
-		printf("ÒÑ¾­Éè¶¨¼ÓÃÜ´ò°üÎÄ¼þµÄÃÜÂë£¬ÇëµÈºò´ò°ü¡£<br>");
-		printf("´ò°üÎÄ¼þÁ¬½Ó£ºÔÝÎÞ¡£<br>");
+		printf("å·²ç»è®¾å®šåŠ å¯†æ‰“åŒ…æ–‡ä»¶çš„å¯†ç ï¼Œè¯·ç­‰å€™æ‰“åŒ…ã€‚<br>");
+		printf("æ‰“åŒ…æ–‡ä»¶è¿žæŽ¥ï¼šæš‚æ— ã€‚<br>");
 	} else {
-		printf("ÉÐÎ´Éè¶¨¼ÓÃÜ´ò°üÎÄ¼þµÄÃÜÂë£¬ÇëÊäÈë´ò°üÃÜÂë¡£<br>");
-		printf("´ò°üÎÄ¼þÁ¬½Ó£ºÔÝÎÞ¡£<br>");
+		printf("å°šæœªè®¾å®šåŠ å¯†æ‰“åŒ…æ–‡ä»¶çš„å¯†ç ï¼Œè¯·è¾“å…¥æ‰“åŒ…å¯†ç ã€‚<br>");
+		printf("æ‰“åŒ…æ–‡ä»¶è¿žæŽ¥ï¼šæš‚æ— ã€‚<br>");
 	}
 	printf("</font>");
 	return 0;

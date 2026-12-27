@@ -6,7 +6,7 @@ showmyclasssetting()
 	struct brcinfo *brcinfo;
 	char *myclass, *myclasstitle;
 	char *(titlelist[]) = {
-	"°æÃæ±êÌâ", "ÎÒµÄ°à¼¶", "ÎÒµÄÔºÏµ", "ÎÒµÄÑ§Ğ£", NULL};
+	"ç‰ˆé¢æ ‡é¢˜", "æˆ‘çš„ç­çº§", "æˆ‘çš„é™¢ç³»", "æˆ‘çš„å­¦æ ¡", NULL};
 	int i;
 	printf
 	    ("<script>function search(){\n"
@@ -15,7 +15,7 @@ showmyclasssetting()
 	     "if(newwindow.opener==null) newwindow.opener=self;"
 	     "}\n"
 	     "function settitle(v) {document.sel.myclasstitle.value=v;}</script>");
-	printf("<center>Ñ¡ÔñÔÚ WWW µ×À¸ÏÔÊ¾µÄ°æÃæ<br><br>");
+	printf("<center>é€‰æ‹©åœ¨ WWW åº•æ æ˜¾ç¤ºçš„ç‰ˆé¢<br><br>");
 	myclass = getparm("myclass");
 	myclasstitle = getparm("myclasstitle");
 	if (!myclass[0]) {
@@ -23,15 +23,15 @@ showmyclasssetting()
 		myclass = brcinfo->myclass;
 		myclasstitle = brcinfo->myclasstitle;
 		if (!myclasstitle[0])
-			myclasstitle = "°æÃæ±êÌâ";
+			myclasstitle = "ç‰ˆé¢æ ‡é¢˜";
 	}
 	printf
 	    ("<table><tr><td><form name='sel' action=bbsmyclass method=post>"
-	     "°æÃæÃû³Æ£º<input type=text name=myclass value='%s'> "
-	     "<a href='javascript:search()'>ËÑË÷</a><br>",
+	     "ç‰ˆé¢åç§°ï¼š<input type=text name=myclass value='%s'> "
+	     "<a href='javascript:search()'>æœç´¢</a><br>",
 	     void1(nohtml(myclass)));
 	printf
-	    ("ÏÔÊ¾Îª£º<input type=text name=myclasstitle value='%s'>&nbsp;&nbsp;",
+	    ("æ˜¾ç¤ºä¸ºï¼š<input type=text name=myclasstitle value='%s'>&nbsp;&nbsp;",
 	     void1(nohtml(myclasstitle)));
 	for (i = 0; titlelist[i]; i++) {
 		printf("<a href='javascript:settitle(\"%s\")'>%s</a> ",
@@ -39,12 +39,12 @@ showmyclasssetting()
 	}
 	printf("<input type=hidden name=submittype value=1>");
 	printf
-	    ("<br><center><input type=submit value='È·¶¨'></form></td></tr></table>");
+	    ("<br><center><input type=submit value='ç¡®å®š'></form></td></tr></table>");
 #if 1
 	printf
-	    ("<br>Ã»ÕÒµ½×Ô¼ºµÄÑ§Ğ££¿Çëµ½<a href=home?B=8admin>ĞÖµÜÔºĞ£ÇøÇøÎñ¹ÜÀí</a>ÉêÇë¿ª°æ£¡"
-	     "<br><br>Ã»ÕÒµ½×Ô¼ºµÄ°à¼¶£¿ÂíÉÏµ½<a href=home?B=L_admin>Í¬Ñ§Â¼ÇøÇøÎñ¹ÜÀí°æ</a>"
-	     "»ò (±±¾©´óÑ§µÄÏµ¼¶) <a href=home?B=1admin>±±¾©´óÑ§ÇøÇøÎñ¹ÜÀí°æ</a>ÉêÇë¿ª°æ£¡");
+	    ("<br>æ²¡æ‰¾åˆ°è‡ªå·±çš„å­¦æ ¡ï¼Ÿè¯·åˆ°<a href=home?B=8admin>å…„å¼Ÿé™¢æ ¡åŒºåŒºåŠ¡ç®¡ç†</a>ç”³è¯·å¼€ç‰ˆï¼"
+	     "<br><br>æ²¡æ‰¾åˆ°è‡ªå·±çš„ç­çº§ï¼Ÿé©¬ä¸Šåˆ°<a href=home?B=L_admin>åŒå­¦å½•åŒºåŒºåŠ¡ç®¡ç†ç‰ˆ</a>"
+	     "æˆ– (åŒ—äº¬å¤§å­¦çš„ç³»çº§) <a href=home?B=1admin>åŒ—äº¬å¤§å­¦åŒºåŒºåŠ¡ç®¡ç†ç‰ˆ</a>ç”³è¯·å¼€ç‰ˆï¼");
 #endif
 }
 
@@ -56,13 +56,13 @@ savemyclass()
 	char *ptr = getparm("myclass");
 	bx = getboard2(ptr);
 	if (!bx) {
-		printf("<b>Ã»ÓĞÕÒµ½ %s °æ£¬ÇëÓÃ¡°ËÑË÷¡±¹¦ÄÜËÑË÷°æÃæ</b><br>\n",
+		printf("<b>æ²¡æœ‰æ‰¾åˆ° %s ç‰ˆï¼Œè¯·ç”¨â€œæœç´¢â€åŠŸèƒ½æœç´¢ç‰ˆé¢</b><br>\n",
 		       ptr);
 		return;
 	}
 	if (!has_read_perm_x(currentuser, bx)) {
 		printf
-		    ("<b>%s °æÊÇÒ»¸ö·â±Õ°æÃæ£¬ÇëÏÈÏò°æÎñÉêÇë¼ÓÈë£¬»òÕßÓÃ¡°ËÑË÷¡±¹¦ÄÜÁíÑ¡ÆäËû°æÃæ</b><br>\n",
+		    ("<b>%s ç‰ˆæ˜¯ä¸€ä¸ªå°é—­ç‰ˆé¢ï¼Œè¯·å…ˆå‘ç‰ˆåŠ¡ç”³è¯·åŠ å…¥ï¼Œæˆ–è€…ç”¨â€œæœç´¢â€åŠŸèƒ½å¦é€‰å…¶ä»–ç‰ˆé¢</b><br>\n",
 		     ptr);
 		return;
 	}
@@ -70,14 +70,14 @@ savemyclass()
 	strsncpy(brcinfo->myclass, bx->header.filename,
 		 sizeof (brcinfo->myclass));
 	ptr = strtrim(getparm("myclasstitle"));
-	if (!strcmp(ptr, "°æÃæ±êÌâ"))
+	if (!strcmp(ptr, "ç‰ˆé¢æ ‡é¢˜"))
 		brcinfo->myclasstitle[0] = 0;
 	else
 		strsncpy(brcinfo->myclasstitle, ptr,
 			 sizeof (brcinfo->myclasstitle));
 	brc_saveinfo(currentuser->userid, brcinfo);
 	printf
-	    ("<b>ÉèÖÃ³É¹¦</b>£¨ÒÔºó¿ÉÒÔµ½²Ëµ¥¡°¸öÈË¹¤¾ßÏä¡±-->¡°Éè¶¨µ×À¸ÏÔÊ¾µÄ°æÃæ¡±½øĞĞĞŞ¸Ä£©<br>");
+	    ("<b>è®¾ç½®æˆåŠŸ</b>ï¼ˆä»¥åå¯ä»¥åˆ°èœå•â€œä¸ªäººå·¥å…·ç®±â€-->â€œè®¾å®šåº•æ æ˜¾ç¤ºçš„ç‰ˆé¢â€è¿›è¡Œä¿®æ”¹ï¼‰<br>");
 	printf("<script>top.f4.location.reload();</script>");
 }
 
@@ -88,7 +88,7 @@ bbsmyclass_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("ÉĞÎ´µÇÂ¼»òÕß³¬Ê±");
+		http_fatal("å°šæœªç™»å½•æˆ–è€…è¶…æ—¶");
 	changemode(ZAP);
 	type = atoi(getparm("submittype"));
 	if (type == 1) {

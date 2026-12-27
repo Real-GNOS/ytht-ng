@@ -17,22 +17,22 @@ bbsbkncon_main()
 	ptr = bkn;
 	while (*ptr) {
 		if (*ptr != 'B' && *ptr != '.' && !isdigit(*ptr))
-			http_fatal("´íÎóµÄ²ÎÊı");
+			http_fatal("é”™è¯¯çš„å‚æ•°");
 		ptr++;
 	}
 	if (strlen(bkn) < 3)
-		http_fatal("´íÎóµÄ²ÎÊı");
+		http_fatal("é”™è¯¯çš„å‚æ•°");
 	if ((brd=getboard(board)) == NULL)
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	if (strncmp(file, "M.", 2) && strncmp(file, "G.", 2))
-		http_fatal("´íÎóµÄ²ÎÊı1");
+		http_fatal("é”™è¯¯çš„å‚æ•°1");
 	if (strstr(file, "..") || strstr(file, "/"))
-		http_fatal("´íÎóµÄ²ÎÊı2");
+		http_fatal("é”™è¯¯çš„å‚æ•°2");
 	filetime = atoi(file + 2);
 	snprintf(dir, 256, "boards/.backnumbers/%s/%s/.DIR", board, bkn);
 	total = file_size(dir) / sizeof (*x);
 	if (total <= 0)
-		http_fatal("´Ë¾í¹ı¿¯²»´æÔÚ»òÕßÎª¿Õ");
+		http_fatal("æ­¤å·è¿‡åˆŠä¸å­˜åœ¨æˆ–è€…ä¸ºç©º");
 	sprintf(filename, "boards/.backnumbers/%s/%s/%s", board, bkn, file);
 	if (*getparm("attachname") == '/') {
 		showbinaryattach(filename);
@@ -41,25 +41,25 @@ bbsbkncon_main()
 	html_header(1);
 	check_msg();
 	printf("<body><div class=swidth><center>\n");
-	printf("%s -- ÎÄÕÂÔÄ¶Á [ÌÖÂÛÇø: %s--¹ı¿¯]<hr>", BBSNAME, board);
+	printf("%s -- æ–‡ç« é˜…è¯» [è®¨è®ºåŒº: %s--è¿‡åˆŠ]<hr>", BBSNAME, board);
 	ret = get_fileheader_records(dir, filetime, num, 0, x, index, 3);
 	if (ret == -1) 
-		http_fatal("±¾ÎÄ²»´æÔÚ»òÕßÒÑ±»É¾³ı");
+		http_fatal("æœ¬æ–‡ä¸å­˜åœ¨æˆ–è€…å·²è¢«åˆ é™¤");
 	if (x[1].owner[0] == '-')
-		http_fatal("±¾ÎÄÒÑ±»É¾³ı");
+		http_fatal("æœ¬æ–‡å·²è¢«åˆ é™¤");
 	if (x[1].accessed & FH_HIDE)
-		http_fatal("±¾ÎÄÒÑ±»É¾³ı");
+		http_fatal("æœ¬æ–‡å·²è¢«åˆ é™¤");
 	showcon(filename);
-	printf("[<a href=bbsfwd?B=%d&file=%s>×ª¼Ä</a>]", getbnumx(brd), file);
-	printf("[<a href=bbsccc?B=%d&file=%s>×ªÌù</a>]", getbnumx(brd), file);
+	printf("[<a href=bbsfwd?B=%d&file=%s>è½¬å¯„</a>]", getbnumx(brd), file);
+	printf("[<a href=bbsccc?B=%d&file=%s>è½¬è´´</a>]", getbnumx(brd), file);
 	if (index[0] != NA_INDEX) {
 		printf
-		    ("[<a href=bbsbkncon?B=%d&bkn=%s&file=%s&num=%d>ÉÏÒ»Æª</a>]",
+		    ("[<a href=bbsbkncon?B=%d&bkn=%s&file=%s&num=%d>ä¸Šä¸€ç¯‡</a>]",
 		     getbnumx(brd), bkn, fh2fname(&(x[0])), index[0] + 1);
 	}
-	printf("[<a href=bbsbkndoc?B=%d&bkn=%s>±¾¾í¹ı¿¯</a>]", getbnumx(brd), bkn);
+	printf("[<a href=bbsbkndoc?B=%d&bkn=%s>æœ¬å·è¿‡åˆŠ</a>]", getbnumx(brd), bkn);
 	if (index[2] != NA_INDEX) {
-		printf("[<a href=bbsbkncon?B=%d&bkn=%s&file=%s&num=%d>ÏÂÒ»Æª</a>]",
+		printf("[<a href=bbsbkncon?B=%d&bkn=%s&file=%s&num=%d>ä¸‹ä¸€ç¯‡</a>]",
 			     getbnumx(brd), bkn, fh2fname(&(x[2])), index[2] + 1);
 	}
 	printf("</center></div></body>\n");

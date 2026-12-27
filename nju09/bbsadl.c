@@ -7,9 +7,9 @@ bbsadl_main()
 	char brd[100], buf[256];
 	html_header(1);
 	check_msg();
-	printf("<nobr><center>%s -- ¾«»ªÇøÏÂÔØ·şÎñ<hr>\n", BBSNAME);
+	printf("<nobr><center>%s -- ç²¾ååŒºä¸‹è½½æœåŠ¡<hr>\n", BBSNAME);
 	printf("<table>\n");
-	printf("<tr><td>ĞòºÅ<td>Ãû³Æ<td>´óĞ¡(×Ö½Ú)<td>¸üĞÂÊ±¼ä\n");
+	printf("<tr><td>åºå·<td>åç§°<td>å¤§å°(å­—èŠ‚)<td>æ›´æ–°æ—¶é—´\n");
 	for (i = 0; i < MAXBOARD && i < shm_bcache->number; i++) {
 		strsncpy(brd, shm_bcache->bcache[i].header.filename, 60);
 		sprintf(buf, "www/an/%s.tgz", brd);

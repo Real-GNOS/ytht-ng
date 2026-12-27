@@ -10,7 +10,7 @@ bbsmovie_main()
 	//num=atoi(getparm("num"));
 	fp = fopen("etc/movie", "r");
 	if (fp == 0)
-		http_fatal("±¾Õ¾»î¶¯¿´°æÉÐÎ´Æô¶¯");
+		http_fatal("æœ¬ç«™æ´»åŠ¨çœ‹ç‰ˆå°šæœªå¯åŠ¨");
 	while (total < 120) {
 		if (fgets(buf[total], 255, fp) == 0)
 			break;
@@ -30,18 +30,18 @@ bbsmovie_main()
 		sprintf(buf2, "bbsmovie?num=%d", (num + 1) % (total / 5));
 		refreshto(buf2, 59);
 	}
-	printf("<center>%s -- »î¶¯¿´°æ [µÚ%d/%dÒ³]<hr>\n", BBSNAME, num + 1,
+	printf("<center>%s -- æ´»åŠ¨çœ‹ç‰ˆ [ç¬¬%d/%dé¡µ]<hr>\n", BBSNAME, num + 1,
 	       total / 5);
 	printf("<table><tr><td>");
 	printf
-	    ("<font color=red>¡õ¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª©È Ò» Ëú ºý Í¿ »î ¶¯ ¿´ °æ©À¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡õ</font>\n");
+	    ("<font color=red>â–¡â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â”¤ ä¸€ å¡Œ ç³Š æ¶‚ æ´» åŠ¨ çœ‹ ç‰ˆâ”œâ€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â–¡</font>\n");
 	for (i = num * 5; i <= num * 5 + 4; i++)
 		fhhprintf(stdout, "%s", void1(buf[i]));
 	printf
-	    ("<font color=red>¡õ¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡õ</font>\n");
+	    ("<font color=red>â–¡â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â–¡</font>\n");
 	printf("</table><hr>\n");
 	printf("<div align=right>");
-	printf("(59Ãë×Ô¶¯Ë¢ÐÂ) ");
+	printf("(59ç§’è‡ªåŠ¨åˆ·æ–°) ");
 	for (i = 0; i < total / 5; i++) {
 		if (i != num) {
 			printf("<a href=bbsmovie?num=%d>[%d]</a>", i, i + 1);

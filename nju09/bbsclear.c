@@ -11,7 +11,7 @@ bbsclear_main()
 	if (!start[0])
 		strsncpy(start, getparm("start"), 32);
 	if (!getboard(board))
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	changemode(READNEW);
 	brc_initial(currentuser->userid, board);
 	brc_clear();

@@ -1,18 +1,18 @@
 #include "bbslib.h"
 #include "tshirt.h"
 
-char *stylestr[3] = { "·É»úÍ¼°¸", "×ÖÍ¼°¸", "ºıÍ¿µÄÖ÷" };
-char *fmstr[3] = { "ÄĞ¿î", "Å®¿îÒ»×ÖÁì", "Å®¿îÔ²Áì" };
-char *sizestr[5] = { "SºÅ", "MºÅ", "LºÅ", "XLºÅ", "XXLºÅ" };
-char *pricestr[2] = { "20Ôªµµ(µÍµµ)", "40Ôªµµ(¸ßµµ)" };
-char *colorstr[7] = { "°×", "ÉîÀ¶", "´óºì", "»ÒÂÌ", "Ë®À¶", "½Ûºì", "ºÚ" };
+char *stylestr[3] = { "é£æœºå›¾æ¡ˆ", "å­—å›¾æ¡ˆ", "ç³Šæ¶‚çš„ä¸»" };
+char *fmstr[3] = { "ç”·æ¬¾", "å¥³æ¬¾ä¸€å­—é¢†", "å¥³æ¬¾åœ†é¢†" };
+char *sizestr[5] = { "Så·", "Må·", "Lå·", "XLå·", "XXLå·" };
+char *pricestr[2] = { "20å…ƒæ¡£(ä½æ¡£)", "40å…ƒæ¡£(é«˜æ¡£)" };
+char *colorstr[7] = { "ç™½", "æ·±è“", "å¤§çº¢", "ç°ç»¿", "æ°´è“", "æ¡”çº¢", "é»‘" };
 
 void
 print_radio(char *cname, char *name, char *str[], int len, int select)
 {
 	int i;
 	puts("<td valign=top>\n");
-	printf("<p><p>%s£º<br>", cname);
+	printf("<p><p>%sï¼š<br>", cname);
 	for (i = 0; i < len; i++) {
 		printf("<input type=radio name=%s value=%d %s>", name, i + 1,
 		       (i == select) ? "checked" : "");
@@ -29,14 +29,14 @@ bbslt_main()
 	struct tshirt t;
 	html_header(1);
 	if (!loginok || isguest) {
-		printf("´Ò´Ò¹ı¿Í²»ÄÜ¶©¹ºT Shirt,ÇëÏÈµÇÂ¼!<br><br>");
+		printf("åŒ†åŒ†è¿‡å®¢ä¸èƒ½è®¢è´­T Shirt,è¯·å…ˆç™»å½•!<br><br>");
 		printf("<script>openlog();</script>");
 		http_quit();
 	}
 	changemode(SELECT);
 	if (1 /*localtime(&now_t)->tm_hour>=14 */ ) {
-		printf("ÒÑ¾­½ØÖÁÁË!");
-		printf("<br>[<a href='bbst'>²é¿´¶©¹ºÇéĞÎ</a>]");
+		printf("å·²ç»æˆªè‡³äº†!");
+		printf("<br>[<a href='bbst'>æŸ¥çœ‹è®¢è´­æƒ…å½¢</a>]");
 		return 0;
 	}
 	index = atoi(getparm("index")) - 1;
@@ -46,12 +46,12 @@ bbslt_main()
 		int ret;
 		fp = fopen("tshirt", "r");
 		if (fp == 0)
-			http_fatal("´íÎóµÄ²ÎÊı2");
+			http_fatal("é”™è¯¯çš„å‚æ•°2");
 		flock(fileno(fp), LOCK_SH);
 		ret = fseek(fp, sizeof (struct tshirt) * index, SEEK_SET);
 		if (ret) {
 			fclose(fp);
-			http_fatal("ÄÚ²¿´íÎó1");
+			http_fatal("å†…éƒ¨é”™è¯¯1");
 		}
 		fread(&t, sizeof (struct tshirt), 1, fp);
 		fclose(fp);
@@ -60,39 +60,39 @@ bbslt_main()
 	}
 
 	if (currentuser->firstlogin >= 1055509320) {
-		printf("Äú¿´ÉÏÈ¥Ì«ÄêÇáÁËµã...");
+		printf("æ‚¨çœ‹ä¸Šå»å¤ªå¹´è½»äº†ç‚¹...");
 		http_quit();
 	}
-	printf("<center>%s -- ¶©¹º T Shirt [Ê¹ÓÃÕß: %s]<hr>\n", BBSNAME,
+	printf("<center>%s -- è®¢è´­ T Shirt [ä½¿ç”¨è€…: %s]<hr>\n", BBSNAME,
 	       currentuser->userid);
 	printf("<table width=70%%><tr>\n");
 	printf
-	    ("<td colspan=3><form name=form1 method=post action=bbsdt><p>ÇëÏÈÑ¡ÔñÀàĞÍ£º</p></td><tr><tr><td><table width=75%% border=0 cellspacing=0 cellpadding=0 align=top><tr><td><input type=hidden name=index value=%d></td></tr><tr>\n",
+	    ("<td colspan=3><form name=form1 method=post action=bbsdt><p>è¯·å…ˆé€‰æ‹©ç±»å‹ï¼š</p></td><tr><tr><td><table width=75%% border=0 cellspacing=0 cellpadding=0 align=top><tr><td><input type=hidden name=index value=%d></td></tr><tr>\n",
 	     index + 1);
-	print_radio("Í¼°¸Ñ¡Ôñ", "style", stylestr, 3, t.style);
-	print_radio("µ×ÉÀµµ´Î", "price", pricestr, 2, t.price);
-	print_radio("¿îÊ½Ñ¡Ôñ", "fm", fmstr, 3, t.fm);
-	print_radio("´óĞ¡Ñ¡Ôñ", "size", sizestr, 5, t.size);
-	print_radio("ÑÕÉ«Ñ¡Ôñ", "color", colorstr, 7, t.color);
+	print_radio("å›¾æ¡ˆé€‰æ‹©", "style", stylestr, 3, t.style);
+	print_radio("åº•è¡«æ¡£æ¬¡", "price", pricestr, 2, t.price);
+	print_radio("æ¬¾å¼é€‰æ‹©", "fm", fmstr, 3, t.fm);
+	print_radio("å¤§å°é€‰æ‹©", "size", sizestr, 5, t.size);
+	print_radio("é¢œè‰²é€‰æ‹©", "color", colorstr, 7, t.color);
 	printf
-	    ("</tr></table><p>´òËãÂò<input type=text name=num size=10 maxlength=3 value=%d>¼şÕâÖÖĞÍºÅµÄ¡£<br>ÄúµÄÁªÏµ·½Ê½£¨µØÖ·¡¢µç»°£©£º<input type=text name=address size=40 maxlength=250 value='%s'><br><input type=submit name=Submit value=Ìá½»> <input type=reset name=Submit2 value=ÖØĞÂÌî></p></form>",
+	    ("</tr></table><p>æ‰“ç®—ä¹°<input type=text name=num size=10 maxlength=3 value=%d>ä»¶è¿™ç§å‹å·çš„ã€‚<br>æ‚¨çš„è”ç³»æ–¹å¼ï¼ˆåœ°å€ã€ç”µè¯ï¼‰ï¼š<input type=text name=address size=40 maxlength=250 value='%s'><br><input type=submit name=Submit value=æäº¤> <input type=reset name=Submit2 value=é‡æ–°å¡«></p></form>",
 	     t.num, t.address);
 
 	printf("</td></tr></table>");
 	printf
-	    ("<table><tr><td><font class=c32>¹ØÓÚÍ¼°¸µÄËµÃ÷"
-	     "²Î¼û<a href=con?B=Painter&F=M.1055771238.A target=_blank>ÕâÆªÎÄÕÂ</a><br>\n"
-	     "¹ØÓÚÑÕÉ«¿îÊ½´óĞ¡µÄËµÃ÷ ²Î¼û<a href=/contact/index.htm target=_blank>ÕâÀï<a><br>");
-	printf("Ğ§¹ûÇëµã»÷ÏÂÃæÁ´½Ó<br></font>");
+	    ("<table><tr><td><font class=c32>å…³äºå›¾æ¡ˆçš„è¯´æ˜"
+	     "å‚è§<a href=con?B=Painter&F=M.1055771238.A target=_blank>è¿™ç¯‡æ–‡ç« </a><br>\n"
+	     "å…³äºé¢œè‰²æ¬¾å¼å¤§å°çš„è¯´æ˜ å‚è§<a href=/contact/index.htm target=_blank>è¿™é‡Œ<a><br>");
+	printf("æ•ˆæœè¯·ç‚¹å‡»ä¸‹é¢é“¾æ¥<br></font>");
 	for (i = 0; i < 5; i++) {
-		printf("<a href=/tshirt/%d.jpg target=_blank>Ğ§¹û %d</a><br>\n",
+		printf("<a href=/tshirt/%d.jpg target=_blank>æ•ˆæœ %d</a><br>\n",
 		       i + 1, i + 1);
 	}
-	printf("ĞèÒª×¢ÒâµÄÊÇ ²»ÊÇËùÓĞµÄ×éºÏ¶¼¿ÉÒÔµÄ,ÓĞÏÂÁĞÏŞÖÆ<br>\n"
-	       "20ÔªµµÖ»ÓĞ°×É« Ã»ÓĞÅ®¿î<br>40Ôªµµ ÄĞ¿îÓĞ °× ÉîÀ¶ ´óºì »ÒÂÌ ºÚÉ«,Å®¿îÒ»×ÖÁìÓĞË®À¶ ´óºì ºÚ Å®¿îÔ²ÁìÓĞ »ÒÂÌ ½Ûºì °× ºÚ<br>´óĞ¡µÄ×éºÏÇë²Î¿¼Ç°ÃæµÄËµÃ÷<br></td></tr>");
+	printf("éœ€è¦æ³¨æ„çš„æ˜¯ ä¸æ˜¯æ‰€æœ‰çš„ç»„åˆéƒ½å¯ä»¥çš„,æœ‰ä¸‹åˆ—é™åˆ¶<br>\n"
+	       "20å…ƒæ¡£åªæœ‰ç™½è‰² æ²¡æœ‰å¥³æ¬¾<br>40å…ƒæ¡£ ç”·æ¬¾æœ‰ ç™½ æ·±è“ å¤§çº¢ ç°ç»¿ é»‘è‰²,å¥³æ¬¾ä¸€å­—é¢†æœ‰æ°´è“ å¤§çº¢ é»‘ å¥³æ¬¾åœ†é¢†æœ‰ ç°ç»¿ æ¡”çº¢ ç™½ é»‘<br>å¤§å°çš„ç»„åˆè¯·å‚è€ƒå‰é¢çš„è¯´æ˜<br></td></tr>");
 	printf
-	    ("<tr><td><font color=red>ÄúËùÌîĞ´µÄÁªÏµ·½Ê½½«²»»á¹«¿ª,Ö»ÓÃÓÚºÍÄúÁªÏµT Shirt¹ºÂòÊÂÒË,ËùÒÔÇëÑ¡Ôñ×î¼°Ê±ÓĞĞ§µÄ,·ÇBBSµÄÁªÏµ·½Ê½.</font></td></tr><tr><td><font color=red>ÎÒÃÇ½«ÒÔ×î¿ìËÙ¶ÈÍ¨ÖªÄãºÎÊ±ÔÚºÎµØÁìÈ¡Tshirt.×Ô·¢·ÅÖ®ÈÕÆğ7ÌìÄÚÎ´À´ÁìÈ¡(ÓĞÌØÊâÇé¿öÇëÍ¨ÖªÕ¾Îñ×é)µÄ,½«ÊÓÎª·ÅÆú×Ô¼ºµÄ±¨Ãû.</font></td></tr></table>");
-	printf("<br>[<a href='bbst'>²é¿´¶©¹ºÇéĞÎ</a>]");
+	    ("<tr><td><font color=red>æ‚¨æ‰€å¡«å†™çš„è”ç³»æ–¹å¼å°†ä¸ä¼šå…¬å¼€,åªç”¨äºå’Œæ‚¨è”ç³»T Shirtè´­ä¹°äº‹å®œ,æ‰€ä»¥è¯·é€‰æ‹©æœ€åŠæ—¶æœ‰æ•ˆçš„,éBBSçš„è”ç³»æ–¹å¼.</font></td></tr><tr><td><font color=red>æˆ‘ä»¬å°†ä»¥æœ€å¿«é€Ÿåº¦é€šçŸ¥ä½ ä½•æ—¶åœ¨ä½•åœ°é¢†å–Tshirt.è‡ªå‘æ”¾ä¹‹æ—¥èµ·7å¤©å†…æœªæ¥é¢†å–(æœ‰ç‰¹æ®Šæƒ…å†µè¯·é€šçŸ¥ç«™åŠ¡ç»„)çš„,å°†è§†ä¸ºæ”¾å¼ƒè‡ªå·±çš„æŠ¥å.</font></td></tr></table>");
+	printf("<br>[<a href='bbst'>æŸ¥çœ‹è®¢è´­æƒ…å½¢</a>]");
 	http_quit();
 	return 0;
 }

@@ -30,7 +30,7 @@ bbsboa_main()
 	changemode(SELECT);
 	if (secstr[0] == '*') {
 		printf("<body><center>\n");
-		printf("%s -- Ô¤¶¨ÌÖÂÛÇø×ÜÀÀ<hr>", BBSNAME);
+		printf("%s -- é¢„å®šè®¨è®ºåŒºæ€»è§ˆ<hr>", BBSNAME);
 		showboardlist("*");
 		printf("<hr>");
 		return 0;
@@ -140,7 +140,7 @@ showsechead(const struct sectree *sec)
 int
 showstarline(char *str)
 {
-	printf("<tr><td class=tb2_blk><font class=star>¡ï</font>"
+	printf("<tr><td class=tb2_blk><font class=star>â˜…</font>"
 	       "&nbsp;%s</td></tr>", str);
 	return 0;
 }
@@ -151,8 +151,8 @@ showsecnav(const struct sectree *sec)
 	char buf[256];
 	printf("<table width=100%%>");
 	sprintf(buf,
-		"½üÈÕ¾«²Ê»°ÌâÍÆ¼ö &nbsp;(<a href=bbsshownav?secstr=%s class=blk>"
-		"²é¿´È«²¿</a>)", sec->basestr);
+		"è¿‘æ—¥ç²¾å½©è¯é¢˜æ¨è &nbsp;(<a href=bbsshownav?secstr=%s class=blk>"
+		"æŸ¥çœ‹å…¨éƒ¨</a>)", sec->basestr);
 	showstarline(buf);
 	printf("<tr><td>");
 	shownavpart(0, sec->basestr);
@@ -230,7 +230,7 @@ showhotboard(const struct sectree *sec, char *s)
 	}
 	genhotboard(hb, sec, atoi(s));
 	printf
-	    ("<table style='width:360pt' border=1><tr><td class=colortb1 width=15%% align=center>ÈÈÃÅÌÖÂÛÇøÍÆ¼ö</td><td>");
+	    ("<table style='width:360pt' border=1><tr><td class=colortb1 width=15%% align=center>çƒ­é—¨è®¨è®ºåŒºæ¨è</td><td>");
 	for (i = 0; i < hb->count; i++) {
 		if (i)
 			printf("%s", " &nbsp;");
@@ -334,7 +334,7 @@ showsecmanager(const struct sectree *sec)
 	int i;
 	if (!sec->basestr[0] || !(secm = getsecm(sec->basestr)) || !secm->n)
 		return -1;
-	printf("Çø³¤:");
+	printf("åŒºé•¿:");
 	for (i = 0; i < secm->n; i++) {
 		printf(" <a href=qry?U=%s>%s</a>", secm->secm[i],
 		       secm->secm[i]);

@@ -1,4 +1,4 @@
-//²éÕÒºÍÉ¾³ı¶ªÊ§µ½boardÄ¿Â¼ÏÂµÄÎÄÕÂ     ylsdd   2001/6/16
+//æŸ¥æ‰¾å’Œåˆ é™¤ä¸¢å¤±åˆ°boardç›®å½•ä¸‹çš„æ–‡ç«      ylsdd   2001/6/16
 
 #include "bbs.h"
 #include "ythtbbs.h"
@@ -94,7 +94,7 @@ getallpost(char *path)
 		if (ispostfilename(direntp->d_name)) {
 			h = hash(direntp->d_name);
 			if (nfile[h] >= MAXFILE) {
-				printf("°¡?!");
+				printf("å•Š?!");
 				exit(0);
 			}
 			refcount[h][nfile[h]] = 0;
@@ -150,7 +150,7 @@ save_lost(char *path)
 					unlink(buf);
 					continue;
 				}
-				if (system_mail_file(buf, user, "ÏµÍ³·¢ÏÖµÄÒÅÊ§ÎÄ¼ş", "deliver") >= 0)
+				if (system_mail_file(buf, user, "ç³»ç»Ÿå‘ç°çš„é—å¤±æ–‡ä»¶", "deliver") >= 0)
 					unlink(buf);
 			}
 		}

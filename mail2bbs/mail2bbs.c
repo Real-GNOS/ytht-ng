@@ -58,7 +58,7 @@ decode_mail(FILE * fin, FILE * fout)
 			strsncpy(filename, buf, sizeof (filename));
 			printf("f:%s\n", filename);
 #ifdef SKIPATTACH
-			fprintf(fout, "\n%s, ¸½¼þ±»ºöÂÔ\n", filename);
+			fprintf(fout, "\n%s, é™„ä»¶è¢«å¿½ç•¥\n", filename);
 #else
 			fprintf(fout, "\nbeginbinaryattach %s\n", filename);
 			fwrite(&ch, 1, 1, fout);
@@ -262,7 +262,7 @@ char *id, *userid, *sender, *title, *received, *spam;
 		return -28;
 	}
 	if (passcheck > 1) {
-		fprintf(fout, "Ç×°®µÄ %s:\n", userid);
+		fprintf(fout, "äº²çˆ±çš„ %s:\n", userid);
 		sprintf(maildir, "etc/%s",
 			(passcheck == 5) ? "s_fill" : "fmail");
 		if ((rmail = fopen(maildir, "r")) != NULL) {
@@ -272,7 +272,7 @@ char *id, *userid, *sender, *title, *received, *spam;
 		}
 		if (passcheck == 5) {
 			system_mail_file("etc/s_fill2", userid,
-					 "»¶Ó­¼ÓÈë" MY_BBS_NAME "´ó¼ÒÍ¥",
+					 "æ¬¢è¿ŽåŠ å…¥" MY_BBS_NAME "å¤§å®¶åº­",
 					 "deliver");
 		}
 	} else

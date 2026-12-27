@@ -303,9 +303,19 @@ AC_CHECK_HEADER(pty.h,[
 
 AC_CHECK_LIB(iconv, libiconv_open, [WWW_LIBS="${WWW_LIBS} -liconv"])
 
+AC_CHECK_HEADER([unicode/ucnv.h], [], [AC_MSG_ERROR([libicu headers (unicode/ucnv.h) are required])])
+AC_MSG_CHECKING([for ICU])
+save_LIBS="$LIBS"
+LIBS="$LIBS -licuuc -licudata"
+AC_LINK_IFELSE([AC_LANG_PROGRAM([[#include <unicode/ucnv.h>]], [[UErrorCode e = U_ZERO_ERROR; UConverter *c = ucnv_open("UTF-8", &e); ucnv_close(c);]])],
+  [AC_MSG_RESULT([yes]); ICU_LIBS="-licuuc -licudata"],
+  [AC_MSG_RESULT([no]); AC_MSG_ERROR([libicu (icu-uc) is required])])
+LIBS="$save_LIBS"
+AC_SUBST(ICU_LIBS)
+CFLAGS="$CFLAGS -DHAVE_LIBICU"
 AC_CHECK_LIB(ghthash, ght_create, [LIBS="${LIBS} -lghthash"
   WWW_CPPFLAGS="${WWW_CPPFLAGS} -DENABLE_GHTHASH"],
-  AC_MSG_ERROR(Please install ghthash first. (cd software; make installghthash)))
+  AC_MSG_WARN([ghthash not found; local_utl hash-table utilities will be skipped]))
 
 AC_CHECK_LIB(fcgi, FCGI_Accept, [WWW_LIBS="${WWW_LIBS} -lfcgi"
   WWW_CPPFLAGS="${WWW_CPPFLAGS} -DENABLE_FASTCGI"])

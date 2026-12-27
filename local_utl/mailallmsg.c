@@ -44,7 +44,7 @@ mailmsg(char *userid)
 	char title[50];
 	struct stat st;
 	sprintf(file, "home/%c/%s/msgfile", mytoupper(userid[0]), userid);
-	sprintf(title, "[May  9 22:00] ËùÓĞÑ¶Ï¢±¸·İ");
+	sprintf(title, "[May  9 22:00] æ‰€æœ‰è®¯æ¯å¤‡ä»½");
 	if (stat(file, &st) != -1) {
 		printf("mail %s\n", userid);
 		mail_file(file, userid, title, userid);

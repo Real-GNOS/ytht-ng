@@ -187,10 +187,10 @@ ucache_hashinit()
 	return 0;
 }
 
-//insertuseridhashºÍfinduseridhashµÄnum¶¼ÊÇ°´ÕÕÆðÊ¼ÖµÎª1½øÐÐµÄ
-//Õâ¸öÆäÊµÊÇµ÷ÓÃÕß¾ö¶¨µÄ
-//µ÷ÓÃÕßÒª±£Ö¤²åÈëµÄ num ´¦¶ÔÓ¦ÌõÄ¿¼´½«»òÒÑ¾­±»ÉèÖÃÎªuserid
-//tohead²ÎÊý±íÊ¾£¬Èç¹û²åÈëµÄÊÇ¿ÕÓÃ»§£¬²åÈëÔÚ±íµÄÍ·²¿»¹ÊÇÎ²²¿
+//insertuseridhashå’Œfinduseridhashçš„numéƒ½æ˜¯æŒ‰ç…§èµ·å§‹å€¼ä¸º1è¿›è¡Œçš„
+//è¿™ä¸ªå…¶å®žæ˜¯è°ƒç”¨è€…å†³å®šçš„
+//è°ƒç”¨è€…è¦ä¿è¯æ’å…¥çš„ num å¤„å¯¹åº”æ¡ç›®å³å°†æˆ–å·²ç»è¢«è®¾ç½®ä¸ºuserid
+//toheadå‚æ•°è¡¨ç¤ºï¼Œå¦‚æžœæ’å…¥çš„æ˜¯ç©ºç”¨æˆ·ï¼Œæ’å…¥åœ¨è¡¨çš„å¤´éƒ¨è¿˜æ˜¯å°¾éƒ¨
 int
 insertuseridhash(const char *userid, const int num, const int tohead)
 {
@@ -259,7 +259,7 @@ deluseridhash(const char *userid)
 	return -1;
 }
 
-//hashµÄ³õÊ¼»¯
+//hashçš„åˆå§‹åŒ–
 int
 load_ucache()
 {
@@ -290,7 +290,7 @@ load_ucache()
 char *
 u_namearray(char buf[][IDLEN + 1], int max, int *pnum, char *tag, char *atag,
 	    int *full)
-/* ¸ù¾Ýtag ,Éú³É Æ¥ÅäµÄuser id ÁÐ±í (Õë¶ÔËùÓÐ×¢²áÓÃ»§)*/
+/* æ ¹æ®tag ,ç”Ÿæˆ åŒ¹é…çš„user id åˆ—è¡¨ (é’ˆå¯¹æ‰€æœ‰æ³¨å†Œç”¨æˆ·)*/
 {
 	struct UCACHEHASH *reg_ushm = binfo->ucachehashshm;
 	int n, num, i;
@@ -319,7 +319,7 @@ u_namearray(char buf[][IDLEN + 1], int max, int *pnum, char *tag, char *atag,
 				if (!strncasecmp
 				    (passwdptr[num - 1].userid, atag, alen)
 				    && (passwdptr[num - 1].kickout == 0)) {
-					strcpy(buf[(*pnum)++], passwdptr[num - 1].userid);	/*Èç¹ûÆ¥Åä, add into buf */
+					strcpy(buf[(*pnum)++], passwdptr[num - 1].userid);	/*å¦‚æžœåŒ¹é…, add into buf */
 					if (*pnum >= max) {
 						*full = 1;
 						return buf[0];
@@ -360,7 +360,7 @@ uhash_uptime()
 	return binfo->ucachehashshm->uptime;
 }
 
-//uidµÄµÚÒ»Î»ÖÃ±àºÅ1
+//uidçš„ç¬¬ä¸€ä½ç½®ç¼–å·1
 struct user_info *
 queryUIndex(int uid, struct user_info *reader, int pid, int *pos)
 {
@@ -482,7 +482,7 @@ utmp_kickidle()
 				continue;
 		if (pid > 1 && now - uentp->lasttime < 120)
 			continue;
-		if (pid > 1 && kill(pid, 0) == 0) {	//Èç¹û½ø³Ì´æÔÚ
+		if (pid > 1 && kill(pid, 0) == 0) {	//å¦‚æžœè¿›ç¨‹å­˜åœ¨
 #ifdef DOTIMEOUT
 			if (now - uentp->lasttime >
 			    ((uentp->ext_idle) ? IDLE_TIMEOUT *

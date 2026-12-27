@@ -7,28 +7,28 @@ bbsbadlogins_main()
 	html_header(1);
 	printf("<body>");
 	if (!loginok || isguest) {
-		printf("Å¶£¬Äã²¢Ã»ÓĞµÇÂ½£¬²»ÓÃ¼ì²éÃÜÂë¼ÇÂ¼ÁË</body></html>");
+		printf("å“¦ï¼Œä½ å¹¶æ²¡æœ‰ç™»é™†ï¼Œä¸ç”¨æ£€æŸ¥å¯†ç è®°å½•äº†</body></html>");
 		return 0;
 	}
 
 	sethomefile(file, currentuser->userid, BADLOGINFILE);
 	if (!file_exist(file)) {
-		printf("Ã»ÓĞÈÎºÎÃÜÂëÊäÈë´íÎó¼ÇÂ¼</body></html>");
+		printf("æ²¡æœ‰ä»»ä½•å¯†ç è¾“å…¥é”™è¯¯è®°å½•</body></html>");
 		return 0;
 	}
 	if (*getparm("del") == '1') {
 		unlink(file);
-		printf("ÃÜÂëÊäÈë´íÎó¼ÇÂ¼ÒÑ±»É¾³ı<br>");
+		printf("å¯†ç è¾“å…¥é”™è¯¯è®°å½•å·²è¢«åˆ é™¤<br>");
 		printf
-		    ("<a href='#' onClick='javascript:window.close()'>¹Ø±Õ´°¿Ú</a>");
+		    ("<a href='#' onClick='javascript:window.close()'>å…³é—­çª—å£</a>");
 	} else {
-		printf("·¢ÏÖÒÔÏÂÃÜÂëÊäÈë´íÎó¼ÇÂ¼<br><pre>");
+		printf("å‘ç°ä»¥ä¸‹å¯†ç è¾“å…¥é”™è¯¯è®°å½•<br><pre>");
 		showfile(file);
 		printf("</pre>");
-		printf("<a href=bbsbadlogins?del=1>É¾³ıÃÜÂëÊäÈë´íÎó¼ÇÂ¼</a>");
+		printf("<a href=bbsbadlogins?del=1>åˆ é™¤å¯†ç è¾“å…¥é”™è¯¯è®°å½•</a>");
 	}
-	printf("<br><br><b>Îª±£Ö¤ÕÊ»§µÄ°²È«£¬¿ÉÒÔÓÃ telnet ·½Ê½µÇÂ½" MY_BBS_NAME
-	       "£¬²¢ÔÚÖ÷²Ëµ¥--&gt;¡°¹¤¾ßÏä¡±--&gt;¡°ĞŞ±à¸öÈËµµ°¸¡±¹¦ÄÜÖĞÉè¶¨½ûÖ¹µÇÂ½µÄ IP¡£</b>");
+	printf("<br><br><b>ä¸ºä¿è¯å¸æˆ·çš„å®‰å…¨ï¼Œå¯ä»¥ç”¨ telnet æ–¹å¼ç™»é™†" MY_BBS_NAME
+	       "ï¼Œå¹¶åœ¨ä¸»èœå•--&gt;â€œå·¥å…·ç®±â€--&gt;â€œä¿®ç¼–ä¸ªäººæ¡£æ¡ˆâ€åŠŸèƒ½ä¸­è®¾å®šç¦æ­¢ç™»é™†çš„ IPã€‚</b>");
 	printf("</body></html>");
 	return 0;
 }

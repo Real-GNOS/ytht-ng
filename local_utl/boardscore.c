@@ -281,8 +281,8 @@ bs_exit()
 		errlog("can't open bsstat output!");
 		exit(-1);
 	}
-	fprintf(fp, "\033[1;37mÃû´Î %-15.15s%-20.20s    %s\t%s\t%s\033[m\n",
-		"ÌÖÂÛÇøÃû³Æ", "ÖĞÎÄĞğÊö", "×òÈÕÈËÆø", "½ÏÇ°ÈÕ", "½ÏÉÏÖÜ");
+	fprintf(fp, "\033[1;37måæ¬¡ %-15.15s%-20.20s    %s\t%s\t%s\033[m\n",
+		"è®¨è®ºåŒºåç§°", "ä¸­æ–‡å™è¿°", "æ˜¨æ—¥äººæ°”", "è¾ƒå‰æ—¥", "è¾ƒä¸Šå‘¨");
 
 	buc = getdic(bsstat, sizeof (struct bscore), (void *) &data);
 	qsort(data, buc, sizeof (struct bscore), (void *) bs_cmp);
@@ -317,7 +317,7 @@ bs_exit()
 		data++;
 	}
 	fprintf(fp, "\033[1m%4d\033[m %-15.15s%-20.20s    %8d\n",
-		boards, "Average", "Æ½¾ù", count / (boards ? boards : 1));
+		boards, "Average", "å¹³å‡", count / (boards ? boards : 1));
 	fclose(fp);
 	bs_genfile(0);
 
@@ -332,8 +332,8 @@ bs_exit()
 		exit(-1);
 	}
 
-	fprintf(fp, "\033[1;37mÃû´Î %-15.15s%-20.20s    %s\t%s\t%s\033[m\n",
-		"ÌÖÂÛÇøÃû³Æ", "ÖĞÎÄĞğÊö", "×òÈÕÈËÆø", "½ÏÇ°ÈÕ", "½ÏÉÏÖÜ");
+	fprintf(fp, "\033[1;37måæ¬¡ %-15.15s%-20.20s    %s\t%s\t%s\033[m\n",
+		"è®¨è®ºåŒºåç§°", "ä¸­æ–‡å™è¿°", "æ˜¨æ—¥äººæ°”", "è¾ƒå‰æ—¥", "è¾ƒä¸Šå‘¨");
 
 	secnum = -1;
 	memset(seccount, 0, sizeof (seccount));
@@ -361,7 +361,7 @@ bs_exit()
 				}
 			}
 			fprintf(fp,
-				"\n\033[1;36m%cÇø °æÃæÔö³¤ÂÊÅÅÃû\033[m\n\n",
+				"\n\033[1;36m%cåŒº ç‰ˆé¢å¢é•¿ç‡æ’å\033[m\n\n",
 				currSec);
 			secnum++;
 			secname[secnum] = currSec;
@@ -388,7 +388,7 @@ bs_exit()
 		if (((data->score > 30000) && (percent_ystd > 6) && (percent_lstwk > 15))
 		    || ((data->score > 10000) && (percent_ystd > 9) && (percent_lstwk > 20))
 		    || ((data->score > 3000) && (percent_ystd > 15) && (percent_lstwk > 30)))
-			fprintf(fp,"\033[1;35mÍÆ¼ö£º%s°æ(%s) ½ñÈÕÈËÆø£º%7d Ôö³¤ ÈÕ£º%5.1f%%\tÖÜ£º%5.1f%%\033[m\n",
+			fprintf(fp,"\033[1;35mæ¨èï¼š%sç‰ˆ(%s) ä»Šæ—¥äººæ°”ï¼š%7d å¢é•¿ æ—¥ï¼š%5.1f%%\tå‘¨ï¼š%5.1f%%\033[m\n",
 					data->board, data->expname, data->score, 
 					percent_ystd, percent_lstwk);
 				
@@ -432,8 +432,8 @@ bs_exit()
 		}
 	}
 
-	fprintf(fp, "\n\n\n\n¸÷ÇøÈËÆøÔö³¤ÂÊÇé¿ö\n");
-	fprintf(fp, "\nÇøÃû     %-15.15s%-10.10s%-10.10s\n\n","±¾ÖÜÈËÆø","ÉÏÖÜÈËÆø","Ôö³¤ÂÊ");
+	fprintf(fp, "\n\n\n\nå„åŒºäººæ°”å¢é•¿ç‡æƒ…å†µ\n");
+	fprintf(fp, "\nåŒºå     %-15.15s%-10.10s%-10.10s\n\n","æœ¬å‘¨äººæ°”","ä¸Šå‘¨äººæ°”","å¢é•¿ç‡");
 	for (j = 0; j < MAXSUBSEC; j++) {
 		if (seccount[j] != 0) {
 			swaptmp =
@@ -445,7 +445,7 @@ bs_exit()
 	}
         percentall_ystd = (bbsallcount - bbsallcount_ystd) * 100.0 / bbsallcount;
 	percentall_lstwk = (bbsallcount - bbsallcount_lstwk) * 100.0 / bbsallcount;
-	fprintf(fp, "\n\n\nÈ«Õ¾ÈËÆø×Ü¼Æ£º %15d¡£×òÈÕÔö³¤£º %8.3f%%£¬ÉÏÖÜÔö³¤£º %8.3f%%¡£\n", 
+	fprintf(fp, "\n\n\nå…¨ç«™äººæ°”æ€»è®¡ï¼š %15dã€‚æ˜¨æ—¥å¢é•¿ï¼š %8.3f%%ï¼Œä¸Šå‘¨å¢é•¿ï¼š %8.3f%%ã€‚\n", 
 			bbsallcount, percentall_ystd, percentall_lstwk);
 	fclose(fp);
 	bbsinfo.utmpshm->mc.ave_score = count / (boards ? boards : 1);

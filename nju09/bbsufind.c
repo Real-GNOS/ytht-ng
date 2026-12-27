@@ -8,7 +8,7 @@ printkick(char *buf, int size, struct user_info *x)
 	    ((currentuser->userlevel & PERM_SYSOP
 	      || !strcmp(currentuser->userid, x->userid))))
 		    snprintf(buf, size,
-			     "<a onclick='return confirm(\"ÄãÕæµÄÒªÌß³ö¸ÃÓÃ»§Âğ?\")' href=kick?k=%s&f=%s>X</a>",
+			     "<a onclick='return confirm(\"ä½ çœŸçš„è¦è¸¢å‡ºè¯¥ç”¨æˆ·å—?\")' href=kick?k=%s&f=%s>X</a>",
 			     x->userid, x->from);
 	else
 		buf[0] = 0;
@@ -26,24 +26,24 @@ bbsufind_main()
 	check_msg();
 	changemode(LUSERS);
 	printf("<body><center>\n");
-	printf("%s -- ÔÚÏßÓÃ»§²éÑ¯ [ÔÚÏß×ÜÈËÊı: %dÈË]<hr>\n", BBSNAME,
+	printf("%s -- åœ¨çº¿ç”¨æˆ·æŸ¥è¯¢ [åœ¨çº¿æ€»äººæ•°: %däºº]<hr>\n", BBSNAME,
 	       count_online());
 	search = toupper(getparm("search")[0]);
 	limit = atoi(getparm("limit"));
 	if (limit <= 0)
 		limit = 0;
 	if (search != '*' && (search < 'A' || search > 'Z')) {
-		http_fatal("´íÎóµÄ²ÎÊı");
+		http_fatal("é”™è¯¯çš„å‚æ•°");
 	}
 	if (search == '*') {
 		if (!(currentuser->userlevel & PERM_SYSOP)) {
-			http_fatal("ÄúÎŞÈ¨Ê¹ÓÃ¸Ã²ÎÊı");
+			http_fatal("æ‚¨æ— æƒä½¿ç”¨è¯¥å‚æ•°");
 		}
-		printf("ËùÓĞÔÚÏßÊ¹ÓÃÕß<br>\n");
+		printf("æ‰€æœ‰åœ¨çº¿ä½¿ç”¨è€…<br>\n");
 	} else {
-		printf("×ÖÄ¸'%c'¿ªÍ·µÄÔÚÏßÊ¹ÓÃÕß. \n", search);
+		printf("å­—æ¯'%c'å¼€å¤´çš„åœ¨çº¿ä½¿ç”¨è€…. \n", search);
 		if (limit)
-			printf("Ç° %d Î»<br>\n", limit);
+			printf("å‰ %d ä½<br>\n", limit);
 	}
 	user = malloc(sizeof (struct user_info *) * MAXACTIVE);
 	if (!user)
@@ -65,12 +65,12 @@ bbsufind_main()
 
 	printf("<table border=1>\n");
 	printf
-	    ("<tr><td>ĞòºÅ</td><td>ÓÑ</td><td>Ê¹ÓÃÕß´úºÅ</td><td>Ê¹ÓÃÕßêÇ³Æ</td><td>À´×Ô</td><td>¶¯Ì¬</td><td>·¢´ô</td></tr>\n");
+	    ("<tr><td>åºå·</td><td>å‹</td><td>ä½¿ç”¨è€…ä»£å·</td><td>ä½¿ç”¨è€…æ˜µç§°</td><td>æ¥è‡ª</td><td>åŠ¨æ€</td><td>å‘å‘†</td></tr>\n");
 	qsort(user, total, sizeof (struct user_info *), (void *) cmpuser);
 	for (i = 0; i < total; i++) {
 		int dt = (now_t - user[i]->lasttime) / 60;
 		printf("<tr><td>%d</td>", i + 1);
-		printf("<td>%s</td>", isfriend(user[i]->userid) ? "¡Ì" : "  ");
+		printf("<td>%s</td>", isfriend(user[i]->userid) ? "âˆš" : "  ");
 		printkick(buf, sizeof (buf), user[i]);
 		printf("<td><a href=bbsqry?userid=%s>%s</a> %s</td>",
 		       user[i]->userid, user[i]->userid, buf);
@@ -80,7 +80,7 @@ bbsufind_main()
 		       user[i]->pid == 1 ? 35 : 32, user[i]->from);
 		printf("<td>%s</td>",
 		       user[i]->
-		       invisible ? "ÒşÉíÖĞ..." : ModeType(user[i]->mode));
+		       invisible ? "éšèº«ä¸­..." : ModeType(user[i]->mode));
 		if (dt == 0) {
 			printf("<td></td></tr>\n");
 		} else {
@@ -90,10 +90,10 @@ bbsufind_main()
 	}
 	free(user);
 	printf("</table>\n");
-	printf("±¾ÏîÔÚÏß: %dÈË", total2);
+	printf("æœ¬é¡¹åœ¨çº¿: %däºº", total2);
 	printf("<hr>");
 //      if (search != '*')
-//              printf("[<a href='bbsufind?search=*'>È«²¿</a>] ");
+//              printf("[<a href='bbsufind?search=*'>å…¨éƒ¨</a>] ");
 	for (i = 'A'; i <= 'Z'; i++) {
 //              if (i == search) {
 //                      printf("[%c]", i);
@@ -102,7 +102,7 @@ bbsufind_main()
 //              }
 	}
 	printf("<br>\n");
-	printf("[<a href='javascript:history.go(-1)'>·µ»Ø</a>]");
+	printf("[<a href='javascript:history.go(-1)'>è¿”å›</a>]");
 	printf("</center></body>\n");
 	http_quit();
 	return 0;

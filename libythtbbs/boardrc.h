@@ -19,19 +19,19 @@ struct onebrc_c {
 	char data[280];
 } __attribute__ ((__packed__));
 
-//brcinfo ÊÇÓÃÀ´ÔÚbrcÎÄ¼şÖĞ´æ·ÅÒ»Ğ©ÔÓÏîĞÅÏ¢µÄ, ±ÈÈçÓÃ»§ÉÏ´ÎËùµã»÷µÄ·ÖÀàÌÖÂÛÇø
-//brcinfo½«¸½¼ÓÔÚonebrc_cµÄdata¶ÎÖĞ, Ç°Ãæ¸½¼Ó"#INFO"×Ö·û´®, ËùÒÔÕâ¸ö½á¹¹ÌåÒªĞ¡
-//ÓÚsizeof(onebrc_c->data)-6
+//brcinfo æ˜¯ç”¨æ¥åœ¨brcæ–‡ä»¶ä¸­å­˜æ”¾ä¸€äº›æ‚é¡¹ä¿¡æ¯çš„, æ¯”å¦‚ç”¨æˆ·ä¸Šæ¬¡æ‰€ç‚¹å‡»çš„åˆ†ç±»è®¨è®ºåŒº
+//brcinfoå°†é™„åŠ åœ¨onebrc_cçš„dataæ®µä¸­, å‰é¢é™„åŠ "#INFO"å­—ç¬¦ä¸², æ‰€ä»¥è¿™ä¸ªç»“æ„ä½“è¦å°
+//äºsizeof(onebrc_c->data)-6
 struct brcinfo {
-	unsigned char mybrdmode:1;	//WWWÔ¤¶¨¿´°æÊÇ·ñÓÃÓ¢ÎÄÏÔÊ¾, 0 ÖĞÎÄ; 1 ÖĞÎÄ
-	unsigned char linkmode:1;	//ÊÇ·ñ²»Ê¶±ğÁ¬½Ó, 0 Ê¶±ğ; 1 ²»Ê¶±ğ
-	unsigned char defmode:1;	//WWW°æÃæÎÄÕÂÁĞ±í·½Ê½, 0 ÆÕÍ¨; 1 Ö÷Ìâ
+	unsigned char mybrdmode:1;	//WWWé¢„å®šçœ‹ç‰ˆæ˜¯å¦ç”¨è‹±æ–‡æ˜¾ç¤º, 0 ä¸­æ–‡; 1 ä¸­æ–‡
+	unsigned char linkmode:1;	//æ˜¯å¦ä¸è¯†åˆ«è¿æ¥, 0 è¯†åˆ«; 1 ä¸è¯†åˆ«
+	unsigned char defmode:1;	//WWWç‰ˆé¢æ–‡ç« åˆ—è¡¨æ–¹å¼, 0 æ™®é€š; 1 ä¸»é¢˜
 	unsigned char nouse:5;
 	unsigned char wwwstyle;
 	unsigned char t_lines;
-	char lastsec[4];		//ÉÏ´ÎWWWÑ¡ÔñµÄ´óÇø
+	char lastsec[4];		//ä¸Šæ¬¡WWWé€‰æ‹©çš„å¤§åŒº
 	char myclass[24];
-	char myclasstitle[13];		//Èç¹ûÎª""ÔòÏÔÊ¾Îª°æÃæ±êÌâ
+	char myclasstitle[13];		//å¦‚æœä¸º""åˆ™æ˜¾ç¤ºä¸ºç‰ˆé¢æ ‡é¢˜
 } __attribute__ ((__packed__));
 
 struct allbrc {

@@ -53,16 +53,16 @@ postInvite(char *userid, char *inviter)
 	if (tmpu.extralife5 + 10 < tmpu.extralife5) {
 		tmpu.extralife5 = 255;
 		snprintf(buf, sizeof (buf),
-			 "ÄúÑûÇëµÄ %s ÒÑ¾­×¢²áÁË£¬ÓÃ»§ÃûÎª %s¡£"
-			 "ÄúµÄ¸½¼ÓÉúÃüÖµ´ïµ½ÉÏÏŞ£¡", getparm("name"), userid);
+			 "æ‚¨é‚€è¯·çš„ %s å·²ç»æ³¨å†Œäº†ï¼Œç”¨æˆ·åä¸º %sã€‚"
+			 "æ‚¨çš„é™„åŠ ç”Ÿå‘½å€¼è¾¾åˆ°ä¸Šé™ï¼", getparm("name"), userid);
 	} else {
 		tmpu.extralife5 += 10;
 		snprintf(buf, sizeof (buf),
-			 "ÄúÑûÇëµÄ %s ÒÑ¾­×¢²áÁË£¬ÓÃ»§ÃûÎª %s£¬"
-			 "ÄúµÄÉúÃüÖµÉÏÕÇ 50 µã£¡", getparm("name"), userid);
+			 "æ‚¨é‚€è¯·çš„ %s å·²ç»æ³¨å†Œäº†ï¼Œç”¨æˆ·åä¸º %sï¼Œ"
+			 "æ‚¨çš„ç”Ÿå‘½å€¼ä¸Šæ¶¨ 50 ç‚¹ï¼", getparm("name"), userid);
 	}
 	updateuserec(&tmpu, 0);
-	system_mail_buf(buf, strlen(buf), x->userid, "ÄúµÄÅóÓÑ×¢²áÁË", userid);
+	system_mail_buf(buf, strlen(buf), x->userid, "æ‚¨çš„æœ‹å‹æ³¨å†Œäº†", userid);
 	return 0;
 }
 
@@ -72,7 +72,7 @@ checkRegPass(char *iregpass, const char *userid)
 	struct MD5Context mdc;
 	unsigned int regmd5[4];
 	char regpass[5];
-	//¼ÇÂ¼ĞÂ ID µÄĞÅÏ¢...
+	//è®°å½•æ–° ID çš„ä¿¡æ¯...
 	MD5Init(&mdc);
 	MD5Update(&mdc, (void *) (&bbsinfo.ucachehashshm->regkey),
 		  sizeof (int) * 4);
@@ -92,12 +92,12 @@ checkRegPass(char *iregpass, const char *userid)
 		regmd5[2] % 10, regmd5[3] % 10);
 	if (strcmp(regpass, iregpass))
 //                     errlog("%s regpass:%s iregpass:%s", x.userid, regpass, iregpass);
-		//ÑéÖ¤Âë´íÎó
+		//éªŒè¯ç é”™è¯¯
 		return -1;
 	if (now_t - bbsinfo.ucachehashshm->keytime > 300) {
 //              errlog("too long time %d",
 //                     (int)(now_t - bbsinfo.ucachehashshm->keytime));
-		//http_fatal("ÑéÖ¤Âë¹ıÆÚ£¬·¢´ôÌ«¾ÃÁË°É");
+		//http_fatal("éªŒè¯ç è¿‡æœŸï¼Œå‘å‘†å¤ªä¹…äº†å§");
 		return -2;
 	}
 	return 0;
@@ -141,52 +141,52 @@ bbsdoreg_main()
 	}
 
 	if (!goodgbid(x.userid))
-		http_fatal("ÕÊºÅÖ»ÄÜÓÉÓ¢ÎÄ×ÖÄ¸ºÍ±ê×¼ºº×Ö×é³É");
+		http_fatal("å¸å·åªèƒ½ç”±è‹±æ–‡å­—æ¯å’Œæ ‡å‡†æ±‰å­—ç»„æˆ");
 	if (strlen(x.userid) < 2)
-		http_fatal("ÕÊºÅ³¤¶ÈÌ«¶Ì(2-12×Ö·û)");
+		http_fatal("å¸å·é•¿åº¦å¤ªçŸ­(2-12å­—ç¬¦)");
 	if (strlen(pass1) < 4)
-		http_fatal("ÃÜÂëÌ«¶Ì(ÖÁÉÙ4×Ö·û)");
+		http_fatal("å¯†ç å¤ªçŸ­(è‡³å°‘4å­—ç¬¦)");
 	if (strcmp(pass1, pass2))
-		http_fatal("Á½´ÎÊäÈëµÄÃÜÂë²»Ò»ÖÂ, ÇëÈ·ÈÏÃÜÂë");
+		http_fatal("ä¸¤æ¬¡è¾“å…¥çš„å¯†ç ä¸ä¸€è‡´, è¯·ç¡®è®¤å¯†ç ");
 	if (strlen(x.username) < 2)
-		http_fatal("ÇëÊäÈëêÇ³Æ(êÇ³Æ³¤¶ÈÖÁÉÙ2¸ö×Ö·û)");
+		http_fatal("è¯·è¾“å…¥æ˜µç§°(æ˜µç§°é•¿åº¦è‡³å°‘2ä¸ªå­—ç¬¦)");
 	if (strlen(xdata.realname) < 4)
-		http_fatal("ÇëÊäÈëĞÕÃû(ÇëÓÃÖĞÎÄ, ÖÁÉÙ2¸ö×Ö)");
+		http_fatal("è¯·è¾“å…¥å§“å(è¯·ç”¨ä¸­æ–‡, è‡³å°‘2ä¸ªå­—)");
 	if (!emailcheck && !invited) {
 		if (strlen(dept) < 14)
 			http_fatal
-			    ("Ñ§Ğ£Ïµ¼¶»ò¹¤×÷µ¥Î»µÄÃû³Æ³¤¶ÈÖÁÉÙÒª14¸ö×Ö·û(»ò7¸öºº×Ö)");
+			    ("å­¦æ ¡ç³»çº§æˆ–å·¥ä½œå•ä½çš„åç§°é•¿åº¦è‡³å°‘è¦14ä¸ªå­—ç¬¦(æˆ–7ä¸ªæ±‰å­—)");
 		if (strlen(xdata.address) < 16)
-			http_fatal("Í¨Ñ¶µØÖ·³¤¶ÈÖÁÉÙÒª16¸ö×Ö·û(»ò8¸öºº×Ö)");
+			http_fatal("é€šè®¯åœ°å€é•¿åº¦è‡³å°‘è¦16ä¸ªå­—ç¬¦(æˆ–8ä¸ªæ±‰å­—)");
 	}
 	if (badstr(x.passwd) || badstr(x.username)
 	    || badstr(xdata.realname))
-		http_fatal("ÄúµÄ×¢²áµ¥ÖĞº¬ÓĞ·Ç·¨×Ö·û (ÃÜÂë¡¢êÇ³Æ¡¢ÕæÊµĞÕÃû)");
+		http_fatal("æ‚¨çš„æ³¨å†Œå•ä¸­å«æœ‰éæ³•å­—ç¬¦ (å¯†ç ã€æ˜µç§°ã€çœŸå®å§“å)");
 	if (badstr(xdata.address) || badstr(xdata.email))
-		http_fatal("ÄúµÄ×¢²áµ¥ÖĞº¬ÓĞ·Ç·¨×Ö·û (Í¨Ñ¶µØÖ·¡¢email)");
+		http_fatal("æ‚¨çš„æ³¨å†Œå•ä¸­å«æœ‰éæ³•å­—ç¬¦ (é€šè®¯åœ°å€ã€email)");
 	if (is_bad_id(x.userid))
-		http_fatal("²»ÑÅÕÊºÅ»ò½ûÖ¹×¢²áµÄid, ÇëÖØĞÂÑ¡Ôñ");
+		http_fatal("ä¸é›…å¸å·æˆ–ç¦æ­¢æ³¨å†Œçš„id, è¯·é‡æ–°é€‰æ‹©");
 	if ((emailcheck || invited) && !trustEmail(xdata.email)) {
 		//... is it in the range?
 		printf
-		    ("ËùÌá¹©µÄ email ²»ÔÚÏµÍ³ÈÏ¶¨·¶Î§£¬»òÕß±»±ğµÄ×¢²á ID Ê¹ÓÃ¹ı¡£");
-		http_fatal("ÇëÖØĞÂÑ¡Ôñ email£¬»òÕßÊ¹ÓÃÈË¹¤×¢²á¡£\n");
+		    ("æ‰€æä¾›çš„ email ä¸åœ¨ç³»ç»Ÿè®¤å®šèŒƒå›´ï¼Œæˆ–è€…è¢«åˆ«çš„æ³¨å†Œ ID ä½¿ç”¨è¿‡ã€‚");
+		http_fatal("è¯·é‡æ–°é€‰æ‹© emailï¼Œæˆ–è€…ä½¿ç”¨äººå·¥æ³¨å†Œã€‚\n");
 	}
 	if (emailcheck && strcasecmp(xdata.email, strtrim(getparm("email2")))) {
-		printf("Á½´ÎÌîĞ´µÄ email µØÖ·²»Ò»ÖÂ¡£");
-		http_fatal("ÇëÖØĞÂÌîĞ´ email µØÖ·¡£");
+		printf("ä¸¤æ¬¡å¡«å†™çš„ email åœ°å€ä¸ä¸€è‡´ã€‚");
+		http_fatal("è¯·é‡æ–°å¡«å†™ email åœ°å€ã€‚");
 	}
 	if (invited && !verifyInvite(xdata.email)) {
 		printf
-		    ("Ã»ÓĞÕÒµ½ÏàÓ¦µÄÑûÇë¼ÍÂ¼£¬ÇëÊ¹ÓÃ<a href=bbsemailreg>ÆÕÍ¨×¢²á·½Ê½</a>");
+		    ("æ²¡æœ‰æ‰¾åˆ°ç›¸åº”çš„é‚€è¯·çºªå½•ï¼Œè¯·ä½¿ç”¨<a href=bbsemailreg>æ™®é€šæ³¨å†Œæ–¹å¼</a>");
 		return 0;
 	}
-	//¼ÇÂ¼ĞÂ ID µÄĞÅÏ¢...
+	//è®°å½•æ–° ID çš„ä¿¡æ¯...
 	switch (checkRegPass(iregpass, x.userid)) {
 	case -1:
-		http_fatal("ÑéÖ¤Âë´íÎó");
+		http_fatal("éªŒè¯ç é”™è¯¯");
 	case -2:
-		http_fatal("ÑéÖ¤Âë¹ıÆÚ£¬·¢´ôÌ«¾ÃÁË°É");
+		http_fatal("éªŒè¯ç è¿‡æœŸï¼Œå‘å‘†å¤ªä¹…äº†å§");
 	default:
 		break;
 	}
@@ -203,18 +203,18 @@ bbsdoreg_main()
 	x.flags[0] = CURSOR_FLAG | PAGER_FLAG;
 	switch (insertuserec(&x)) {
 	case -1:
-		http_fatal("ÎŞ·¨×¢²á£¬¿ÉÄÜÔ­Òò£º×¢²áÓÃ»§ÒÑ´ïÉÏÏŞ");
+		http_fatal("æ— æ³•æ³¨å†Œï¼Œå¯èƒ½åŸå› ï¼šæ³¨å†Œç”¨æˆ·å·²è¾¾ä¸Šé™");
 		break;
 	case 0:
 		r = user_registered(x.userid);
 		if (r > 0)
-			http_fatal("´ËÕÊºÅÒÑ¾­ÓĞÈËÊ¹ÓÃ,ÇëÖØĞÂÑ¡Ôñ¡£");
+			http_fatal("æ­¤å¸å·å·²ç»æœ‰äººä½¿ç”¨,è¯·é‡æ–°é€‰æ‹©ã€‚");
 		else if (r < 0)
 			http_fatal
-			    ("´ËÕÊºÅ¸Õ¸ÕËÀÍö´ıÇåÀí£¬ÇëÃ÷ÌìÔÙ×¢²á£¬»òÖØĞÂÑ¡Ôñid");
+			    ("æ­¤å¸å·åˆšåˆšæ­»äº¡å¾…æ¸…ç†ï¼Œè¯·æ˜å¤©å†æ³¨å†Œï¼Œæˆ–é‡æ–°é€‰æ‹©id");
 		else {
 			errlog("www reg error: %s", x.userid);
-			http_fatal("ÄÚ²¿´íÎó");
+			http_fatal("å†…éƒ¨é”™è¯¯");
 		}
 		break;
 	}
@@ -231,7 +231,7 @@ bbsdoreg_main()
 		fp = fopen(filename, "w");
 		if (!fp) {
 			errlog("can't open %s", filename);
-			http_fatal("ÄÚ²¿´íÎó");
+			http_fatal("å†…éƒ¨é”™è¯¯");
 		}
 		fprintf(fp, "firstlogin %ld\n", now_t);
 		fprintf(fp, "realname %s\n", xdata.realname);
@@ -249,7 +249,7 @@ bbsdoreg_main()
 	}
 
 	if (!emailcheck && !invited) {
-		//¼ÇÂ¼×¢²áµ¥...
+		//è®°å½•æ³¨å†Œå•...
 		lockfd = openlockfile(".lock_new_register", O_RDONLY, LOCK_EX);
 		fp = fopen("new_register", "a");
 		if (fp) {
@@ -268,36 +268,36 @@ bbsdoreg_main()
 		close(lockfd);
 	}
 	printf("<div class=line></div><div class=content0>\n");
-	printf("<p>Ç×°®µÄĞÂÊ¹ÓÃÕß£¬ÄúºÃ£¡");
-	printf("»¶Ó­¹âÁÙ±¾Õ¾, ÄúµÄĞÂÕÊºÅ <b>%s</b> ÒÑ¾­³É¹¦±»µÇ¼ÇÁË¡£", x.userid);
-	printf("ÄúÄ¿Ç°ÓµÓĞ±¾Õ¾»ù±¾µÄÈ¨ÏŞ, °üÀ¨ÔÄ¶ÁÎÄÕÂ¡¢»·¹ËËÄ·½¡¢½ÓÊÕË½ÈËĞÅ¼ş¡¢½ÓÊÕËûÈËµÄÏûÏ¢¡¢½øÈëÁÄÌìÊÒµÈµÈ¡£");
+	printf("<p>äº²çˆ±çš„æ–°ä½¿ç”¨è€…ï¼Œæ‚¨å¥½ï¼");
+	printf("æ¬¢è¿å…‰ä¸´æœ¬ç«™, æ‚¨çš„æ–°å¸å· <b>%s</b> å·²ç»æˆåŠŸè¢«ç™»è®°äº†ã€‚", x.userid);
+	printf("æ‚¨ç›®å‰æ‹¥æœ‰æœ¬ç«™åŸºæœ¬çš„æƒé™, åŒ…æ‹¬é˜…è¯»æ–‡ç« ã€ç¯é¡¾å››æ–¹ã€æ¥æ”¶ç§äººä¿¡ä»¶ã€æ¥æ”¶ä»–äººçš„æ¶ˆæ¯ã€è¿›å…¥èŠå¤©å®¤ç­‰ç­‰ã€‚");
 	if (invited) {
-		printf("²¢ÇÒÄú¿ÉÒÔ·¢±íÎÄÕÂ²ÎÓëÌÖÂÛ¡£");
+		printf("å¹¶ä¸”æ‚¨å¯ä»¥å‘è¡¨æ–‡ç« å‚ä¸è®¨è®ºã€‚");
 	} else {
 		printf
-		    ("µ±ÄúÍ¨¹ı±¾Õ¾µÄÉí·İÈ·ÈÏÊÖĞøÖ®ºó£¬Äú»¹»á»ñµÃ¸ü¶àµÄÈ¨ÏŞ¡£");
+		    ("å½“æ‚¨é€šè¿‡æœ¬ç«™çš„èº«ä»½ç¡®è®¤æ‰‹ç»­ä¹‹åï¼Œæ‚¨è¿˜ä¼šè·å¾—æ›´å¤šçš„æƒé™ã€‚");
 	}
 	printf("</p>");
 	if (!emailcheck && !invited) {
-		printf("<p>Ä¿Ç°ÄúµÄ×¢²áµ¥ÒÑ¾­±»Ìá½»µÈ´ıÉóÔÄ¡£Ò»°ãÇé¿ö 24 Ğ¡Ê±"
-			"ÒÔÄÚ¾Í»áÓĞ´ğ¸´£¬ÇëÄÍĞÄµÈ´ı¡£Í¬Ê±ÇëÁôÒâÄúµÄÕ¾ÄÚĞÅÏä¡£</p>");
+		printf("<p>ç›®å‰æ‚¨çš„æ³¨å†Œå•å·²ç»è¢«æäº¤ç­‰å¾…å®¡é˜…ã€‚ä¸€èˆ¬æƒ…å†µ 24 å°æ—¶"
+			"ä»¥å†…å°±ä¼šæœ‰ç­”å¤ï¼Œè¯·è€å¿ƒç­‰å¾…ã€‚åŒæ—¶è¯·ç•™æ„æ‚¨çš„ç«™å†…ä¿¡ç®±ã€‚</p>");
 	} else if (emailcheck) {
-		printf("<p><b>Email È·ÈÏĞÅÒÑ¾­·¢Íù %s£¬"
-			"<font class=red>Çë²éÔÄ¸ÃĞÅÏä£¬²¢»Ø¸´¸ÃÈ·ÈÏĞÅ£¬</font>"
-			"Äú¾Í¿ÉÒÔÔÚ±¾Õ¾·¢±íÎÄÕÂ¡¢²ÎÓëÌÖÂÛÁË¡£"
-		       "Èç¹ûÊÕ²»µ½È·ÈÏĞÅ£¬ÇëÌîĞ´×ó±ß²Ëµ¥ÖĞµÄ×¢²áµ¥¡£</b></p>",
+		printf("<p><b>Email ç¡®è®¤ä¿¡å·²ç»å‘å¾€ %sï¼Œ"
+			"<font class=red>è¯·æŸ¥é˜…è¯¥ä¿¡ç®±ï¼Œå¹¶å›å¤è¯¥ç¡®è®¤ä¿¡ï¼Œ</font>"
+			"æ‚¨å°±å¯ä»¥åœ¨æœ¬ç«™å‘è¡¨æ–‡ç« ã€å‚ä¸è®¨è®ºäº†ã€‚"
+		       "å¦‚æœæ”¶ä¸åˆ°ç¡®è®¤ä¿¡ï¼Œè¯·å¡«å†™å·¦è¾¹èœå•ä¸­çš„æ³¨å†Œå•ã€‚</b></p>",
 		       xdata.email);
 	}
-	printf("Èç¹ûÄúÓĞÈÎºÎÒÉÎÊ£¬¿ÉÒÔÈ¥ BBSHelp (BBSÇóÖú) °æ·¢ÎÄÇóÖú¡£\n\n"
+	printf("å¦‚æœæ‚¨æœ‰ä»»ä½•ç–‘é—®ï¼Œå¯ä»¥å» BBSHelp (BBSæ±‚åŠ©) ç‰ˆå‘æ–‡æ±‚åŠ©ã€‚\n\n"
 	       "</div><div class=line></div>");
-	printf("<hr><br>ÄúµÄ»ù±¾×ÊÁÏÈçÏÂ:<br>\n");
+	printf("<hr><br>æ‚¨çš„åŸºæœ¬èµ„æ–™å¦‚ä¸‹:<br>\n");
 	printf("<table border=1 width=400>");
-	printf("<tr><td>ÕÊºÅÎ»ÖÃ: <td>%d\n", getuser(x.userid, NULL));
-	printf("<tr><td>Ê¹ÓÃÕß´úºÅ: <td>%s (%s)\n", x.userid, x.username);
-	printf("<tr><td>ĞÕ  Ãû: <td>%s<br>\n", xdata.realname);
-	printf("<tr><td>êÇ  ³Æ: <td>%s<br>\n", x.username);
-	printf("<tr><td>ÉÏÕ¾Î»ÖÃ: <td>%s<br>\n", inet_ntoa(from_addr));
-	printf("<tr><td>µç×ÓÓÊ¼ş: <td>%s<br></table><br>\n", xdata.email);
+	printf("<tr><td>å¸å·ä½ç½®: <td>%d\n", getuser(x.userid, NULL));
+	printf("<tr><td>ä½¿ç”¨è€…ä»£å·: <td>%s (%s)\n", x.userid, x.username);
+	printf("<tr><td>å§“  å: <td>%s<br>\n", xdata.realname);
+	printf("<tr><td>æ˜µ  ç§°: <td>%s<br>\n", x.username);
+	printf("<tr><td>ä¸Šç«™ä½ç½®: <td>%s<br>\n", inet_ntoa(from_addr));
+	printf("<tr><td>ç”µå­é‚®ä»¶: <td>%s<br></table><br>\n", xdata.email);
 	newcomer(&x, words);
 	tracelog("%s newaccount %d %s www", x.userid, getuser(x.userid, NULL),
 		 realfromhost);
@@ -307,7 +307,7 @@ bbsdoreg_main()
 	tracelog("%s enter %s www %s", x.userid, realfromhost, ptr);
 	printf
 	    ("<center><form><input type=button onclick="
-	     "'top.location.href=\"%s\";' value=ÏÖÔÚ½øÈë" MY_BBS_ID
+	     "'top.location.href=\"%s\";' value=ç°åœ¨è¿›å…¥" MY_BBS_ID
 	     "></form></center></body>\n", ub);
 	return 0;
 }
@@ -329,13 +329,13 @@ newcomer(struct userec *x, char *words)
 	char filename[80];
 	sprintf(filename, "bbstmpfs/tmp/%d.tmp", thispid);
 	fp = fopen(filename, "w");
-	fprintf(fp, "´ó¼ÒºÃ, \n\n");
-	fprintf(fp, "ÎÒÊÇ %s(%s), À´×Ô %s\n", x->userid, x->username, fromhost);
-	fprintf(fp, "½ñÌì³õÀ´´ËµØ±¨µ½, Çë´ó¼Ò¶à¶àÖ¸½Ì.\n\n");
-	fprintf(fp, "×ÔÎÒ½éÉÜ:\n\n");
+	fprintf(fp, "å¤§å®¶å¥½, \n\n");
+	fprintf(fp, "æˆ‘æ˜¯ %s(%s), æ¥è‡ª %s\n", x->userid, x->username, fromhost);
+	fprintf(fp, "ä»Šå¤©åˆæ¥æ­¤åœ°æŠ¥åˆ°, è¯·å¤§å®¶å¤šå¤šæŒ‡æ•™.\n\n");
+	fprintf(fp, "è‡ªæˆ‘ä»‹ç»:\n\n");
 	fprintf(fp, "%s", words);
 	fclose(fp);
-	post_article("newcomers", "WWWĞÂÊÖÉÏÂ·", filename, x->userid,
+	post_article("newcomers", "WWWæ–°æ‰‹ä¸Šè·¯", filename, x->userid,
 		     x->username, fromhost, -1, 0, 0, x->userid, -1);
 	unlink(filename);
 }

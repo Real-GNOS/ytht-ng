@@ -18,40 +18,40 @@ bbsccc_main()
 	filetime = atoi(file + 2);
 	strsncpy(target, getparm("target"), 30);
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜ½øĞĞ±¾Ïî²Ù×÷");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½è¿›è¡Œæœ¬é¡¹æ“ä½œ");
 	if (!(brd1 = getboard(board)))
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	changemode(POSTING);
 	sprintf(dir, "boards/%s/.DIR", board);
 	ret = get_fileheader_records(dir, filetime, NA_INDEX, 1, &x, &ent, 1);
 	if (ret == -1)
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
-	printf("<center>%s -- ×ªÔØÎÄÕÂ [Ê¹ÓÃÕß: %s]<hr>\n", BBSNAME,
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
+	printf("<center>%s -- è½¬è½½æ–‡ç«  [ä½¿ç”¨è€…: %s]<hr>\n", BBSNAME,
 	       currentuser->userid);
 	if (target[0]) {
 		brd = getboard(target);
 		if (brd == 0)
-			http_fatal("´íÎóµÄÌÖÂÛÇøÃû³Æ»òÄãÃ»ÓĞÔÚ¸Ã°æ·¢ÎÄµÄÈ¨ÏŞ");
+			http_fatal("é”™è¯¯çš„è®¨è®ºåŒºåç§°æˆ–ä½ æ²¡æœ‰åœ¨è¯¥ç‰ˆå‘æ–‡çš„æƒé™");
 		if (!has_post_perm(currentuser, brd))
-			http_fatal("´íÎóµÄÌÖÂÛÇøÃû³Æ»òÄãÃ»ÓĞÔÚ¸Ã°æ·¢ÎÄµÄÈ¨ÏŞ");
+			http_fatal("é”™è¯¯çš„è®¨è®ºåŒºåç§°æˆ–ä½ æ²¡æœ‰åœ¨è¯¥ç‰ˆå‘æ–‡çš„æƒé™");
 		if (noadm4political(target))
 			http_fatal
-			    ("¶Ô²»Æğ,ÒòÎªÃ»ÓĞ°æÃæ¹ÜÀíÈËÔ±ÔÚÏß,±¾°æÔİÊ±·â±Õ.");
+			    ("å¯¹ä¸èµ·,å› ä¸ºæ²¡æœ‰ç‰ˆé¢ç®¡ç†äººå‘˜åœ¨çº¿,æœ¬ç‰ˆæš‚æ—¶å°é—­.");
 		return do_ccc(&x, brd1, brd);
 	}
 	printf("<table><tr><td>\n");
-	printf("<font color=red>×ªÌù·¢ÎÄ×¢ÒâÊÂÏî:<br>\n");
+	printf("<font color=red>è½¬è´´å‘æ–‡æ³¨æ„äº‹é¡¹:<br>\n");
 	printf
-	    ("±¾Õ¾¹æ¶¨Í¬ÑùÄÚÈİµÄÎÄÕÂÑÏ½ûÔÚ 6 ¸ö»ò 6 ¸öÒÔÉÏÌÖÂÛÇøÄÚÖØ¸´·¢±í¡£");
-	printf("Î¥Õß½«±»·â½ûÔÚ±¾Õ¾·¢ÎÄµÄÈ¨Àû<br><br></font>\n");
-	printf("ÎÄÕÂ±êÌâ: %s<br>\n", nohtml(x.title));
-	printf("ÎÄÕÂ×÷Õß: %s<br>\n", fh2owner(&x));
-	printf("Ô­ÌÖÂÛÇø: %s<br>\n", board);
+	    ("æœ¬ç«™è§„å®šåŒæ ·å†…å®¹çš„æ–‡ç« ä¸¥ç¦åœ¨ 6 ä¸ªæˆ– 6 ä¸ªä»¥ä¸Šè®¨è®ºåŒºå†…é‡å¤å‘è¡¨ã€‚");
+	printf("è¿è€…å°†è¢«å°ç¦åœ¨æœ¬ç«™å‘æ–‡çš„æƒåˆ©<br><br></font>\n");
+	printf("æ–‡ç« æ ‡é¢˜: %s<br>\n", nohtml(x.title));
+	printf("æ–‡ç« ä½œè€…: %s<br>\n", fh2owner(&x));
+	printf("åŸè®¨è®ºåŒº: %s<br>\n", board);
 	printf("<form action=bbsccc method=post>\n");
 	printf("<input type=hidden name=board value=%s>", board);
 	printf("<input type=hidden name=file value=%s>", file);
-	printf("×ªÔØµ½ <input name=target size=30 maxlength=30> ÌÖÂÛÇø. ");
-	printf("<input type=submit value=È·¶¨></form>");
+	printf("è½¬è½½åˆ° <input name=target size=30 maxlength=30> è®¨è®ºåŒº. ");
+	printf("<input type=submit value=ç¡®å®š></form>");
 	return 0;
 }
 
@@ -68,24 +68,24 @@ do_ccc(struct fileheader *x, struct boardmem *brd1, struct boardmem *brd)
 	strcpy(board, brd1->header.filename);
 	sprintf(path, "boards/%s/%s", board, fh2fname(x));
 	if (brd->header.flag & IS1984_FLAG)
-		http_fatal("¸Ã°æÃæ½ûÖ¹×ªÔØ");
+		http_fatal("è¯¥ç‰ˆé¢ç¦æ­¢è½¬è½½");
 	hide1 = hideboard_x(brd1);
 	hide2 = hideboard_x(brd);
 	if (hide1 && !hide2)
-		http_fatal("·Ç·¨×ªÔØ");
+		http_fatal("éæ³•è½¬è½½");
 	fp = fopen(path, "r");
 	if (fp == 0)
-		http_fatal("ÎÄ¼şÄÚÈİÒÑ¶ªÊ§, ÎŞ·¨×ªÔØ");
+		http_fatal("æ–‡ä»¶å†…å®¹å·²ä¸¢å¤±, æ— æ³•è½¬è½½");
 	sprintf(path2, "bbstmpfs/tmp/%d.tmp", thispid);
 	fp2 = fopen(path2, "w");
 	for (i = 0; i < 3; i++)
 		if (fgets(buf, 256, fp) == 0)
 			break;
 	fprintf(fp2,
-		"\033[m\033[1m¡¾ ÒÔÏÂÎÄ×Ö×ªÔØ×Ô \033[32m%s \033[m\033[1mÌÖÂÛÇø ¡¿\n",
-		hide1 ? "Òş²Ø" : board);
+		"\033[m\033[1mã€ ä»¥ä¸‹æ–‡å­—è½¬è½½è‡ª \033[32m%s \033[m\033[1mè®¨è®ºåŒº ã€‘\n",
+		hide1 ? "éšè—" : board);
 	fprintf(fp2,
-		"\033[m\033[1m¡¾ Ô­ÎÄÓÉ \033[32m%s \033[m\033[1mÓÚ \033[0m%s\033[1m ·¢±í ¡¿\033[m\n",
+		"\033[m\033[1mã€ åŸæ–‡ç”± \033[32m%s \033[m\033[1mäº \033[0m%s\033[1m å‘è¡¨ ã€‘\033[m\n",
 		fh2owner(x), Ctime(x->filetime));
 	while (1) {
 		retv = fread(buf, 1, sizeof (buf), fp);
@@ -95,10 +95,10 @@ do_ccc(struct fileheader *x, struct boardmem *brd1, struct boardmem *brd)
 	}
 	fclose(fp);
 	fclose(fp2);
-	if (!strncmp(x->title, "[×ªÔØ]", 6)) {
+	if (!strncmp(x->title, "[è½¬è½½]", 6)) {
 		strsncpy(title, x->title, sizeof (title));
 	} else {
-		sprintf(title, "[×ªÔØ] %.55s", x->title);
+		sprintf(title, "[è½¬è½½] %.55s", x->title);
 	}
 	sprintf(tmpfn, "bbstmpfs/tmp/filter.%s.%d", currentuser->userid,
 		thispid);
@@ -107,7 +107,7 @@ do_ccc(struct fileheader *x, struct boardmem *brd1, struct boardmem *brd)
 	if (dofilter(title, tmpfn, 2)) {
 #ifdef POST_WARNING
 		char mtitle[256];
-		sprintf(mtitle, "[×ªÔØ±¨¾¯] %s %.60s", board, title);
+		sprintf(mtitle, "[è½¬è½½æŠ¥è­¦] %s %.60s", board, title);
 		mail_file(path2, "delete", mtitle, currentuser->userid);
 		updatelastpost("deleterequest");
 #endif
@@ -118,7 +118,7 @@ do_ccc(struct fileheader *x, struct boardmem *brd1, struct boardmem *brd)
 		     currentuser->username, fromhost, -1, mark, 0,
 		     currentuser->userid, -1);
 	unlink(path2);
-	printf("'%s' ÒÑ×ªÌùµ½ %s °æ.<br>\n", nohtml(title), board2);
-	printf("[<a href='javascript:history.go(-2)'>·µ»Ø</a>]");
+	printf("'%s' å·²è½¬è´´åˆ° %s ç‰ˆ.<br>\n", nohtml(title), board2);
+	printf("[<a href='javascript:history.go(-2)'>è¿”å›</a>]");
 	return 0;
 }

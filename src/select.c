@@ -1,5 +1,5 @@
 /*
-	—°‘Ò¡–±ÌµƒÕ®”√Ω”ø⁄
+	ÈÄâÊã©ÂàóË°®ÁöÑÈÄöÁî®Êé•Âè£
 	KCN 2002.07.27
 */
 #include "bbs.h"
@@ -138,7 +138,7 @@ static int select_change(struct _select_def *conf, int new_pos)
     }
     if (conf->flag & LF_MULTIPAGE) {
         if (new_pos<conf->page_pos || new_pos>=conf->page_pos+conf->item_per_page)
-        { /*–Ë“™ªª“≥¡À*/
+        { /*ÈúÄË¶ÅÊç¢È°µ‰∫Ü*/
             conf->page_pos=((new_pos-1)/conf->item_per_page)*conf->item_per_page+1;
             conf->pos = new_pos;
             return SHOW_DIRCHANGE;
@@ -159,8 +159,8 @@ static int select_change(struct _select_def *conf, int new_pos)
             outns(conf->prompt, pre_len);
         }
     }
-    /* »Áπ˚ «∏ﬂ¡¡µƒ—°‘Ò∑Ω Ω£¨–Ë“™«Â≥˝‘≠¿¥µƒ––*/
-    /* ∫Õ÷ÿªÊ–¬––*/
+    /* Â¶ÇÊûúÊòØÈ´ò‰∫ÆÁöÑÈÄâÊã©ÊñπÂºèÔºåÈúÄË¶ÅÊ∏ÖÈô§ÂéüÊù•ÁöÑË°å*/
+    /* ÂíåÈáçÁªòÊñ∞Ë°å*/
     old_pos=conf->pos;
     conf->pos = new_pos;
     if (conf->flag & LF_HILIGHTSEL) {
@@ -182,10 +182,10 @@ static int do_select_internal(struct _select_def *conf, int key)
 {
     int ret = SHOW_CONTINUE;
 
-    if (!(conf->flag & LF_INITED)) { /*≥ı ºªØπ§◊˜*/
+    if (!(conf->flag & LF_INITED)) { /*ÂàùÂßãÂåñÂ∑•‰Ωú*/
         if (conf->flag & LF_NUMSEL)
             conf->tmpnum=-1;
-        if (conf->on_size) { //≥ı ºªØΩÁ√Ê
+        if (conf->on_size) { //ÂàùÂßãÂåñÁïåÈù¢
             (*conf->on_size)(conf);
         }
         if (conf->get_data)
@@ -206,7 +206,7 @@ static int do_select_internal(struct _select_def *conf, int key)
     if (key == KEY_INIT)
         return SHOW_CONTINUE;
 
-    /*»Áπ˚∂®“Â¡À‘§¥¶¿Ìº¸,ƒ«√¥÷¥––÷Æ*/
+    /*Â¶ÇÊûúÂÆö‰πâ‰∫ÜÈ¢ÑÂ§ÑÁêÜÈîÆ,ÈÇ£‰πàÊâßË°å‰πã*/
     if (conf->pre_key_command) {
     	ret=(*conf->pre_key_command)(conf,&key);
     	if (ret!=SHOW_CONTINUE) {
@@ -214,17 +214,17 @@ static int do_select_internal(struct _select_def *conf, int key)
             return ret;
     	}
     }
-    if (conf->flag & LF_NUMSEL) { /*¥¶¿Ì”√ ˝◊÷Ã¯◊™*/
+    if (conf->flag & LF_NUMSEL) { /*Â§ÑÁêÜÁî®Êï∞Â≠óË∑≥ËΩ¨*/
         if (key>='0' && key<='9') {
             if (conf->tmpnum==-1) conf->tmpnum=0;
             if (conf->tmpnum < 9999999) // added by atppp
                 conf->tmpnum=conf->tmpnum*10+key-'0';
-	    /* œ‘ æÃ· æÃı£¨∆‰ µ’‚∏ˆµÿ∑Ω”¶∏√ «∏˘æ›–Ë“™œ‘ æ...*/
+	    /* ÊòæÁ§∫ÊèêÁ§∫Êù°ÔºåÂÖ∂ÂÆûËøô‰∏™Âú∞ÊñπÂ∫îËØ•ÊòØÊ†πÊçÆÈúÄË¶ÅÊòæÁ§∫...*/
             if (conf->show_endline) (*conf->show_endline)(conf);
             return SHOW_CONTINUE;
         }
         if ((key == '\r' || key == '\n') && (conf->tmpnum != -1)) {
-            /* ÷±Ω” ‰»Î ˝◊÷Ã¯◊™*/
+            /* Áõ¥Êé•ËæìÂÖ•Êï∞Â≠óË∑≥ËΩ¨*/
             int ret;
 	    if (conf->tmpnum==0) conf->tmpnum=conf->item_count;
             ret=select_change(conf,conf->tmpnum);
@@ -234,7 +234,7 @@ static int do_select_internal(struct _select_def *conf, int key)
         conf->tmpnum = -1;
     }
 
-    /* ≤È◊™ªª±Ì*/
+    /* Êü•ËΩ¨Êç¢Ë°®*/
     if (conf->key_table) {
     	struct key_translate *p=conf->key_table;
     	while (p->ch!=-1) {
@@ -250,7 +250,7 @@ static int do_select_internal(struct _select_def *conf, int key)
         return SHOW_SELCHANGE;
     case KEY_DIRCHANGE:
         return SHOW_DIRCHANGE;
-    case KEY_ONSIZE: /*¥¶¿Ì¥∞ø⁄¥Û–°±‰ªØ ¬º˛*/
+    case KEY_ONSIZE: /*Â§ÑÁêÜÁ™óÂè£Â§ßÂ∞èÂèòÂåñ‰∫ã‰ª∂*/
         if (conf->on_size)
             return (*conf->on_size)(conf);
         return SHOW_DIRCHANGE;
@@ -448,7 +448,7 @@ int list_select_has_key(struct _select_def* conf)
 int list_select_add_key(struct _select_def* conf,int key)
 {
     int i,j;
-    /*  ‰»Î∫œ≤¢ */
+    /* ËæìÂÖ•ÂêàÂπ∂ */
     if ((key==KEY_DIRCHANGE)||(key==KEY_SELCHANGE)||(key==KEY_REFRESH))
       for (i=0;i<conf->keybuflen;i++) {
         if (conf->keybuf[i]==key) {
@@ -579,7 +579,7 @@ int simple_select_loop(const struct _select_item* item_conf,int flag,int titlex,
     simple_conf.item_count = numbers;
     simple_conf.item_per_page = numbers;
     simple_conf.flag = LF_BELL | LF_LOOP; /*|LF_HILIGHTSEL;*/
-    simple_conf.prompt = "°Ù";
+    simple_conf.prompt = "‚óÜ";
     simple_conf.item_pos = pts;
     simple_conf.arg = &arg;
     simple_conf.title_pos.x = titlex;

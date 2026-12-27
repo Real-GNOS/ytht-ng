@@ -20,24 +20,24 @@ bbsgdoc_main()
 	sprintf(buf, "boards/%s/.DIGEST", board);
 	fp = fopen(buf, "r");
 	if (fp == 0)
-		http_fatal("´íÎóµÄÌÖÂÛÇøÄ¿Â¼");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒºç›®å½•");
 	total = file_size(buf) / sizeof (struct fileheader);
 	start = getdocstart(total, w_info->t_lines);
 	printf("<body>");
 	printf("<nobr><center>\n");
-	sprintf(buf, "ÎÄÕÂ%dÆª", total);
+	sprintf(buf, "æ–‡ç« %dç¯‡", total);
 	printboardtop(x1, 4, buf);
 	if (total <= 0) {
 		fclose(fp);
-		http_fatal("±¾ÌÖÂÛÇøÎÄÕªÄ¿Ç°Ã»ÓĞÎÄÕÂ");
+		http_fatal("æœ¬è®¨è®ºåŒºæ–‡æ‘˜ç›®å‰æ²¡æœ‰æ–‡ç« ");
 	}
-	printf("<a href=bbspst?B=%d>·¢±íÎÄÕÂ</a> ", getbnumx(x1));
+	printf("<a href=bbspst?B=%d>å‘è¡¨æ–‡ç« </a> ", getbnumx(x1));
 	sprintf(buf, "bbsgdoc?B=%d", getbnumx(x1));
 	bbsdoc_helper(buf, start, total, w_info->t_lines);
 	printhr();
 	printf("<table cellSpacing=0 cellPadding=2 border=0>\n");
 	printf
-	    ("<tr class=docbgcolor><td>ĞòºÅ</td><td>×´Ì¬</td><td>×÷Õß</td><td>ÈÕÆÚ</td><td>±êÌâ</td><td>ĞÇ¼¶</td><td>ÆÀ¼Û</td></tr>\n");
+	    ("<tr class=docbgcolor><td>åºå·</td><td>çŠ¶æ€</td><td>ä½œè€…</td><td>æ—¥æœŸ</td><td>æ ‡é¢˜</td><td>æ˜Ÿçº§</td><td>è¯„ä»·</td></tr>\n");
 	fseek(fp, (start - 1) * sizeof (struct fileheader), SEEK_SET);
 	for (i = 0; i < w_info->t_lines; i++) {
 		if (fread(&x, sizeof (x), 1, fp) <= 0)
@@ -49,13 +49,13 @@ bbsgdoc_main()
 		    ("<td><a href=bbsgcon?B=%d&file=%s&num=%d>%s%s</a></td><td>%d</td><td>%d</td></tr>\n",
 		     getbnumx(x1), fh2fname(&x), start + i - 1, strncmp(x.title,
 								 "Re: ",
-								 4) ? "¡ñ " :
+								 4) ? "â— " :
 		     "", void1(titlestr(x.title)), x.staravg50 / 50,
 		     x.hasvoted);
 	}
 	printf("</table>");
 	printhr();
-	printf("<a href=bbspst?B=%d>·¢±íÎÄÕÂ</a> ", getbnumx(x1));
+	printf("<a href=bbspst?B=%d>å‘è¡¨æ–‡ç« </a> ", getbnumx(x1));
 	sprintf(buf, "bbsgdoc?B=%d", getbnumx(x1));
 	bbsdoc_helper(buf, start, total, w_info->t_lines);
 	fclose(fp);

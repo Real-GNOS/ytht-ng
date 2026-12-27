@@ -9,32 +9,32 @@ bbsfadd_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("ÄúÉĞÎ´µÇÂ¼£¬ÇëÏÈµÇÂ¼");
+		http_fatal("æ‚¨å°šæœªç™»å½•ï¼Œè¯·å…ˆç™»å½•");
 	changemode(GMENU);
 	sethomefile(path, currentuser->userid, "friends");
-	printf("<body><center>%s -- ºÃÓÑÃûµ¥ [Ê¹ÓÃÕß: %s]<hr>\n", BBSNAME,
+	printf("<body><center>%s -- å¥½å‹åå• [ä½¿ç”¨è€…: %s]<hr>\n", BBSNAME,
 	       currentuser->userid);
 	strsncpy(userid, getparm("userid"), 13);
 	strsncpy(exp, getparm("exp"), 32);
 	loadfriend(currentuser->userid);
 	if (userid[0] == 0 || exp[0] == 0) {
 		if (userid[0])
-			printf("<font color=red>ÇëÊäÈëºÃÓÑËµÃ÷</font>");
+			printf("<font color=red>è¯·è¾“å…¥å¥½å‹è¯´æ˜</font>");
 		printf("<form action=bbsfadd>\n");
 		printf
-		    ("ÇëÊäÈëÓû¼ÓÈëµÄºÃÓÑÕÊºÅ: <input type=text name=userid value='%s'><br>\n",
+		    ("è¯·è¾“å…¥æ¬²åŠ å…¥çš„å¥½å‹å¸å·: <input type=text name=userid value='%s'><br>\n",
 		     userid);
 		printf
-		    ("ÇëÊäÈë¶ÔÕâ¸öºÃÓÑµÄËµÃ÷: <input type=text name=exp value=''>\n");
-		printf("<br><input type=submit value=È·¶¨></form>\n");
+		    ("è¯·è¾“å…¥å¯¹è¿™ä¸ªå¥½å‹çš„è¯´æ˜: <input type=text name=exp value=''>\n");
+		printf("<br><input type=submit value=ç¡®å®š></form>\n");
 		http_quit();
 	}
 	if (getuser(userid, &x) <= 0) 
-		http_fatal("´íÎóµÄÊ¹ÓÃÕßÕÊºÅ");
+		http_fatal("é”™è¯¯çš„ä½¿ç”¨è€…å¸å·");
 	if (friendnum >= MAXFRIENDS - 1)
-		http_fatal("ÄúµÄºÃÓÑÃûµ¥ÒÑ´ïµ½ÉÏÏŞ, ²»ÄÜÌí¼ÓĞÂµÄºÃÓÑ");
+		http_fatal("æ‚¨çš„å¥½å‹åå•å·²è¾¾åˆ°ä¸Šé™, ä¸èƒ½æ·»åŠ æ–°çš„å¥½å‹");
 	if (isfriend(userid))
-		http_fatal("´ËÈËÒÑ¾­ÔÚÄãµÄºÃÓÑÃûµ¥ÀïÁË");
+		http_fatal("æ­¤äººå·²ç»åœ¨ä½ çš„å¥½å‹åå•é‡Œäº†");
 	strsncpy(fff[friendnum].id, x->userid, sizeof(fff[friendnum].id));
 	strsncpy(fff[friendnum].exp, exp, sizeof(fff[friendnum].exp));
 	friendnum++;
@@ -42,7 +42,7 @@ bbsfadd_main()
 	fwrite(fff, sizeof (struct override), friendnum, fp);
 	fclose(fp);
 	initfriends(u_info);
-	printf("[%s]ÒÑ¼ÓÈëÄúµÄºÃÓÑÃûµ¥.<br>\n <a href=bbsfall>·µ»ØºÃÓÑÃûµ¥</a>",
+	printf("[%s]å·²åŠ å…¥æ‚¨çš„å¥½å‹åå•.<br>\n <a href=bbsfall>è¿”å›å¥½å‹åå•</a>",
 	       userid);
 	http_quit();
 	return 0;

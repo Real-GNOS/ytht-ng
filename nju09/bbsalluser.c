@@ -16,14 +16,14 @@ bbsalluser_main()
 			total++;
 		}
 	}
-	printf("<body><center>%s -- ËùÓĞÊ¹ÓÃÕßÁĞ±í [ÓÃ»§×ÜÊı: %d]<hr>\n",
+	printf("<body><center>%s -- æ‰€æœ‰ä½¿ç”¨è€…åˆ—è¡¨ [ç”¨æˆ·æ€»æ•°: %d]<hr>\n",
 	       BBSNAME, total);
 	start = atoi(getparm("start"));
 	if (start > total || start < 0)
 		start = 0;
 	printf("<table border=1>\n");
 	printf
-	    ("<tr><td>±àºÅ</td><td>ºÃÓÑ</td><td>Ê¹ÓÃÕß´úºÅ</td><td>êÇ³Æ</td><td>ÉÏÕ¾´ÎÊı</td><td>ÎÄÕÂÊı</td><td>×î½ü¹âÁÙÊ±¼ä</td></tr>\n");
+	    ("<tr><td>ç¼–å·</td><td>å¥½å‹</td><td>ä½¿ç”¨è€…ä»£å·</td><td>æ˜µç§°</td><td>ä¸Šç«™æ¬¡æ•°</td><td>æ–‡ç« æ•°</td><td>æœ€è¿‘å…‰ä¸´æ—¶é—´</td></tr>\n");
 	fp = fopen(PASSFILE, "r");
 	if (NULL == fp)
 		return -1;
@@ -37,25 +37,25 @@ bbsalluser_main()
 		printf
 		    ("<tr><td>%d</td><td>%s</td><td><a href=bbsqry?userid=%s>%s</a></td><td>%s</td><td>%d</td><td>%d</td><td>%s</td></tr>\n",
 		     start + i + 1,
-		     isfriend(x.userid) ? "<font color=green>¡Ì</font>" : " ",
+		     isfriend(x.userid) ? "<font color=green>âˆš</font>" : " ",
 		     x.userid, x.userid, nohtml(x.username), x.numlogins,
 		     x.numposts, Ctime(x.lastlogin) + 4);
 	}
 	fclose(fp);
 	printf("</table><hr>\n");
 	if (start > 0)
-		printf("[<a href=bbsalluser?start=0>µÚÒ»Ò³</a>] ");
+		printf("[<a href=bbsalluser?start=0>ç¬¬ä¸€é¡µ</a>] ");
 	if (start > 0)
-		printf("[<a href=bbsalluser?start=%d>ÉÏÒ»Ò³</a>] ",
+		printf("[<a href=bbsalluser?start=%d>ä¸Šä¸€é¡µ</a>] ",
 		       start - 20 < 0 ? 0 : start - 20);
 	if (start < total - 19)
-		printf("[<a href=bbsalluser?start=%d>ÏÂÒ»Ò³</a>]", start + 20);
+		printf("[<a href=bbsalluser?start=%d>ä¸‹ä¸€é¡µ</a>]", start + 20);
 	if (start < total - 19)
-		printf("[<a href=bbsalluser?start=%d>×îºóÒ»Ò³</a>]\n",
+		printf("[<a href=bbsalluser?start=%d>æœ€åä¸€é¡µ</a>]\n",
 		       total - 19);
 	printf("<form action=bbsalluser>\n");
-	printf("<input type=submit value=Ìø×ªµ½>");
-	printf("µÚ<input name=start type=text size=5>¸öÊ¹ÓÃÕß\n");
+	printf("<input type=submit value=è·³è½¬åˆ°>");
+	printf("ç¬¬<input name=start type=text size=5>ä¸ªä½¿ç”¨è€…\n");
 	printf("</form></body></html>\n");
 	return 0;
 }

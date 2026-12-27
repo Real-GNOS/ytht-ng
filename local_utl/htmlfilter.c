@@ -196,7 +196,7 @@ printAttributes(char *tag, char *attStr)
 			i++;
 			continue;
 		}
-		//check src、href...
+		//check src銆乭ref...
 		//...
 
 		if (!thisKeepAtt)
@@ -262,7 +262,7 @@ printStartTag(char *el)
 					*p3 = 0;
 				printf("\033[<div style=\"display:"
 					" none;\">\033[0;32m"
-					"外部图片: \033[m%s\033[</div>", p2);
+					"澶栭儴鍥剧墖: \033[m%s\033[</div>", p2);
 				if (p3)
 					*p3 = '\"';
 			}
@@ -352,7 +352,7 @@ int print_filter_html (char *el) {
 			printf("\"");
 		else if (!strcasecmp(str, "apos") || !strcasecmp(str, "#39"))
 			printf("'");
-		else	//暂时处理这些，好象有些符号本身gb2312就不支持
+		else	//鏆傛椂澶勭悊杩欎簺锛屽ソ璞℃湁浜涚鍙锋湰韬玤b2312灏变笉鏀寔
 			printf("&%s;", str);
 		str = ptr;
 		if (!(ptr = strchr(str, '&')) && str)

@@ -13,11 +13,11 @@ isreject(struct user_info *uentp, struct user_info *reader)
 		return 0;
 	for (i = 0; i < MAXREJECTS && uentp->reject[i]; i++) {
 		if (uentp->reject[i] == reader->uid)
-			return 1;	/* 被设为黑名单 */
+			return 1;	/* 琚涓洪粦鍚嶅崟 */
 	}
 	for (i = 0; i < MAXREJECTS && reader->reject[i]; i++) {
 		if (uentp->uid == reader->reject[i])
-			return 1;	/* 被设为黑名单 */
+			return 1;	/* 琚涓洪粦鍚嶅崟 */
 	}
 	return 0;
 }

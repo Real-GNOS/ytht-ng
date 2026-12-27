@@ -32,7 +32,7 @@ removetailspace(char *str)
 	}
 }
 
-/* iconf µÄ¸ñÊ½: ×ªĞÅÕ¾µØÖ·	¶Ô·½×ªĞÅ°æÃæ	±¾µØ×ªÈë°æÃæ */
+/* iconf çš„æ ¼å¼: è½¬ä¿¡ç«™åœ°å€	å¯¹æ–¹è½¬ä¿¡ç‰ˆé¢	æœ¬åœ°è½¬å…¥ç‰ˆé¢ */
 
 char *iconf[] = {
 	//"bbs.nju.edu.cn               BBSDev          test",
@@ -74,7 +74,7 @@ char *iconf[] = {
 	NULL
 };
 
-/* ×ªĞÅºÚÃûµ¥: ²»×ªÈëÕâĞ©ÈËµÄÎÄÕÂ */
+/* è½¬ä¿¡é»‘åå•: ä¸è½¬å…¥è¿™äº›äººçš„æ–‡ç«  */
 
 char *black_user[] = {
 	"deliver",
@@ -161,7 +161,7 @@ main()
 	for (i = 1; i <= NSIG; i++)
 		signal(i, SIG_IGN);
 	signal(SIGALRM, SIG_DFL);
-	last = time(0) - 86400;	//Ê×´ÎÔËĞĞµÄÈ±Ê¡Öµ: 1ÌìÒÔÄÚµÄÎÄÕÂ¡£
+	last = time(0) - 86400;	//é¦–æ¬¡è¿è¡Œçš„ç¼ºçœå€¼: 1å¤©ä»¥å†…çš„æ–‡ç« ã€‚
 	fp = fopen("etc/bbsinnd.last", "r");
 	if (fp) {
 		fscanf(fp, "%d", &last);
@@ -198,7 +198,7 @@ get_mail(char *host, char *oboard, char *iboard)
 	struct sockaddr_in xs;
 	struct hostent *he;
 	char dir[80], file[80], buf[256], brk[80];
-//      file: ±¾µØÎÄ¼şÃû, buf: ÁÙÊ±±äÁ¿, brk: ·Ö¸ô·û.
+//      file: æœ¬åœ°æ–‡ä»¶å, buf: ä¸´æ—¶å˜é‡, brk: åˆ†éš”ç¬¦.
 
 	servernow = host;
 

@@ -21,7 +21,7 @@ struct Room {
 	char name[13];
 	int type;
 	int nuser;
-	int owner; //µÚÒ»¸ö½øÀ´µÄid
+	int owner; //ç¬¬ä¸€ä¸ªè¿›æ¥çš„id
 	int seat[8]; //8 players at most
 	char *data;
 } room[100];
@@ -162,7 +162,7 @@ void addtowaitqueue(int i, int j)
         warray[i].tail=j;
 }
 
-//½«i´ÓµÈºò¶ÓÁĞÖĞÈ¥µô
+//å°†iä»ç­‰å€™é˜Ÿåˆ—ä¸­å»æ‰
 void removewaitqueue(int i)
 {
         if(warray[i].prev==-1)
@@ -195,7 +195,7 @@ int wakeupone(int i)
 
 void trydealinbuf(int i);
 
-//Çå¿ÕiµÄµÈºò¶ÓÁĞ
+//æ¸…ç©ºiçš„ç­‰å€™é˜Ÿåˆ—
 void cleanupwaitqueue(int i)
 {
         while(warray[i].head!=-1)
@@ -211,7 +211,7 @@ void initarray()
 		room[i].nuser=0;
 	}
 	room[0].nuser=1;
-	strcpy(room[0].title,"½ñÌìÄãºıÍ¿ÁËÂğ?");
+	strcpy(room[0].title,"ä»Šå¤©ä½ ç³Šæ¶‚äº†å—?");
 	strcpy(room[0].name,"ytht");
 	room[0].type=0;
 	room[0].owner=-1;
@@ -307,7 +307,7 @@ int removeuser(i)
                 free(q0);
                 q0=q1;
         }
-        removewaitqueue(i); //removeÓ¦¸ÃÔÚcleanÖ®Ç°
+        removewaitqueue(i); //removeåº”è¯¥åœ¨cleanä¹‹å‰
         cleanupwaitqueue(i);
         nuser--;
         FD_SET(sock, &fdsr0);
@@ -428,12 +428,12 @@ int main(int argn, char **argv)
 {
         int port=0, retv, i;
         struct timeval tv;
-        //³ÉÎªÊØ»¤½ø³Ì
+        //æˆä¸ºå®ˆæŠ¤è¿›ç¨‹
         //if(startdeamon()<0) return;
-        //³õÊ¼»¯ÓÃ»§×é
+        //åˆå§‹åŒ–ç”¨æˆ·ç»„
         signal(SIGPIPE, SIG_IGN);
 	initarray();
-        //°ó¶¨µ½¶Ë¿Ú
+        //ç»‘å®šåˆ°ç«¯å£
         if(argn>=2&&isdigit(argv[1][0]))
                 port=atoi(argv[1]);
         if(port<=0)
@@ -588,7 +588,7 @@ int cmd_intoroom(int i, struct mymsg *m)
 
 	m->data[((m->len-4)>=20)?19:(m->len-4)]=0;
 	if(sscanf(m->data, "%s", str)!=1||strlen(str)>12||strlen(str)<1) {
-		addmsgqueue(i,strmq('C', "ÏµÍ³: Çë¸ø³öÕıÈ·µÄÁÄÌìÊÒÃû³Æ(×î¶à12¸ö×Ö½Ú)"));
+		addmsgqueue(i,strmq('C', "ç³»ç»Ÿ: è¯·ç»™å‡ºæ­£ç¡®çš„èŠå¤©å®¤åç§°(æœ€å¤š12ä¸ªå­—èŠ‚)"));
 		return 0;
 	}
 	for(n=0;n<100;n++) {
@@ -603,7 +603,7 @@ int cmd_intoroom(int i, struct mymsg *m)
 	}
 	if(n==100) return 0;
 	if(n==uarray[i].status.room) {
-		sprintf(str, "ÏµÍ³: ÄãÏÖÔÚ¾ÍÔÚ %s ·¿¼ä", room[n].name);
+		sprintf(str, "ç³»ç»Ÿ: ä½ ç°åœ¨å°±åœ¨ %s æˆ¿é—´", room[n].name);
 		addmsgqueue(i,strmq('C', str));
 		return 0;
 	}
@@ -629,14 +629,14 @@ struct {
 	char name[20];
 	int max;
 	int (*init)(int r);
-	int (*go)(int i, int r, char *data); //×ß×Ó
-	int (*restore)(int i, int r); //ÓÃ»§ÖĞÍ¾½øÈë²é¿´
+	int (*go)(int i, int r, char *data); //èµ°å­
+	int (*restore)(int i, int r); //ç”¨æˆ·ä¸­é€”è¿›å…¥æŸ¥çœ‹
 	int (*seatchanged)(int r);
 } chesslist[5]={
-	{"ÏĞÁÄ", 0, NULL, NULL, NULL, NULL},
-	{"Îå×ÓÆå", 2, five_init, five_go, five_restore, five_seatchanged},
-	{"ÖĞ¹úÏóÆå", 2, cchess_init, cchess_go, cchess_restore, cchess_seatchanged},
-	{"Î§Æå", 2, go_init, go_go, go_restore, go_seatchanged},
+	{"é—²èŠ", 0, NULL, NULL, NULL, NULL},
+	{"äº”å­æ£‹", 2, five_init, five_go, five_restore, five_seatchanged},
+	{"ä¸­å›½è±¡æ£‹", 2, cchess_init, cchess_go, cchess_restore, cchess_seatchanged},
+	{"å›´æ£‹", 2, go_init, go_go, go_restore, go_seatchanged},
 };
 
 
@@ -667,7 +667,7 @@ int doexitroom(int i)
 		if(chesslist[room[r].type].seatchanged!=NULL)
 			chesslist[room[r].type].seatchanged(r);
 	}
-	sprintf(str,"%sÂıÂıÀë¿ªÁË", uarray[i].uinfo.userid);
+	sprintf(str,"%sæ…¢æ…¢ç¦»å¼€äº†", uarray[i].uinfo.userid);
 	for(n=0;n<NUARRAY;n++) {
 		if(uarray[n].fd<0||uarray[n].haslogin==0
 				||uarray[n].status.room!=uarray[i].status.room
@@ -684,7 +684,7 @@ int doenterroom(int i, int r, char *name)
 	char str[80];
 	if(room[r].nuser==0) {
 		strcpy(room[r].name, name);
-		strcpy(room[r].title, "½ñÌìÄãºıÍ¿ÁËÂğ?");
+		strcpy(room[r].title, "ä»Šå¤©ä½ ç³Šæ¶‚äº†å—?");
 		room[r].type=0;
 		room[r].data=NULL;
 		room[r].owner=i;
@@ -694,7 +694,7 @@ int doenterroom(int i, int r, char *name)
 	room[r].nuser++;
 	uarray[i].status.room=r;
 	
-	sprintf(str,"%s½øÀ´ÁË", uarray[i].uinfo.userid);
+	sprintf(str,"%sè¿›æ¥äº†", uarray[i].uinfo.userid);
 	for(n=0;n<NUARRAY;n++) {
 		if(uarray[n].fd<0||uarray[n].haslogin==0
 				||uarray[n].status.room!=r
@@ -708,7 +708,7 @@ int doenterroom(int i, int r, char *name)
 	addmsgqueue(i, strmq(7,str));
 	if(chesslist[room[r].type].restore!=NULL)
 		chesslist[room[r].type].restore(i,r);
-	//sprintf(str,"Äã½øÈëÁË%s·¿¼ä\n", room[r].name);
+	//sprintf(str,"ä½ è¿›å…¥äº†%sæˆ¿é—´\n", room[r].name);
 	//addmsgqueue(i, strmq('C',str));
 	return 0;
 }
@@ -749,12 +749,12 @@ int cmd_type(int i, struct mymsg *m)
 	if(sscanf(m->data,"%d", &type)!=1)
 		return 0;
 	if(type<0||type>=4) {
-		addmsgqueue(i, strmq('C',"ÏµÍ³: ´íÎóµÄ·¿¼äÀàĞÍÀàĞÍ"));
+		addmsgqueue(i, strmq('C',"ç³»ç»Ÿ: é”™è¯¯çš„æˆ¿é—´ç±»å‹ç±»å‹"));
 		return 0;
 	}
 	if(r==0) {
-		addmsgqueue(i, strmq('C', "ÏµÍ³: ´óÌüµÄ·¿¼äÀàĞÍÀàĞÍ²»ÄÜ¸Ä±ä,"
-				       " ÇëÏÈ\"/j\"¿ª·¿¼ä»ò½¨·¿¼ä"));
+		addmsgqueue(i, strmq('C', "ç³»ç»Ÿ: å¤§å…çš„æˆ¿é—´ç±»å‹ç±»å‹ä¸èƒ½æ”¹å˜,"
+				       " è¯·å…ˆ\"/j\"å¼€æˆ¿é—´æˆ–å»ºæˆ¿é—´"));
 		return 0;
 	}
 	if(room[r].type!=0&&room[r].owner!=i) {
@@ -762,12 +762,12 @@ int cmd_type(int i, struct mymsg *m)
 		sprintf(str, "type=%d, owner=%d", room[r].type, room[r].owner);
 		addmsgqueue(i, strmq('C', str));
 #endif
-		addmsgqueue(i, strmq('C', "ÏµÍ³: ¶Ô²»Æğ, Äã²»ÊÇÕâ¸ö·¿¼äµÄÀÏ´ó"));
+		addmsgqueue(i, strmq('C', "ç³»ç»Ÿ: å¯¹ä¸èµ·, ä½ ä¸æ˜¯è¿™ä¸ªæˆ¿é—´çš„è€å¤§"));
 		return 0;
 	}
 
 	if(type==room[r].type) {
-		addmsgqueue(i, strmq('C', "ÏµÍ³: Õâ¸ö·¿¼ä±¾À´¾ÍÊÇÕâ¸öÀàĞÍ°¡"));
+		addmsgqueue(i, strmq('C', "ç³»ç»Ÿ: è¿™ä¸ªæˆ¿é—´æœ¬æ¥å°±æ˜¯è¿™ä¸ªç±»å‹å•Š"));
 		return 0;
 	}
 	if(room[r].data!=NULL) {
@@ -781,7 +781,7 @@ int cmd_type(int i, struct mymsg *m)
 		chesslist[type].init(r);
 	sprintf(str,"%d",room[r].type);
 	broadcastroom(r,7,str);
-	sprintf(str,"ÏµÍ³: ·¿¼ä±» %s ÉèÖÃÎª %s ÊÒ", uarray[i].uinfo.userid, chesslist[type].name);
+	sprintf(str,"ç³»ç»Ÿ: æˆ¿é—´è¢« %s è®¾ç½®ä¸º %s å®¤", uarray[i].uinfo.userid, chesslist[type].name);
 	broadcastroom(r,'C',str);
 	return 0;
 }
@@ -799,10 +799,10 @@ int cmd_seat(int i, struct mymsg *m)
 		return 0;
 	if(room[r].seat[s]!=i) {
 		room[r].seat[s]=i;
-		sprintf(str, "ÄúÔÚ %d ºÅ×ùÎ»¾Í×ù",s );
+		sprintf(str, "æ‚¨åœ¨ %d å·åº§ä½å°±åº§",s );
 	} else {
 		room[r].seat[s]=-1;
-		sprintf(str, "ÄúÀë¿ªÁË %d ºÅ×ùÎ»", s);
+		sprintf(str, "æ‚¨ç¦»å¼€äº† %d å·åº§ä½", s);
 	}
 	if(chesslist[room[r].type].seatchanged!=NULL)
 		chesslist[room[r].type].seatchanged(r);
@@ -818,12 +818,12 @@ int cmd_kick(int i, struct mymsg *m)
 		return 0;
 	r=uarray[i].status.room;
 	if(room[r].owner!=i) {
-		addmsgqueue(i, strmq('C', "ÏµÍ³: ¶Ô²»Æğ, Äã²»ÊÇÕâ¸ö·¿¼äµÄ¹ÜÀíÔ±"));
+		addmsgqueue(i, strmq('C', "ç³»ç»Ÿ: å¯¹ä¸èµ·, ä½ ä¸æ˜¯è¿™ä¸ªæˆ¿é—´çš„ç®¡ç†å‘˜"));
 		return 0;
 	}
 	m->data[((m->len-4)>39)?39:(m->len-4)]=0;
 	if(sscanf(m->data, "%s", who)!=1||strlen(who)>=19) {
-		addmsgqueue(i, strmq('C', "ÏµÍ³: Çë¸ø³öÕıÈ·µÄid"));
+		addmsgqueue(i, strmq('C', "ç³»ç»Ÿ: è¯·ç»™å‡ºæ­£ç¡®çš„id"));
 		return 0;
 	}
 	who[19]=0;
@@ -833,7 +833,7 @@ int cmd_kick(int i, struct mymsg *m)
 			break;
 	}
 	if(n==NUARRAY) {
-		sprintf(str, "ÏµÍ³: Õâ¸ö·¿¼äÃ»ÓĞ½Ğ %s µÄÑ½", who);
+		sprintf(str, "ç³»ç»Ÿ: è¿™ä¸ªæˆ¿é—´æ²¡æœ‰å« %s çš„å‘€", who);
 		addmsgqueue(i, strmq('C',str));
 		return 0;
 	}
@@ -854,12 +854,12 @@ int cmd_setowner(int i, struct mymsg *m)
 		return 0;
 	r=uarray[i].status.room;
 	if(room[r].owner!=i) {
-		addmsgqueue(i, strmq('C', "ÏµÍ³: ¶Ô²»Æğ, Äã²»ÊÇÕâ¸ö·¿¼äµÄ¹ÜÀíÔ±"));
+		addmsgqueue(i, strmq('C', "ç³»ç»Ÿ: å¯¹ä¸èµ·, ä½ ä¸æ˜¯è¿™ä¸ªæˆ¿é—´çš„ç®¡ç†å‘˜"));
 		return 0;
 	}
 	m->data[((m->len-4)>39)?39:(m->len-4)]=0;
 	if(sscanf(m->data, "%s", who)!=1||strlen(who)>=19) {
-		addmsgqueue(i, strmq('C', "ÏµÍ³: Çë¸ø³öÕıÈ·µÄid"));
+		addmsgqueue(i, strmq('C', "ç³»ç»Ÿ: è¯·ç»™å‡ºæ­£ç¡®çš„id"));
 		return 0;
 	}
 	who[19]=0;
@@ -869,16 +869,16 @@ int cmd_setowner(int i, struct mymsg *m)
 			break;
 	}
 	if(n==NUARRAY) {
-		sprintf(str, "ÏµÍ³: Õâ¸ö·¿¼äÃ»ÓĞ½Ğ %s µÄÑ½", who);
+		sprintf(str, "ç³»ç»Ÿ: è¿™ä¸ªæˆ¿é—´æ²¡æœ‰å« %s çš„å‘€", who);
 		addmsgqueue(i, strmq('C',str));
 		return 0;
 	}
 	if(n==i) {
-		addmsgqueue(i, strmq('C',"ÏµÍ³: Äã±¾À´¾ÍÊÇÕâ¸ö·¿¼äµÄ¹ÜÀíÔ±°¡"));
+		addmsgqueue(i, strmq('C',"ç³»ç»Ÿ: ä½ æœ¬æ¥å°±æ˜¯è¿™ä¸ªæˆ¿é—´çš„ç®¡ç†å‘˜å•Š"));
 		return 0;
 	}
 	room[r].owner=n;
-	sprintf(str,"ÏµÍ³: %s ½«¹ÜÀíÈ¨ÏŞ½»¸øÁË %s",
+	sprintf(str,"ç³»ç»Ÿ: %s å°†ç®¡ç†æƒé™äº¤ç»™äº† %s",
 			uarray[i].uinfo.userid, uarray[n].uinfo.userid);
 	broadcastroom(r, 'C', str);
 	return 0;
@@ -1010,13 +1010,13 @@ int five_check(struct fivedata *f, int y, int x)
 	retv=five_calc(k);
 	num[retv]++;
 	if(num[6])
-		return 1; //°×Ê¤
+		return 1; //ç™½èƒœ
 	if(num[5])
 		return j-1;
 	if(num[4]==2&&j==1)
-		return 1; //°×Ê¤
+		return 1; //ç™½èƒœ
 	if(num[4]==0&&num[3]==2&&j==1)
-		return 1; //°×Ê¤
+		return 1; //ç™½èƒœ
 	return -1;
 	
 }
@@ -1037,9 +1037,9 @@ int five_go(int i, int r, char *data)
 			else f->q[!who]=0;
 		}
 		switch(f->q[who]) {
-			case 0: //Ã»ÓĞÎÊÎÊÌâÅ¶
+			case 0: //æ²¡æœ‰é—®é—®é¢˜å“¦
 				return 0;
-			case 1: //ÊÇ·ñ¿ªĞÂ¾Ö
+			case 1: //æ˜¯å¦å¼€æ–°å±€
 				f->q[who]=0;
 				if(data[0]=='n') {
 					if(room[r].seat[!who]>=0) {
@@ -1049,12 +1049,12 @@ int five_go(int i, int r, char *data)
 					return 0;
 				}
 				if(f->q[!who]==0) {
-					five_restart(r); //Ë«·½¶¼Í¬ÒâÁË, ÖØĞÂ¿ª¾Ö
-					broadcastroom(r,'C',"ÖØĞÂ¿ª¾Ö");
+					five_restart(r); //åŒæ–¹éƒ½åŒæ„äº†, é‡æ–°å¼€å±€
+					broadcastroom(r,'C',"é‡æ–°å¼€å±€");
 				} else
-					addmsgqueue(i, strmq('C', "ÕıÔÚÕ÷Ñ¯¶Ô·½Òâ¼û"));
+					addmsgqueue(i, strmq('C', "æ­£åœ¨å¾è¯¢å¯¹æ–¹æ„è§"));
 				return 0;
-			case 2: //ÊÇ·ñÍ¬Òâ»ÚÆå
+			case 2: //æ˜¯å¦åŒæ„æ‚”æ£‹
 				f->q[who]=0;
 				if(data[0]=='n') {
 					addmsgqueue(room[r].seat[!who], strmq(6, "n"));
@@ -1062,32 +1062,32 @@ int five_go(int i, int r, char *data)
 				}
 				do {
 					five_back(r);
-				}while(f->who!=!who); //ÍËµ½¸ÃÄã×ßµÄÄÇÒ»²½
+				}while(f->who!=!who); //é€€åˆ°è¯¥ä½ èµ°çš„é‚£ä¸€æ­¥
 				return 0;
 		}
 	}
 	if(f->q[0]||f->q[1])
 		return 0;
 	
-	//ÒªÇóÖØĞÂ¿ª¾Ö
+	//è¦æ±‚é‡æ–°å¼€å±€
 	if(data[0]=='N') {
 		int who=(i==room[r].seat[0])?0:1;
 		f->q[!who]=1;
-		addmsgqueue(i, strmq('C', "ÕıÔÚÕ÷Çó¶Ô·½Òâ¼û"));
-		addmsgqueue(room[r].seat[!who], strmq(6,"q¶Ô·½Ìá³öÖØĞÂ¿ª¾Ö, ÊÇ·ñÍ¬Òâ?(y/n)"));
+		addmsgqueue(i, strmq('C', "æ­£åœ¨å¾æ±‚å¯¹æ–¹æ„è§"));
+		addmsgqueue(room[r].seat[!who], strmq(6,"qå¯¹æ–¹æå‡ºé‡æ–°å¼€å±€, æ˜¯å¦åŒæ„?(y/n)"));
 		return 0;
 	}
 	if(f->fi) return 0;
-	//ÈÏÊä
+	//è®¤è¾“
 	if(data[0]=='F') {
 		int who=(i==room[r].seat[0])?0:1;
 		if(f->n==0) return 0;
 		f->q[0]=1;
 		f->q[1]=1;
 		f->fi=1;
-		addmsgqueue(room[r].seat[who], strmq(6,"qÄãÈÏÊäÁË, ÖØĞÂ¿ª¾Ö?(y/n)"));
-		addmsgqueue(room[r].seat[!who], strmq(6,"q¶Ô·½ÈÏÊäÁË, ÖØĞÂ¿ª¾Ö?(y/n)"));
-		sprintf(str,"%s ÈÏÊäÁË", uarray[i].uinfo.userid);
+		addmsgqueue(room[r].seat[who], strmq(6,"qä½ è®¤è¾“äº†, é‡æ–°å¼€å±€?(y/n)"));
+		addmsgqueue(room[r].seat[!who], strmq(6,"qå¯¹æ–¹è®¤è¾“äº†, é‡æ–°å¼€å±€?(y/n)"));
+		sprintf(str,"%s è®¤è¾“äº†", uarray[i].uinfo.userid);
 		broadcastroom(r, 'C', str);
 		return 0;
 	}
@@ -1106,13 +1106,13 @@ int five_go(int i, int r, char *data)
 	broadcastroom(r,6,str);
 	five_addhistory(f,y,x);
 	if((retv=five_check(f, y, x))>=0) {
-		sprintf(str,"%s·½Ó®ÁË", (retv==0)?"ºÚ":"°×");
+		sprintf(str,"%sæ–¹èµ¢äº†", (retv==0)?"é»‘":"ç™½");
 		broadcastroom(r, 'C', str);
 		f->fi=1;
 		f->q[0]=1;
 		f->q[1]=1;
-		addmsgqueue(room[r].seat[!retv], strmq(6,"qÄãÊäÁË, ÖØĞÂ¿ª¾Ö?(y/n)"));
-		addmsgqueue(room[r].seat[retv], strmq(6,"qÄãÓ®ÁË, ÖØĞÂ¿ª¾Ö?(y/n)"));
+		addmsgqueue(room[r].seat[!retv], strmq(6,"qä½ è¾“äº†, é‡æ–°å¼€å±€?(y/n)"));
+		addmsgqueue(room[r].seat[retv], strmq(6,"qä½ èµ¢äº†, é‡æ–°å¼€å±€?(y/n)"));
 	}
 	return 0;
 }
@@ -1140,8 +1140,8 @@ int five_restore(int i, int r)
 	addmsgqueue(i,mq);
 	
 	sprintf(str, "s%s %s %d",
-		(room[r].seat[0]!=-1)?uarray[room[r].seat[0]].uinfo.userid:"¿Õ×ùÎ»0",
-		(room[r].seat[1]!=-1)?uarray[room[r].seat[1]].uinfo.userid:"¿Õ×ùÎ»1",
+		(room[r].seat[0]!=-1)?uarray[room[r].seat[0]].uinfo.userid:"ç©ºåº§ä½0",
+		(room[r].seat[1]!=-1)?uarray[room[r].seat[1]].uinfo.userid:"ç©ºåº§ä½1",
 		f->who);
 	addmsgqueue(i,strmq(6,str));
 	return 0;
@@ -1156,8 +1156,8 @@ int five_seatchanged(int r)
 	printf("five_seatchanged");
 #endif
 	sprintf(str, "s%s %s %d",
-			(room[r].seat[0]!=-1)?uarray[room[r].seat[0]].uinfo.userid:"¿Õ×ùÎ»0",
-			(room[r].seat[1]!=-1)?uarray[room[r].seat[1]].uinfo.userid:"¿Õ×ùÎ»1",
+			(room[r].seat[0]!=-1)?uarray[room[r].seat[0]].uinfo.userid:"ç©ºåº§ä½0",
+			(room[r].seat[1]!=-1)?uarray[room[r].seat[1]].uinfo.userid:"ç©ºåº§ä½1",
 			f->who);
 	broadcastroom(r,6,str);
 	return 0;
@@ -1355,9 +1355,9 @@ int cchess_go(int i, int r, char *data)
 		if(room[r].seat[0]==room[r].seat[1])
 			f->q[!who]=0;
 		switch(f->q[who]) {
-			case 0: //Ã»ÓĞÎÊÎÊÌâÅ¶
+			case 0: //æ²¡æœ‰é—®é—®é¢˜å“¦
 				return 0;
-			case 1: //ÊÇ·ñ¿ªĞÂ¾Ö
+			case 1: //æ˜¯å¦å¼€æ–°å±€
 				f->q[who]=0;
 				if(data[0]=='n') {
 					if(room[r].seat[!who]>=0) {
@@ -1367,12 +1367,12 @@ int cchess_go(int i, int r, char *data)
 					return 0;
 				}
 				if(f->q[!who]==0) {
-					cchess_restart(r); //Ë«·½¶¼Í¬ÒâÁË, ÖØĞÂ¿ª¾Ö
-					broadcastroom(r,'C',"ÖØĞÂ¿ª¾Ö");
+					cchess_restart(r); //åŒæ–¹éƒ½åŒæ„äº†, é‡æ–°å¼€å±€
+					broadcastroom(r,'C',"é‡æ–°å¼€å±€");
 				} else
-					addmsgqueue(i, strmq('C', "ÕıÔÚÕ÷Ñ¯¶Ô·½Òâ¼û"));
+					addmsgqueue(i, strmq('C', "æ­£åœ¨å¾è¯¢å¯¹æ–¹æ„è§"));
 				return 0;
-			case 2: //ÊÇ·ñÍ¬Òâ»ÚÆå
+			case 2: //æ˜¯å¦åŒæ„æ‚”æ£‹
 				f->q[who]=0;
 				if(data[0]=='n') {
 					addmsgqueue(room[r].seat[!who], strmq(6, "n"));
@@ -1380,31 +1380,31 @@ int cchess_go(int i, int r, char *data)
 				}
 				do {
 					cchess_back(r);
-				}while(f->who!=!who); //ÍËµ½¸ÃÄã×ßµÄÄÇÒ»²½
+				}while(f->who!=!who); //é€€åˆ°è¯¥ä½ èµ°çš„é‚£ä¸€æ­¥
 				return 0;
 		}
 	}
 	if(f->q[0]||f->q[1])
 		return 0;
 	
-	//ÒªÇóÖØĞÂ¿ª¾Ö
+	//è¦æ±‚é‡æ–°å¼€å±€
 	if(data[0]=='N') {
 		int who=(i==room[r].seat[0])?0:1;
 		f->q[!who]=1;
-		addmsgqueue(i, strmq('C', "ÕıÔÚÕ÷Çó¶Ô·½Òâ¼û"));
-		addmsgqueue(room[r].seat[!who], strmq(6,"q¶Ô·½Ìá³öÖØĞÂ¿ª¾Ö, ÊÇ·ñÍ¬Òâ?(y/n)"));
+		addmsgqueue(i, strmq('C', "æ­£åœ¨å¾æ±‚å¯¹æ–¹æ„è§"));
+		addmsgqueue(room[r].seat[!who], strmq(6,"qå¯¹æ–¹æå‡ºé‡æ–°å¼€å±€, æ˜¯å¦åŒæ„?(y/n)"));
 		return 0;
 	}
 	if(f->fi) return 0;
-	//ÈÏÊä
+	//è®¤è¾“
 	if(data[0]=='F') {
 		int who=(i==room[r].seat[0])?0:1;
 		f->q[0]=1;
 		f->q[1]=1;
 		f->fi=1;
-		addmsgqueue(room[r].seat[who], strmq(6,"qÄãÈÏÊäÁË, ÖØĞÂ¿ª¾Ö?(y/n)"));
-		addmsgqueue(room[r].seat[!who], strmq(6,"q¶Ô·½ÈÏÊäÁË, ÖØĞÂ¿ª¾Ö?(y/n)"));
-		sprintf(str,"%s ÈÏÊäÁË", uarray[i].uinfo.userid);
+		addmsgqueue(room[r].seat[who], strmq(6,"qä½ è®¤è¾“äº†, é‡æ–°å¼€å±€?(y/n)"));
+		addmsgqueue(room[r].seat[!who], strmq(6,"qå¯¹æ–¹è®¤è¾“äº†, é‡æ–°å¼€å±€?(y/n)"));
+		sprintf(str,"%s è®¤è¾“äº†", uarray[i].uinfo.userid);
 		broadcastroom(r, 'C', str);
 		return 0;
 	}
@@ -1427,13 +1427,13 @@ int cchess_go(int i, int r, char *data)
 	broadcastroom(r,6,str);
 	cchess_addhistory(f, y0, x0, y, x, f->matrix[y0-1][x0-1]);
 	if(abs(f->matrix[y-1][x-1])==c_jiang) {
-		sprintf(str,"%s·½ÊäÁË", f->who?"ºì":"ÂÌ");
+		sprintf(str,"%sæ–¹è¾“äº†", f->who?"çº¢":"ç»¿");
 		broadcastroom(r, 'C', str);
 		f->fi=1;
 		f->q[0]=1;
 		f->q[1]=1;
-		addmsgqueue(room[r].seat[!f->who], strmq(6,"qÄãÊäÁË, ÖØĞÂ¿ª¾Ö?(y/n)"));
-		addmsgqueue(room[r].seat[f->who], strmq(6,"q¶Ô·½ÊäÁË, ÖØĞÂ¿ª¾Ö?(y/n)"));
+		addmsgqueue(room[r].seat[!f->who], strmq(6,"qä½ è¾“äº†, é‡æ–°å¼€å±€?(y/n)"));
+		addmsgqueue(room[r].seat[f->who], strmq(6,"qå¯¹æ–¹è¾“äº†, é‡æ–°å¼€å±€?(y/n)"));
 	}	
 	f->matrix[y-1][x-1]=f->matrix[y0-1][x0-1];
 	f->matrix[y0-1][x0-1]=0;
@@ -1461,8 +1461,8 @@ int cchess_restore(int i, int r)
 	addmsgqueue(i,mq);
 	
 	sprintf(str, "s%s %s %d",
-		(room[r].seat[0]!=-1)?uarray[room[r].seat[0]].uinfo.userid:"¿Õ×ùÎ»0",
-		(room[r].seat[1]!=-1)?uarray[room[r].seat[1]].uinfo.userid:"¿Õ×ùÎ»1",
+		(room[r].seat[0]!=-1)?uarray[room[r].seat[0]].uinfo.userid:"ç©ºåº§ä½0",
+		(room[r].seat[1]!=-1)?uarray[room[r].seat[1]].uinfo.userid:"ç©ºåº§ä½1",
 		f->who);
 	addmsgqueue(i,strmq(6,str));
 	return 0;
@@ -1474,8 +1474,8 @@ int cchess_seatchanged(int r)
 	struct cchessdata *f=(struct cchessdata *)room[r].data;
 	str[0]=0;
 	sprintf(str, "s%s %s %d",
-			(room[r].seat[0]!=-1)?uarray[room[r].seat[0]].uinfo.userid:"¿Õ×ùÎ»0",
-			(room[r].seat[1]!=-1)?uarray[room[r].seat[1]].uinfo.userid:"¿Õ×ùÎ»1",
+			(room[r].seat[0]!=-1)?uarray[room[r].seat[0]].uinfo.userid:"ç©ºåº§ä½0",
+			(room[r].seat[1]!=-1)?uarray[room[r].seat[1]].uinfo.userid:"ç©ºåº§ä½1",
 			f->who);
 	broadcastroom(r,6,str);
 	return 0;
@@ -1540,22 +1540,22 @@ int go_go(int i, int r, char *data)
 	if(f->matrix[y-1][x-1]!=0)
 		return 0;
 	if(f->uy==y&&f->ux==x) {
-		addmsgqueue(i,strmq('C',"ÏµÍ³: Õâ¸öÎ»ÖÃÏÖÔÚ²»ÄÜÂä×ÓÄØ, »»¸öµØ·½×ß×ß°É"));
+		addmsgqueue(i,strmq('C',"ç³»ç»Ÿ: è¿™ä¸ªä½ç½®ç°åœ¨ä¸èƒ½è½å­å‘¢, æ¢ä¸ªåœ°æ–¹èµ°èµ°å§"));
 		return 0;
 	}
 	f->matrix[y-1][x-1]=f->who+1;
-	si=single(f->matrix, y, x, !f->who); //ÊÇ²»ÊÇÒ»¸öÎŞÆøµ¥×Ó
-	c=check_godata(f->matrix, !f->who, &f->uy, &f->ux); //°Î¶Ô·½µÄ×Ó
+	si=single(f->matrix, y, x, !f->who); //æ˜¯ä¸æ˜¯ä¸€ä¸ªæ— æ°”å•å­
+	c=check_godata(f->matrix, !f->who, &f->uy, &f->ux); //æ‹”å¯¹æ–¹çš„å­
 	if(c==0&&si) {
 		f->matrix[y-1][x-1]=0;
-		addmsgqueue(i, strmq('C', "ÏµÍ³: ÕâÊÇºÁÎŞ¼ÛÖµµÄ×ß·¨, »»¸öµØ·½×ß×ß°É"));
+		addmsgqueue(i, strmq('C', "ç³»ç»Ÿ: è¿™æ˜¯æ¯«æ— ä»·å€¼çš„èµ°æ³•, æ¢ä¸ªåœ°æ–¹èµ°èµ°å§"));
 		return 0;
 	}
 	if(c!=1||!si) f->uy=0;
 	sprintf(str, "g%d %d %d", f->who, y, x);
 	broadcastroom(r,6,str);
-	check_godata(f->matrix, f->who, &c, &c); //°Î×Ô¼ºµÄ×Ó
-	f->who=!f->who; //µ¹ÊÖ
+	check_godata(f->matrix, f->who, &c, &c); //æ‹”è‡ªå·±çš„å­
+	f->who=!f->who; //å€’æ‰‹
 	go_addhistory(f, y, x);
 	return 0;
 }
@@ -1608,8 +1608,8 @@ int go_restore(int i, int r)
 	memcpy(mq->m.data+1, f->history, sizeof(f->history));
 	addmsgqueue(i,mq);
 	sprintf(str, "s%s %s %d",
-		(room[r].seat[0]!=-1)?uarray[room[r].seat[0]].uinfo.userid:"¿Õ×ùÎ»0",
-		(room[r].seat[1]!=-1)?uarray[room[r].seat[1]].uinfo.userid:"¿Õ×ùÎ»1",
+		(room[r].seat[0]!=-1)?uarray[room[r].seat[0]].uinfo.userid:"ç©ºåº§ä½0",
+		(room[r].seat[1]!=-1)?uarray[room[r].seat[1]].uinfo.userid:"ç©ºåº§ä½1",
 		f->who);
 	addmsgqueue(i,strmq(6,str));
 	return 0;
@@ -1621,8 +1621,8 @@ int go_seatchanged(int r)
 	struct godata *f=(struct godata *)room[r].data;
 	str[0]=0;
 	sprintf(str, "s%s %s %d",
-			(room[r].seat[0]!=-1)?uarray[room[r].seat[0]].uinfo.userid:"¿Õ×ùÎ»0",
-			(room[r].seat[1]!=-1)?uarray[room[r].seat[1]].uinfo.userid:"¿Õ×ùÎ»1",
+			(room[r].seat[0]!=-1)?uarray[room[r].seat[0]].uinfo.userid:"ç©ºåº§ä½0",
+			(room[r].seat[1]!=-1)?uarray[room[r].seat[1]].uinfo.userid:"ç©ºåº§ä½1",
 			f->who);
 	broadcastroom(r,6,str);
 	return 0;

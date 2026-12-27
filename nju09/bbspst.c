@@ -15,9 +15,9 @@ bbspst_main()
 	printf("<script src=" CSSPATH "richtext.js></script>");
 	check_msg();
 	if (!loginok) {
-		printf("´Ò´Ò¹ı¿Í²»ÄÜ·¢±íÎÄÕÂ£¬ÇëÏÈµÇÂ¼!<br>");
+		printf("åŒ†åŒ†è¿‡å®¢ä¸èƒ½å‘è¡¨æ–‡ç« ï¼Œè¯·å…ˆç™»å½•!<br>");
 		printf
-		    ("Èç¹ûÄúÈ·ÊµÒÑ¾­µÇÂ¼È´¿´µ½Õâ¸öÌáÊ¾£¬Çë³¢ÊÔÁË½âµÇÂ¼Ê±µÄ IPÑéÖ¤·¶Î§ Ñ¡Ïî<br>");
+		    ("å¦‚æœæ‚¨ç¡®å®å·²ç»ç™»å½•å´çœ‹åˆ°è¿™ä¸ªæç¤ºï¼Œè¯·å°è¯•äº†è§£ç™»å½•æ—¶çš„ IPéªŒè¯èŒƒå›´ é€‰é¡¹<br>");
 		printf("<script>openlog();</script>");
 		http_quit();
 	}
@@ -37,18 +37,18 @@ bbspst_main()
 	num = atoi(getparm("num")) - 1;
 	fullquote = atoi(getparm("fullquote"));
 	if (file[0] != 'M' && file[0])
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	filetime = atoi(file + 2);
 	if (!(x = getboard(board)))
-		http_fatal("´íÎóµÄÌÖÂÛÇø»òÕßÄúÎŞÈ¨ÔÚ´ËÌÖÂÛÇø·¢±íÎÄÕÂ");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒºæˆ–è€…æ‚¨æ— æƒåœ¨æ­¤è®¨è®ºåŒºå‘è¡¨æ–‡ç« ");
 	if (njuinn_board(board) && !innd_board(board))
 		local_article = 1;
 	if (!has_post_perm(currentuser, x) && !isguest)
-		http_fatal("´íÎóµÄÌÖÂÛÇø»òÕßÄúÎŞÈ¨ÔÚ´ËÌÖÂÛÇø·¢±íÎÄÕÂ");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒºæˆ–è€…æ‚¨æ— æƒåœ¨æ­¤è®¨è®ºåŒºå‘è¡¨æ–‡ç« ");
 	if (noadm4political(board))
-		http_fatal("¶Ô²»Æğ,ÒòÎªÃ»ÓĞ°æÃæ¹ÜÀíÈËÔ±ÔÚÏß,±¾°æÔİÊ±·â±Õ.");
+		http_fatal("å¯¹ä¸èµ·,å› ä¸ºæ²¡æœ‰ç‰ˆé¢ç®¡ç†äººå‘˜åœ¨çº¿,æœ¬ç‰ˆæš‚æ—¶å°é—­.");
 	if (x->ban == 2)
-		http_fatal("¶Ô²»Æğ, ÒòÎª°æÃæÎÄÕÂ³¬ÏŞ, ±¾°æÔİÊ±¹Ø±Õ.");
+		http_fatal("å¯¹ä¸èµ·, å› ä¸ºç‰ˆé¢æ–‡ç« è¶…é™, æœ¬ç‰ˆæš‚æ—¶å…³é—­.");
 
 	if (file[0]) {
 		sprintf(path, "boards/%s/.DIR", board);
@@ -56,10 +56,10 @@ bbspst_main()
 		    get_fileheader_records(path, filetime, num, 1, &dirinfo,
 					   &ent, 1);
 		if (ret == -1)
-			http_fatal("´íÎóµÄÎÄ¼şÃû");
+			http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 		num = ent;
 		if (dirinfo.accessed & FH_NOREPLY)
-			http_fatal("±¾ÎÄ±»ÉèÎª²»¿ÉReÄ£Ê½");
+			http_fatal("æœ¬æ–‡è¢«è®¾ä¸ºä¸å¯Reæ¨¡å¼");
 		thread = dirinfo.thread;
 		if (dirinfo.accessed & FH_ALLREPLY)
 			guestre = 1;
@@ -71,7 +71,7 @@ bbspst_main()
 
 	}
 	if (isguest && !guestre) {
-		printf("´Ò´Ò¹ı¿Í²»ÄÜ·¢±íÎÄÕÂ£¬ÇëÏÈµÇÂ¼!<br><br>");
+		printf("åŒ†åŒ†è¿‡å®¢ä¸èƒ½å‘è¡¨æ–‡ç« ï¼Œè¯·å…ˆç™»å½•!<br><br>");
 		printf("<script>openlog();</script>");
 		http_quit();
 	}
@@ -99,41 +99,41 @@ bbspst_main()
 		    ("<body onLoad='enableDesignMode(\"rte1\", ansi2html(document.form1.text.value), false);setSFEvents(\"rte1\");'>\n");
 	}
 	printf("<div class=swidth style=\"height:99%%\">");
-	printf("<table height=100%% width=100%% border=0><tr height=20><td>");	//´ó±í
-	printf("%s -- ·¢±íÎÄÕÂÓÚ %s ÌÖÂÛÇø\n", BBSNAME, board);
+	printf("<table height=100%% width=100%% border=0><tr height=20><td>");	//å¤§è¡¨
+	printf("%s -- å‘è¡¨æ–‡ç« äº %s è®¨è®ºåŒº\n", BBSNAME, board);
 	strsncpy(buf, getsenv("QUERY_STRING"), sizeof (buf));
 	if ((ptr = strstr(buf, "&M=")))
 		*ptr = 0;
 	if (w_info->edit_mode == 0) {
 		printf
-		    ("<script>if(isRichText) document.write(' [<a href=bbspst?%s&M=1 class=red>ÇĞ»»µ½Ëù¼û¼´ËùµÃ±à¼­Æ÷</a>');</script>]",
+		    ("<script>if(isRichText) document.write(' [<a href=bbspst?%s&M=1 class=red>åˆ‡æ¢åˆ°æ‰€è§å³æ‰€å¾—ç¼–è¾‘å™¨</a>');</script>]",
 		     buf);
 	} else {
-		printf(" [<a href=bbspst?%s&M=0>ÇĞ»»µ½¼òµ¥±à¼­Æ÷</a>]", buf);
+		printf(" [<a href=bbspst?%s&M=0>åˆ‡æ¢åˆ°ç®€å•ç¼–è¾‘å™¨</a>]", buf);
 		printf
 		    ("<script>if(isRichText!=true||!testReplace()) location.replace('bbspst?%s&M=0')</script>",
 		     buf);
 	}
 	if (x->header.flag & IS1984_FLAG)
 		printf
-		    ("<br><font color=red>Çë×¢Òâ£¬±¾ÎÄ·¢±íºóĞèÍ¨¹ıÉó²é</font>");
-	printf("</td></tr><tr><td valign=top>");	//´ó±í
-	printf("<table border=1 width=100%% height=100%%>");	//ÖĞ±í
+		    ("<br><font color=red>è¯·æ³¨æ„ï¼Œæœ¬æ–‡å‘è¡¨åéœ€é€šè¿‡å®¡æŸ¥</font>");
+	printf("</td></tr><tr><td valign=top>");	//å¤§è¡¨
+	printf("<table border=1 width=100%% height=100%%>");	//ä¸­è¡¨
 	if (file[0])
 		snprintf(buf, sizeof (buf), "&ref=%s&rid=%d", file, num + 1);
-	//form ·ÅÔÚ table ¸ú tr Ö®¼ä£¬·ñÔòÏÔÊ¾²»ºÃ
+	//form æ”¾åœ¨ table è·Ÿ tr ä¹‹é—´ï¼Œå¦åˆ™æ˜¾ç¤ºä¸å¥½
 	printf("<form name=form1 method=post action=bbssnd?B=%d&th=%d%s>\n",
 	       getbnumx(x), thread, file[0] ? buf : "");
-	printf("<tr height=40><td>");	//ÖĞ±í
+	printf("<tr height=40><td>");	//ä¸­è¡¨
 	printf
-	    ("Ê¹ÓÃ±êÌâ: <input type=text name=title size=50 maxlength=100 value='%s'>",
+	    ("ä½¿ç”¨æ ‡é¢˜: <input type=text name=title size=50 maxlength=100 value='%s'>",
 	     void1(nohtml(title)));
 	if (innd_board(board) || njuinn_board(board))
 		printf
-		    (" <font class=red>×ªĞÅ</font><input type=checkbox name=outgoing %s>\n",
+		    (" <font class=red>è½¬ä¿¡</font><input type=checkbox name=outgoing %s>\n",
 		     local_article ? "" : "checked");
 	if (anony_board(board))
-		printf("ÄäÃû<input type=checkbox name=anony %s>\n",
+		printf("åŒ¿å<input type=checkbox name=anony %s>\n",
 		       strcmp(board, DEFAULTANONYMOUS) ? "" : "checked");
 
 	printf("<table width=100%%><tr><td>");
@@ -149,14 +149,14 @@ bbspst_main()
 		printf("<br>");
 	}
 	if (file[0]) {
-		printf("ÒıÎÄÄ£Ê½: %s ", fullquote ? "ÍêÈ«" : "¾«¼ò");
+		printf("å¼•æ–‡æ¨¡å¼: %s ", fullquote ? "å®Œå…¨" : "ç²¾ç®€");
 		printf
 		    ("[<a target=_self href=bbspst?inframe=1&B=%d&file=%s&num=%d&la=%d",
 		     getbnumx(x), file, num + 1, local_article);
-		printf("&fullquote=%d>Ê¹ÓÃ%sÒıÎÄ(½«¶ªÆúËù¸ü¸ÄÄÚÈİ)</a>]<br>",
-		       !fullquote, (!fullquote) ? "ÍêÈ«" : "¾«¼ò");
+		printf("&fullquote=%d>ä½¿ç”¨%så¼•æ–‡(å°†ä¸¢å¼ƒæ‰€æ›´æ”¹å†…å®¹)</a>]<br>",
+		       !fullquote, (!fullquote) ? "å®Œå…¨" : "ç²¾ç®€");
 	}
-	printf("</td></tr><tr><td>");	//ÖĞ±í
+	printf("</td></tr><tr><td>");	//ä¸­è¡¨
 	if (w_info->edit_mode)
 		printf
 		    ("<div style='position:absolute;visibility:hidden;display:none'>"
@@ -183,20 +183,20 @@ bbspst_main()
 			    ("<script>writeRichText('rte1','',0,'100%%',true,false);</script>");
 		}
 	}
-	printf("</td></tr><tr height=30><td class=post align=center>");	//ÖĞ±í
+	printf("</td></tr><tr height=30><td class=post align=center>");	//ä¸­è¡¨
 	if (w_info->edit_mode)
 		printf
-		    ("<input type=submit value=·¢±í onclick=\"this.value='ÎÄÕÂÌá½»ÖĞ£¬ÇëÉÔºò...';"
+		    ("<input type=submit value=å‘è¡¨ onclick=\"this.value='æ–‡ç« æäº¤ä¸­ï¼Œè¯·ç¨å€™...';"
 		     "this.disabled=true;submitForm();form1.submit();\">");
 	else
 		printf
 		    ("<table width=100%%><tr><td align=center>"
-		     "<input type=submit value=·¢±í onclick=\"this.value='ÎÄÕÂÌá½»ÖĞ£¬ÇëÉÔºò...';"
+		     "<input type=submit value=å‘è¡¨ onclick=\"this.value='æ–‡ç« æäº¤ä¸­ï¼Œè¯·ç¨å€™...';"
 		     "this.disabled=true;form1.submit();\"> </td><td align=center>"
-		     "<input type=reset value=Çå³ı onclick='return confirm(\"È·¶¨ÒªÈ«²¿Çå³ıÂğ?\")'>"
+		     "<input type=reset value=æ¸…é™¤ onclick='return confirm(\"ç¡®å®šè¦å…¨éƒ¨æ¸…é™¤å—?\")'>"
 		     "</td></tr></table>");
-	printf("</td></tr></form></table>"	//ÖĞ±í
-	       "</td></tr></table></div>");	//´ó±í
+	printf("</td></tr></form></table>"	//ä¸­è¡¨
+	       "</td></tr></table></div>");	//å¤§è¡¨
 	if (!strcmp(currentuser->userid, "ylsdd")&&0) {
 		printf
 		    ("<script id=\"imeScript\" type=\"text/javascript\" src=\"/sf_ime/script/sf_ime_py.js\"></script>");
@@ -219,7 +219,7 @@ printquote(char *filename, char *board, char *userid, int fullquote)
 	useubb = 1;
 	if (mmapfile(filename, &mf) < 0)
 		return -1;
-	printf("\n\n¡¾ ÔÚ %s µÄ´ó×÷ÖĞÌáµ½: ¡¿\n", userid);
+	printf("\n\nã€ åœ¨ %s çš„å¤§ä½œä¸­æåˆ°: ã€‘\n", userid);
 	MMAP_TRY {
 		memlineinit(&ml, mf.ptr, mf.size);
 		for (i = 0; i < 6; i++) {
@@ -231,7 +231,7 @@ printquote(char *filename, char *board, char *userid, int fullquote)
 		while (memlinenext(&ml)) {
 			if (ml.text[0] == '\n' || ml.text[0] == '\r')
 				continue;
-			if (ml.len > 4 && (!strncmp(ml.text, ": ¡¾", 4)
+			if (ml.len > 4 && (!strncmp(ml.text, ": ã€", 4)
 					   || !strncmp(ml.text, ": : ", 4)))
 				continue;
 			if (ml.len == 3 && !strncmp(ml.text, "--\n", 3))
@@ -241,7 +241,7 @@ printquote(char *filename, char *board, char *userid, int fullquote)
 			if (ml.len > 18
 			    && !strncmp(ml.text, "beginbinaryattach ", 18))
 				break;
-			//ÓÃml.len¶ø²»ÊÇml.len+1À´¶ªÆú×îºóÒ»¸ö\n£¬¶ø³¤ĞĞµÄ×îºó·´ÕıÊÇÒª¶ªÆúµÄ£¬Ã»ÎÊÌâ
+			//ç”¨ml.lenè€Œä¸æ˜¯ml.len+1æ¥ä¸¢å¼ƒæœ€åä¸€ä¸ª\nï¼Œè€Œé•¿è¡Œçš„æœ€ååæ­£æ˜¯è¦ä¸¢å¼ƒçš„ï¼Œæ²¡é—®é¢˜
 			strsncpy(buf, ml.text, min(sizeof (buf), ml.len));
 			filteransi2(buf);
 			strrtrim(buf);
@@ -253,7 +253,7 @@ printquote(char *filename, char *board, char *userid, int fullquote)
 			printf(": %s\n", nohtml_textarea(buf));
 			lines += 1 + strlen(buf) / 50;
 			if (!fullquote && lines >= 7) {
-				printf(": (ÒÔÏÂÒıÑÔÊ¡ÂÔ...)\n");
+				printf(": (ä»¥ä¸‹å¼•è¨€çœç•¥...)\n");
 				break;
 			}
 		}
@@ -274,33 +274,33 @@ printselsignature()
 	sigln = countln(path);
 	numofsig = (sigln + MAXSIGLINES - 1) / MAXSIGLINES;
 	printf
-	    ("<a target=_blank href=bbssig>Ç©Ãûµµ</a> <select name=\"signature\">\n");
+	    ("<a target=_blank href=bbssig>ç­¾åæ¡£</a> <select name=\"signature\">\n");
 	if (u_info->signature == 0 || u_info->signature > 11)
-		printf("<option value=\"0\" selected>²»ÓÃÇ©Ãûµµ</option>\n");
+		printf("<option value=\"0\" selected>ä¸ç”¨ç­¾åæ¡£</option>\n");
 	else
-		printf("<option value=\"0\">²»ÓÃÇ©Ãûµµ</option>\n");
+		printf("<option value=\"0\">ä¸ç”¨ç­¾åæ¡£</option>\n");
 	for (i = 1; i <= numofsig && i <= 11; i++) {
 		if (u_info->signature == i)
 			printf
-			    ("<option value=\"%d\" selected>µÚ %d ¸ö</option>\n",
+			    ("<option value=\"%d\" selected>ç¬¬ %d ä¸ª</option>\n",
 			     i, i);
 		else
-			printf("<option value=\"%d\">µÚ %d ¸ö</option>\n", i,
+			printf("<option value=\"%d\">ç¬¬ %d ä¸ª</option>\n", i,
 			       i);
 	}
 	if (u_info->signature == -1)
 		printf
-		    ("<option value=\"-%d\" selected>Ëæ»úÇ©Ãûµµ</option>\n",
+		    ("<option value=\"-%d\" selected>éšæœºç­¾åæ¡£</option>\n",
 		     numofsig);
 	else
-		printf("<option value=\"-%d\">Ëæ»úÇ©Ãûµµ</option>\n", numofsig);
+		printf("<option value=\"-%d\">éšæœºç­¾åæ¡£</option>\n", numofsig);
 	printf("</select>\n");
 }
 
 void
 printuploadattach()
 {
-	printf(" [<a href=bbsupload target=uploadytht>Ìí¼Ó/É¾³ı¸½¼ş</a>]");
+	printf(" [<a href=bbsupload target=uploadytht>æ·»åŠ /åˆ é™¤é™„ä»¶</a>]");
 }
 
 void
@@ -308,5 +308,5 @@ printusemath(int checked)
 {
 	printf("<input type=checkbox name=usemath %s> "
 	       "<a href=home/boards/BBSHelp/html/itex/itexintro.html target=_blank>"
-	       "Ê¹ÓÃTexÊıÑ§¹«Ê½</a>", checked ? " checked" : "");
+	       "ä½¿ç”¨Texæ•°å­¦å…¬å¼</a>", checked ? " checked" : "");
 }

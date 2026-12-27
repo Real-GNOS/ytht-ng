@@ -4,37 +4,37 @@
 
 #define MONEYCENTER_VERSION         1
 #define DIR_MC          MY_BBS_HOME "/etc/moneyCenter/"
-#define LOGFILE		DIR_MC "log"			//´ó¸»ÎÌÏµÍ³¼ÇÂ¼ add by yxk
+#define LOGFILE		DIR_MC "log"			//å¤§å¯Œç¿ç³»ç»Ÿè®°å½• add by yxk
 #define DIR_STOCK MY_BBS_HOME "/etc/moneyCenter/stock/"
 #define DIR_MC_TEMP     MY_BBS_HOME "/bbstmpfs/tmp/"
 #define MC_BOSS_FILE    DIR_MC "mc_boss"
-// ºØ¿¨µêÃ¿ÖÖÀàĞÍµÄºØ¿¨½¨Ò»¸ö×ÓÄ¿Â¼, ºØ¿¨ÃûÈ¡{1, 2, ... , n} 
+// è´ºå¡åº—æ¯ç§ç±»å‹çš„è´ºå¡å»ºä¸€ä¸ªå­ç›®å½•, è´ºå¡åå–{1, 2, ... , n} 
 #define DIR_SHOP        DIR_MC "/cardshop/"
-//¸÷ÖÖ½ğ¶îÏŞÖÆ 
-#define PRIZE_PER       1000000	// ¹Ì¶¨½±½ğ
-#define MAX_POOL_MONEY  5000000	// ×î´ó½±½ğ
+//å„ç§é‡‘é¢é™åˆ¶ 
+#define PRIZE_PER       1000000	// å›ºå®šå¥–é‡‘
+#define MAX_POOL_MONEY  5000000	// æœ€å¤§å¥–é‡‘
 #define MAX_MONEY_NUM 300000000
-#define STOCK_NUM            10	// ¸öÈË×î¶à³ÖÓĞ¹ÉÆ±Êı
+#define STOCK_NUM            10	// ä¸ªäººæœ€å¤šæŒæœ‰è‚¡ç¥¨æ•°
 
-#define MONEY_NAME "ÌìÌì±Ò"	//Èç£º"ºıÍ¿±Ò"
-#define CENTER_NAME MY_BBS_NAME	//Èç£º"Ò»ËúºıÍ¿"
-#define ROBUNION	DIR_MC "robmember"		//ºÚ°ï³ÉÔ±Ãûµ¥ add by yxk
-#define BEGGAR		DIR_MC "begmember"		//Ø¤°ï³ÉÔ±Ãûµ¥ add by yxk
-#define POLICE		DIR_MC "policemen"		//¾¯²ì³ÉÔ±Ãûµ¥
-#define CRIMINAL	DIR_MC "criminals_list"		//Í¨¼©·¸Ãûµ¥ add by yxk
-#define BADID		DIR_MC "bannedID"		//½ûÖ¹½øÈë´ó¸»ÎÌ add by yxk
-#define MAX_ONLINE 300		//¿ØÖÆËæ»úÊÂ¼ş¼¸ÂÊ
-#define BRICK_PRICE 200		//×©Í·µ¥¼Û
-#define PAYDAY 5		//·¢¹¤×ÊÖÜÆÚ
-#define LISTNUM 60		//ÅÅĞĞ°÷¼ÇÂ¼ÊıÄ¿
-//#define MONKEY_UNIT 250		//ÍæÒ»´ÎMonkey_businessËùĞèÒªµÄÇ® add by yxk
+#define MONEY_NAME "å¤©å¤©å¸"	//å¦‚ï¼š"ç³Šæ¶‚å¸"
+#define CENTER_NAME MY_BBS_NAME	//å¦‚ï¼š"ä¸€å¡Œç³Šæ¶‚"
+#define ROBUNION	DIR_MC "robmember"		//é»‘å¸®æˆå‘˜åå• add by yxk
+#define BEGGAR		DIR_MC "begmember"		//ä¸å¸®æˆå‘˜åå• add by yxk
+#define POLICE		DIR_MC "policemen"		//è­¦å¯Ÿæˆå‘˜åå•
+#define CRIMINAL	DIR_MC "criminals_list"		//é€šç¼‰çŠ¯åå• add by yxk
+#define BADID		DIR_MC "bannedID"		//ç¦æ­¢è¿›å…¥å¤§å¯Œç¿ add by yxk
+#define MAX_ONLINE 300		//æ§åˆ¶éšæœºäº‹ä»¶å‡ ç‡
+#define BRICK_PRICE 200		//ç –å¤´å•ä»·
+#define PAYDAY 5		//å‘å·¥èµ„å‘¨æœŸ
+#define LISTNUM 60		//æ’è¡Œé•‘è®°å½•æ•°ç›®
+//#define MONKEY_UNIT 250		//ç©ä¸€æ¬¡Monkey_businessæ‰€éœ€è¦çš„é’± add by yxk
 
-struct LotteryRecord {		//²ÊÆ±Âò×¢¼ÇÂ¼ 
+struct LotteryRecord {		//å½©ç¥¨ä¹°æ³¨è®°å½• 
 	char userid[IDLEN + 1];
 	int betCount[5];
 };
 
-struct myStockUnit {		//¸öÈË³ÖÓĞ¹ÉÆ±¼ÇÂ¼µ¥Ôª 
+struct myStockUnit {		//ä¸ªäººæŒæœ‰è‚¡ç¥¨è®°å½•å•å…ƒ 
 	time_t timeStamp;
 	short stockid, status;
 	int num;
@@ -62,25 +62,25 @@ struct TradeRecord {
 	float price;
 	int num;
 	int unused;
-};				// 32 bytes, ½»Ò×µ¥ 
+};				// 32 bytes, äº¤æ˜“å• 
 
 struct mcUserInfo {
 	char version, mutex, temp[2];
 	int cash, credit, loan, interest;
-	short robExp, policeExp, begExp, guard;	//robExp µ¨Ê¶ begExp Éí·¨ guard ÀÇ¹· 
+	short robExp, policeExp, begExp, guard;	//robExp èƒ†è¯† begExp èº«æ³• guard ç‹¼ç‹— 
 	time_t aliveTime, freeTime;
 	time_t loanTime, backTime, depositTime;
 	time_t lastSalary, lastActiveTime;
 	struct myStockUnit stock[STOCK_NUM];
 	int soldExp;
-	int health, luck;	//helath ÌåÁ¦ luck ÈËÆ· 
-	int Actived;		//ĞĞ¶¯´ÎÊı£¬Ëæ»úÊÂ¼ş³öÏÖÌõ¼şÖ®Ò» 
+	int health, luck;	//helath ä½“åŠ› luck äººå“ 
+	int Actived;		//è¡ŒåŠ¨æ¬¡æ•°ï¼Œéšæœºäº‹ä»¶å‡ºç°æ¡ä»¶ä¹‹ä¸€ 
 	int safemoney;
 	time_t secureTime;
 	time_t insuranceTime;
 	int antiban;
 	int unused[12];
-};				// 256 bytes ¸öÈËÊı¾İ 
+};				// 256 bytes ä¸ªäººæ•°æ® 
 
 struct MC_Env {
 	char version, closed, stockOpen, stockTime;
@@ -167,7 +167,7 @@ moneycenter()
 	modify_user_mode(MONEY);
 	strcpy(currboard, "millionaire");	// for deliverreport() 
 	moneycenter_welcome();
-// ¼ÓÔØÈ«¾Ö²ÎÊıºÍÎÒµÄÊı¾İ 
+// åŠ è½½å…¨å±€å‚æ•°å’Œæˆ‘çš„æ•°æ® 
 	sprintf(filepath, "%s", DIR_MC "mc.env");
 	if (!file_exist(filepath))
 		initData(0, filepath);
@@ -181,14 +181,14 @@ moneycenter()
 	myInfo = loadData(filepath, buffer_me, sizeof (struct mcUserInfo));
 	if (myInfo == (void *) -1)
 		goto MCENV;
-// ¼ì²éÊÇ·ñ¿ÉÒÔ½øÈë 
+// æ£€æŸ¥æ˜¯å¦å¯ä»¥è¿›å…¥ 
 	retv = check_allow_in();
-	mcLog("½øÈë´ó¸»ÎÌÊÀ½ç", retv, "");
+	mcLog("è¿›å…¥å¤§å¯Œç¿ä¸–ç•Œ", retv, "");
 	if (retv == 0)
 		goto UNMAP;
 	if (retv == -1)
 		goto MUTEX;
-//myInfo->aliveTime = time(NULL); //×Ô¶¯¸üĞÂÌåÁ¦×ªÒÆµ½´Ó½øÕ¾¿ªÊ¼ main.c 
+//myInfo->aliveTime = time(NULL); //è‡ªåŠ¨æ›´æ–°ä½“åŠ›è½¬ç§»åˆ°ä»è¿›ç«™å¼€å§‹ main.c 
 
 	if (makeSalary() > 0 &&
 		time(NULL) > mcEnv->salaryStart
@@ -202,26 +202,26 @@ moneycenter()
 		    && (ch <= '8')) {
 			clear();
 			move(4, 4);
-			prints("Í»È»Ö®¼ä£¬´ó¸»ÎÌÊÀ½ç¾çÁÒµÄĞı×ªÆğÀ´¡£¡£¡£");
+			prints("çªç„¶ä¹‹é—´ï¼Œå¤§å¯Œç¿ä¸–ç•Œå‰§çƒˆçš„æ—‹è½¬èµ·æ¥ã€‚ã€‚ã€‚");
 			myInfo->Actived = 0;
 			pressanykey();
 			randomevent();
 		}
 		clear();
-		nomoney_show_stat("Ê®×ÖÂ·¿Ú");
+		nomoney_show_stat("åå­—è·¯å£");
 		move(6, 0);
 		prints("\033[33;41m " MY_BBS_NAME " \033[m\n\n");
 		prints
-		    ("\033[1;33m        ¨x¨x¨x ¨‰¨€¨‰         ¨x¨x¨u          ¨x¨x¨u\n"
-		     "\033[1;33m          ¨€  ¨€¨‰¨‰¨€  ¨x¨x  ¨€ | ¨€   ¨x¨x  ¨€ | ¨€    \033[31m  ¨x¨x¨x¨x¨x\033[m\n"
-		     "\033[1;33m          ¨€  ¨€ ¨€ ¨€  ¨€ ¡ñ ¨€ | ¨€   ¨€ ¡ñ ¨€ | ¨€    \033[31m¨Š´ó¸»ÎÌÊÀ½ç¨‡\033[m\n"
-		     "\033[1;33m        ¡ª¨€ ¨x¨u ¡ñ    ¨‰¨‰¨x¨ ¡ñ¨¨ ¨‰¨‰¨x¨ ¡ñ¨¨  \033[31m  ¨‰¨‰¨‰¨‰¨‰\033[m");
+		    ("\033[1;33m        â–â–â– â–”â–ˆâ–”         â–â–â•±          â–â–â•±\n"
+		     "\033[1;33m          â–ˆ  â–ˆâ–”â–”â–ˆ  â–â–  â–ˆ | â–ˆ   â–â–  â–ˆ | â–ˆ    \033[31m  â–â–â–â–â–\033[m\n"
+		     "\033[1;33m          â–ˆ  â–ˆ â–ˆ â–ˆ  â–ˆ â— â–ˆ | â–ˆ   â–ˆ â— â–ˆ | â–ˆ    \033[31mâ–•å¤§å¯Œç¿ä¸–ç•Œâ–\033[m\n"
+		     "\033[1;33m        â€”â–ˆ â–â•± â—    â–”â–”â–â—¤ â—â—¥â—£ â–”â–”â–â—¤ â—â—¥â—£  \033[31m  â–”â–”â–”â–”â–”\033[m");
 		move(t_lines - 2, 0);
 		prints
-		    ("\033[1;44m ÄãÒªÈ¥ \033[1;46m [0]ÖĞÑë´óÌü [1]¹úÓĞÒøĞĞ [2]²ÊÆ±ÖĞĞÄ [3]°Ù±ä¹ÉÊĞ [4]¾¯Êğ\033[m");
+		    ("\033[1;44m ä½ è¦å» \033[1;46m [0]ä¸­å¤®å¤§å… [1]å›½æœ‰é“¶è¡Œ [2]å½©ç¥¨ä¸­å¿ƒ [3]ç™¾å˜è‚¡å¸‚ [4]è­¦ç½²\033[m");
 		move(t_lines - 1, 0);
 		prints
-		    ("\033[1;44m        \033[1;46m [5]³¬¼¶¶Ä³¡ [6]ºÚ°ï×Ü²¿ [7]Ø¤°ïÖ÷¶æ [8]°Ù»õ¹«Ë¾ [Q]Àë¿ª\033[m");
+		    ("\033[1;44m        \033[1;46m [5]è¶…çº§èµŒåœº [6]é»‘å¸®æ€»éƒ¨ [7]ä¸å¸®ä¸»èˆµ [8]ç™¾è´§å…¬å¸ [Q]ç¦»å¼€\033[m");
 		ch = igetkey();
 		switch (ch) {
 		case '0':
@@ -277,8 +277,8 @@ forcetax()
 		myInfo->cash -= tax_paid;
 		clear();
 		move(4, 4);
-		if(askyn("ÄúµÄÏÖ½ğ¹ı¶à£¬ĞèÒª½ÉË°¡£ÄãÒª½»Âğ£¿", YEA, NA) == NA) {
-			prints("\n    ÄãÍµË°Â©Ë°£¬±»·£¿î%d³¥»¹ËùÇ·Ë°¿î£¬²¢±»¼à½û30·ÖÖÓ£¡", tax_paid);
+		if(askyn("æ‚¨çš„ç°é‡‘è¿‡å¤šï¼Œéœ€è¦ç¼´ç¨ã€‚ä½ è¦äº¤å—ï¼Ÿ", YEA, NA) == NA) {
+			prints("\n    ä½ å·ç¨æ¼ç¨ï¼Œè¢«ç½šæ¬¾%då¿è¿˜æ‰€æ¬ ç¨æ¬¾ï¼Œå¹¶è¢«ç›‘ç¦30åˆ†é’Ÿï¼", tax_paid);
 			myInfo->freeTime = time(NULL) + 1800;
 			myInfo->mutex = 0;
 			saveData(myInfo, sizeof (struct mcUserInfo));
@@ -291,7 +291,7 @@ forcetax()
 		myInfo->begExp += tax_paid / 110000;
 		myInfo->luck += tax_paid / 110000;
 		move(6, 4);
-		prints("Äú½»ÁË%dµÄË°£¬µ¨Ê¶¡¢Éí·¨¡¢ÈËÆ·¸÷Ôö¼Ó%dµã£¡", 
+		prints("æ‚¨äº¤äº†%dçš„ç¨ï¼Œèƒ†è¯†ã€èº«æ³•ã€äººå“å„å¢åŠ %dç‚¹ï¼", 
 				tax_paid, tax_paid / 110000);
 		pressanykey();
 	}
@@ -301,8 +301,8 @@ forcetax()
 		myInfo->credit -= tax_paid;
 		clear();
 		move(4, 4);
-		if(askyn("ÄúµÄ´æ¿î¹ı¶à£¬ĞèÒª½ÉË°¡£ÄãÒª½»Âğ£¿", YEA, NA) == NA) {
-			prints("\n    ÄãÍµË°Â©Ë°£¬±»·£¿î%d³¥»¹ËùÇ·Ë°¿î£¬²¢±»¼à½û30·ÖÖÓ£¡", tax_paid);
+		if(askyn("æ‚¨çš„å­˜æ¬¾è¿‡å¤šï¼Œéœ€è¦ç¼´ç¨ã€‚ä½ è¦äº¤å—ï¼Ÿ", YEA, NA) == NA) {
+			prints("\n    ä½ å·ç¨æ¼ç¨ï¼Œè¢«ç½šæ¬¾%då¿è¿˜æ‰€æ¬ ç¨æ¬¾ï¼Œå¹¶è¢«ç›‘ç¦30åˆ†é’Ÿï¼", tax_paid);
 			myInfo->freeTime = time(NULL) + 1800;
 			myInfo->mutex = 0;                                                                                  
 			saveData(myInfo, sizeof (struct mcUserInfo));
@@ -315,14 +315,14 @@ forcetax()
 		myInfo->begExp += tax_paid / 110000;
 		myInfo->luck += tax_paid / 110000;
 		move(6, 4);
-		prints("Äú½»ÁË%dµÄË°£¬µ¨Ê¶¡¢Éí·¨¡¢ÈËÆ·¸÷Ôö¼Ó%dµã£¡", 
+		prints("æ‚¨äº¤äº†%dçš„ç¨ï¼Œèƒ†è¯†ã€èº«æ³•ã€äººå“å„å¢åŠ %dç‚¹ï¼", 
 				tax_paid, tax_paid / 110000);
 		pressanykey();
 	}
 	return;
 }
 
-/*   ÌåÁ¦¸üĞÂ add by koyu */
+/*   ä½“åŠ›æ›´æ–° add by koyu */
 static void
 update_health()
 {
@@ -330,23 +330,23 @@ update_health()
 	int add_health;
 
 	curtime = time(NULL);
-	add_health = (curtime - myInfo->aliveTime) / 20;	//Ã¿20ÃëÌåÁ¦¼Ó1 
+	add_health = (curtime - myInfo->aliveTime) / 20;	//æ¯20ç§’ä½“åŠ›åŠ 1 
 	if (myInfo->health < 0)
 		myInfo->health = 0;
 	myInfo->health = MIN_XY((myInfo->health + add_health), 100);
 	myInfo->aliveTime += add_health * 20;
 
-//ÈËÆ·[-100, 100]
+//äººå“[-100, 100]
 	if (myInfo->luck > 100)
 		myInfo->luck = 100;
 	if (myInfo->luck < -100)
 		myInfo->luck = -100;
-//µ¨Ê¶Éí·¨ÉÏÏŞ30000. add by yxk
+//èƒ†è¯†èº«æ³•ä¸Šé™30000. add by yxk
 	if (myInfo->robExp > 30000 || myInfo->robExp < -10000)
 		myInfo->robExp = 30000;
 	if (myInfo->begExp > 30000 || myInfo->begExp < -10000)
 		myInfo->begExp = 30000;
-//½ğÇ®ÉÏÏŞ20ÒÚ. add by yxk
+//é‡‘é’±ä¸Šé™20äº¿. add by yxk
 	if (myInfo->cash > 2000000000) {
 		mcEnv->Treasury += myInfo->cash - 2000000000;
 		myInfo->cash = 2000000000;
@@ -369,7 +369,7 @@ update_health()
 	return;
 }
 
-/*  ¼ì²éĞĞ¶¯ĞèÒªµÄÌåÁ¦£¬ÌåÁ¦¹»·µ»Ø0£¬²»¹»ÏÔÊ¾ÏûÏ¢·µ»Ø1  add by koyu */
+/*  æ£€æŸ¥è¡ŒåŠ¨éœ€è¦çš„ä½“åŠ›ï¼Œä½“åŠ›å¤Ÿè¿”å›0ï¼Œä¸å¤Ÿæ˜¾ç¤ºæ¶ˆæ¯è¿”å›1  add by koyu */
 static int
 check_health(int need_health, int x, int y, char *str, int wait)
 {
@@ -397,19 +397,19 @@ moneycenter_welcome()
 	
 	clear();
 	move(6, 0);
-	prints("              \033[1;32mÕâÊÇÒ»¸ö×©¿éºá·ÉµÄÊÀ½ç£¡\n\n");
+	prints("              \033[1;32mè¿™æ˜¯ä¸€ä¸ªç –å—æ¨ªé£çš„ä¸–ç•Œï¼\n\n");
 
-	prints("              \033[1;32mÕâÊÇÒ»¸öÃÎÓëÃ°ÏÕµÄÊÀ½ç£¡\033[m\n\n");
+	prints("              \033[1;32mè¿™æ˜¯ä¸€ä¸ªæ¢¦ä¸å†’é™©çš„ä¸–ç•Œï¼\033[m\n\n");
 
-	prints("              \033[1;31mÔÚÕâÀï£¬ÊÊÕßÉú´æ£¡\033[m\n\n");
+	prints("              \033[1;31måœ¨è¿™é‡Œï¼Œé€‚è€…ç”Ÿå­˜ï¼\033[m\n\n");
 
-	prints("              \033[1;31mÔÚÕâÀï£¬Ç¿ÕßÎªÍõ£¡\033[m\n\n");
-
-	prints
-	    ("              \033[1;35m¡¾ÓÑÇéÌáĞÑ¡¿Ç®²ÆÎªÉíÍâÖ®Îï Ê¤°ÜÄËÍæ¼Ò³£ÊÂ\033[m\n\n\n");
+	prints("              \033[1;31måœ¨è¿™é‡Œï¼Œå¼ºè€…ä¸ºç‹ï¼\033[m\n\n");
 
 	prints
-	    ("                    \033[0;1;33m¡ï%s 2005´ó¸»ÎÌÊÀ½ç»¶Ó­Äú¡ï  \033[0m",
+	    ("              \033[1;35mã€å‹æƒ…æé†’ã€‘é’±è´¢ä¸ºèº«å¤–ä¹‹ç‰© èƒœè´¥ä¹ƒç©å®¶å¸¸äº‹\033[m\n\n\n");
+
+	prints
+	    ("                    \033[0;1;33mâ˜…%s 2005å¤§å¯Œç¿ä¸–ç•Œæ¬¢è¿æ‚¨â˜…  \033[0m",
 	     CENTER_NAME);
 
 	pressanykey();
@@ -430,7 +430,7 @@ check_top()
 	char topIDM[LISTNUM][20], topIDR[LISTNUM][20], topIDB[LISTNUM][20], tmpID[20];
 	FILE *fp, *fpnew;
 	
-	//³õÊ¼»¯
+	//åˆå§‹åŒ–
 	for (n = 0; n < LISTNUM; n++){
 		strcpy(topIDM[n], "null.");
 		strcpy(topIDR[n], "null.");
@@ -445,7 +445,7 @@ check_top()
 	tmpB = myInfo->begExp;
 	strcpy(tmpID, currentuser->userid);
 	
-	//¼ÇÂ¼ÎÄ¼ş²»´æÔÚ
+	//è®°å½•æ–‡ä»¶ä¸å­˜åœ¨
 	if ((fp = fopen(DIR_MC "top", "r")) == NULL){
                 fpnew = fopen(DIR_MC "top.new", "w");
 		flock(fileno(fpnew), LOCK_EX);
@@ -472,22 +472,22 @@ check_top()
 			rename(DIR_MC "top.new", DIR_MC "top");
 		else {
 			fclose(fp);
-			deliverreport("ÏµÍ³¹ÊÕÏ",
-					"\033[1;31mÅÅÃû¼ÇÂ¼ÎÄ¼şÒÑ¾­´æÔÚ£¡\033[m\n");
+			deliverreport("ç³»ç»Ÿæ•…éšœ",
+					"\033[1;31mæ’åè®°å½•æ–‡ä»¶å·²ç»å­˜åœ¨ï¼\033[m\n");
 		}
 		return;
 	}
 	
-	//¼ÇÂ¼ÎÄ¼ş´æÔÚ
+	//è®°å½•æ–‡ä»¶å­˜åœ¨
 	flock(fileno(fp), LOCK_EX);
-	//¶Á¼ÇÂ¼
+	//è¯»è®°å½•
 	for (n = 0; n < LISTNUM; n++)
 		fscanf(fp, "%s %d\n", topIDM[n], &topMoney[n]);
 	for (n = 0; n < LISTNUM; n++)
 		fscanf(fp, "%s %hd\n", topIDR[n], &topRob[n]);
 	for (n = 0; n < LISTNUM; n++)
 		fscanf(fp, "%s %hd\n", topIDB[n], &topBeg[n]);
-	//IDÒÑÉÏ°ñ
+	//IDå·²ä¸Šæ¦œ
 	for (n = 0; n < LISTNUM; n++) {
 		if (!strcmp(topIDM[n], tmpID)){
 			topMoney[n] = tmpM;
@@ -502,7 +502,7 @@ check_top()
 			tmpB = -1;
 		}
 	}
-	//IDÎ´ÉÏ°ñ
+	//IDæœªä¸Šæ¦œ
 	if (tmpM > topMoney[LISTNUM - 1]) {
 		strcpy(topIDM[LISTNUM - 1], tmpID);
 		topMoney[LISTNUM - 1] = tmpM;
@@ -515,7 +515,7 @@ check_top()
 		strcpy(topIDB[LISTNUM - 1], tmpID);
 		topBeg[LISTNUM - 1] = tmpB;
 	}
-	//ÅÅĞò	
+	//æ’åº	
 	tmpM = myInfo->cash + myInfo->credit + myInfo->interest + myInfo->safemoney;
 	tmpR = myInfo->robExp;
 	tmpB = myInfo->begExp;
@@ -546,7 +546,7 @@ check_top()
 				topBeg[n2] = tmpB;
 			}
 		}
-	//Ğ´ÈëĞÂÎÄ¼ş
+	//å†™å…¥æ–°æ–‡ä»¶
 	fpnew = fopen(DIR_MC "top.new", "w");
 	flock(fileno(fpnew), LOCK_EX);
 	
@@ -571,9 +571,9 @@ static void
 moneycenter_byebye()
 {
 	clear();
-	showAt(10, 14, "\033[1;32mÆÚ´ıÄúÔÙ´Î¹âÁÙ´ó¸»ÎÌÊÀ½ç£¬"
-	       "ÔçÈÕÊµÏÖÄúµÄÃÎÏë¡£\033[m", YEA);
-	mcLog("ÍË³ö´ó¸»ÎÌ", 0, "");
+	showAt(10, 14, "\033[1;32mæœŸå¾…æ‚¨å†æ¬¡å…‰ä¸´å¤§å¯Œç¿ä¸–ç•Œï¼Œ"
+	       "æ—©æ—¥å®ç°æ‚¨çš„æ¢¦æƒ³ã€‚\033[m", YEA);
+	mcLog("é€€å‡ºå¤§å¯Œç¿", 0, "");
 }
 
 static void
@@ -600,17 +600,17 @@ show_top()
 	screen_num = (LISTNUM + 1) / 20;
 	for (m = 0; m <= screen_num -1; m++) {
 		clear();
-		prints("\033[1;44;37m  " MY_BBS_NAME " BBS    \033[32m--== ¸»  ÎÌ  °ñ ==-- "
-		       "\033[33m--== µ¨  Ê¶  °ñ ==-- \033[36m--== Éí  ·¨  °ñ ==--\033[m\r\n");
-		prints("\033[1;41;37m   ÅÅÃû           Ãû×Ö       ×Ü×Ê²ú         Ãû×Ö    "
-				"µ¨Ê¶         Ãû×Ö    Éí·¨ \033[m\r\n");
+		prints("\033[1;44;37m  " MY_BBS_NAME " BBS    \033[32m--== å¯Œ  ç¿  æ¦œ ==-- "
+		       "\033[33m--== èƒ†  è¯†  æ¦œ ==-- \033[36m--== èº«  æ³•  æ¦œ ==--\033[m\r\n");
+		prints("\033[1;41;37m   æ’å           åå­—       æ€»èµ„äº§         åå­—    "
+				"èƒ†è¯†         åå­—    èº«æ³• \033[m\r\n");
 	
 		for (n = 0; n < 20; n++)
 			prints("\033[1;37m%6d\033[32m%18s\033[33m%11d\033[32m%15s"
 				"\033[33m%6d\033[32m%15s\033[33m%6d\033[m\r\n", 
 				m*20+n+1, topIDM[m*20+n], topMoney[m*20+n],
 				topIDR[m*20+n], topRob[m*20+n], topIDB[m*20+n], topBeg[m*20+n]);
-		prints("\033[1;41;33m                    ÕâÊÇµÚ%2dÆÁ£¬°´ÈÎÒâ¼ü²é¿´ÏÂÒ»ÆÁ"
+		prints("\033[1;41;33m                    è¿™æ˜¯ç¬¬%2då±ï¼ŒæŒ‰ä»»æ„é”®æŸ¥çœ‹ä¸‹ä¸€å±"
 			"                            \033[m\r\n", m+1);
 		pressanykey();
 	}
@@ -618,14 +618,14 @@ show_top()
 
 static int
 getOkUser(char *msg, char *uident, int line, int col)
-{				// ½«ÊäÈëµÄÓĞĞ§id·Åµ½uidentÀï, ³É¹¦·µ»Ø1, ·ñÔò·µ»Ø0 
+{				// å°†è¾“å…¥çš„æœ‰æ•ˆidæ”¾åˆ°uidenté‡Œ, æˆåŠŸè¿”å›1, å¦åˆ™è¿”å›0 
 
 	move(line, col);
 	usercomplete(msg, uident);
 	if (uident[0] == '\0')
 		return 0;
 	if (!getuser(uident, NULL)) {
-		showAt(line + 1, col, "´íÎóµÄÊ¹ÓÃÕß´úºÅ...", YEA);
+		showAt(line + 1, col, "é”™è¯¯çš„ä½¿ç”¨è€…ä»£å·...", YEA);
 		return 0;
 	}
 	return 1;
@@ -641,7 +641,7 @@ initData(int type, char *filepath)
 	void *ptr = NULL;
 	size_t filesize = 0;
 
-	if (type == 0) {	//³õÊ¼»¯È«¾ÖÊı¾İ 
+	if (type == 0) {	//åˆå§‹åŒ–å…¨å±€æ•°æ® 
 		filesize = sizeof (struct MC_Env);
 		bzero(&mce, filesize);
 		mce.version = MONEYCENTER_VERSION;
@@ -653,7 +653,7 @@ initData(int type, char *filepath)
 		mce.AllUserMoney = 0;
 		mce.userNum = 0;
 		mkdir(DIR_MC, 0770);
-	} else if (type == 1) {	//³õÊ¼»¯¸öÈËÊı¾İ 
+	} else if (type == 1) {	//åˆå§‹åŒ–ä¸ªäººæ•°æ® 
 		filesize = sizeof (struct mcUserInfo);
 		bzero(&ui, filesize);
 		ui.version = MONEYCENTER_VERSION;
@@ -661,7 +661,7 @@ initData(int type, char *filepath)
 		ui.credit = 50000;
 		mcEnv->Treasury -= 50000;
 		addtofile(DIR_MC "mc_user", filepath);
-	} else {		//³õÊ¼»¯¹ÉÊĞ 
+	} else {		//åˆå§‹åŒ–è‚¡å¸‚ 
 		filesize = sizeof (struct BoardStock);
 		bzero(&bs, filesize);
 		ptr = &bs;
@@ -731,14 +731,14 @@ userInputValue(int line, int col, char *act, char *name, int inf, int sup)
 	char buf[STRLEN], content[STRLEN];
 	int num;
 
-	snprintf(content, STRLEN - 1, "%s¶àÉÙ%s£¿[%d--%d]", act, name, inf,
+	snprintf(content, STRLEN - 1, "%så¤šå°‘%sï¼Ÿ[%d--%d]", act, name, inf,
 		 sup);
 	getdata(line, col, content, buf, 10, DOECHO, YEA);
 	num = atoi(buf);
 	num = MAX_XY(num, inf);
 	num = MIN_XY(num, sup);
 	move(line + 1, col);
-	snprintf(content, STRLEN - 1, "È·¶¨%s %d %sÂğ£¿", act, num, name);
+	snprintf(content, STRLEN - 1, "ç¡®å®š%s %d %så—ï¼Ÿ", act, num, name);
 	if (askyn(content, NA, NA) == NA)
 		return -1;
 	return num;
@@ -753,77 +753,77 @@ randomevent()
 	char title[STRLEN], buf[256];
 	struct st_Event {
 		char desc1[STRLEN], desc2[STRLEN], desc3[STRLEN];
-		int type, bonus;	//type:1 ÏÖ½ğ 2 µ¨Ê¶  3 Éí·¨ 4 ÔËÆø 5 ÌåÁ¦ 6 ´æ¿î etc 
-	} rd_event[] = {	//×¢ÒâÅÅÁĞË³Ğò£¬ÈËÆ·Ô½ºÃ£¬Óöµ½ÉÏÃæµÄ¿ÉÄÜĞÔÔ½´ó 
+		int type, bonus;	//type:1 ç°é‡‘ 2 èƒ†è¯†  3 èº«æ³• 4 è¿æ°” 5 ä½“åŠ› 6 å­˜æ¬¾ etc 
+	} rd_event[] = {	//æ³¨æ„æ’åˆ—é¡ºåºï¼Œäººå“è¶Šå¥½ï¼Œé‡åˆ°ä¸Šé¢çš„å¯èƒ½æ€§è¶Šå¤§ 
 		{
-		"¿¶¿®ÔŞÖú" MY_BBS_NAME, "ËùÓĞ²ÎÊıÔö¼Ó", "", 7, 5}, {
-		"ÅäºÏ" MY_BBS_NAME "Õş¸®Õ÷µØ", "»ñµÃÁË", "Åâ³¥½ğ", 6, 2}, {
-		"Óöµ½´ó²ÆÉñ", "µÃµ½ÁË", "µÄ´æ¿î", 6, 5}, {
-		"Óöµ½Ğ¡²ÆÉñ", "µÃµ½ÁË", "µÄ½±Àø", 0, 5}, {
-		"¸ĞÃ°È¥Ğ£Ò½Ôº", "±»ÎóÕïÌåÁ¦¼õÉÙµ½", "µã", 5, -20}, {
-		"ºá¶ÉÓ¢¼ªÀûº£Ï¿", "µ¨Ê¶Ôö¼ÓÁË", "µã", 2, 15}, {
-		"Óöµ½ÓĞÈËÔÚµØÌú·ÅÆ¨", "ÌåÁ¦¼õÉÙµ½", "", 5, -40}, {
-		"µÃµ½Ò×½î¾­", "Éí·¨Ìá¸ßÁË", "µã", 3, 15}, {
-		"ºÈÁËÄÔ°×³Õ", "ÌåÁ¦¼õÉÙµ½", "", 5, -100}, {
-		"Ôç¶ÍÁ¶Óöµ½FR jj", "µ¨Ê¶Ôö¼Ó", "µã", 2, 10}, {
-		"ĞÂÂò×ÔĞĞ³µ", "»¨·Ñ", "µÄÏÖ½ğ", 1, -50000}, {
-		"Ôç¶ÍÁ¶Óöµ½FR jj", "Ñ§Ï°Îèµ¸ºóÉí·¨Ìá¸ßÁË", "µã", 3, 10}, {
-		"¿´Ìù²»»ØÌù", "ÈËÆ·½µµÍ", "µã", 4, -5}, {
-		"¶ÔÒâÖĞÈËÓÂ¸Ò±í°×", "µ¨Ê¶Ôö¼Ó", "µã", 2, 10}, {
-		"¶ÔÒâÖĞÈËÓÂ¸Ò±í°×", "Îª´Ë²É¹ºµÀ¾ß»¨ÁË", "µÄÏÖ½ğ", 1, -100000},{
-		"µÃµ½µç»ú³µ", "Éí·¨Ìá¸ßÁË", "µã", 3, 10}, {
-		"·ÇµäÆÚ¼äµ¹Âô´×", "ÈËÆ·¼õÉÙ", "µã", 4, -10}, {
-		"¼ûÒåÓÂÎª", "µ¨Ê¶Ôö¼Ó", "µã", 2, 5}, {
-		"ÍµÅÄmmÏ´Ôè", "ÈËÆ·½µµÍ", "µã", 4, -10}, {
-		"²»ºÃºÃÑ§Ï°", "ÌÓ¿Î´òÀºÇòÉí·¨Ôö¼Ó", "µã", 3, 5}, {
-		"Ì°Ğ¡±ãÒËÂòÁË¼Ù»õ", "ËğÊ§", "µÄÏÖ½ğ", 1, -200000}, {
-		"¸ĞÃ°È¥Ğ£Ò½Ôº", "µ¨Ê¶Ôö¼Ó", "µã", 2, 5}, {
-		"ÂòÁËĞÂ³µPassat", "»¨ÁË", "", 1, -200000}, {
-		"ĞÂÂò×ÔĞĞ³µ", "Éí·¨Ìá¸ßÁË", "µã", 3, 5}, {
-		"Ò»ĞÄ¶àÓÃÅüÍÈ", "ÈËÆ·¼õÉÙ", "µã", 4, -20}, {
-		"Ğ¢¾´¸¸Ä¸", "ÈËÆ·ÌáÉı", "µã", 4, 20}, {
-		"¿ª³µ×²ÉÏµçÏß¸Ë", "Éí·¨½µµÍÁË", "µã", 3, -5}, {
-		"·ÇµäÆÚ¼äµ¹Âô´×", "×¬ÁË", "²»ÒåÖ®²Æ", 1, 200000}, {
-		"Î¥ÕÂ±»¾¯²ìÀ¹×¡", "µ¨Ê¶½µµÍÁË", "µã", 2, -5}, {
-		"Ğ­Öú¾¯²ì×¥×¡½Ù·Ë", "»ñµÃ", "½±Àø", 1, 200000}, {
-		"Óöµ½·è¹·", "±»Ò§ÉËºóÉí·¨½µµÍÁË", "µã", 3, -5}, {
-		"µÖÖÆÈÕ»õ", "ÈËÆ·ÌáÉı", "µã", 4, 10}, {
-		"¸úÆÃ¸¾³³¼Ü±»×¥ÆÆÁ³", "µ¨Ê¶½µµÍÁË", "µã", 2, -5}, {
-		"Ó¢ĞÛ¾ÈÃÀ", "ÈËÆ·Ôö¼Ó", "µã", 4, 10}, {
-		"ÔÚ¹«½»³µÉÏ±»ĞÔÉ§ÈÅ", "µ¨Ê¶¼õÉÙÁË", "µã", 2, -10}, {
-		"¼ğµ½Ç®°ü", "·­³öÀ´", "ÍµÍµ·Å½øÁË×Ô¼º¿Ú´ü¡£", 1, 100000}, {
-		"±»Ğ¡Á÷Ã¥´òÉË", "Éí·¨½µµÍ", "µã", 3, -10}, {
-		"Ê°½ğ²»ÃÁ", "ÈËÆ·ÌáÉı", "µã", 4, 5}, {
-		"ÍíÉÏ»Ø¼ÒÂ·ÉÏ±»ÇÀ½Ù", "Éí·¨½µµÍ", "µã", 3, -10}, {
-		"Âô·ÏÆ·", "×¬ÁË", "", 1, 50000}, {
-		"±»ºÚ°ï°ó¼Ü", "µ¨Ê¶¼õÉÙÁË", "µã", 2, -10}, {
-		"³ÔÁËÇ§ÄêÈË²Î", "ÌåÁ¦Ôö¼Óµ½", "", 5, 100}, {
-		"Óöµ½³ÕÅ®¶ÔËû±í°×", "µ¨Ê¶¼õÉÙÁË", "µã", 2, -15}, {
-		"·şÏÂ´óÁ¦Íè", "ÌåÁ¦Ôö¼Óµ½", "", 5, 40}, {
-		"ÔÚÓÎÀÖ³¡²»É÷Ë¤ÉË", "Éí·¨½µµÍ", "µã", 3, -15}, {
-		"¼á³Ö¶ÍÁ¶ÉíÌå", "ÌåÁ¦Ôö¼Óµ½", "µã", 5, 20}, {
-		"Óöµ½Ğ¡Ë¥Éñ", "¶ªÊ§ÁË", "µÄÏÖ½ğ", 0, -5}, {
-		"Óöµ½´óË¥Éñ", "¶ªÁËÒ»ÕÅ", "µÄ´æÕÛ", 6, -5}, {
-		"¿¶¿®ÔŞÖú" MY_BBS_NAME, "»¨·ÑÁË", "µÄ´æ¿î", 6, -2}, {
-		"ÆóÍ¼²»ÀûÓÚ" MY_BBS_NAME, "È«²¿Ö¸ÊıÏÂ½µ", "", 7, -5}
+		"æ…·æ…¨èµåŠ©" MY_BBS_NAME, "æ‰€æœ‰å‚æ•°å¢åŠ ", "", 7, 5}, {
+		"é…åˆ" MY_BBS_NAME "æ”¿åºœå¾åœ°", "è·å¾—äº†", "èµ”å¿é‡‘", 6, 2}, {
+		"é‡åˆ°å¤§è´¢ç¥", "å¾—åˆ°äº†", "çš„å­˜æ¬¾", 6, 5}, {
+		"é‡åˆ°å°è´¢ç¥", "å¾—åˆ°äº†", "çš„å¥–åŠ±", 0, 5}, {
+		"æ„Ÿå†’å»æ ¡åŒ»é™¢", "è¢«è¯¯è¯Šä½“åŠ›å‡å°‘åˆ°", "ç‚¹", 5, -20}, {
+		"æ¨ªæ¸¡è‹±å‰åˆ©æµ·å³¡", "èƒ†è¯†å¢åŠ äº†", "ç‚¹", 2, 15}, {
+		"é‡åˆ°æœ‰äººåœ¨åœ°é“æ”¾å±", "ä½“åŠ›å‡å°‘åˆ°", "", 5, -40}, {
+		"å¾—åˆ°æ˜“ç­‹ç»", "èº«æ³•æé«˜äº†", "ç‚¹", 3, 15}, {
+		"å–äº†è„‘ç™½ç—´", "ä½“åŠ›å‡å°‘åˆ°", "", 5, -100}, {
+		"æ—©é”»ç‚¼é‡åˆ°FR jj", "èƒ†è¯†å¢åŠ ", "ç‚¹", 2, 10}, {
+		"æ–°ä¹°è‡ªè¡Œè½¦", "èŠ±è´¹", "çš„ç°é‡‘", 1, -50000}, {
+		"æ—©é”»ç‚¼é‡åˆ°FR jj", "å­¦ä¹ èˆè¹ˆåèº«æ³•æé«˜äº†", "ç‚¹", 3, 10}, {
+		"çœ‹è´´ä¸å›è´´", "äººå“é™ä½", "ç‚¹", 4, -5}, {
+		"å¯¹æ„ä¸­äººå‹‡æ•¢è¡¨ç™½", "èƒ†è¯†å¢åŠ ", "ç‚¹", 2, 10}, {
+		"å¯¹æ„ä¸­äººå‹‡æ•¢è¡¨ç™½", "ä¸ºæ­¤é‡‡è´­é“å…·èŠ±äº†", "çš„ç°é‡‘", 1, -100000},{
+		"å¾—åˆ°ç”µæœºè½¦", "èº«æ³•æé«˜äº†", "ç‚¹", 3, 10}, {
+		"éå…¸æœŸé—´å€’å–é†‹", "äººå“å‡å°‘", "ç‚¹", 4, -10}, {
+		"è§ä¹‰å‹‡ä¸º", "èƒ†è¯†å¢åŠ ", "ç‚¹", 2, 5}, {
+		"å·æ‹mmæ´—æ¾¡", "äººå“é™ä½", "ç‚¹", 4, -10}, {
+		"ä¸å¥½å¥½å­¦ä¹ ", "é€ƒè¯¾æ‰“ç¯®çƒèº«æ³•å¢åŠ ", "ç‚¹", 3, 5}, {
+		"è´ªå°ä¾¿å®œä¹°äº†å‡è´§", "æŸå¤±", "çš„ç°é‡‘", 1, -200000}, {
+		"æ„Ÿå†’å»æ ¡åŒ»é™¢", "èƒ†è¯†å¢åŠ ", "ç‚¹", 2, 5}, {
+		"ä¹°äº†æ–°è½¦Passat", "èŠ±äº†", "", 1, -200000}, {
+		"æ–°ä¹°è‡ªè¡Œè½¦", "èº«æ³•æé«˜äº†", "ç‚¹", 3, 5}, {
+		"ä¸€å¿ƒå¤šç”¨åŠˆè…¿", "äººå“å‡å°‘", "ç‚¹", 4, -20}, {
+		"å­æ•¬çˆ¶æ¯", "äººå“æå‡", "ç‚¹", 4, 20}, {
+		"å¼€è½¦æ’ä¸Šç”µçº¿æ†", "èº«æ³•é™ä½äº†", "ç‚¹", 3, -5}, {
+		"éå…¸æœŸé—´å€’å–é†‹", "èµšäº†", "ä¸ä¹‰ä¹‹è´¢", 1, 200000}, {
+		"è¿ç« è¢«è­¦å¯Ÿæ‹¦ä½", "èƒ†è¯†é™ä½äº†", "ç‚¹", 2, -5}, {
+		"ååŠ©è­¦å¯ŸæŠ“ä½åŠ«åŒª", "è·å¾—", "å¥–åŠ±", 1, 200000}, {
+		"é‡åˆ°ç–¯ç‹—", "è¢«å’¬ä¼¤åèº«æ³•é™ä½äº†", "ç‚¹", 3, -5}, {
+		"æŠµåˆ¶æ—¥è´§", "äººå“æå‡", "ç‚¹", 4, 10}, {
+		"è·Ÿæ³¼å¦‡åµæ¶è¢«æŠ“ç ´è„¸", "èƒ†è¯†é™ä½äº†", "ç‚¹", 2, -5}, {
+		"è‹±é›„æ•‘ç¾", "äººå“å¢åŠ ", "ç‚¹", 4, 10}, {
+		"åœ¨å…¬äº¤è½¦ä¸Šè¢«æ€§éªšæ‰°", "èƒ†è¯†å‡å°‘äº†", "ç‚¹", 2, -10}, {
+		"æ‹£åˆ°é’±åŒ…", "ç¿»å‡ºæ¥", "å·å·æ”¾è¿›äº†è‡ªå·±å£è¢‹ã€‚", 1, 100000}, {
+		"è¢«å°æµæ°“æ‰“ä¼¤", "èº«æ³•é™ä½", "ç‚¹", 3, -10}, {
+		"æ‹¾é‡‘ä¸æ˜§", "äººå“æå‡", "ç‚¹", 4, 5}, {
+		"æ™šä¸Šå›å®¶è·¯ä¸Šè¢«æŠ¢åŠ«", "èº«æ³•é™ä½", "ç‚¹", 3, -10}, {
+		"å–åºŸå“", "èµšäº†", "", 1, 50000}, {
+		"è¢«é»‘å¸®ç»‘æ¶", "èƒ†è¯†å‡å°‘äº†", "ç‚¹", 2, -10}, {
+		"åƒäº†åƒå¹´äººå‚", "ä½“åŠ›å¢åŠ åˆ°", "", 5, 100}, {
+		"é‡åˆ°ç—´å¥³å¯¹ä»–è¡¨ç™½", "èƒ†è¯†å‡å°‘äº†", "ç‚¹", 2, -15}, {
+		"æœä¸‹å¤§åŠ›ä¸¸", "ä½“åŠ›å¢åŠ åˆ°", "", 5, 40}, {
+		"åœ¨æ¸¸ä¹åœºä¸æ…æ‘”ä¼¤", "èº«æ³•é™ä½", "ç‚¹", 3, -15}, {
+		"åšæŒé”»ç‚¼èº«ä½“", "ä½“åŠ›å¢åŠ åˆ°", "ç‚¹", 5, 20}, {
+		"é‡åˆ°å°è¡°ç¥", "ä¸¢å¤±äº†", "çš„ç°é‡‘", 0, -5}, {
+		"é‡åˆ°å¤§è¡°ç¥", "ä¸¢äº†ä¸€å¼ ", "çš„å­˜æŠ˜", 6, -5}, {
+		"æ…·æ…¨èµåŠ©" MY_BBS_NAME, "èŠ±è´¹äº†", "çš„å­˜æ¬¾", 6, -2}, {
+		"ä¼å›¾ä¸åˆ©äº" MY_BBS_NAME, "å…¨éƒ¨æŒ‡æ•°ä¸‹é™", "", 7, -5}
 	};
 
-	money_show_stat("ÉñÃØÊÀ½ç");
+	money_show_stat("ç¥ç§˜ä¸–ç•Œ");
 
-	mcLog("½øÈëÉñÃØÊÀ½ç", 0, "");
+	mcLog("è¿›å…¥ç¥ç§˜ä¸–ç•Œ", 0, "");
 	move(4, 4);
-	prints("²»ÖªµÀ¹ıÁË¶à¾Ã£¬ÄãÂıÂıĞÑÁË¹ıÀ´£¬·¢ÏÖ×Ô¼ºµ½ÁËÒ»¸öÉñÃØµÄµØ·½¡£\n"
-	       "    ÄãÕıÆæ¹Ö£¬Í»È»Ìıµ½Ò»¸öÉùÒô¶ÔÄãËµµ½£º¡±»¶Ó­À´µ½ÉñÃØÊÀ½ç£¡¡°\n"
-	       "    Äã»Ø´ğÕıÈ·Ò»¸öÎÊÌâºó£¬¾Í»áÓöµ½Ò»´ÎËæ»úÊÂ¼ş£¬×£ÄãºÃÔË£¡");
+	prints("ä¸çŸ¥é“è¿‡äº†å¤šä¹…ï¼Œä½ æ…¢æ…¢é†’äº†è¿‡æ¥ï¼Œå‘ç°è‡ªå·±åˆ°äº†ä¸€ä¸ªç¥ç§˜çš„åœ°æ–¹ã€‚\n"
+	       "    ä½ æ­£å¥‡æ€ªï¼Œçªç„¶å¬åˆ°ä¸€ä¸ªå£°éŸ³å¯¹ä½ è¯´åˆ°ï¼šâ€æ¬¢è¿æ¥åˆ°ç¥ç§˜ä¸–ç•Œï¼â€œ\n"
+	       "    ä½ å›ç­”æ­£ç¡®ä¸€ä¸ªé—®é¢˜åï¼Œå°±ä¼šé‡åˆ°ä¸€æ¬¡éšæœºäº‹ä»¶ï¼Œç¥ä½ å¥½è¿ï¼");
 	pressreturn();
-	money_show_stat("ÉñÃØÊÀ½ç");
+	money_show_stat("ç¥ç§˜ä¸–ç•Œ");
 	if (check_health
 	    (40, 12, 4,
-	     "°¡Å¶£¬ÄúÏÖÔÚµÄÌåÁ¦²»¹»³ĞÊÜÕâÃ´´Ì¼¤µÄÊÂÇé£¬»¹ÊÇËãÁË°É¡£¡£¡£", YEA))
+	     "å•Šå“¦ï¼Œæ‚¨ç°åœ¨çš„ä½“åŠ›ä¸å¤Ÿæ‰¿å—è¿™ä¹ˆåˆºæ¿€çš„äº‹æƒ…ï¼Œè¿˜æ˜¯ç®—äº†å§ã€‚ã€‚ã€‚", YEA))
 		return;
 
 	if (show_cake()) {
-		prints("Äã±ğÊÇ¸ö»úÆ÷ÈË°É...\n");
+		prints("ä½ åˆ«æ˜¯ä¸ªæœºå™¨äººå§...\n");
 		pressreturn();
 		return;
 	}
@@ -831,7 +831,7 @@ randomevent()
 	clear();
 	update_health();
 	myInfo->health -= 10;
-	money_show_stat("ÉñÃØÊÀ½ç");
+	money_show_stat("ç¥ç§˜ä¸–ç•Œ");
 
 	rat = EVENT_NUM * myInfo->luck * 3 / 800;
 	getrandomint(&num);
@@ -839,10 +839,10 @@ randomevent()
 	if (rat < 0)
 		num -= rat;
 
-	num = abs(num) % EVENT_NUM;	//ÉÏÃæ¼¸ĞĞÔÚËãÊ²Ã´£¿ÏŞÖÆÔÚÊı×é½çÄÚ°É
+	num = abs(num) % EVENT_NUM;	//ä¸Šé¢å‡ è¡Œåœ¨ç®—ä»€ä¹ˆï¼Ÿé™åˆ¶åœ¨æ•°ç»„ç•Œå†…å§
 	
 	switch (rd_event[num].type) {
-	case 0:		//½ğÇ®°Ù·Ö±È 
+	case 0:		//é‡‘é’±ç™¾åˆ†æ¯” 
 		total =
 		    MIN_XY(myInfo->cash / rd_event[num].bonus,
 			   MAX_MONEY_NUM / 2);
@@ -853,21 +853,21 @@ randomevent()
 			total = MIN_XY(total, mcEnv->Treasury / 2);
 		mcEnv->Treasury -= total;
 		myInfo->cash += total;
-		prints(total > 0 ? "\033[1;31mÄã%s£¬%s%d%s%s¡£\033[m" :
-		       "\033[1;34mÄã%s£¬%s%d%s%s¡£\033[m", rd_event[num].desc1,
+		prints(total > 0 ? "\033[1;31mä½ %sï¼Œ%s%d%s%sã€‚\033[m" :
+		       "\033[1;34mä½ %sï¼Œ%s%d%s%sã€‚\033[m", rd_event[num].desc1,
 		       rd_event[num].desc2, abs(total), MONEY_NAME,
 		       rd_event[num].desc3);
 		mcLog(rd_event[num].desc2, total, rd_event[num].desc3);
 		if (total < 100000)
 			break;
-		sprintf(title, "¡¾ÊÂ¼ş¡¿%s%s", currentuser->userid,
+		sprintf(title, "ã€äº‹ä»¶ã€‘%s%s", currentuser->userid,
 			rd_event[num].desc1);
-		sprintf(buf, "    %s%s£¬%s%d%s%s¡£\n", currentuser->userid,
+		sprintf(buf, "    %s%sï¼Œ%s%d%s%sã€‚\n", currentuser->userid,
 			rd_event[num].desc1, rd_event[num].desc2, abs(total),
 			MONEY_NAME, rd_event[num].desc3);
 		deliverreport(title, buf);
 		break;
-	case 1:		//½ğÇ®ÊıÁ¿ 
+	case 1:		//é‡‘é’±æ•°é‡ 
 		if (myInfo->cash >= rd_event[num].bonus / 2)
 			total = rd_event[num].bonus;
 		else
@@ -879,84 +879,84 @@ randomevent()
 		mcEnv->Treasury -= total;
 		move(6, 4);
 		myInfo->cash += total;
-                prints(total > 0 ? "\033[1;31mÄã%s£¬%s%d%s%s¡£\033[m" :
-		       "\033[1;34mÄã%s£¬%s%d%s%s¡£\033[m", rd_event[num].desc1,
+                prints(total > 0 ? "\033[1;31mä½ %sï¼Œ%s%d%s%sã€‚\033[m" :
+		       "\033[1;34mä½ %sï¼Œ%s%d%s%sã€‚\033[m", rd_event[num].desc1,
 		       rd_event[num].desc2, abs(total), MONEY_NAME,
 		       rd_event[num].desc3);
 		mcLog(rd_event[num].desc2, total, rd_event[num].desc3);
 		if (total < 100000)
 			break;
-		sprintf(title, "¡¾ÊÂ¼ş¡¿%s%s", currentuser->userid,
+		sprintf(title, "ã€äº‹ä»¶ã€‘%s%s", currentuser->userid,
 			rd_event[num].desc1);
-		sprintf(buf, "    %s%s£¬%s%d%s%s¡£\n", currentuser->userid,
+		sprintf(buf, "    %s%sï¼Œ%s%d%s%sã€‚\n", currentuser->userid,
 			rd_event[num].desc1, rd_event[num].desc2, abs(total),
 			MONEY_NAME, rd_event[num].desc3);
 		deliverreport(title, buf);
 		break;
-	case 2:		//µ¨Ê¶ 
+	case 2:		//èƒ†è¯† 
 		total = rd_event[num].bonus;
 		move(6, 4);
 		myInfo->robExp = MAX_XY(0, (myInfo->robExp + total));
-                prints(total > 0 ? "\033[1;31mÄã%s£¬%s%d%s¡£\033[m" :
-		       "\033[1;34mÄã%s£¬%s%d%s¡£\033[m", rd_event[num].desc1,
+                prints(total > 0 ? "\033[1;31mä½ %sï¼Œ%s%d%sã€‚\033[m" :
+		       "\033[1;34mä½ %sï¼Œ%s%d%sã€‚\033[m", rd_event[num].desc1,
 		       rd_event[num].desc2, abs(total), rd_event[num].desc3);
 		mcLog(rd_event[num].desc2, total, rd_event[num].desc3);
 		if (total < 10)
 			break;
-		sprintf(title, "¡¾ÊÂ¼ş¡¿%s%s", currentuser->userid,
+		sprintf(title, "ã€äº‹ä»¶ã€‘%s%s", currentuser->userid,
 			rd_event[num].desc1);
-		sprintf(buf, "    %s%s£¬%s%d%s¡£\n", currentuser->userid,
+		sprintf(buf, "    %s%sï¼Œ%s%d%sã€‚\n", currentuser->userid,
 			rd_event[num].desc1, rd_event[num].desc2, abs(total),
 			rd_event[num].desc3);
 		deliverreport(title, buf);
 		break;
-	case 3:		//Éí·¨ 
+	case 3:		//èº«æ³• 
 		total = rd_event[num].bonus;
 		move(6, 4);
 		myInfo->begExp = MAX_XY(0, (myInfo->begExp + total));
-                prints(total > 0 ? "\033[1;31mÄã%s£¬%s%d%s¡£\033[m" :
-		       "\033[1;34mÄã%s£¬%s%d%s¡£\033[m", rd_event[num].desc1,
+                prints(total > 0 ? "\033[1;31mä½ %sï¼Œ%s%d%sã€‚\033[m" :
+		       "\033[1;34mä½ %sï¼Œ%s%d%sã€‚\033[m", rd_event[num].desc1,
 		       rd_event[num].desc2, abs(total), rd_event[num].desc3);
 		mcLog(rd_event[num].desc2, total, rd_event[num].desc3);
 		if (total < 10)
 			break;
-		sprintf(title, "¡¾ÊÂ¼ş¡¿%s%s", currentuser->userid,
+		sprintf(title, "ã€äº‹ä»¶ã€‘%s%s", currentuser->userid,
 			rd_event[num].desc1);
-		sprintf(buf, "    %s%s£¬%s%d%s¡£\n", currentuser->userid,
+		sprintf(buf, "    %s%sï¼Œ%s%d%sã€‚\n", currentuser->userid,
 			rd_event[num].desc1, rd_event[num].desc2, abs(total),
 			rd_event[num].desc3);
 		deliverreport(title, buf);
 		break;
-	case 4:		//ÈËÆ· 
+	case 4:		//äººå“ 
 		total = rd_event[num].bonus;
 		move(6, 4);
 		myInfo->luck = MAX_XY(-100, (myInfo->luck + total));
-                prints(total > 0 ? "\033[1;31mÄã%s£¬%s%d%s¡£\033[m" :
-		       "\033[1;34mÄã%s£¬%s%d%s¡£\033[m", rd_event[num].desc1,
+                prints(total > 0 ? "\033[1;31mä½ %sï¼Œ%s%d%sã€‚\033[m" :
+		       "\033[1;34mä½ %sï¼Œ%s%d%sã€‚\033[m", rd_event[num].desc1,
 		       rd_event[num].desc2, abs(total), rd_event[num].desc3);
 		mcLog(rd_event[num].desc2, total, rd_event[num].desc3);
-		//sprintf(title, "¡¾ÊÂ¼ş¡¿%s%s", currentuser->userid,
+		//sprintf(title, "ã€äº‹ä»¶ã€‘%s%s", currentuser->userid,
 		//	rd_event[num].desc1);
-		//sprintf(buf, "%s%s£¬%s%d%s¡£", currentuser->userid,
+		//sprintf(buf, "%s%sï¼Œ%s%d%sã€‚", currentuser->userid,
 		//	rd_event[num].desc1, rd_event[num].desc2, abs(total),
 		//	rd_event[num].desc3);
 		break;
-	case 5:		//ÌåÁ¦ 
+	case 5:		//ä½“åŠ› 
 		update_health();
 		total = MIN_XY(100, rd_event[num].bonus + myInfo->health);
 		move(6, 4);
 		myInfo->health = MAX_XY(total, 0);
-                prints(rd_event[num].bonus > 0 ? "\033[1;31mÄã%s£¬%s%d%s¡£\033[m" :
-		       "\033[1;34mÄã%s£¬%s%d%s¡£\033[m", rd_event[num].desc1,
+                prints(rd_event[num].bonus > 0 ? "\033[1;31mä½ %sï¼Œ%s%d%sã€‚\033[m" :
+		       "\033[1;34mä½ %sï¼Œ%s%d%sã€‚\033[m", rd_event[num].desc1,
 		       rd_event[num].desc2, myInfo->health, rd_event[num].desc3);
 		mcLog(rd_event[num].desc2, myInfo->health, rd_event[num].desc3);
-		//sprintf(title, "¡¾ÊÂ¼ş¡¿%s%s", currentuser->userid,
+		//sprintf(title, "ã€äº‹ä»¶ã€‘%s%s", currentuser->userid,
 		//	rd_event[num].desc1);
-		//sprintf(buf, "%s%s£¬%s%d%s¡£", currentuser->userid,
+		//sprintf(buf, "%s%sï¼Œ%s%d%sã€‚", currentuser->userid,
 		//	rd_event[num].desc1, rd_event[num].desc2,
 		//	myInfo->health, rd_event[num].desc3);
 		break;
-	case 6:		//´æ¿î°Ù·Ö±È 
+	case 6:		//å­˜æ¬¾ç™¾åˆ†æ¯” 
 		if (rd_event[num].bonus < 0)
 			//total = MAX_XY(-MAX_MONEY_NUM, myInfo->credit / rd_event[num].bonus);
 			total = MAX_XY(-2000000, myInfo->credit / rd_event[num].bonus);
@@ -970,54 +970,54 @@ randomevent()
 		mcEnv->Treasury -= total;
 		move(6, 4);
 		myInfo->credit += total;
-                prints(total > 0 ? "\033[1;31mÄã%s£¬%s%d%s%s¡£\033[m" :
-		       "\033[1;34mÄã%s£¬%s%d%s%s¡£\033[m", rd_event[num].desc1,
+                prints(total > 0 ? "\033[1;31mä½ %sï¼Œ%s%d%s%sã€‚\033[m" :
+		       "\033[1;34mä½ %sï¼Œ%s%d%s%sã€‚\033[m", rd_event[num].desc1,
 		       rd_event[num].desc2, abs(total), MONEY_NAME,
 		       rd_event[num].desc3);
 		if (rd_event[num].bonus <= 3) {
 			myInfo->health = 0;
 			move(7, 4);
-			prints("¾­ÀúÁËÕâÃ´´óµÄÊÂ£¬ÄãÃ¦µÃĞéÍÑÁË¡£");
+			prints("ç»å†äº†è¿™ä¹ˆå¤§çš„äº‹ï¼Œä½ å¿™å¾—è™šè„±äº†ã€‚");
 		}
 		mcLog(rd_event[num].desc2, total, rd_event[num].desc3);
 		if (total < 100000)
 			break;
-		sprintf(title, "¡¾ÊÂ¼ş¡¿%s%s", currentuser->userid,
+		sprintf(title, "ã€äº‹ä»¶ã€‘%s%s", currentuser->userid,
 			rd_event[num].desc1);
-		sprintf(buf, "    %s%s£¬%s%d%s%s¡£\n", currentuser->userid,
+		sprintf(buf, "    %s%sï¼Œ%s%d%s%sã€‚\n", currentuser->userid,
 			rd_event[num].desc1, rd_event[num].desc2, abs(total),
 			MONEY_NAME, rd_event[num].desc3);
 		deliverreport(title, buf);
 		break;
-	case 7:		//È«²¿
+	case 7:		//å…¨éƒ¨
 		total = MIN_XY(myInfo->cash / rd_event[num].bonus, 2000000);
 		total = MIN_XY(total, mcEnv->Treasury / 2);
 		myInfo->cash += total;
 		mcEnv->Treasury -= total;
-		mcLog(rd_event[num].desc2, total, "ÏÖ½ğ");
+		mcLog(rd_event[num].desc2, total, "ç°é‡‘");
 		total = MIN_XY(myInfo->credit / rd_event[num].bonus, 2000000);
 		total = MIN_XY(total, mcEnv->Treasury / 2);
 		myInfo->credit += total;
 		mcEnv->Treasury -= total;
-		mcLog(rd_event[num].desc2, total, "´æ¿î");
+		mcLog(rd_event[num].desc2, total, "å­˜æ¬¾");
 		total = MIN_XY(myInfo->robExp / rd_event[num].bonus, 30);
 		myInfo->robExp += total;
-		mcLog(rd_event[num].desc2, total, "µ¨Ê¶");
+		mcLog(rd_event[num].desc2, total, "èƒ†è¯†");
 		total = MIN_XY(myInfo->begExp / rd_event[num].bonus, 30);
 		myInfo->begExp += total;
-		mcLog(rd_event[num].desc2, total, "Éí·¨");
+		mcLog(rd_event[num].desc2, total, "èº«æ³•");
 		total = abs(myInfo->luck) / rd_event[num].bonus;
 		myInfo->luck += total;
-		mcLog(rd_event[num].desc2, total, "ÈËÆ·");
+		mcLog(rd_event[num].desc2, total, "äººå“");
 		myInfo->health = 0;
 		move(6, 4);
-                prints(total > 0 ? "\033[1;31mÄã%s£¬%s¡£\033[m" :
-		       "\033[1;34mÄã%s£¬%s¡£\033[m", rd_event[num].desc1,
+                prints(total > 0 ? "\033[1;31mä½ %sï¼Œ%sã€‚\033[m" :
+		       "\033[1;34mä½ %sï¼Œ%sã€‚\033[m", rd_event[num].desc1,
 		       rd_event[num].desc2);
-		prints("\n    ¾­ÀúÄÇÃ´´óµÄÊÂ£¬ÄãÃ¦µÄĞéÍÑÁË¡£");
-		sprintf(title, "¡¾ÊÂ¼ş¡¿%s%s", currentuser->userid,
+		prints("\n    ç»å†é‚£ä¹ˆå¤§çš„äº‹ï¼Œä½ å¿™çš„è™šè„±äº†ã€‚");
+		sprintf(title, "ã€äº‹ä»¶ã€‘%s%s", currentuser->userid,
 			rd_event[num].desc1);
-		sprintf(buf, "    %s%s£¬%s¡£\n", currentuser->userid,
+		sprintf(buf, "    %s%sï¼Œ%sã€‚\n", currentuser->userid,
 			rd_event[num].desc1, rd_event[num].desc2);
 		deliverreport(title, buf);
 		break;
@@ -1030,7 +1030,7 @@ randomevent()
 
 static int
 makeInterest(int basicMoney, time_t lastTime, float rate)
-{				// ¼ÆËãÀûÏ¢ 
+{				// è®¡ç®—åˆ©æ¯ 
 	int calHour, Interest;
 	time_t currTime = time(NULL);
 
@@ -1039,7 +1039,7 @@ makeInterest(int basicMoney, time_t lastTime, float rate)
 		calHour = MIN_XY(calHour, 87600);
 		Interest = basicMoney * rate * calHour / 24;
 		if(Interest > 0)
-			mcLog("»ñµÃ", Interest, "ÀûÏ¢");
+			mcLog("è·å¾—", Interest, "åˆ©æ¯");
 		return Interest;
 	}
 	return 0;
@@ -1051,27 +1051,27 @@ money_show_stat(char *position)
 	clear();
 	if (chkmail()) {
 		move(0, 30);
-		prints("\033[1;5;36m[ÄúÓĞĞÅ¼ş]\033[m");
+		prints("\033[1;5;36m[æ‚¨æœ‰ä¿¡ä»¶]\033[m");
 	}
 	if (time(NULL) < myInfo->freeTime) {
 		move(12, 4);
-		prints("    °¡£¬ÄãÉÏ´Î×öµÄÊÂ·¸ÁË£¡Äã±»¾¯²ì×¥»ñÁË£¡");
+		prints("    å•Šï¼Œä½ ä¸Šæ¬¡åšçš„äº‹çŠ¯äº†ï¼ä½ è¢«è­¦å¯ŸæŠ“è·äº†ï¼");
 		myInfo->mutex = 0;
 		saveData(myInfo, sizeof (struct mcUserInfo));
 		saveData(mcEnv, sizeof (struct MC_Env));
 		pressreturn();
 		Q_Goodbye();
-		mcLog("±»¾¯²ì×¥»ñ", 0, "");
+		mcLog("è¢«è­¦å¯ŸæŠ“è·", 0, "");
 	}
 
 	move(1, 0);
 	update_health();
 	prints
-	    ("ÄúµÄ´úºÅ£º\033[1;33m%s\033[m      µ¨Ê¶ \033[1;33m%d\033[m  Éí·¨ \033[1;33m%d\033[m  ÈËÆ· \033[1;33m%d\033[m  ÌåÁ¦ \033[1;33m%d\033[m \n",
+	    ("æ‚¨çš„ä»£å·ï¼š\033[1;33m%s\033[m      èƒ†è¯† \033[1;33m%d\033[m  èº«æ³• \033[1;33m%d\033[m  äººå“ \033[1;33m%d\033[m  ä½“åŠ› \033[1;33m%d\033[m \n",
 	     currentuser->userid, myInfo->robExp, myInfo->begExp, myInfo->luck,
 	     myInfo->health);
-	prints("ÄúÉíÉÏ´ø×Å \033[1;31m%d\033[m %s£¬", myInfo->cash, MONEY_NAME);
-	prints("´æ¿î \033[1;31m%d\033[m %s¡£µ±Ç°Î»ÖÃ \033[1;33m%s\033[m",
+	prints("æ‚¨èº«ä¸Šå¸¦ç€ \033[1;31m%d\033[m %sï¼Œ", myInfo->cash, MONEY_NAME);
+	prints("å­˜æ¬¾ \033[1;31m%d\033[m %sã€‚å½“å‰ä½ç½® \033[1;33m%s\033[m",
 	       myInfo->credit, MONEY_NAME, position);
 	move(3, 0);
 	prints
@@ -1084,16 +1084,16 @@ nomoney_show_stat(char *position)
 	clear();
 	if (chkmail()) {
 		move(0, 30);
-		prints("\033[1;5;36m[ÄúÓĞĞÅ¼ş]\033[m");
+		prints("\033[1;5;36m[æ‚¨æœ‰ä¿¡ä»¶]\033[m");
 	}
 	if (time(NULL) < myInfo->freeTime) {
 		move(12, 4);
-		prints("    °¡£¬ÄãÉÏ´Î×öµÄÊÂ·¸ÁË£¡Äã±»¾¯²ì×¥»ñÁË£¡");
+		prints("    å•Šï¼Œä½ ä¸Šæ¬¡åšçš„äº‹çŠ¯äº†ï¼ä½ è¢«è­¦å¯ŸæŠ“è·äº†ï¼");
 		myInfo->mutex = 0;
 		saveData(myInfo, sizeof (struct mcUserInfo));
 		saveData(mcEnv, sizeof (struct MC_Env));
 		pressreturn();
-		mcLog("±»¾¯²ì×¥»ñ", 0, "");
+		mcLog("è¢«è­¦å¯ŸæŠ“è·", 0, "");
 		Q_Goodbye();
 	}
 	update_health();
@@ -1103,12 +1103,12 @@ nomoney_show_stat(char *position)
 		myInfo->luck = -100;
 	move(1, 0);
 	prints
-	    ("ÄúµÄ´úºÅ£º\033[1;33m%s\033[m      µ¨Ê¶ \033[1;33m%d\033[m  "
-	     "Éí·¨ \033[1;33m%d\033[m  ÈËÆ· \033[1;33m%d\033[m  ÌåÁ¦ \033[1;33m%d\033[m \n",
+	    ("æ‚¨çš„ä»£å·ï¼š\033[1;33m%s\033[m      èƒ†è¯† \033[1;33m%d\033[m  "
+	     "èº«æ³• \033[1;33m%d\033[m  äººå“ \033[1;33m%d\033[m  ä½“åŠ› \033[1;33m%d\033[m \n",
 	     currentuser->userid, myInfo->robExp, myInfo->begExp, myInfo->luck,
 	     myInfo->health);
 	prints
-	    ("\033[1;32m»¶Ó­¹âÁÙ%s´ó¸»ÎÌÊÀ½ç£¬µ±Ç°Î»ÖÃÊÇ\033[0m \033[1;33m%s\033[0m",
+	    ("\033[1;32mæ¬¢è¿å…‰ä¸´%så¤§å¯Œç¿ä¸–ç•Œï¼Œå½“å‰ä½ç½®æ˜¯\033[0m \033[1;33m%s\033[0m",
 	     CENTER_NAME, position);
 	move(3, 0);
 	prints
@@ -1124,71 +1124,71 @@ check_allow_in()
 
 	clear();
 	move(10, 10);
-	if (mcEnv->closed) {	/* ´ó¸»ÎÌÊÀ½ç¹Ø±Õ */
-		showAt(10, 10, "´ó¸»ÎÌÊÀ½ç¹Ø±ÕÖĞ...ÇëÉÔºóÔÙÀ´", YEA);
+	if (mcEnv->closed) {	/* å¤§å¯Œç¿ä¸–ç•Œå…³é—­ */
+		showAt(10, 10, "å¤§å¯Œç¿ä¸–ç•Œå…³é—­ä¸­...è¯·ç¨åå†æ¥", YEA);
 		whoTakeCharge(0, uident);
 		if (!USERPERM(currentuser, PERM_SYSOP) && 
 			strcmp(currentuser->userid, uident))
 			return 0;
 		move(12, 10);
-		if(askyn("ÄãÏëÒª½øÈë´ó¸»ÎÌÊÀ½ç½øĞĞ¹ÜÀí²Ù×÷Âğ£¿", NA, NA) == YEA)
+		if(askyn("ä½ æƒ³è¦è¿›å…¥å¤§å¯Œç¿ä¸–ç•Œè¿›è¡Œç®¡ç†æ“ä½œå—ï¼Ÿ", NA, NA) == YEA)
 			money_admin();
 		return 0;
 	}
 	if (mcEnv->openTime > currentuser->lastlogin) {
-		showAt(10, 4, "ÓÉÓÚĞŞ¸ÄÁË´úÂë£¬ÄãĞèÒªÍË³öËùÓĞ´°¿ÚÔÙÖØĞÂµÇÂ¼²ÅÔÊĞí½øÈë´ó¸»ÎÌÊÀ½ç", YEA);
+		showAt(10, 4, "ç”±äºä¿®æ”¹äº†ä»£ç ï¼Œä½ éœ€è¦é€€å‡ºæ‰€æœ‰çª—å£å†é‡æ–°ç™»å½•æ‰å…è®¸è¿›å…¥å¤§å¯Œç¿ä¸–ç•Œ", YEA);
 		return 0;
 	}
 		
-	if (myInfo->mutex++ && count_uindex_telnet(usernum) > 1) {	// ±ÜÃâ¶à´°¿Ú, Í¬Ê±´¦ÀíµôÏß 
-		showAt(10, 10, "ÄãÒÑ¾­ÔÚ´ó¸»ÎÌÊÀ½çÀïÀ²!", YEA);
+	if (myInfo->mutex++ && count_uindex_telnet(usernum) > 1) {	// é¿å…å¤šçª—å£, åŒæ—¶å¤„ç†æ‰çº¿ 
+		showAt(10, 10, "ä½ å·²ç»åœ¨å¤§å¯Œç¿ä¸–ç•Œé‡Œå•¦!", YEA);
 		return -1;
 	}
-/* ·¸×ï±»¼à½û */
+/* çŠ¯ç½ªè¢«ç›‘ç¦ */
 	clrtoeol();
 	if (currTime < myInfo->freeTime) {
 		day = (myInfo->freeTime - currTime) / 86400;
 		hour = (myInfo->freeTime - currTime) % 86400 / 3600;
 		minute = (myInfo->freeTime - currTime) % 3600 / 60 + 1;
 		if (seek_in_file(POLICE, currentuser->userid))
-			prints("ÄãÖ´ĞĞÈÎÎñÊÜÉË»¹ĞèÒªĞŞÑø%dÌì%dĞ¡Ê±%d·ÖÖÓ¡£",
+			prints("ä½ æ‰§è¡Œä»»åŠ¡å—ä¼¤è¿˜éœ€è¦ä¿®å…»%då¤©%då°æ—¶%dåˆ†é’Ÿã€‚",
 			       day, hour, minute);
 		else {
-			prints("Äã±»%s¾¯Êğ¼à½ûÁË¡£»¹ÓĞ%dÌì%dĞ¡Ê±%d·ÖÖÓµÄ¼à½û¡£",
+			prints("ä½ è¢«%sè­¦ç½²ç›‘ç¦äº†ã€‚è¿˜æœ‰%då¤©%då°æ—¶%dåˆ†é’Ÿçš„ç›‘ç¦ã€‚",
 			       CENTER_NAME, day, hour, minute);
 			move(12, 0);
-			if (askyn("    ÄãÒª»ßÂ¸Óü¾¯Âğ£¿", NA, NA) == NA) {
+			if (askyn("    ä½ è¦è´¿èµ‚ç‹±è­¦å—ï¼Ÿ", NA, NA) == NA) {
 				whoTakeCharge(0, uident);
 				if (!USERPERM(currentuser, PERM_SYSOP) &&
 						strcmp(currentuser->userid, uident))
 					return 0;
 				move(14, 10);
-				if(askyn("ÄãÏëÒª½øÈë´ó¸»ÎÌÊÀ½ç½øĞĞ¹ÜÀí²Ù×÷Âğ£¿", NA, NA) == YEA)
+				if(askyn("ä½ æƒ³è¦è¿›å…¥å¤§å¯Œç¿ä¸–ç•Œè¿›è¡Œç®¡ç†æ“ä½œå—ï¼Ÿ", NA, NA) == YEA)
 					money_admin();									
 				return 0;
 			}
-			num = userInputValue(14, 4, "»ßÂ¸Ëû","Íò" MONEY_NAME,
+			num = userInputValue(14, 4, "è´¿èµ‚ä»–","ä¸‡" MONEY_NAME,
 					1, myInfo->credit / 10000);
 			if (num < 1) {
-				showAt(16, 4, "Äã²»¸ÉÁË¡­¡­", YEA);
+				showAt(16, 4, "ä½ ä¸å¹²äº†â€¦â€¦", YEA);
 				return 0;
 			}
 			if (num * 10000 > myInfo->credit) {
-				showAt(16, 4, "ÄãÃ»ÓĞÄÇÃ´¶à´æ¿î£¡", NA);
+				showAt(16, 4, "ä½ æ²¡æœ‰é‚£ä¹ˆå¤šå­˜æ¬¾ï¼", NA);
 				return 0;
 			}
 			myInfo->credit -= num * 10000;
 			mcEnv->Treasury += num * 10000;
 			myInfo->freeTime -= num * 60;
-			mcLog("»ßÂ¸", num, "Íò ¸øÓü¾¯");
+			mcLog("è´¿èµ‚", num, "ä¸‡ ç»™ç‹±è­¦");
 			if (currTime > myInfo->freeTime) {
 				myInfo->freeTime = 0;
-				showAt(16, 4, "Óü¾¯ÊÕÁËÄãµÄ»ßÂ¸£¬ÍµÍµ°ÑÄã·ÅÁË¡£", YEA);
+				showAt(16, 4, "ç‹±è­¦æ”¶äº†ä½ çš„è´¿èµ‚ï¼Œå·å·æŠŠä½ æ”¾äº†ã€‚", YEA);
 				return 1;
 			}
 			if (currTime < myInfo->freeTime) {
 				move(16, 4);
-				prints("Óü¾¯ÊÕÁËÄãµÄ»ßÂ¸£¬ÄãµÄ¼à½ûÊ±¼äËõ¶ÌÁË%d·ÖÖÓ", num);
+				prints("ç‹±è­¦æ”¶äº†ä½ çš„è´¿èµ‚ï¼Œä½ çš„ç›‘ç¦æ—¶é—´ç¼©çŸ­äº†%dåˆ†é’Ÿ", num);
 			}
 		}
 		pressanykey();
@@ -1196,22 +1196,22 @@ check_allow_in()
 	} else if (currTime > myInfo->freeTime && myInfo->freeTime > 0) {
 		myInfo->freeTime = 0;
 		if (seek_in_file(POLICE, currentuser->userid))
-			showAt(10, 10, "¹§Ï²ÄãÉËÓú³öÔº£¡", YEA);
+			showAt(10, 10, "æ­å–œä½ ä¼¤æ„ˆå‡ºé™¢ï¼", YEA);
 		else
-			showAt(10, 10, "¼à½ûÆÚÂú£¬¹§Ï²ÄãÖØĞÂ»ñµÃ×ÔÓÉ£¡", YEA);
+			showAt(10, 10, "ç›‘ç¦æœŸæ»¡ï¼Œæ­å–œä½ é‡æ–°è·å¾—è‡ªç”±ï¼", YEA);
 	}
 	clrtoeol();
-/* Ç·¿î²»»¹ */
+/* æ¬ æ¬¾ä¸è¿˜ */
 	if (currTime > myInfo->backTime && myInfo->backTime > 0) {
-		if (askyn("ÄãÇ·ÒøĞĞµÄ´û¿îµ½ÆÚÁË£¬¸Ï½ô»¹°É£¿", YEA, NA) == NA)
+		if (askyn("ä½ æ¬ é“¶è¡Œçš„è´·æ¬¾åˆ°æœŸäº†ï¼Œèµ¶ç´§è¿˜å§ï¼Ÿ", YEA, NA) == NA)
 			return 0;
 		money_bank();
 		return 0;
 	}
-// »µÈËÃûµ¥
+// åäººåå•
 	if(seek_in_file(BADID, currentuser->userid)) {
-		showAt(10, 10, "ÄãÈÅÂÒ´ó¸»ÎÌÊÀ½ç½ğÈÚÖÈĞò£¬±»È¡Ïû½øÈë´ó¸»ÎÌÊÀ½çµÄ×Ê¸ñ¡£\n"
-			       "          ÇëÓë´ó¸»ÎÌ×Ü¹ÜÁªÏµ¡£", YEA);
+		showAt(10, 10, "ä½ æ‰°ä¹±å¤§å¯Œç¿ä¸–ç•Œé‡‘èç§©åºï¼Œè¢«å–æ¶ˆè¿›å…¥å¤§å¯Œç¿ä¸–ç•Œçš„èµ„æ ¼ã€‚\n"
+			       "          è¯·ä¸å¤§å¯Œç¿æ€»ç®¡è”ç³»ã€‚", YEA);
 		return 0;
 	}
 	return 1;
@@ -1226,10 +1226,10 @@ newSalary()
 	if (currTime > mcEnv->salaryEnd) {
 		mcEnv->salaryStart = currTime;
 		mcEnv->salaryEnd = currTime + PAYDAY * 86400;
-		sprintf(buf, "    ÇëÓÚ%dÌìÄÚµ½%sÒøĞĞÁìÈ¡£¬¹ıÆÚÊÓÎª·ÅÆú¡£\n",
+		sprintf(buf, "    è¯·äº%då¤©å†…åˆ°%sé“¶è¡Œé¢†å–ï¼Œè¿‡æœŸè§†ä¸ºæ”¾å¼ƒã€‚\n",
 				PAYDAY, CENTER_NAME);
-		deliverreport("¡¾ÒøĞĞ¡¿±¾Õ¾¹«ÎñÔ±ÁìÈ¡¹¤×Ê", buf);
-		mcLog("·¢·Å¹¤×Ê", 0, "");
+		deliverreport("ã€é“¶è¡Œã€‘æœ¬ç«™å…¬åŠ¡å‘˜é¢†å–å·¥èµ„", buf);
+		mcLog("å‘æ”¾å·¥èµ„", 0, "");
 	}
 	return;
 }
@@ -1261,27 +1261,27 @@ positionChange(int pos, char *boss, char *posStr, int type)
 	char head[16], in[16], end[16];
 	char buf[STRLEN], title[STRLEN], letter[2 * STRLEN];
 	char posDesc[][20] =
-	    { "´ó¸»ÎÌÊÀ½ç×Ü¹Ü", "ÒøĞĞĞĞ³¤", "²©²Ê¹«Ë¾¾­Àí", "¶Ä³¡¾­Àí",
-		"ºÚ°ï°ïÖ÷", "Ø¤°ï°ïÖ÷", "Ö¤¼à»áÖ÷Ï¯",
-		"ÉÌ³¡¾­Àí", "¾¯ÊğÊğ³¤"
+	    { "å¤§å¯Œç¿ä¸–ç•Œæ€»ç®¡", "é“¶è¡Œè¡Œé•¿", "åšå½©å…¬å¸ç»ç†", "èµŒåœºç»ç†",
+		"é»‘å¸®å¸®ä¸»", "ä¸å¸®å¸®ä¸»", "è¯ç›‘ä¼šä¸»å¸­",
+		"å•†åœºç»ç†", "è­¦ç½²ç½²é•¿"
 	};
 	char ps[][STRLEN] =
-	    { "½÷ÍûÆäÄÜÁ®½à·î¹«£¬²»ÒÔÈ¨Ä±Ë½Àû£¬Îª±¾Õ¾½ğÈÚÊÂÒµµÄ·¢Õ¹¾Ï¹ª¾¡´á¡£",
-		"´ó¸»ÎÌÊÀ½ç¶ÔÆäÒ»Ö±ÒÔÀ´µÄ¹¤×÷±íÊ¾¸ĞĞ»£¬×£ÒÔºóË³Àû£¡"
+	    { "è°¨æœ›å…¶èƒ½å»‰æ´å¥‰å…¬ï¼Œä¸ä»¥æƒè°‹ç§åˆ©ï¼Œä¸ºæœ¬ç«™é‡‘èäº‹ä¸šçš„å‘å±•é èº¬å°½ç˜ã€‚",
+		"å¤§å¯Œç¿ä¸–ç•Œå¯¹å…¶ä¸€ç›´ä»¥æ¥çš„å·¥ä½œè¡¨ç¤ºæ„Ÿè°¢ï¼Œç¥ä»¥åé¡ºåˆ©ï¼"
 	};
 	if (type == 0) {
-		strcpy(head, "ÈÎÃü");
-		strcpy(in, "Îª");
+		strcpy(head, "ä»»å‘½");
+		strcpy(in, "ä¸º");
 		strcpy(end, "");
 	} else {
-		strcpy(head, "ÃâÈ¥");
-		strcpy(in, "µÄ");
-		strcpy(end, "Ö°Îñ");
+		strcpy(head, "å…å»");
+		strcpy(in, "çš„");
+		strcpy(end, "èŒåŠ¡");
 	}
 	move(20, 4);
-	snprintf(title, STRLEN - 1, "¡¾×Ü¹Ü¡¿%s%s%s%s%s", head, boss, in,
+	snprintf(title, STRLEN - 1, "ã€æ€»ç®¡ã€‘%s%s%s%s%s", head, boss, in,
 		 posDesc[pos], end);
-	sprintf(genbuf, "È·¶¨Òª %s Âğ", (title + 8));	//½ØÈ¥ [¹«¸æ] 
+	sprintf(genbuf, "ç¡®å®šè¦ %s å—", (title + 8));	//æˆªå» [å…¬å‘Š] 
 	if (askyn(genbuf, YEA, NA) == NA)
 		return 0;
 	sprintf(genbuf, "%s %s", posStr, boss);
@@ -1289,36 +1289,36 @@ positionChange(int pos, char *boss, char *posStr, int type)
 		addtofile(MC_BOSS_FILE, genbuf);
 		sprintf(letter, "    %s\n", ps[0]);
 	} else {
-		getdata(21, 4, "Ô­Òò£º", buf, 40, DOECHO, YEA);
-		sprintf(letter, "    Ô­Òò£º%s\n\n%s\n", buf, ps[1]);
+		getdata(21, 4, "åŸå› ï¼š", buf, 40, DOECHO, YEA);
+		sprintf(letter, "    åŸå› ï¼š%s\n\n%s\n", buf, ps[1]);
 		del_from_file(MC_BOSS_FILE, posStr);
 	}
 	deliverreport(title, letter);
 	system_mail_buf(letter, strlen(letter), boss, title,
 			currentuser->userid);
-	sprintf(genbuf, "ÈÎÃü %s Îª %s", boss, posDesc[pos]);
+	sprintf(genbuf, "ä»»å‘½ %s ä¸º %s", boss, posDesc[pos]);
 	mcLog(genbuf, 0, "");
-	showAt(22, 4, "ÊÖĞøÍê³É", YEA);
+	showAt(22, 4, "æ‰‹ç»­å®Œæˆ", YEA);
 	return 1;
 }
 
-// ------------------------   ÒøĞĞ   ----------------------- // 
+// ------------------------   é“¶è¡Œ   ----------------------- // 
 static int
 setBankRate(int rateType)
 {
 	char buf[STRLEN], strRate[10];
-	char rateDesc[][10] = { "´æ¿îÀû", "´û¿îÀû", "×ªÕÊ·Ñ" };
+	char rateDesc[][10] = { "å­˜æ¬¾åˆ©", "è´·æ¬¾åˆ©", "è½¬å¸è´¹" };
 	unsigned char rate;
 
-	sprintf(buf, "Éè¶¨ĞÂµÄ%sÂÊ[10-250]: ", rateDesc[rateType]);
+	sprintf(buf, "è®¾å®šæ–°çš„%sç‡[10-250]: ", rateDesc[rateType]);
 	getdata(12, 4, buf, strRate, 4, DOECHO, YEA);
 	rate = atoi(strRate);
 	if (rate < 10 || rate > 250) {
-		showAt(13, 4, "³¬³ö¸¡¶¯·¶Î§!", YEA);
+		showAt(13, 4, "è¶…å‡ºæµ®åŠ¨èŒƒå›´!", YEA);
 		return 1;
 	}
 	move(13, 4);
-	sprintf(buf, "ĞÂµÄ%sÂÊÊÇ%.2f£¥£¬È·¶¨Âğ", rateDesc[rateType],
+	sprintf(buf, "æ–°çš„%sç‡æ˜¯%.2fï¼…ï¼Œç¡®å®šå—", rateDesc[rateType],
 		rate / 100.0);
 	if (askyn(buf, NA, NA) == NA)
 		return 1;
@@ -1331,13 +1331,13 @@ setBankRate(int rateType)
 	update_health();
 	myInfo->health--;
 	myInfo->Actived++;
-	sprintf(genbuf, "    ĞÂµÄ%sÂÊÎª %.2f£¥ ¡£\n", rateDesc[rateType],
+	sprintf(genbuf, "    æ–°çš„%sç‡ä¸º %.2fï¼… ã€‚\n", rateDesc[rateType],
 		rate / 100.0);
-	sprintf(buf, "¡¾ÒøĞĞ¡¿%sÒøĞĞµ÷Õû%sÂÊ", CENTER_NAME, rateDesc[rateType]);
+	sprintf(buf, "ã€é“¶è¡Œã€‘%sé“¶è¡Œè°ƒæ•´%sç‡", CENTER_NAME, rateDesc[rateType]);
 	deliverreport(buf, genbuf);
-	sprintf(buf, "µ÷Õû%sÂÊÎª", rateDesc[rateType]);
+	sprintf(buf, "è°ƒæ•´%sç‡ä¸º", rateDesc[rateType]);
 	mcLog(buf, (int)rate, "/ 10000");
-	showAt(14, 4, "ÉèÖÃÍê±Ï", YEA);
+	showAt(14, 4, "è®¾ç½®å®Œæ¯•", YEA);
 	return 0;
 }
 
@@ -1348,58 +1348,58 @@ bank_saving()
 	float rate = mcEnv->depositRate / 10000.0;
 	int num, total_num, cal_Interest;
 
-	money_show_stat("ÒøĞĞ´¢Ğî´°¿Ú");
-	sprintf(buf, "´æ¿îÀûÂÊ£¨ÈÕ£©Îª %.2f£¥", rate * 100);
+	money_show_stat("é“¶è¡Œå‚¨è“„çª—å£");
+	sprintf(buf, "å­˜æ¬¾åˆ©ç‡ï¼ˆæ—¥ï¼‰ä¸º %.2fï¼…", rate * 100);
 	showAt(4, 4, buf, NA);
 	move(t_lines - 1, 0);
-	prints("\033[1;44m Ñ¡µ¥ \033[1;46m [1]´æ¿î [2]È¡¿î ");
+	prints("\033[1;44m é€‰å• \033[1;46m [1]å­˜æ¬¾ [2]å–æ¬¾ ");
 	if(seek_in_file(ROBUNION, currentuser->userid))
-		prints("[3] ºÚ°ï±£ÏÕÏä ");
+		prints("[3] é»‘å¸®ä¿é™©ç®± ");
 	if(seek_in_file(BEGGAR, currentuser->userid))
-		prints("[3] Ø¤°ïĞ¡½ğ¿â ");
+		prints("[3] ä¸å¸®å°é‡‘åº“ ");
 	if(seek_in_file(POLICE, currentuser->userid))
-		prints("[3] ¾¯²ìË½·¿Ç® ");
-	prints("[Q]Àë¿ª\033[m");
+		prints("[3] è­¦å¯Ÿç§æˆ¿é’± ");
+	prints("[Q]ç¦»å¼€\033[m");
 	ch = igetkey();
 	switch (ch) {
 	case '1':
-		if (check_health(1, 12, 4, "ÄúµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+		if (check_health(1, 12, 4, "æ‚¨çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 			break;
 		num =
-		    userInputValue(6, 4, "´æ", MONEY_NAME, 1000, MAX_MONEY_NUM);
+		    userInputValue(6, 4, "å­˜", MONEY_NAME, 1000, MAX_MONEY_NUM);
 		if (num == -1)
 			break;
 		if (myInfo->cash < num) {
-			showAt(8, 4, "ÄúÃ»ÓĞÕâÃ´¶àÇ®¿ÉÒÔ´æ¡£", YEA);
+			showAt(8, 4, "æ‚¨æ²¡æœ‰è¿™ä¹ˆå¤šé’±å¯ä»¥å­˜ã€‚", YEA);
 			break;
 		}
 		myInfo->cash -= num;
-/* ¼ÓÉÏÔ­ÏÈ´æ¿îµÄÀûÏ¢ */
+/* åŠ ä¸ŠåŸå…ˆå­˜æ¬¾çš„åˆ©æ¯ */
 		cal_Interest = makeInterest(myInfo->credit, myInfo->depositTime, rate);
 		myInfo->interest += cal_Interest;
 		mcEnv->Treasury -= cal_Interest;
-/* ĞÂµÄ´æ¿î¿ªÊ¼Ê±¼ä */
+/* æ–°çš„å­˜æ¬¾å¼€å§‹æ—¶é—´ */
 		myInfo->depositTime = time(NULL);
 		myInfo->credit += num;
 		update_health();
 		myInfo->health--;
 		myInfo->Actived++;
 		move(8, 4);
-		prints("½»Ò×³É¹¦£¬ÄúÏÖÔÚ´æÓĞ %d %s£¬ÀûÏ¢¹²¼Æ %d %s¡£",
+		prints("äº¤æ˜“æˆåŠŸï¼Œæ‚¨ç°åœ¨å­˜æœ‰ %d %sï¼Œåˆ©æ¯å…±è®¡ %d %sã€‚",
 		       myInfo->credit, MONEY_NAME, myInfo->interest,
 		       MONEY_NAME);
 		pressanykey();
-		mcLog("´æ¿î", num, "");
+		mcLog("å­˜æ¬¾", num, "");
 		break;
 	case '2':
-		if (check_health(1, 12, 4, "ÄúµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+		if (check_health(1, 12, 4, "æ‚¨çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 			break;
 		num =
-		    userInputValue(6, 4, "È¡", MONEY_NAME, 1000, MAX_MONEY_NUM);
+		    userInputValue(6, 4, "å–", MONEY_NAME, 1000, MAX_MONEY_NUM);
 		if (num == -1)
 			break;
 		if (num > myInfo->credit) {
-			showAt(8, 4, "ÄúÃ»ÓĞÄÇÃ´¶à´æ¿î¡£", YEA);
+			showAt(8, 4, "æ‚¨æ²¡æœ‰é‚£ä¹ˆå¤šå­˜æ¬¾ã€‚", YEA);
 			break;
 		}
 		
@@ -1407,10 +1407,10 @@ bank_saving()
 		myInfo->interest += cal_Interest;
 		mcEnv->Treasury -= cal_Interest;
 		move(8, 4);
-		sprintf(genbuf, "ÊÇ·ñÈ¡³ö %d %sµÄ´æ¿îÀûÏ¢", 
+		sprintf(genbuf, "æ˜¯å¦å–å‡º %d %sçš„å­˜æ¬¾åˆ©æ¯", 
 				myInfo->interest, MONEY_NAME);
 		if (askyn(genbuf, NA, NA) == YEA) {
-/* ´æ¿î¼ÓÀûÏ¢ */
+/* å­˜æ¬¾åŠ åˆ©æ¯ */
 			total_num = num + myInfo->interest;
 			myInfo->interest = 0;
 			getInterest = 1;
@@ -1424,11 +1424,11 @@ bank_saving()
 		myInfo->health--;
 		myInfo->Actived++;
 		move(9, 4);
-		prints("½»Ò×³É¹¦£¬ÄúÏÖÔÚ´æÓĞ %d %s£¬´æ¿îÀûÏ¢¹²¼Æ %d %s¡£",
+		prints("äº¤æ˜“æˆåŠŸï¼Œæ‚¨ç°åœ¨å­˜æœ‰ %d %sï¼Œå­˜æ¬¾åˆ©æ¯å…±è®¡ %d %sã€‚",
 		       myInfo->credit, MONEY_NAME, myInfo->interest,
 		       MONEY_NAME);
 		pressanykey();
-		mcLog("È¡¿î", total_num, "");
+		mcLog("å–æ¬¾", total_num, "");
 		break;
 	case '3':
 		if(seek_in_file(ROBUNION, currentuser->userid))
@@ -1463,48 +1463,48 @@ bank_loan()
 	int num, total_num, hour, maxLoanMoney;
 	time_t currTime = time(NULL);
 
-	money_show_stat("ÒøĞĞ´û¿î´°¿Ú");
-	sprintf(buf, "´û¿îÀûÂÊ£¨ÈÕ£©Îª %.2f£¥", rate * 100);
+	money_show_stat("é“¶è¡Œè´·æ¬¾çª—å£");
+	sprintf(buf, "è´·æ¬¾åˆ©ç‡ï¼ˆæ—¥ï¼‰ä¸º %.2fï¼…", rate * 100);
 	showAt(4, 4, buf, NA);
 	move(5, 4);
 	hour = (myInfo->backTime - currTime) / 3600 + 1;
 	total_num =
 	    myInfo->loan + makeInterest(myInfo->loan, myInfo->loanTime, rate);
 	if (myInfo->loan > 0) {
-		prints("Äú´û¿î %d %s£¬µ±Ç°±¾Ï¢¹²¼Æ %d %s£¬¾àµ½ÆÚ %d Ğ¡Ê±¡£",
+		prints("æ‚¨è´·æ¬¾ %d %sï¼Œå½“å‰æœ¬æ¯å…±è®¡ %d %sï¼Œè·åˆ°æœŸ %d å°æ—¶ã€‚",
 		       myInfo->loan, MONEY_NAME, total_num, MONEY_NAME, hour);
 	} else
-		prints("ÄúÄ¿Ç°Ã»ÓĞ´û¿î¡£");
+		prints("æ‚¨ç›®å‰æ²¡æœ‰è´·æ¬¾ã€‚");
 	move(t_lines - 1, 0);
-	prints("\033[1;44m Ñ¡µ¥ \033[1;46m [1]´û¿î [2]»¹´û [Q]Àë¿ª\033[m");
+	prints("\033[1;44m é€‰å• \033[1;46m [1]è´·æ¬¾ [2]è¿˜è´· [Q]ç¦»å¼€\033[m");
 	ch = igetkey();
 	switch (ch) {
 	case '1':
-		if (check_health(1, 12, 4, "ÄúµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+		if (check_health(1, 12, 4, "æ‚¨çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 			break;
 		maxLoanMoney = MIN_XY(countexp(currentuser) * 500, mcEnv->Treasury);
 		move(6, 4);
 		if (maxLoanMoney < 1000) {
-			showAt(8, 4, "¶Ô²»Æğ£¬Äú»¹Ã»ÓĞ´û¿îµÄ×Ê¸ñ¡£", YEA);
+			showAt(8, 4, "å¯¹ä¸èµ·ï¼Œæ‚¨è¿˜æ²¡æœ‰è´·æ¬¾çš„èµ„æ ¼ã€‚", YEA);
 			break;
 		}
-		prints("°´ÕÕÒøĞĞµÄ¹æ¶¨£¬ÄúÄ¿Ç°×î¶à¿ÉÒÔÉêÇë´û¿î %d %s¡£",
+		prints("æŒ‰ç…§é“¶è¡Œçš„è§„å®šï¼Œæ‚¨ç›®å‰æœ€å¤šå¯ä»¥ç”³è¯·è´·æ¬¾ %d %sã€‚",
 		       maxLoanMoney, MONEY_NAME);
 		num =
-		    userInputValue(7, 4, "´û", MONEY_NAME, 1000, maxLoanMoney);
+		    userInputValue(7, 4, "è´·", MONEY_NAME, 1000, maxLoanMoney);
 		if (num == -1)
 			break;
 		if (myInfo->loan > 0) {
-			showAt(8, 4, "ÇëÏÈ»¹Çå´û¿î¡£", YEA);
+			showAt(8, 4, "è¯·å…ˆè¿˜æ¸…è´·æ¬¾ã€‚", YEA);
 			break;
 		}
 		if (num > maxLoanMoney) {
-			showAt(8, 4, "¶Ô²»Æğ£¬ÄúÒªÇó´û¿îµÄ½ğ¶î³¬¹ıÒøĞĞ¹æ¶¨¡£",
+			showAt(8, 4, "å¯¹ä¸èµ·ï¼Œæ‚¨è¦æ±‚è´·æ¬¾çš„é‡‘é¢è¶…è¿‡é“¶è¡Œè§„å®šã€‚",
 			       YEA);
 			break;
 		}
 		while (1) {
-			getdata(8, 4, "ÄúÒª´û¿î¶àÉÙÌì£¿[3-30]: ", buf,
+			getdata(8, 4, "æ‚¨è¦è´·æ¬¾å¤šå°‘å¤©ï¼Ÿ[3-30]: ", buf,
 				3, DOECHO, YEA);
 			if (atoi(buf) >= 3 && atoi(buf) <= 30)
 				break;
@@ -1517,32 +1517,32 @@ bank_loan()
 		update_health();
 		myInfo->health--;
 		myInfo->Actived++;
-		showAt(9, 4, "ÄúµÄ´û¿îÊÖĞøÒÑ¾­Íê³É¡£Çëµ½ÆÚ»¹¿î¡£", YEA);
-		mcLog("´û¿î", num, "");
+		showAt(9, 4, "æ‚¨çš„è´·æ¬¾æ‰‹ç»­å·²ç»å®Œæˆã€‚è¯·åˆ°æœŸè¿˜æ¬¾ã€‚", YEA);
+		mcLog("è´·æ¬¾", num, "");
 		break;
 	case '2':
-		if (check_health(1, 12, 4, "ÄúµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+		if (check_health(1, 12, 4, "æ‚¨çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 			break;
 		if (myInfo->loan == 0) {
-			showAt(6, 4, "Äú¼Ç´íÁË°É£¿Ã»ÓĞÕÒµ½ÄúµÄ´û¿î¼ÇÂ¼°¡¡£",
+			showAt(6, 4, "æ‚¨è®°é”™äº†å§ï¼Ÿæ²¡æœ‰æ‰¾åˆ°æ‚¨çš„è´·æ¬¾è®°å½•å•Šã€‚",
 			       YEA);
 			break;
 		}
 		if (time(NULL) < myInfo->loanTime + 86400*3) {
 			move(6, 4);
-			if (askyn("ÄúÒªÌáÇ°³¥»¹´û¿îÂğ£¿(»áÊÕÈ¡1%ÊÖĞø·Ñ)", NA, NA) == NA)
+			if (askyn("æ‚¨è¦æå‰å¿è¿˜è´·æ¬¾å—ï¼Ÿ(ä¼šæ”¶å–1%æ‰‹ç»­è´¹)", NA, NA) == NA)
 				break;
 			total_num *= 1.01;
 			move(5, 4);
-			prints("Äú´û¿î %d %s£¬µ±Ç°±¾Ï¢¹²¼Æ %d %s£¬¾àµ½ÆÚ %d Ğ¡Ê±¡£",
+			prints("æ‚¨è´·æ¬¾ %d %sï¼Œå½“å‰æœ¬æ¯å…±è®¡ %d %sï¼Œè·åˆ°æœŸ %d å°æ—¶ã€‚",
 				myInfo->loan, MONEY_NAME, total_num, MONEY_NAME, hour);
 		} else {
 			move(6, 4);
-			if (askyn("ÄúÒªÏÖÔÚ³¥»¹´û¿îÂğ£¿", NA, NA) == NA)
+			if (askyn("æ‚¨è¦ç°åœ¨å¿è¿˜è´·æ¬¾å—ï¼Ÿ", NA, NA) == NA)
 				break;
 		}
 		if (myInfo->cash < total_num) {
-			showAt(7, 4, "¶Ô²»Æğ£¬ÄúµÄÇ®²»¹»³¥»¹´û¿î¡£", YEA);
+			showAt(7, 4, "å¯¹ä¸èµ·ï¼Œæ‚¨çš„é’±ä¸å¤Ÿå¿è¿˜è´·æ¬¾ã€‚", YEA);
 			break;
 		}
 		myInfo->cash -= total_num;
@@ -1553,8 +1553,8 @@ bank_loan()
 		update_health();
 		myInfo->health--;
 		myInfo->Actived++;
-		showAt(7, 4, "ÄúµÄ´û¿îÒÑ¾­»¹Çå¡£ÒøĞĞÀÖ¼û²¢Ãú¼ÇÄúµÄ³ÏĞÅ¡£", YEA);
-		mcLog("»¹´û", total_num, "");
+		showAt(7, 4, "æ‚¨çš„è´·æ¬¾å·²ç»è¿˜æ¸…ã€‚é“¶è¡Œä¹è§å¹¶é“­è®°æ‚¨çš„è¯šä¿¡ã€‚", YEA);
+		mcLog("è¿˜è´·", total_num, "");
 		break;
 	case 'q':
 	case 'Q':
@@ -1568,9 +1568,9 @@ bank_loan()
 static int
 bank_sploan()
 {
-	money_show_stat("ÒøĞĞÉÌÒµ´û¿îÇ¢Ì¸ÊÒ");
+	money_show_stat("é“¶è¡Œå•†ä¸šè´·æ¬¾æ´½è°ˆå®¤");
 	showAt(6, 4,
-	       "\033[1;33mÉÌÒµ´û¿îÊÇÎªÁË»º½âÔİÊ±ĞÔ×Ê½ğÖÜ×ª²»Áé¶øÉèÖÃµÄ¡£\n    ÆäÏà¶ÔÓÚÆÕÍ¨´û¿îµÄÌØµãÊÇ½ğ¶î´ó£¬ÀûÏ¢¸ß£¬Ç·´û³Í·£ÖØ¡£\n\n    ÉÌÒµ´û¿îµÄ¿Í»§ÊÇ¶Ä³¡£¬ÉÌµêµÈ¾­ÓªĞÔÒµÎñ³Ğ°üÈË£¬ºÚ°ïØ¤°ïµÈÉçÍÅ¸ºÔğÈË¡£\n\n\033[1;32m    ±¾ĞĞÕıÔÚÏêÏ¸³ï»®ÖĞ¡£¡£¡£\033[m",
+	       "\033[1;33må•†ä¸šè´·æ¬¾æ˜¯ä¸ºäº†ç¼“è§£æš‚æ—¶æ€§èµ„é‡‘å‘¨è½¬ä¸çµè€Œè®¾ç½®çš„ã€‚\n    å…¶ç›¸å¯¹äºæ™®é€šè´·æ¬¾çš„ç‰¹ç‚¹æ˜¯é‡‘é¢å¤§ï¼Œåˆ©æ¯é«˜ï¼Œæ¬ è´·æƒ©ç½šé‡ã€‚\n\n    å•†ä¸šè´·æ¬¾çš„å®¢æˆ·æ˜¯èµŒåœºï¼Œå•†åº—ç­‰ç»è¥æ€§ä¸šåŠ¡æ‰¿åŒ…äººï¼Œé»‘å¸®ä¸å¸®ç­‰ç¤¾å›¢è´Ÿè´£äººã€‚\n\n\033[1;32m    æœ¬è¡Œæ­£åœ¨è¯¦ç»†ç­¹åˆ’ä¸­ã€‚ã€‚ã€‚\033[m",
 	       YEA);
 	return 1;
 }
@@ -1586,27 +1586,27 @@ moneytransfer()
 	void *buffer = NULL;
 	struct mcUserInfo *mcuInfo;
 
-	money_show_stat("ÒøĞĞ×ªÕË´°¿Ú");
-	if (check_health(1, 12, 4, "ÄúµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+	money_show_stat("é“¶è¡Œè½¬è´¦çª—å£");
+	if (check_health(1, 12, 4, "æ‚¨çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 		return;
 	move(4, 4);
 	sprintf(genbuf,
-		"×îĞ¡×ªÕË½ğ¶î 1000 %s¡£ÊÖĞø·Ñ %.2f£¥ ",
+		"æœ€å°è½¬è´¦é‡‘é¢ 1000 %sã€‚æ‰‹ç»­è´¹ %.2fï¼… ",
 		MONEY_NAME, transferRate * 100);
 	prints("%s", genbuf);
-	if (!getOkUser("×ªÕË¸øË­£¿", uident, 5, 4)) {
-		showAt(12, 4, "²éÎŞ´ËÈË", YEA);
+	if (!getOkUser("è½¬è´¦ç»™è°ï¼Ÿ", uident, 5, 4)) {
+		showAt(12, 4, "æŸ¥æ— æ­¤äºº", YEA);
 		return;
 	}
 	if (!strcmp(uident, currentuser->userid)) {
-		showAt(12, 4, "àË£¬¸çÃÇ¡«ÍæÉ¶ÄØ£¿¡±", YEA);
+		showAt(12, 4, "å—¨ï¼Œå“¥ä»¬ï½ç©å•¥å‘¢ï¼Ÿâ€", YEA);
 		return;
 	}
-	num = userInputValue(6, 4, "×ªÕË", MONEY_NAME, 1000, MAX_MONEY_NUM);
+	num = userInputValue(6, 4, "è½¬è´¦", MONEY_NAME, 1000, MAX_MONEY_NUM);
 	if (num == -1)
 		return;
 	total_num = num + num * transferRate;
-	prints("\n    ÇëÑ¡Ôñ£º´Ó[1]ÏÖ½ğ [2]´æ¿î ×ªÕÊ£¿");
+	prints("\n    è¯·é€‰æ‹©ï¼šä»[1]ç°é‡‘ [2]å­˜æ¬¾ è½¬å¸ï¼Ÿ");
 	ch = igetkey();
 	sethomefile(buf, uident, "mc.save");
 	if (!file_exist(buf))
@@ -1619,7 +1619,7 @@ moneytransfer()
 	case '1':
 		if (myInfo->cash < total_num) {
 			move(12, 4);
-			prints("ÄúµÄÏÖ½ğ²»¹»£¬¼ÓÊÖĞø·Ñ´Ë´Î½»Ò×¹²Ğè %d %s",
+			prints("æ‚¨çš„ç°é‡‘ä¸å¤Ÿï¼ŒåŠ æ‰‹ç»­è´¹æ­¤æ¬¡äº¤æ˜“å…±éœ€ %d %s",
 			       total_num, MONEY_NAME);
 			pressanykey();
 			return;
@@ -1635,7 +1635,7 @@ moneytransfer()
 	default:
 		if (myInfo->credit < total_num) {
 			move(12, 4);
-			prints("ÄúµÄ´æ¿î²»¹»£¬¼ÓÊÖĞø·Ñ´Ë´Î½»Ò×¹²Ğè %d %s",
+			prints("æ‚¨çš„å­˜æ¬¾ä¸å¤Ÿï¼ŒåŠ æ‰‹ç»­è´¹æ­¤æ¬¡äº¤æ˜“å…±éœ€ %d %s",
 			       total_num, MONEY_NAME);
 			pressanykey();
 			return;
@@ -1657,21 +1657,21 @@ moneytransfer()
 	myInfo->health--;
 	saveData(mcuInfo, sizeof (struct mcUserInfo));
 	sleep(1);
-	sprintf(title, "ÄúµÄÅóÓÑ %s ¸øÄúËÍÇ®À´ÁË", currentuser->userid);
-	sprintf(buf, "%s Í¨¹ı%sÒøĞĞ¸øÄú×ªÕÊÁË %d %s£¬Çë²éÊÕ¡£",
+	sprintf(title, "æ‚¨çš„æœ‹å‹ %s ç»™æ‚¨é€é’±æ¥äº†", currentuser->userid);
+	sprintf(buf, "%s é€šè¿‡%sé“¶è¡Œç»™æ‚¨è½¬å¸äº† %d %sï¼Œè¯·æŸ¥æ”¶ã€‚",
 		currentuser->userid, CENTER_NAME, num, MONEY_NAME);
 	system_mail_buf(buf, strlen(buf), uident, title, currentuser->userid);
 	if (num >= 1000000) {
-		sprintf(title, "¡¾ÒøĞĞ¡¿%s´ó±Ê×Ê½ğ×ªÒÆ", currentuser->userid);
-		sprintf(buf, "    %s Í¨¹ı%sÒøĞĞ×ªÕÊÁË %d %s ¸ø%s¡£\n",
+		sprintf(title, "ã€é“¶è¡Œã€‘%så¤§ç¬”èµ„é‡‘è½¬ç§»", currentuser->userid);
+		sprintf(buf, "    %s é€šè¿‡%sé“¶è¡Œè½¬å¸äº† %d %s ç»™%sã€‚\n",
 			currentuser->userid, CENTER_NAME, num, MONEY_NAME,
 			uident);
 		deliverreport(title, buf);
 	}
-	sprintf(buf, "´Ó%s×ªÕÊ%d%s³É¹¦£¬ÎÒÃÇÒÑ¾­Í¨ÖªÁËÄúµÄÅóÓÑ¡£",
-		(ch == '1') ? "ÏÖ½ğ" : "´æ¿î", num, MONEY_NAME);
+	sprintf(buf, "ä»%sè½¬å¸%d%sæˆåŠŸï¼Œæˆ‘ä»¬å·²ç»é€šçŸ¥äº†æ‚¨çš„æœ‹å‹ã€‚",
+		(ch == '1') ? "ç°é‡‘" : "å­˜æ¬¾", num, MONEY_NAME);
 	showAt(12, 4, buf, YEA);
-	mcLog("×ªÕÊ", num, uident);
+	mcLog("è½¬å¸", num, uident);
 	return;
 }
 
@@ -1689,47 +1689,47 @@ secureMoney(int type)
 	move(6, 0);
 	switch(type) {
 	case 0:
-		money_show_stat("ºÚ°ï±£ÏÕÏä");
-		prints("    ´æ·ÅÔÚ±£ÏÕÏäÀïÃæµÄÇ®²»»á±»Íµ±»ÇÀ\n");
+		money_show_stat("é»‘å¸®ä¿é™©ç®±");
+		prints("    å­˜æ”¾åœ¨ä¿é™©ç®±é‡Œé¢çš„é’±ä¸ä¼šè¢«å·è¢«æŠ¢\n");
 		break;
 	case 1:
-		money_show_stat("Ø¤°ïĞ¡½ğ¿â");
-		prints("    ²ØÔÚĞ¡½ğ¿âÀïÃæµÄÇ®±ğÈËÍµ²»µ½\n");
+		money_show_stat("ä¸å¸®å°é‡‘åº“");
+		prints("    è—åœ¨å°é‡‘åº“é‡Œé¢çš„é’±åˆ«äººå·ä¸åˆ°\n");
 		break;
 	case 2:
-		money_show_stat("¾¯²ìË½·¿Ç®");
-		prints("    ¾¯²ìÒ²ĞèÒªË½·¿Ç®¸ÄÉÆÉú»î\n");
+		money_show_stat("è­¦å¯Ÿç§æˆ¿é’±");
+		prints("    è­¦å¯Ÿä¹Ÿéœ€è¦ç§æˆ¿é’±æ”¹å–„ç”Ÿæ´»\n");
 		break;
 	}
-	prints("    Ã¿ÈËÃ¿ÌìÖ»ÄÜ´æ50Íò£¬²¢ÇÒÊÕÈ¡10£¥µÄÊÖĞø·Ñ\n"
-	       "    ÄãµÄ±£ÏÕÏäÀïÓĞ %10d Íò %s\n"
-	       "    Äã×î¶àÄÜ´æ     %10d Íò %s",
+	prints("    æ¯äººæ¯å¤©åªèƒ½å­˜50ä¸‡ï¼Œå¹¶ä¸”æ”¶å–10ï¼…çš„æ‰‹ç»­è´¹\n"
+	       "    ä½ çš„ä¿é™©ç®±é‡Œæœ‰ %10d ä¸‡ %s\n"
+	       "    ä½ æœ€å¤šèƒ½å­˜     %10d ä¸‡ %s",
 	       myInfo->safemoney/10000, MONEY_NAME, max_money/10000, MONEY_NAME);
 	move(t_lines-1, 0);
-	prints("\033[1;44m Ñ¡Ïî \033[1;46m [1] ´æÇ® [2] È¡Ç® [Q] Àë¿ª\033[m");
+	prints("\033[1;44m é€‰é¡¹ \033[1;46m [1] å­˜é’± [2] å–é’± [Q] ç¦»å¼€\033[m");
 	ch = igetkey();
 	switch (ch) {
 	case '1':
 		update_health();
-		if (check_health(1, 10, 4, "ÄãÃ»ÓĞ×ã¹»µÄÁ¦ÆøÁË£¡", YEA))
+		if (check_health(1, 10, 4, "ä½ æ²¡æœ‰è¶³å¤Ÿçš„åŠ›æ°”äº†ï¼", YEA))
 			break;
 		localtime_r(&myInfo->secureTime, &Tsecure);
 		currTime = time(NULL);
 		localtime_r(&currTime, &Tnow);
 		if (Tsecure.tm_yday == Tnow.tm_yday &&
 		    Tsecure.tm_year == Tnow.tm_year) {
-			showAt(10, 4, "Äã½ñÌìÒÑ¾­´æ¹ı50ÍòÁË£¡", YEA);
+			showAt(10, 4, "ä½ ä»Šå¤©å·²ç»å­˜è¿‡50ä¸‡äº†ï¼", YEA);
 			break;
 		}
 		if (myInfo->safemoney + 500000 > max_money) {
-			showAt(10, 4, "°´ÕÕÄãÏÖÔÚµÄµØÎ»Ö»ÄÜ²ØÕâÃ´Ğ©Ç®ÁË¡£", YEA);
+			showAt(10, 4, "æŒ‰ç…§ä½ ç°åœ¨çš„åœ°ä½åªèƒ½è—è¿™ä¹ˆäº›é’±äº†ã€‚", YEA);
 			break;
 		}
 		move(10, 4);
-		if (askyn("ÄãÈ·ÊµÒª´æ50ÍòÂğ£¿", NA, NA) == NA)
+		if (askyn("ä½ ç¡®å®è¦å­˜50ä¸‡å—ï¼Ÿ", NA, NA) == NA)
 			break;
 		if (myInfo->cash < 550000) {
-			showAt(12, 4, "ÄãÃ»ÓĞ´ø¹»ÏÖ½ğ£¡", YEA);
+			showAt(12, 4, "ä½ æ²¡æœ‰å¸¦å¤Ÿç°é‡‘ï¼", YEA);
 			break;
 		}
 		myInfo->cash -= 550000;
@@ -1738,33 +1738,33 @@ secureMoney(int type)
 		myInfo->Actived++;
 		myInfo->health--;
 		myInfo->secureTime = time(NULL);
-		showAt(12, 4, "½»Ò×³É¹¦£¡\n", YEA);
-		mcLog("´æÈë", 50, "Íò °²È«Ç®");
+		showAt(12, 4, "äº¤æ˜“æˆåŠŸï¼\n", YEA);
+		mcLog("å­˜å…¥", 50, "ä¸‡ å®‰å…¨é’±");
 		break;
 	case '2':
 		update_health();
-		if (check_health(1, 10, 4, "ÄãÃ»ÓĞ×ã¹»µÄÁ¦ÆøÁË£¡", YEA))
+		if (check_health(1, 10, 4, "ä½ æ²¡æœ‰è¶³å¤Ÿçš„åŠ›æ°”äº†ï¼", YEA))
 			break;
-		inputNum = userInputValue(10, 4, "ÄãÒªÈ¡", "Íò" MONEY_NAME "£¿",
+		inputNum = userInputValue(10, 4, "ä½ è¦å–", "ä¸‡" MONEY_NAME "ï¼Ÿ",
 				50, myInfo->safemoney / 500000 * 50);
 		if (inputNum < 0) {
-			showAt(12, 4, "Äã²»´òËãÈ¡Ç®ÁË¡£", YEA);
+			showAt(12, 4, "ä½ ä¸æ‰“ç®—å–é’±äº†ã€‚", YEA);
 			break;
 		}
 		if (inputNum * 10000 > myInfo->safemoney) {
-			showAt(12, 4, "ÄãÃ»ÓĞÕâÃ´¶àÇ®£¡", YEA);
+			showAt(12, 4, "ä½ æ²¡æœ‰è¿™ä¹ˆå¤šé’±ï¼", YEA);
 			break;
 		}
 		if (inputNum % 50 != 0) {
-			showAt(12, 4, "Ö»ÄÜÈ¡50ÍòµÄÕû±¶Êı¡£", YEA);
+			showAt(12, 4, "åªèƒ½å–50ä¸‡çš„æ•´å€æ•°ã€‚", YEA);
 			break;
 		}
 		myInfo->cash += inputNum * 10000;
 		myInfo->safemoney -= inputNum * 10000;
 		myInfo->Actived++;
 		myInfo->health--;
-		showAt(14, 4, "½»Ò×³É¹¦£¡\n", YEA);
-		mcLog("È¡³ö", inputNum, "Íò °²È«Ç®");
+		showAt(14, 4, "äº¤æ˜“æˆåŠŸï¼\n", YEA);
+		mcLog("å–å‡º", inputNum, "ä¸‡ å®‰å…¨é’±");
 		break;
 	case 'Q':
 	case 'q':
@@ -1790,7 +1790,7 @@ after_tax(int income)
 		after = 3655500 + (income - 5000000)* 0.6;
 	mcEnv->Treasury += income - after;
 	if (income > after)
-		mcLog("±»ÊÕÁË", income - after, "µÄË°");
+		mcLog("è¢«æ”¶äº†", income - after, "çš„ç¨");
 	return after;
 }
 
@@ -1801,13 +1801,13 @@ money_bank()
 	char uident[IDLEN + 1], buf[256];
 
 	while (!quit) {
-		sprintf(buf, "%sÒøĞĞ", CENTER_NAME);
+		sprintf(buf, "%sé“¶è¡Œ", CENTER_NAME);
 		money_show_stat(buf);
 		move(8, 16);
-		prints("%sÒøĞĞ»¶Ó­ÄúµÄ¹âÁÙ£¡", CENTER_NAME);
+		prints("%sé“¶è¡Œæ¬¢è¿æ‚¨çš„å…‰ä¸´ï¼", CENTER_NAME);
 		move(t_lines - 1, 0);
-		prints("\033[1;44m Ñ¡µ¥ \033[1;46m [1]×ªÕË [2]´¢Ğî"
-		       " [3]´û¿î [4]¹¤×Ê [5]±£ÏÕ [6]ĞĞ³¤°ì¹«ÊÒ [Q]Àë¿ª\033[m");
+		prints("\033[1;44m é€‰å• \033[1;46m [1]è½¬è´¦ [2]å‚¨è“„"
+		       " [3]è´·æ¬¾ [4]å·¥èµ„ [5]ä¿é™© [6]è¡Œé•¿åŠå…¬å®¤ [Q]ç¦»å¼€\033[m");
 		ch = igetkey();
 		switch (ch) {
 		case '1':
@@ -1837,39 +1837,39 @@ money_bank()
 			sendSalary();
 			break;
 		case '5':
-			money_show_stat("±£ÏÕ¹«Ë¾");
+			money_show_stat("ä¿é™©å…¬å¸");
 			move(6, 4);
-			if (askyn("ÄãÒªÂò±£ÏÕÂğ£¿", NA, NA) == NA)
+			if (askyn("ä½ è¦ä¹°ä¿é™©å—ï¼Ÿ", NA, NA) == NA)
 				break;
 			if (myInfo->cash < 10000) {
-				showAt(7, 4, "ÄãÃ»ÓĞ´ø¹»ÏÖ½ğ¡£", YEA);
+				showAt(7, 4, "ä½ æ²¡æœ‰å¸¦å¤Ÿç°é‡‘ã€‚", YEA);
 				break;
 			}
-			insurance = userInputValue(7, 4, "ÄãÒªÍ¶±£", "·ÖÖÓ", 1, myInfo->cash / 10000);
+			insurance = userInputValue(7, 4, "ä½ è¦æŠ•ä¿", "åˆ†é’Ÿ", 1, myInfo->cash / 10000);
 			if (insurance < 1) {
-				showAt(9, 4, "Äã²»´òËãÍ¶±£ÁË¡£", YEA);
+				showAt(9, 4, "ä½ ä¸æ‰“ç®—æŠ•ä¿äº†ã€‚", YEA);
 				break;
 			}
 			myInfo->cash -= insurance * 10000;
 			mcEnv->Treasury += insurance * 10000;
 			myInfo->insuranceTime = time(NULL) + insurance * 60;
 			move(10, 4);
-			prints("ÄãÍ¶±£ÁË%dĞ¡Ê±%d·ÖÖÓ", insurance / 60, insurance % 60);
-			mcLog("Í¶±£", insurance, "·ÖÖÓ");
+			prints("ä½ æŠ•ä¿äº†%då°æ—¶%dåˆ†é’Ÿ", insurance / 60, insurance % 60);
+			mcLog("æŠ•ä¿", insurance, "åˆ†é’Ÿ");
 			pressanykey();
 			break;
 		case '6':
-			money_show_stat("ĞĞ³¤°ì¹«ÊÒ");
+			money_show_stat("è¡Œé•¿åŠå…¬å®¤");
 			move(6, 4);
 			whoTakeCharge(1, uident);
 			if (strcmp(currentuser->userid, uident))
 				break;
-			prints("ÇëÑ¡Ôñ²Ù×÷´úºÅ:");
+			prints("è¯·é€‰æ‹©æ“ä½œä»£å·:");
 			move(7, 0);
-			sprintf(genbuf, "      1. µ÷Õû´æ¿îÀûÂÊ¡£Ä¿Ç°ÀûÂÊ: %.2f£¥\n"
-					"      2. µ÷Õû´û¿îÀûÂÊ¡£Ä¿Ç°ÀûÂÊ: %.2f£¥\n"
-					"      3. µ÷Õû×ªÕÊ·ÑÂÊ¡£Ä¿Ç°ÀûÂÊ: %.2f£¥\n"
-					"      Q. ÍË³ö", mcEnv->depositRate / 100.0, 
+			sprintf(genbuf, "      1. è°ƒæ•´å­˜æ¬¾åˆ©ç‡ã€‚ç›®å‰åˆ©ç‡: %.2fï¼…\n"
+					"      2. è°ƒæ•´è´·æ¬¾åˆ©ç‡ã€‚ç›®å‰åˆ©ç‡: %.2fï¼…\n"
+					"      3. è°ƒæ•´è½¬å¸è´¹ç‡ã€‚ç›®å‰åˆ©ç‡: %.2fï¼…\n"
+					"      Q. é€€å‡º", mcEnv->depositRate / 100.0, 
 					mcEnv->loanRate / 100.0, mcEnv->transferRate / 100.0);
 			prints(genbuf);
 			ch = igetkey();
@@ -1879,7 +1879,7 @@ money_bank()
 			case '3':
 				update_health();
 				if (check_health
-				    (1, 12, 4, "Äú¹¤×÷Ì«ĞÁ¿àÁË£¬ĞİÏ¢Ò»ÏÂ°É£¡",
+				    (1, 12, 4, "æ‚¨å·¥ä½œå¤ªè¾›è‹¦äº†ï¼Œä¼‘æ¯ä¸€ä¸‹å§ï¼",
 				     YEA))
 					break;
 				setBankRate(ch - '1');
@@ -1900,34 +1900,34 @@ static void
 sendSalary()
 {
 	int salary;
-	money_show_stat("ÒøĞĞ¹¤×Ê´ú°ì´°¿Ú");
-	if (check_health(1, 12, 4, "ÄúµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+	money_show_stat("é“¶è¡Œå·¥èµ„ä»£åŠçª—å£");
+	if (check_health(1, 12, 4, "æ‚¨çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 		return;;
 	salary = makeSalary();
 	if (salary == 0) {
-		showAt(10, 10, "Äú²»ÊÇ±¾Õ¾¹«ÎñÔ±£¬Ã»ÓĞ¹¤×Ê¡£",
+		showAt(10, 10, "æ‚¨ä¸æ˜¯æœ¬ç«™å…¬åŠ¡å‘˜ï¼Œæ²¡æœ‰å·¥èµ„ã€‚",
 				YEA);
 		return;
 	}
 	if (mcEnv->salaryStart == 0
 			|| time(NULL) > mcEnv->salaryEnd) {
-		showAt(10, 10, "¶Ô²»Æğ£¬ÒøĞĞ»¹Ã»ÓĞÊÕµ½¹¤×Ê»®¿î¡£", YEA);
+		showAt(10, 10, "å¯¹ä¸èµ·ï¼Œé“¶è¡Œè¿˜æ²¡æœ‰æ”¶åˆ°å·¥èµ„åˆ’æ¬¾ã€‚", YEA);
 		return;
 	}
 	if (myInfo->lastSalary >= mcEnv->salaryStart) {
-		sprintf(genbuf, "ÄúÒÑ¾­Áì¹ı¹¤×ÊÀ²¡£»¹ÊÇÇÚ·Ü¹¤×÷°É£¡\n"
-				"          ÏÂ´Î·¢¹¤×ÊÈÕÆÚ£º%16s",
+		sprintf(genbuf, "æ‚¨å·²ç»é¢†è¿‡å·¥èµ„å•¦ã€‚è¿˜æ˜¯å‹¤å¥‹å·¥ä½œå§ï¼\n"
+				"          ä¸‹æ¬¡å‘å·¥èµ„æ—¥æœŸï¼š%16s",
 				ctime(&mcEnv->salaryEnd));
 		showAt(10, 10, genbuf, YEA);
 		return;
 	}
 	//if (mcEnv->Treasury < salary){
-	//      showAt(10, 10, "¶Ô²»Æğ£¬ÏÖÔÚÒøĞĞÃ»ÓĞÏÖ½ğ£¬ÇëÄúÉÔºóÔÙÀ´¡£", YEA);
+	//      showAt(10, 10, "å¯¹ä¸èµ·ï¼Œç°åœ¨é“¶è¡Œæ²¡æœ‰ç°é‡‘ï¼Œè¯·æ‚¨ç¨åå†æ¥ã€‚", YEA);
 	//      return;
 	//      }
 
 	move(6, 4);
-	sprintf(genbuf, "Äú±¾ÔÂµÄ¹¤×Ê %d %sÒÑ¾­»®µ½ÒøĞĞ¡£ÏÖÔÚÁìÈ¡Âğ£¿",
+	sprintf(genbuf, "æ‚¨æœ¬æœˆçš„å·¥èµ„ %d %så·²ç»åˆ’åˆ°é“¶è¡Œã€‚ç°åœ¨é¢†å–å—ï¼Ÿ",
 			salary, MONEY_NAME);
 	if (askyn(genbuf, NA, NA) == NA)
 		return;
@@ -1937,33 +1937,33 @@ sendSalary()
 	update_health();
 	myInfo->health--;
 	myInfo->Actived++;
-	showAt(8, 4, "ÕâÀïÊÇÄúµÄ¹¤×Ê¡£¸ĞĞ»ÄúËù¸¶³öµÄ¹¤×÷!",
+	showAt(8, 4, "è¿™é‡Œæ˜¯æ‚¨çš„å·¥èµ„ã€‚æ„Ÿè°¢æ‚¨æ‰€ä»˜å‡ºçš„å·¥ä½œ!",
 			YEA);
-	mcLog("ÁìÈ¡", salary, "µÄ¹¤×Ê");
+	mcLog("é¢†å–", salary, "çš„å·¥èµ„");
 	return;
 }
 
-// ------------------------  ²ÊÆ±  -------------------------- // 
+// ------------------------  å½©ç¥¨  -------------------------- // 
 //part one: 36_7 
 static int
 valid367Bet(char *buf)
 {
 	int i, j, temp[7], slot = 0;
 
-	if (strlen(buf) != 20)	//  ³¤¶È±ØĞëÎª20= 2 * 7 + 6 
+	if (strlen(buf) != 20)	//  é•¿åº¦å¿…é¡»ä¸º20= 2 * 7 + 6 
 		return 0;
-	for (i = 0; i < 20; i += 3) {	//  »ù±¾¸ñÊ½±ØĞëÕıÈ· 
+	for (i = 0; i < 20; i += 3) {	//  åŸºæœ¬æ ¼å¼å¿…é¡»æ­£ç¡® 
 		if (i + 2 != 20)
-			if (buf[i + 2] != '-')	// ·Ö¸ô·û²»ÕıÈ· 
+			if (buf[i + 2] != '-')	// åˆ†éš”ç¬¦ä¸æ­£ç¡® 
 				return 0;
-		if (!isdigit(buf[i]) || !isdigit(buf[i + 1]))	// ²»ÊÇÊı×Ö 
+		if (!isdigit(buf[i]) || !isdigit(buf[i + 1]))	// ä¸æ˜¯æ•°å­— 
 			return 0;
 		temp[slot] = (buf[i] - '0') * 10 + (buf[i + 1] - '0');
 		if (temp[slot] > 36)
 			return 0;
 		slot++;
 	}
-	for (i = 0; i < 7; i++) {	// Êı×ÖÎŞÖØ¸´ 
+	for (i = 0; i < 7; i++) {	// æ•°å­—æ— é‡å¤ 
 		for (j = 0; j < 7; j++)
 			if (temp[j] == temp[i] && i != j)
 				return 0;
@@ -1998,7 +1998,7 @@ make367Seq(char *prizeSeq)
 	int temp[7];
 
 	for (i = 0; i < 7; i++) {
-		do {		//  Êı×Ö²»ÄÜÏàÍ¬ 
+		do {		//  æ•°å­—ä¸èƒ½ç›¸åŒ 
 			success = 1;
 			num = 1 + rand() % 36;
 			for (j = 0; j <= slot; j++) {
@@ -2018,8 +2018,8 @@ make367Seq(char *prizeSeq)
 		else
 			prizeSeq[3 * i + 2] = '\0';
 	}
-	sprintf(genbuf, "    Êı×Ö×éºÏÊÇ£º  %s  ¡£ÄúÖĞ½±ÁËÂğ£¿\n", prizeSeq);
-	deliverreport("¡¾²ÊÆ±¡¿±¾ÆÚ36Ñ¡7²ÊÆ±Ò¡½±½á¹û", genbuf);
+	sprintf(genbuf, "    æ•°å­—ç»„åˆæ˜¯ï¼š  %s  ã€‚æ‚¨ä¸­å¥–äº†å—ï¼Ÿ\n", prizeSeq);
+	deliverreport("ã€å½©ç¥¨ã€‘æœ¬æœŸ36é€‰7å½©ç¥¨æ‘‡å¥–ç»“æœ", genbuf);
 }
 
 //part two: soccer 
@@ -2033,7 +2033,7 @@ validSoccerBet(char *buf)
 		return 0;
 	for (i = 0; i < strlen(buf); i++) {
 		if (buf[i] == '-') {
-			if (meetSeperator == 1)	//Èç¹ûÁ¬ĞøÓöµ½-£¬¿Ï¶¨²»ÕıÈ· 
+			if (meetSeperator == 1)	//å¦‚æœè¿ç»­é‡åˆ°-ï¼Œè‚¯å®šä¸æ­£ç¡® 
 				return 0;
 			count = 0;
 			meetSeperator = 1;
@@ -2046,11 +2046,11 @@ validSoccerBet(char *buf)
 			if (count == 1) {
 				first = buf[i];
 			} else if (count == 2) {
-				if (buf[i] == first)	//ÖØºÏ 
+				if (buf[i] == first)	//é‡åˆ 
 					return 0;
 				second = buf[i];
 			} else if (count == 3) {
-				if (buf[i] == first || buf[i] == second)	//ÖØºÏ 
+				if (buf[i] == first || buf[i] == second)	//é‡åˆ 
 					return 0;
 			}
 			meetSeperator = 0;
@@ -2063,7 +2063,7 @@ validSoccerBet(char *buf)
 
 static int
 computeSum(char *complexBet)
-{				//¼ÆËã¸´Ê½×¢µÄÊıÁ¿ 
+{				//è®¡ç®—å¤å¼æ³¨çš„æ•°é‡ 
 	int i, countNum = 0, total = 1;
 	int len = strlen(complexBet);
 
@@ -2074,7 +2074,7 @@ computeSum(char *complexBet)
 		} else
 			countNum++;
 	}
-	total *= countNum;	// ÔÙ³ËÉÏ×îºóÒ»¸öµ¥Ôª 
+	total *= countNum;	// å†ä¹˜ä¸Šæœ€åä¸€ä¸ªå•å…ƒ 
 	return total;
 }
 
@@ -2086,7 +2086,7 @@ makeSoccerPrize(char *bet, char *prizeSeq)
 	int n2 = strlen(prizeSeq);
 
 	if (n1 != n2)
-		return 10;	// ²»ÖĞ½± 
+		return 10;	// ä¸ä¸­å¥– 
 	for (i = 0; i < n1; i++) {
 		if (bet[i] != prizeSeq[i])
 			diff++;
@@ -2096,7 +2096,7 @@ makeSoccerPrize(char *bet, char *prizeSeq)
 
 static void
 parseSoccerBet(char *prizeSeq, char *complexBet, struct LotteryRecord *LR)
-{				// ½âÎöÒ»¸ö¸´Ê½Âò×¢,±£´æ½±ÀøÇé¿öÖÁLR 
+{				// è§£æä¸€ä¸ªå¤å¼ä¹°æ³¨,ä¿å­˜å¥–åŠ±æƒ…å†µè‡³LR 
 	int i, j, simple = 1, meet = 0, count = 0;
 	int firstDivEnd, firstDivStart;
 	int len = strlen(complexBet);
@@ -2108,7 +2108,7 @@ parseSoccerBet(char *prizeSeq, char *complexBet, struct LotteryRecord *LR)
 			break;
 		}
 	}
-	if (simple) {		//¼òµ¥±ê×¼ĞÎÊ½ 
+	if (simple) {		//ç®€å•æ ‡å‡†å½¢å¼ 
 		int diff;
 		char buf[STRLEN];
 
@@ -2121,7 +2121,7 @@ parseSoccerBet(char *prizeSeq, char *complexBet, struct LotteryRecord *LR)
 		if (diff <= 4 && diff >= 0)
 			LR->betCount[diff]++;
 	} else {
-		for (i = 0; i < len; i++) {	//Ñ°ÕÒµÚÒ»¸ö¸´Ê½µ¥Ôª 
+		for (i = 0; i < len; i++) {	//å¯»æ‰¾ç¬¬ä¸€ä¸ªå¤å¼å•å…ƒ 
 			if (complexBet[i] == '-') {
 				if (count > 1 && !meet) {
 					firstDivEnd = i;
@@ -2134,23 +2134,23 @@ parseSoccerBet(char *prizeSeq, char *complexBet, struct LotteryRecord *LR)
 		firstDivStart = firstDivEnd - count;
 		firstDivEnd--;
 
-		for (i = 0; i < count; i++) {	//¶ÔÃ¿Ò»¸öÒª²ğ·ÖµÄµ¥ÔªµÄÔªËØ 
+		for (i = 0; i < count; i++) {	//å¯¹æ¯ä¸€ä¸ªè¦æ‹†åˆ†çš„å•å…ƒçš„å…ƒç´  
 			int slot = 0;
 			char temp[STRLEN];
 
-//µÃµ½Ç°ÃæµÄ²¿·Ö 
+//å¾—åˆ°å‰é¢çš„éƒ¨åˆ† 
 			if (firstDivStart != 0) {
 				for (j = 0; j < firstDivStart; j++, slot++)
 					temp[slot] = complexBet[j];
 			}
 			temp[slot] = complexBet[firstDivStart + i];
 			slot++;
-//µÃµ½ºóÃæµÄ²¿·Ö 
+//å¾—åˆ°åé¢çš„éƒ¨åˆ† 
 			for (j = firstDivEnd + 1; j < len; j++, slot++) {
 				temp[slot] = complexBet[j];
 			}
 			temp[slot] = '\0';
-//¶ÔÃ¿Ò»¸ö²ğ·Ö£¬½øĞĞµİ¹éµ÷ÓÃ 
+//å¯¹æ¯ä¸€ä¸ªæ‹†åˆ†ï¼Œè¿›è¡Œé€’å½’è°ƒç”¨ 
 			parseSoccerBet(prizeSeq, temp, LR);
 		}
 
@@ -2162,7 +2162,7 @@ static int
 createLottery(int prizeMode)
 {
 	char buf[STRLEN];
-	char lotteryDesc[][16] = { "-", "36Ñ¡7²ÊÆ±", "×ã²Ê" };
+	char lotteryDesc[][16] = { "-", "36é€‰7å½©ç¥¨", "è¶³å½©" };
 	int day;
 	time_t *startTime = 0, *endTime = 0, currTime = time(NULL);
 
@@ -2174,17 +2174,17 @@ createLottery(int prizeMode)
 		endTime = &(mcEnv->soccerEnd);
 	}
 	update_health();
-	if (check_health(1, 12, 4, "ÄúµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+	if (check_health(1, 12, 4, "æ‚¨çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 		return 1;
 	move(12, 4);
 	if (currTime < *endTime) {
-		prints("%sÏúÊÛÕıÔÚ»ğÈÈ½øĞĞ¡£", lotteryDesc[prizeMode]);
+		prints("%sé”€å”®æ­£åœ¨ç«çƒ­è¿›è¡Œã€‚", lotteryDesc[prizeMode]);
 		pressanykey();
 		return 1;
 	}
-	prints("ĞÂ½¨%s", lotteryDesc[prizeMode]);
+	prints("æ–°å»º%s", lotteryDesc[prizeMode]);
 	while (1) {
-		getdata(14, 4, "²ÊÆ±ÏúÊÛÌìÊı[1-7]: ", buf, 2, DOECHO, YEA);
+		getdata(14, 4, "å½©ç¥¨é”€å”®å¤©æ•°[1-7]: ", buf, 2, DOECHO, YEA);
 		day = atoi(buf);
 		if (day >= 1 && day <= 7)
 			break;
@@ -2194,18 +2194,18 @@ createLottery(int prizeMode)
 	update_health();
 	myInfo->health--;
 	myInfo->Actived++;
-	sprintf(genbuf, "    ±¾ÆÚ²ÊÆ±½«ÓÚ %d Ììºó¿ª½±¡£»¶Ó­´ó¼ÒÓ»Ô¾¹ºÂò£¡\n", day);
-	sprintf(buf, "¡¾²ÊÆ±¡¿ĞÂÒ»ÆÚ%s¿ªÊ¼ÏúÊÛ", lotteryDesc[prizeMode]);
+	sprintf(genbuf, "    æœ¬æœŸå½©ç¥¨å°†äº %d å¤©åå¼€å¥–ã€‚æ¬¢è¿å¤§å®¶è¸Šè·ƒè´­ä¹°ï¼\n", day);
+	sprintf(buf, "ã€å½©ç¥¨ã€‘æ–°ä¸€æœŸ%så¼€å§‹é”€å”®", lotteryDesc[prizeMode]);
 	deliverreport(buf, genbuf);
-	showAt(15, 4, "½¨Á¢³É¹¦£¡Çëµ½Ê±¿ª½±¡£", YEA);
-	mcLog("ĞÂ½¨", 0, lotteryDesc[prizeMode]);
+	showAt(15, 4, "å»ºç«‹æˆåŠŸï¼è¯·åˆ°æ—¶å¼€å¥–ã€‚", YEA);
+	mcLog("æ–°å»º", 0, lotteryDesc[prizeMode]);
 	return 0;
 }
 
 static void
 savePrizeList(int prizeMode, struct LotteryRecord LR,
 	      struct LotteryRecord *totalCount)
-{				//½«ÖĞ½±Çé¿ö°´userid±£´æÖÁÁÙÊ±ÎÄ¼ş 
+{				//å°†ä¸­å¥–æƒ…å†µæŒ‰useridä¿å­˜è‡³ä¸´æ—¶æ–‡ä»¶ 
 
 	FILE *fp;
 	struct LotteryRecord *LR_curr;
@@ -2231,14 +2231,14 @@ savePrizeList(int prizeMode, struct LotteryRecord LR,
 	}
 	for (i = 0; i < n; i++) {
 		LR_curr = prizeListMem + i * sizeof (struct LotteryRecord);
-		if (!strcmp(LR_curr->userid, LR.userid)) {	// Èç¹ûuseridÒÑ¾­´æÔÚ 
+		if (!strcmp(LR_curr->userid, LR.userid)) {	// å¦‚æœuseridå·²ç»å­˜åœ¨ 
 			for (i = 0; i < 5; i++)
 				LR_curr->betCount[i] += LR.betCount[i];
 			miss = 0;
 			break;
 		}
 	}
-	if (miss)		//userid¼ÇÂ¼²»´æÔÚ, add 
+	if (miss)		//useridè®°å½•ä¸å­˜åœ¨, add 
 		memcpy(prizeListMem + n * sizeof (struct LotteryRecord), &LR,
 		       sizeof (struct LotteryRecord));
 	if ((fp = fopen(genbuf, "w")) == NULL) {
@@ -2249,7 +2249,7 @@ savePrizeList(int prizeMode, struct LotteryRecord LR,
 	fwrite(prizeListMem, sizeof (struct LotteryRecord), n, fp);
 	fclose(fp);
 	free(prizeListMem);
-// È«¾ÖÍ³¼ÆÀÛ¼Ó 
+// å…¨å±€ç»Ÿè®¡ç´¯åŠ  
 	for (i = 0; i < 5; i++)
 		totalCount->betCount[i] += LR.betCount[i];
 	return;
@@ -2260,8 +2260,8 @@ sendPrizeMail(struct LotteryRecord *LR, struct LotteryRecord *totalCount)
 {
 	int i, totalMoney, perPrize, myPrizeMoney;
 	char title[STRLEN];
-	char *prizeName[] = { "NULL", "36Ñ¡7", "×ã²Ê", NULL };
-	char *prizeClass[] = { "ÌØµÈ", "Ò»µÈ", "¶şµÈ", "ÈıµÈ", "°²Î¿", NULL };
+	char *prizeName[] = { "NULL", "36é€‰7", "è¶³å½©", NULL };
+	char *prizeClass[] = { "ç‰¹ç­‰", "ä¸€ç­‰", "äºŒç­‰", "ä¸‰ç­‰", "å®‰æ…°", NULL };
 	float prizeRate[] = { 0.60, 0.20, 0.10, 0.05, 0.02 };
 	int prizeMode = strcmp(totalCount->userid, "36_7") == 0 ? 1 : 2;
 	void *buffer = NULL;
@@ -2277,7 +2277,7 @@ sendPrizeMail(struct LotteryRecord *LR, struct LotteryRecord *totalCount)
 		totalMoney = mcEnv->prize367 + PRIZE_PER;
 	else
 		totalMoney = mcEnv->prizeSoccer + PRIZE_PER;
-	for (i = 0; i < 5; i++) {	// ¶ÔÃ¿¸öÖĞ½±µÄuserid,¼ì²é¸÷ÖÖ½±Àø 
+	for (i = 0; i < 5; i++) {	// å¯¹æ¯ä¸ªä¸­å¥–çš„userid,æ£€æŸ¥å„ç§å¥–åŠ± 
 		if (LR->betCount[i] > 0 && totalCount->betCount[i] > 0) {
 			perPrize =
 			    prizeRate[i] * totalMoney / totalCount->betCount[i];
@@ -2285,9 +2285,9 @@ sendPrizeMail(struct LotteryRecord *LR, struct LotteryRecord *totalCount)
 			mcuInfo->cash += myPrizeMoney;
 			mcEnv->Treasury -= myPrizeMoney;
 			sprintf(genbuf,
-				"ÄúÒ»¹²ÖĞÁË %d ×¢,µÃµ½ÁË %d %sµÄ½±½ğ¡£¹§Ï²£¡",
+				"æ‚¨ä¸€å…±ä¸­äº† %d æ³¨,å¾—åˆ°äº† %d %sçš„å¥–é‡‘ã€‚æ­å–œï¼",
 				LR->betCount[i], myPrizeMoney, MONEY_NAME);
-			sprintf(title, "¹§Ï²Äú»ñµÃ%s%s½±£¡",
+			sprintf(title, "æ­å–œæ‚¨è·å¾—%s%så¥–ï¼",
 				prizeName[prizeMode], prizeClass[i]);
 			system_mail_buf(genbuf, strlen(genbuf), LR->userid,
 					title, currentuser->userid);
@@ -2305,12 +2305,12 @@ doOpenLottery(int prizeMode, char *prizeSeq)
 	char *bet, *userid;
 	int totalMoney, remainMoney, i;
 	struct LotteryRecord LR, totalCount;
-	char *prizeName[] = { "NULL", "36Ñ¡7", "×ã²Ê", NULL };
-	char *prizeClass[] = { "ÌØµÈ", "Ò»µÈ", "¶şµÈ", "ÈıµÈ", "°²Î¿", NULL };
+	char *prizeName[] = { "NULL", "36é€‰7", "è¶³å½©", NULL };
+	char *prizeClass[] = { "ç‰¹ç­‰", "ä¸€ç­‰", "äºŒç­‰", "ä¸‰ç­‰", "å®‰æ…°", NULL };
 	float prizeRate[] = { 0.60, 0.20, 0.10, 0.05, 0.02 };
 
 	if (prizeMode == 1) {
-		make367Seq(prizeSeq);	//²úÉúĞòÁĞ 
+		make367Seq(prizeSeq);	//äº§ç”Ÿåºåˆ— 
 		totalMoney = mcEnv->prize367 + PRIZE_PER;
 		fp = fopen(DIR_MC "36_7_list", "r");
 	} else {
@@ -2320,9 +2320,9 @@ doOpenLottery(int prizeMode, char *prizeSeq)
 	totalMoney = MIN_XY(totalMoney, MAX_POOL_MONEY);
 	if (fp == NULL)
 		return -1;
-//   ---------------------¼ÆËã½±Àø----------------------- 
+//   ---------------------è®¡ç®—å¥–åŠ±----------------------- 
 
-	memset(&totalCount, 0, sizeof (struct LotteryRecord));	// ×Ü¼Æ³õÊ¼»¯ 
+	memset(&totalCount, 0, sizeof (struct LotteryRecord));	// æ€»è®¡åˆå§‹åŒ– 
 	while (fgets(line, 255, fp)) {
 		userid = strtok(line, " ");
 		bet = strtok(NULL, "\n");
@@ -2331,12 +2331,12 @@ doOpenLottery(int prizeMode, char *prizeSeq)
 		}
 		memset(&LR, 0, sizeof (struct LotteryRecord));
 		strcpy(LR.userid, userid);
-// ½âÎöÂò×¢,ÖĞ½±Çé¿ö±£´æÔÚLRÖĞ 
+// è§£æä¹°æ³¨,ä¸­å¥–æƒ…å†µä¿å­˜åœ¨LRä¸­ 
 		if (prizeMode == 1)
 			parse367Bet(prizeSeq, bet, &LR);
 		else
 			parseSoccerBet(prizeSeq, bet, &LR);
-		for (i = 0; i < 5; i++) {	// ¼ì²éÊÇ·ñÖĞ½± 
+		for (i = 0; i < 5; i++) {	// æ£€æŸ¥æ˜¯å¦ä¸­å¥– 
 			if (LR.betCount[i] > 0) {
 				savePrizeList(prizeMode, LR, &totalCount);
 				break;
@@ -2344,7 +2344,7 @@ doOpenLottery(int prizeMode, char *prizeSeq)
 		}
 	}
 	fclose(fp);
-//  ------------------------ ·¢½± --------------------- 
+//  ------------------------ å‘å¥– --------------------- 
 	remainMoney = totalMoney;
 	if (prizeMode == 1) {
 		sprintf(genbuf, "%s", DIR_MC_TEMP "36_7_prizeList");
@@ -2353,17 +2353,17 @@ doOpenLottery(int prizeMode, char *prizeSeq)
 		sprintf(genbuf, "%s", DIR_MC_TEMP "soccer_prizeList");
 		strcpy(totalCount.userid, "soccer_");
 
-// ±éÀúÇ°ÃæÉú³ÉµÄÖĞ½±ÎÄ¼ş,¸øÃ¿¸öÖĞ½±ID·¢½±. Ã¿¸öIDÊÇÒ»¸ö¼ÇÂ¼ 
-// Í¬Ê±×Ü¼ÆÀÛ¼Ó 
+// éå†å‰é¢ç”Ÿæˆçš„ä¸­å¥–æ–‡ä»¶,ç»™æ¯ä¸ªä¸­å¥–IDå‘å¥–. æ¯ä¸ªIDæ˜¯ä¸€ä¸ªè®°å½• 
+// åŒæ—¶æ€»è®¡ç´¯åŠ  
 		new_apply_record(genbuf, sizeof (struct LotteryRecord),
 				 (void *) sendPrizeMail, &totalCount);
 
-//  ---------------------- °æÃæÍ¨Öª --------------------- 
+//  ---------------------- ç‰ˆé¢é€šçŸ¥ --------------------- 
 		for (i = 0; i < 5; i++) {
 			if (totalCount.betCount[i] > 0) {
-				sprintf(title, "¡¾²ÊÆ±¡¿±¾ÆÚ%s%s½±Çé¿ö½ÒÏş",
+				sprintf(title, "ã€å½©ç¥¨ã€‘æœ¬æœŸ%s%så¥–æƒ…å†µæ­æ™“",
 					prizeName[prizeMode], prizeClass[i]);
-				sprintf(buf, "    ¹²¼Æ×¢Êı: %d\nµ¥×¢½±½ğ: %d\n",
+				sprintf(buf, "    å…±è®¡æ³¨æ•°: %d\nå•æ³¨å¥–é‡‘: %d\n",
 					totalCount.betCount[i],
 					(int) (prizeRate[i] * totalMoney /
 					       totalCount.betCount[i]));
@@ -2372,7 +2372,7 @@ doOpenLottery(int prizeMode, char *prizeSeq)
 			}
 		}
 	}
-// ÇåÉ¨Õ½³¡ 
+// æ¸…æ‰«æˆ˜åœº 
 	if (prizeMode == 1) {
 		mcEnv->prize367 = remainMoney;
 		unlink(DIR_MC "36_7_list");
@@ -2393,7 +2393,7 @@ tryOpenPrize(int prizeMode)
 	time_t startTime, endTime;
 
 	update_health();
-	if (check_health(1, 12, 4, "ÄúµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+	if (check_health(1, 12, 4, "æ‚¨çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 		return 1;
 	if (prizeMode == 1) {
 		startTime = mcEnv->start367;
@@ -2403,18 +2403,18 @@ tryOpenPrize(int prizeMode)
 		endTime = mcEnv->soccerEnd;
 	}
 	if (startTime == 0) {
-		showAt(t_lines - 5, 4, "Ã»ÓĞÕÒµ½¸Ã²ÊÆ±µÄ¼ÇÂ¼...", YEA);
+		showAt(t_lines - 5, 4, "æ²¡æœ‰æ‰¾åˆ°è¯¥å½©ç¥¨çš„è®°å½•...", YEA);
 		return -1;
 	}
 	if (time(NULL) < endTime) {
-		showAt(t_lines - 5, 4, "»¹Ã»ÓĞµ½¿ª½±µÄÊ±¼ä°¡!", YEA);
+		showAt(t_lines - 5, 4, "è¿˜æ²¡æœ‰åˆ°å¼€å¥–çš„æ—¶é—´å•Š!", YEA);
 		return -1;
 	}
 	if (prizeMode == 1)
 		buf[0] = '\0';
 	else {
 		getdata(t_lines - 5, 4,
-			"ÇëÊäÈë¶Ò½±ĞòÁĞ(ÎŞĞè - )[°´\033[1;33mENTER\033[m·ÅÆú]: ",
+			"è¯·è¾“å…¥å…‘å¥–åºåˆ—(æ— éœ€ - )[æŒ‰\033[1;33mENTER\033[mæ”¾å¼ƒ]: ",
 			buf, 55, DOECHO, YEA);
 		if (buf[0] == '\0')
 			return 0;
@@ -2422,14 +2422,14 @@ tryOpenPrize(int prizeMode)
 	flag = doOpenLottery(prizeMode, buf);
 	move(t_lines - 4, 4);
 	if (flag == 0)
-		prints("¿ª½±³É¹¦£¡");
+		prints("å¼€å¥–æˆåŠŸï¼");
 	else
-		prints("·¢ÉúÒâÍâ´íÎó...");
+		prints("å‘ç”Ÿæ„å¤–é”™è¯¯...");
 	update_health();
 	myInfo->health--;
 	myInfo->Actived++;
 	pressanykey();
-	mcLog("¿ª½±", flag, (prizeMode == 1)? "36Ñ¡7" : "×ã²Ê" );
+	mcLog("å¼€å¥–", flag, (prizeMode == 1)? "36é€‰7" : "è¶³å½©" );
 	return 0;
 }
 
@@ -2441,12 +2441,12 @@ buyLottery(int type)
 	int *poolMoney;
 	char letter[128], buf[128], filepath[256];
 	time_t startTime, endTime;
-	char *desc[] = { "36Ñ¡7", "×ãÇò" };
+	char *desc[] = { "36é€‰7", "è¶³çƒ" };
 
-	money_show_stat("²ÊÆ±´°¿Ú");
-	if (check_health(1, 12, 4, "ÄúµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+	money_show_stat("å½©ç¥¨çª—å£");
+	if (check_health(1, 12, 4, "æ‚¨çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 		return 0;
-	if (type == 0) {	//36Ñ¡7 
+	if (type == 0) {	//36é€‰7 
 		sprintf(filepath, "%s", DIR_MC "36_7_list");
 		maxBufLen = 21;
 		poolMoney = &(mcEnv->prize367);
@@ -2460,32 +2460,32 @@ buyLottery(int type)
 		endTime = mcEnv->soccerEnd;
 	}
 	if (startTime == 0) {
-		sprintf(buf, "±§Ç¸£¬ĞÂÒ»ÆÚµÄ%s²ÊÆ±»¹Î´¿ªÊ¼ÏúÊÛ¡£", desc[type]);
+		sprintf(buf, "æŠ±æ­‰ï¼Œæ–°ä¸€æœŸçš„%så½©ç¥¨è¿˜æœªå¼€å§‹é”€å”®ã€‚", desc[type]);
 		showAt(4, 4, buf, YEA);
 		return 0;
 	}
 	if (time(NULL) >= endTime) {
-		showAt(4, 4, "±§Ç¸£¬±¾ÆÚ²ÊÆ±ÏúÊÛÆÚÒÑ¾­½áÊø¡£ÇëµÈ´ı¿ª½±¡£", YEA);
+		showAt(4, 4, "æŠ±æ­‰ï¼Œæœ¬æœŸå½©ç¥¨é”€å”®æœŸå·²ç»ç»“æŸã€‚è¯·ç­‰å¾…å¼€å¥–ã€‚", YEA);
 		return 0;
 	}
 	if (type == 0)
-		showAt(4, 4, "ÏÂ×¢·½·¨£º´Ó01¡«36ÖĞÑ¡Ôñ7¸öÊı×Ö(²»ÄÜÖØ¸´)£¬Êı×Ö¼äÓÃ-¸ô¿ª£¬ÀıÈç£º\n"
+		showAt(4, 4, "ä¸‹æ³¨æ–¹æ³•ï¼šä»01ï½36ä¸­é€‰æ‹©7ä¸ªæ•°å­—(ä¸èƒ½é‡å¤)ï¼Œæ•°å­—é—´ç”¨-éš”å¼€ï¼Œä¾‹å¦‚ï¼š\n"
 			"              08-13-01-25-34-17-18 01-12-23-34-32-21-10\n"
-			"    ²ÊÆ±µ½ÆÚºó¿ª½±£¬²ÂÖĞ3¸ö»ò3¸öÒÔÉÏÊı×Ö²ÅÖĞ½±¡£", NA);
+			"    å½©ç¥¨åˆ°æœŸåå¼€å¥–ï¼ŒçŒœä¸­3ä¸ªæˆ–3ä¸ªä»¥ä¸Šæ•°å­—æ‰ä¸­å¥–ã€‚", NA);
 	else
 		showAt(4, 0,
-		       "    Ö÷³¡Ê¤/Æ½/¸º·Ö±ğÎªÎª3/1/0¡£¸÷³¡±ÈÈüÓÃ-¸ô¿ª¡£\n"
-		       "    Ö§³Ö¸´Ê½Âò×¢¡£ÀıÈç£º 1-310-1-01-3-30", NA);
+		       "    ä¸»åœºèƒœ/å¹³/è´Ÿåˆ†åˆ«ä¸ºä¸º3/1/0ã€‚å„åœºæ¯”èµ›ç”¨-éš”å¼€ã€‚\n"
+		       "    æ”¯æŒå¤å¼ä¹°æ³¨ã€‚ä¾‹å¦‚ï¼š 1-310-1-01-3-30", NA);
 	move(7, 4);
-	prints("µ±Ç°½±½ğ³Ø£º\033[1;31m%d\033[m   ¹Ì¶¨½±½ğ£º\033[1;31m%d\033[m",
+	prints("å½“å‰å¥–é‡‘æ± ï¼š\033[1;31m%d\033[m   å›ºå®šå¥–é‡‘ï¼š\033[1;31m%d\033[m",
 	       *poolMoney, PRIZE_PER);
-	sprintf(genbuf, "Ã¿×¢ %d %s¡£È·¶¨Âò×¢Âğ", perMoney, MONEY_NAME);
+	sprintf(genbuf, "æ¯æ³¨ %d %sã€‚ç¡®å®šä¹°æ³¨å—", perMoney, MONEY_NAME);
 	move(9, 4);
 	if (askyn(genbuf, NA, NA) == NA)
 		return 0;
 	while (1) {
 		if (type == 0) {
-			if(getdata(10, 4, "ÇëÌîĞ´Âò×¢µ¥(Ö±½Ó°´»Ø³µ½«ÓÉÏµÍ³×Ô¶¯Éú³É): ",
+			if(getdata(10, 4, "è¯·å¡«å†™ä¹°æ³¨å•(ç›´æ¥æŒ‰å›è½¦å°†ç”±ç³»ç»Ÿè‡ªåŠ¨ç”Ÿæˆ): ",
 				buf, maxBufLen, DOECHO, YEA) < 20) {
 				while (!right) {
 					for (i=0;i<7;i++)
@@ -2503,9 +2503,9 @@ buyLottery(int type)
 				strcpy(buf,buf+1); buf[20]='\0';
 			}
 		} else
-			getdata(10, 4, "ÇëÌîĞ´Âò×¢µ¥: ", buf, maxBufLen, DOECHO, YEA);
+			getdata(10, 4, "è¯·å¡«å†™ä¹°æ³¨å•: ", buf, maxBufLen, DOECHO, YEA);
 		showAt(11, 4, buf, NA);
-		if (askyn("\n    Äã¾ö¶¨ÂòÕâÒ»×¢Âğ£¿", YEA, NA) == NA) {
+		if (askyn("\n    ä½ å†³å®šä¹°è¿™ä¸€æ³¨å—ï¼Ÿ", YEA, NA) == NA) {
 			if (trytime++ == 5)
 				break;
 			right = 0;
@@ -2516,7 +2516,7 @@ buyLottery(int type)
 		else
 			retv = validSoccerBet(buf);
 		if (retv == 0) {
-			showAt(13, 4, "¶Ô²»Æğ£¬ÄúµÄÏÂ×¢µ¥ÌîĞ´µÃ²»¶Ôà¸¡£", YEA);
+			showAt(13, 4, "å¯¹ä¸èµ·ï¼Œæ‚¨çš„ä¸‹æ³¨å•å¡«å†™å¾—ä¸å¯¹å–”ã€‚", YEA);
 			if (trytime++ == 5)
 				break;
 			right = 0;
@@ -2530,7 +2530,7 @@ buyLottery(int type)
 			needMoney = num * perMoney;
 		}
 		if (myInfo->cash < needMoney) {
-			showAt(13, 4, "¶Ô²»Æğ£¬ÄúµÄÇ®²»¹»¡£", YEA);
+			showAt(13, 4, "å¯¹ä¸èµ·ï¼Œæ‚¨çš„é’±ä¸å¤Ÿã€‚", YEA);
 			return 0;
 		}
 		myInfo->cash -= needMoney;
@@ -2543,16 +2543,16 @@ buyLottery(int type)
 			addtofile(DIR_MC "36_7_list", genbuf);
 		else
 			addtofile(DIR_MC "soccer_list", genbuf);
-		sprintf(letter, "Äú¹ºÂòÁËÒ»×¢%s²ÊÆ±¡£×¢ºÅÊÇ£º%s¡£", desc[type],
+		sprintf(letter, "æ‚¨è´­ä¹°äº†ä¸€æ³¨%så½©ç¥¨ã€‚æ³¨å·æ˜¯ï¼š%sã€‚", desc[type],
 			buf);
 		system_mail_buf(letter, strlen(letter), currentuser->userid,
-				"²ÊÆ±ÖĞĞÄ¹ºÂòÆ¾Ö¤", currentuser->userid);
+				"å½©ç¥¨ä¸­å¿ƒè´­ä¹°å‡­è¯", currentuser->userid);
 		clrtoeol();
-		sprintf(buf, "³É¹¦¹ºÂò %d ×¢%s²ÊÆ± ¡£×£ÄúÖĞ´ó½±£¡", num,
+		sprintf(buf, "æˆåŠŸè´­ä¹° %d æ³¨%så½©ç¥¨ ã€‚ç¥æ‚¨ä¸­å¤§å¥–ï¼", num,
 			desc[type]);
 		sleep(1);
 		showAt(13, 4, buf, YEA);
-		mcLog("ÂòÁË", num, desc[type]);
+		mcLog("ä¹°äº†", num, desc[type]);
 		break;
 	}
 	return 1;
@@ -2565,12 +2565,12 @@ money_lottery()
 	char uident[IDLEN + 1];
 
 	while (!quit) {
-		nomoney_show_stat("²ÊÆ±ÖĞĞÄ");
-		showAt(5, 4, "Ä¿Ç°·¢ĞĞÁ½ÖÖ²ÊÆ±: 36Ñ¡7 ºÍ ×ãÇò²ÊÆ±¡£»¶Ó­¹ºÂò£¡",
+		nomoney_show_stat("å½©ç¥¨ä¸­å¿ƒ");
+		showAt(5, 4, "ç›®å‰å‘è¡Œä¸¤ç§å½©ç¥¨: 36é€‰7 å’Œ è¶³çƒå½©ç¥¨ã€‚æ¬¢è¿è´­ä¹°ï¼",
 		       NA);
 		move(t_lines - 1, 0);
 		prints
-		    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]36Ñ¡7 [2]×ã²Ê [3]¾­ÀíÊÒ [Q]Àë¿ª\033[m");
+		    ("\033[1;44m é€‰å• \033[1;46m [1]36é€‰7 [2]è¶³å½© [3]ç»ç†å®¤ [Q]ç¦»å¼€\033[m");
 		ch = igetkey();
 		switch (ch) {
 		case '1':
@@ -2578,25 +2578,25 @@ money_lottery()
 			buyLottery(ch - '1');
 			break;
 		case '3':
-			nomoney_show_stat("²©²Ê¹«Ë¾¾­ÀíÊÒ");
+			nomoney_show_stat("åšå½©å…¬å¸ç»ç†å®¤");
 			whoTakeCharge(2, uident);
 			if (strcmp(currentuser->userid, uident))
 				break;
 			quitRoom = 0;
 			while (!quitRoom) {
-				nomoney_show_stat("²©²Ê¹«Ë¾¾­ÀíÊÒ");
+				nomoney_show_stat("åšå½©å…¬å¸ç»ç†å®¤");
 				move(5, 0);
-				prints("    ½¨Á¢²ÊÆ±:    1.  36Ñ¡7    %s",
-				       file_isfile(DIR_MC "36_7_list")?"ÒÑ½¨Á¢\n":"\n");
-				prints("                 2.  ×ãÇò²ÊÆ± %s",
-				       file_isfile(DIR_MC "soccer_list")?"ÒÑ½¨Á¢\n":"\n");
-				prints("    ¿ª    ½±:    3.  36Ñ¡7    µ½ÆÚÊ±¼ä£º%s",
+				prints("    å»ºç«‹å½©ç¥¨:    1.  36é€‰7    %s",
+				       file_isfile(DIR_MC "36_7_list")?"å·²å»ºç«‹\n":"\n");
+				prints("                 2.  è¶³çƒå½©ç¥¨ %s",
+				       file_isfile(DIR_MC "soccer_list")?"å·²å»ºç«‹\n":"\n");
+				prints("    å¼€    å¥–:    3.  36é€‰7    åˆ°æœŸæ—¶é—´ï¼š%s",
 					ctime(&mcEnv->end367));
-				prints("                 4.  ×ãÇò²ÊÆ± µ½ÆÚÊ±¼ä£º%s",
+				prints("                 4.  è¶³çƒå½©ç¥¨ åˆ°æœŸæ—¶é—´ï¼š%s",
 					ctime(&mcEnv->soccerEnd));
-				prints("                 Q.  ÍË³ö");
+				prints("                 Q.  é€€å‡º");
 				move(10, 4);
-				prints("ÇëÑ¡ÔñÒª²Ù×÷µÄ´úºÅ:");
+				prints("è¯·é€‰æ‹©è¦æ“ä½œçš„ä»£å·:");
 				ch = igetkey();
 				switch (ch) {
 				case '1':
@@ -2624,7 +2624,7 @@ money_lottery()
 	return 0;
 }
 
-// --------------------------    ¶Ä³¡    ----------------------- // 
+// --------------------------    èµŒåœº    ----------------------- // 
 static int
 money_dice()
 {
@@ -2632,41 +2632,41 @@ money_dice()
 	unsigned int t[3];
 
 	while (!quit) {
-		money_show_stat("¶Ä³¡÷»±¦Ìü");
+		money_show_stat("èµŒåœºéª°å®å…");
 		move(4, 0);
-		prints("    ·Ö´óĞ¡Á½ÃÅ£¬4-10µãÊÇĞ¡£¬11-17µãÎª´ó¡£\n"
-		       "    ÈôÑºĞ¡¿ªĞ¡£¬¿ÉÄÃÒ»±¶²Ê½ğ£¬Ñº´óµÄ¾ÍÈ«¹é×¯¼Ò¡£\n"
-		       "    ×¯¼ÒÒªÊÇÒ¡³öÈ«÷»£¨Èı¸ö÷»×ÓµãÊıÒ»Ñù£©ÔòÍ¨³Ô´óĞ¡¼Ò¡£\n"
-		       "    \033[1;31m¶àÂò¶à×¬£¬ÉÙÂòÉÙÅâ£¬Âò¶¨ÀëÊÖ£¬Ô¸¶Ä·şÊä!\033[m");
+		prints("    åˆ†å¤§å°ä¸¤é—¨ï¼Œ4-10ç‚¹æ˜¯å°ï¼Œ11-17ç‚¹ä¸ºå¤§ã€‚\n"
+		       "    è‹¥æŠ¼å°å¼€å°ï¼Œå¯æ‹¿ä¸€å€å½©é‡‘ï¼ŒæŠ¼å¤§çš„å°±å…¨å½’åº„å®¶ã€‚\n"
+		       "    åº„å®¶è¦æ˜¯æ‘‡å‡ºå…¨éª°ï¼ˆä¸‰ä¸ªéª°å­ç‚¹æ•°ä¸€æ ·ï¼‰åˆ™é€šåƒå¤§å°å®¶ã€‚\n"
+		       "    \033[1;31må¤šä¹°å¤šèµšï¼Œå°‘ä¹°å°‘èµ”ï¼Œä¹°å®šç¦»æ‰‹ï¼Œæ„¿èµŒæœè¾“!\033[m");
 		move(t_lines - 1, 0);
-		prints("\033[1;44m Ñ¡µ¥ \033[1;46m [1]ÏÂ×¢ [2]VIP [Q]Àë¿ª\033[m");
+		prints("\033[1;44m é€‰å• \033[1;46m [1]ä¸‹æ³¨ [2]VIP [Q]ç¦»å¼€\033[m");
 		win = 0;
 		ch = igetkey();
 		switch (ch) {
 		case '1':
 			update_health();
-			if (check_health(1, 12, 4, "ÄúµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+			if (check_health(1, 12, 4, "æ‚¨çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 				break;
 			num =
-			    userInputValue(9, 4, "Ñ¹", MONEY_NAME, 1000,
+			    userInputValue(9, 4, "å‹", MONEY_NAME, 1000,
 					   200000);
 			if (num == -1)
 				break;
-			getdata(11, 4, "Ñ¹´ó(L)»¹ÊÇĞ¡(S)£¿[L]", genbuf, 3,
+			getdata(11, 4, "å‹å¤§(L)è¿˜æ˜¯å°(S)ï¼Ÿ[L]", genbuf, 3,
 				DOECHO, YEA);
 			if (genbuf[0] == 'S' || genbuf[0] == 's')
 				target = 1;
 			else
 				target = 0;
 			sprintf(genbuf,
-				"Âò \033[1;31m%d\033[m %sµÄ \033[1;31m%s\033[m£¬È·¶¨Ã´£¿",
-				num, MONEY_NAME, target ? "Ğ¡" : "´ó");
+				"ä¹° \033[1;31m%d\033[m %sçš„ \033[1;31m%s\033[mï¼Œç¡®å®šä¹ˆï¼Ÿ",
+				num, MONEY_NAME, target ? "å°" : "å¤§");
 			move(12, 4);
 			if (askyn(genbuf, NA, NA) == NA)
 				break;
 			move(13, 4);
 			if (myInfo->cash < num) {
-				showAt(13, 4, "È¥È¥È¥£¬Ã»ÄÇÃ´¶àÇ®µ·Ê²Ã´ÂÒ£¡",
+				showAt(13, 4, "å»å»å»ï¼Œæ²¡é‚£ä¹ˆå¤šé’±æ£ä»€ä¹ˆä¹±ï¼",
 				       YEA);
 				break;
 			}
@@ -2681,32 +2681,32 @@ money_dice()
 			sum = t[0] + t[1] + t[2];
 			if ((t[0] == t[1]) && (t[1] == t[2])) {
 				mcEnv->prize777 += after_tax(num);
-				sprintf(genbuf, "\033[1;32m×¯¼ÒÍ¨É±£¡\033[m");
-				mcLog("Íæ÷»×ÓÓöµ½Í¨É±£¬ÊäÁË", num, "");
+				sprintf(genbuf, "\033[1;32måº„å®¶é€šæ€ï¼\033[m");
+				mcLog("ç©éª°å­é‡åˆ°é€šæ€ï¼Œè¾“äº†", num, "");
 			} else if (sum <= 10) {
-				sprintf(genbuf, "%d µã£¬\033[1;32mĞ¡\033[m",
+				sprintf(genbuf, "%d ç‚¹ï¼Œ\033[1;32må°\033[m",
 					sum);
 				if (target == 1)
 					win = 1;
 			} else {
-				sprintf(genbuf, "%d µã£¬\033[1;32m´ó\033[m",
+				sprintf(genbuf, "%d ç‚¹ï¼Œ\033[1;32må¤§\033[m",
 					sum);
 				if (target == 0)
 					win = 1;
 			}
 			sleep(1);
-			prints("¿ªÁË¿ªÁË~~  %d %d %d  %s", t[0], t[1], t[2],
+			prints("å¼€äº†å¼€äº†~~  %d %d %d  %s", t[0], t[1], t[2],
 			       genbuf);
 			move(14, 4);
 			if (win) {
 				myInfo->cash += 2 * num;
 				mcEnv->prize777 -= num;
-				prints("¹§Ï²Äú£¬ÔÙÀ´Ò»°Ñ°É£¡");
-				mcLog("Íæ÷»×ÓÓ®ÁË", num, "");
+				prints("æ­å–œæ‚¨ï¼Œå†æ¥ä¸€æŠŠå§ï¼");
+				mcLog("ç©éª°å­èµ¢äº†", num, "");
 			} else {
 				mcEnv->prize777 += after_tax(num);
-				prints("Ã»ÓĞ¹ØÏµ£¬ÏÈÊäºóÓ®...");
-				mcLog("Íæ÷»×ÓÊäÁË", num, "");
+				prints("æ²¡æœ‰å…³ç³»ï¼Œå…ˆè¾“åèµ¢...");
+				mcLog("ç©éª°å­è¾“äº†", num, "");
 			}
 			pressanykey();
 			break;
@@ -2773,7 +2773,7 @@ money_777()
 	char title[STRLEN], buf[256];
 
 	while (!quit) {
-		money_show_stat("¶Ä³¡777");
+		money_show_stat("èµŒåœº777");
 		if (mcEnv->prize777 < 0) {
 			mcEnv->Treasury += mcEnv->prize777;
 			mcEnv->prize777 = 0;
@@ -2788,7 +2788,7 @@ money_777()
 				mcEnv->prize777 = 0;
 			}
 		}
-		if (check_health(1, 12, 4, "ÄúµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+		if (check_health(1, 12, 4, "æ‚¨çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 			break;
 		if (!(random() % MAX_ONLINE/5)) {
 			policeCheck();
@@ -2800,21 +2800,21 @@ money_777()
 		move(7, 4);
 		prints("RRR 1:10   BBB 1:20   666 1:40   677 1:60   --- 1:1");
 		move(8, 4);
-		prints("777 1:80 (ÓĞ»ú»áÓ®µÃµ±Ç°ÀÛ¼Æ»ù½ğµÄÒ»°ë£¬×î¶à²»³¬¹ı100Íò)");
+		prints("777 1:80 (æœ‰æœºä¼šèµ¢å¾—å½“å‰ç´¯è®¡åŸºé‡‘çš„ä¸€åŠï¼Œæœ€å¤šä¸è¶…è¿‡100ä¸‡)");
 		move(9, 4);
 		prints
-		    ("Ä¿Ç°ÀÛ»ı½±½ğÊı: %d  ÏëÓ®´ó½±Ã´£¿Ñ¹200¾ÍÓĞ»ú»áà¸¡£",
+		    ("ç›®å‰ç´¯ç§¯å¥–é‡‘æ•°: %d  æƒ³èµ¢å¤§å¥–ä¹ˆï¼Ÿå‹200å°±æœ‰æœºä¼šå–”ã€‚",
 		     mcEnv->prize777);
 		move(t_lines - 1, 0);
 		prints
-		    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1] Ñ¹50 [2] Ñ¹200 [3] ×¢Èë½±½ğ [Q]Àë¿ª\033[m");
+		    ("\033[1;44m é€‰å• \033[1;46m [1] å‹50 [2] å‹200 [3] æ³¨å…¥å¥–é‡‘ [Q]ç¦»å¼€\033[m");
 		ch = igetkey();
 		if (ch == 'q' || ch == 'Q')
 			break;
 		if (ch == '1') {
 			if (mcEnv->prize777 < 10000) {
 				showAt(11, 4,
-				       "Ä¿Ç°777½±½ğ´ù¾¡£¬ÇëµÈ´ı×¢Èë½±½ğ¡£",
+				       "ç›®å‰777å¥–é‡‘æ®†å°½ï¼Œè¯·ç­‰å¾…æ³¨å…¥å¥–é‡‘ã€‚",
 				       YEA);
 				return 0;
 			}
@@ -2822,31 +2822,31 @@ money_777()
 		} else if (ch == '2') {
 			if (mcEnv->prize777 < 10000) {
 				showAt(11, 4,
-				       "Ä¿Ç°777½±½ğ´ù¾¡£¬ÇëµÈ´ı×¢Èë½±½ğ¡£",
+				       "ç›®å‰777å¥–é‡‘æ®†å°½ï¼Œè¯·ç­‰å¾…æ³¨å…¥å¥–é‡‘ã€‚",
 				       YEA);
 				return 0;
 			}
 			bid = 200;
 		} else if (ch == '3') {
 			if (myInfo->cash < 10000) {
-				showAt(11, 4, "Äã´øµÄÏÖ½ğÌ«ÉÙÁË£¬cmft", YEA);
+				showAt(11, 4, "ä½ å¸¦çš„ç°é‡‘å¤ªå°‘äº†ï¼Œcmft", YEA);
 				continue;
 			}
 			num =
-			    userInputValue(11, 4, "×¢Èë", MONEY_NAME, 10000,
+			    userInputValue(11, 4, "æ³¨å…¥", MONEY_NAME, 10000,
 					   myInfo->cash);
 			if (num <= 0)
 				continue;
 			myInfo->cash -= num;
 			mcEnv->prize777 += after_tax(num);
 			myInfo->luck = MIN_XY(100, myInfo->luck + num / 10000);
-			showAt(15, 4, "×¢Èë½±½ğ³É¹¦£¡", YEA);
-			mcLog("ÔÚ777ÂòÈËÆ·£¬»¨ÁË", num, "ÏÖ½ğ");
+			showAt(15, 4, "æ³¨å…¥å¥–é‡‘æˆåŠŸï¼", YEA);
+			mcLog("åœ¨777ä¹°äººå“ï¼ŒèŠ±äº†", num, "ç°é‡‘");
 			continue;
 		} else
 			continue;
 		if (myInfo->cash < bid) {
-			showAt(11, 4, "Ã»Ç®¾Í±ğÍæÁË...", YEA);
+			showAt(11, 4, "æ²¡é’±å°±åˆ«ç©äº†...", YEA);
 			continue;
 		}
 		myInfo->cash -= bid;
@@ -2865,14 +2865,14 @@ money_777()
 		if (winrate <= 0) {
 			mcEnv->prize777 += after_tax(bid);
 			showAt(12, 4,
-			       "ÊäÁË£¬¶Ä×¢Á÷ÈëÀÛ»ı»ù½ğ£¬Ôì¸£ËûÈËµÈÓÚÔì¸£×Ô¼º¡£",
+			       "è¾“äº†ï¼ŒèµŒæ³¨æµå…¥ç´¯ç§¯åŸºé‡‘ï¼Œé€ ç¦ä»–äººç­‰äºé€ ç¦è‡ªå·±ã€‚",
 			       YEA);
 			continue;
 		}
 		mcEnv->prize777 -= bid * (winrate - 1);
 		myInfo->cash += bid * winrate;
 		move(12, 4);
-		prints("ÄúÓ®ÁË %d %s", bid * (winrate - 1), MONEY_NAME);
+		prints("æ‚¨èµ¢äº† %d %s", bid * (winrate - 1), MONEY_NAME);
 		if (winrate == 81 && bid == 200) {
 			num = MIN_XY(mcEnv->prize777 / 2, 1000000);
 //			num = MAX_XY(num, random() % (myInfo->luck + 101) * 5000 );
@@ -2880,15 +2880,15 @@ money_777()
 			myInfo->cash += num - tax;
 			mcEnv->prize777 -= num;
 			move(12, 4);
-			prints("\033[1;5;33m¹§Ï²Äú»ñµÃ´ó½±£¡±ğÍüÁËÒª½ÉË°°¡£¡\033[0m");
-			sprintf(title, "¡¾¶Ä³¡¡¿%s Ó®µÃ777´ó½±£¡",
+			prints("\033[1;5;33mæ­å–œæ‚¨è·å¾—å¤§å¥–ï¼åˆ«å¿˜äº†è¦ç¼´ç¨å•Šï¼\033[0m");
+			sprintf(title, "ã€èµŒåœºã€‘%s èµ¢å¾—777å¤§å¥–ï¼",
 				currentuser->userid);
-			sprintf(buf, "    ¶Ä³¡´«À´ÏûÏ¢£º%s Ó®µÃ777´ó½± %d %s!\n"
-					"    ¿ÛË°ºóÊµµÃ %d %s\n",
+			sprintf(buf, "    èµŒåœºä¼ æ¥æ¶ˆæ¯ï¼š%s èµ¢å¾—777å¤§å¥– %d %s!\n"
+					"    æ‰£ç¨åå®å¾— %d %s\n",
 				currentuser->userid, num, MONEY_NAME, 
 				num - tax, MONEY_NAME);
 			deliverreport(title, buf);
-			mcLog("Ó®µÃ", num, "777´ó½±");
+			mcLog("èµ¢å¾—", num, "777å¤§å¥–");
 		}
 		pressanykey();
 	}
@@ -2904,64 +2904,64 @@ money_big()
 
 	if (myInfo->cash < 200000) {
 		showAt(13, 4,
-		       "ÃÅÎÀĞ±ÑÛ³òÄãÒ»ÑÛ£¬ÉìÊÖ°ÑÄãÀ¹×¡£º¡°Ò»¸±ÇîËáÏàÒ²Ïë½ø´ó»§ÃÜÊÒ£¿´óÄã¸öÍ·´ó£¡£¡¡±",
+		       "é—¨å«æ–œçœ¼ç…ä½ ä¸€çœ¼ï¼Œä¼¸æ‰‹æŠŠä½ æ‹¦ä½ï¼šâ€œä¸€å‰¯ç©·é…¸ç›¸ä¹Ÿæƒ³è¿›å¤§æˆ·å¯†å®¤ï¼Ÿå¤§ä½ ä¸ªå¤´å¤§ï¼ï¼â€",
 		       YEA);
 		return 0;
 	}
 	move(7, 4);
-	sprintf(buf, "Èë³¡·Ñ\033[1;32m10Íò\033[m%s£¬ÄãÈ·¶¨Òª½øÈ¥Âğ£¿",
+	sprintf(buf, "å…¥åœºè´¹\033[1;32m10ä¸‡\033[m%sï¼Œä½ ç¡®å®šè¦è¿›å»å—ï¼Ÿ",
 		MONEY_NAME);
 	if (askyn(buf, NA, NA) == NA) {
-		prints("\n°İ°İ£¬Ğ¡Æø¹í¡«");
+		prints("\næ‹œæ‹œï¼Œå°æ°”é¬¼ï½");
 		return 0;
 	}
 	myInfo->cash -= 100000;
 	mcEnv->prize777 += after_tax(100000);
 	clear();
-	money_show_stat("¶Ä³¡´ó»§ÃÜÊÒ");
+	money_show_stat("èµŒåœºå¤§æˆ·å¯†å®¤");
 	move(4, 0);
 	prints
-	    ("    ÕâÀïÊÇ´ó»§ÃÜÊÒ£¬ÕâÀïµÄ¶Ä×¢±ÈÍâÃæµÄ¸üÒª´ó£¬ËùÒÔ¸ü¼ÓµÄ´Ì¼¤£º£©\n"
-	     "    ÕâµØ·½Ò»°ãÓĞÇ®ÓĞÈ¨µÄ²ÅÄÜ½øµÄÀ´£¬¸Ï½ôÑº°É£¡\n"
-	     "    Å¶£¬¶ÔÁË£¬Ó®ÁËµÄ»°Òª³éÈ¡10£¥µÄĞ¡·ÑµÄ¡£");
+	    ("    è¿™é‡Œæ˜¯å¤§æˆ·å¯†å®¤ï¼Œè¿™é‡Œçš„èµŒæ³¨æ¯”å¤–é¢çš„æ›´è¦å¤§ï¼Œæ‰€ä»¥æ›´åŠ çš„åˆºæ¿€ï¼šï¼‰\n"
+	     "    è¿™åœ°æ–¹ä¸€èˆ¬æœ‰é’±æœ‰æƒçš„æ‰èƒ½è¿›çš„æ¥ï¼Œèµ¶ç´§æŠ¼å§ï¼\n"
+	     "    å“¦ï¼Œå¯¹äº†ï¼Œèµ¢äº†çš„è¯è¦æŠ½å–10ï¼…çš„å°è´¹çš„ã€‚");
 	pressanykey();
 
 	while (!quit) {
 		clear();
-		money_show_stat("¶Ä³¡´ó»§ÃÜÊÒ");
+		money_show_stat("èµŒåœºå¤§æˆ·å¯†å®¤");
 		move(4, 0);
-		prints("    ÷»±¦¡£¼ò½é£º·Ö´óĞ¡Á½ÃÅ£¬4-10µãÊÇĞ¡£¬11-17µãÎª´ó¡£\n"
-		       "    ÈôÑºĞ¡¿ªĞ¡£¬¿ÉÄÃÒ»±¶²Ê½ğ£¬Ñº´óµÄ¾ÍÈ«¹é×¯¼Ò¡£\n"
-		       "    ×¯¼ÒÒªÊÇÒ¡³öÈ«÷»£¨Èı¸ö÷»×ÓµãÊıÒ»Ñù£©ÔòÍ¨³Ô´óĞ¡¼Ò¡£\n"
-		       "    \033[1;31m¶àÂò¶à×¬£¬ÉÙÂòÉÙÅâ£¬Âò¶¨ÀëÊÖ£¬Ô¸¶Ä·şÊä!\033[m");
+		prints("    éª°å®ã€‚ç®€ä»‹ï¼šåˆ†å¤§å°ä¸¤é—¨ï¼Œ4-10ç‚¹æ˜¯å°ï¼Œ11-17ç‚¹ä¸ºå¤§ã€‚\n"
+		       "    è‹¥æŠ¼å°å¼€å°ï¼Œå¯æ‹¿ä¸€å€å½©é‡‘ï¼ŒæŠ¼å¤§çš„å°±å…¨å½’åº„å®¶ã€‚\n"
+		       "    åº„å®¶è¦æ˜¯æ‘‡å‡ºå…¨éª°ï¼ˆä¸‰ä¸ªéª°å­ç‚¹æ•°ä¸€æ ·ï¼‰åˆ™é€šåƒå¤§å°å®¶ã€‚\n"
+		       "    \033[1;31må¤šä¹°å¤šèµšï¼Œå°‘ä¹°å°‘èµ”ï¼Œä¹°å®šç¦»æ‰‹ï¼Œæ„¿èµŒæœè¾“!\033[m");
 		move(t_lines - 1, 0);
-		prints("\033[1;44m Ñ¡µ¥ \033[1;46m [1]ÏÂ×¢ [Q]Àë¿ª\033[m");
+		prints("\033[1;44m é€‰å• \033[1;46m [1]ä¸‹æ³¨ [Q]ç¦»å¼€\033[m");
 		win = 0;
 		ch = igetkey();
 		switch (ch) {
 		case '1':
 			update_health();
-			if (check_health(3, 12, 4, "ÄúµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+			if (check_health(3, 12, 4, "æ‚¨çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 				break;
-			sprintf(buf, "\033[1;32mÍò\033[m%s", MONEY_NAME);
-			num = userInputValue(9, 4, "Ñ¹", buf, 10, 1000);
+			sprintf(buf, "\033[1;32mä¸‡\033[m%s", MONEY_NAME);
+			num = userInputValue(9, 4, "å‹", buf, 10, 1000);
 			if (num == -1)
 				break;
-			getdata(11, 4, "Ñ¹´ó(L)»¹ÊÇĞ¡(S)£¿[L]", genbuf, 3,
+			getdata(11, 4, "å‹å¤§(L)è¿˜æ˜¯å°(S)ï¼Ÿ[L]", genbuf, 3,
 				DOECHO, YEA);
 			if (genbuf[0] == 'S' || genbuf[0] == 's')
 				target = 1;
 			else
 				target = 0;
 			sprintf(genbuf,
-				"Âò \033[1;31m%d\033[m \033[1;32mÍò\033[m%sµÄ \033[1;31m%s\033[m£¬È·¶¨Ã´£¿",
-				num, MONEY_NAME, target ? "Ğ¡" : "´ó");
+				"ä¹° \033[1;31m%d\033[m \033[1;32mä¸‡\033[m%sçš„ \033[1;31m%s\033[mï¼Œç¡®å®šä¹ˆï¼Ÿ",
+				num, MONEY_NAME, target ? "å°" : "å¤§");
 			move(12, 4);
 			if (askyn(genbuf, NA, NA) == NA)
 				break;
 			move(13, 4);
 			if (myInfo->cash < (num * 10000)) {
-				showAt(13, 4, "È¥È¥È¥£¬Ã»ÄÇÃ´¶àÇ®µ·Ê²Ã´ÂÒ£¡",
+				showAt(13, 4, "å»å»å»ï¼Œæ²¡é‚£ä¹ˆå¤šé’±æ£ä»€ä¹ˆä¹±ï¼",
 				       YEA);
 				break;
 			}
@@ -2975,34 +2975,34 @@ money_big()
 			sum = t[0] + t[1] + t[2];
 			if ((t[0] == t[1]) && (t[1] == t[2])) {
 				mcEnv->prize777 += after_tax(MIN_XY(num * 10000, 10000000));
-				sprintf(genbuf, "\033[1;32m×¯¼ÒÍ¨É±£¡\033[m");
-				mcLog("ÔÚ¶Ä³¡´ó»§ÊÒ±»Í¨É±£¬ÊäÁË", num, "Íò");
+				sprintf(genbuf, "\033[1;32måº„å®¶é€šæ€ï¼\033[m");
+				mcLog("åœ¨èµŒåœºå¤§æˆ·å®¤è¢«é€šæ€ï¼Œè¾“äº†", num, "ä¸‡");
 			} else if (sum <= 10) {
-				sprintf(genbuf, "%d µã£¬\033[1;32mĞ¡\033[m",
+				sprintf(genbuf, "%d ç‚¹ï¼Œ\033[1;32må°\033[m",
 					sum);
 				if (target == 1)
 					win = 1;
 			} else {
-				sprintf(genbuf, "%d µã£¬\033[1;32m´ó\033[m",
+				sprintf(genbuf, "%d ç‚¹ï¼Œ\033[1;32må¤§\033[m",
 					sum);
 				if (target == 0)
 					win = 1;
 			}
 			sleep(1);
-			prints("¿ªÁË¿ªÁË~~  %d %d %d  %s", t[0], t[1], t[2],
+			prints("å¼€äº†å¼€äº†~~  %d %d %d  %s", t[0], t[1], t[2],
 			       genbuf);
 			move(14, 4);
 			if (win) {
 				myInfo->cash += 19000 * num;
 				mcEnv->prize777 -= 10000 * num;
 				mcEnv->Treasury += 1000 * num;
-				prints("¹§Ï²Äú£¬³éÈ¡Ğ¡·Ñ%d%s~~ ÔÙÀ´Ò»°Ñ°É£¡",
+				prints("æ­å–œæ‚¨ï¼ŒæŠ½å–å°è´¹%d%s~~ å†æ¥ä¸€æŠŠå§ï¼",
 				       1000 * num, MONEY_NAME);
-				mcLog("ÔÚ¶Ä³¡´ó»§ÊÒÓ®ÁË", num, "Íò");
+				mcLog("åœ¨èµŒåœºå¤§æˆ·å®¤èµ¢äº†", num, "ä¸‡");
 			} else{
 				mcEnv->prize777 += after_tax(10000 * num);
-				prints("Ã»ÓĞ¹ØÏµ£¬ÏÈÊäºóÓ®£¬ÖÁÉÙ²»ÓÃ¸øĞ¡·ÑÁË...");
-				mcLog("ÔÚ¶Ä³¡´ó»§ÊÒÊäÁË", num, "Íò");
+				prints("æ²¡æœ‰å…³ç³»ï¼Œå…ˆè¾“åèµ¢ï¼Œè‡³å°‘ä¸ç”¨ç»™å°è´¹äº†...");
+				mcLog("åœ¨èµŒåœºå¤§æˆ·å®¤è¾“äº†", num, "ä¸‡");
 			}
 			pressanykey();
 			break;
@@ -3024,12 +3024,12 @@ money_gamble()
 	char uident[IDLEN + 1];
 
 	while (!quit) {
-		money_show_stat("¶Ä³¡´óÌü");
+		money_show_stat("èµŒåœºå¤§å…");
 		move(6, 4);
-		prints("%s¶Ä³¡×î½üÉúÒâºì»ğ£¬´ó¼Ò¾¡ĞË°¡£¡", CENTER_NAME);
+		prints("%sèµŒåœºæœ€è¿‘ç”Ÿæ„çº¢ç«ï¼Œå¤§å®¶å°½å…´å•Šï¼", CENTER_NAME);
 		move(t_lines - 1, 0);
 		prints
-		    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]÷»±¦ [2]777 [3]MONKEY [4]ÓÎÏ·³é½± [5]²ÂÊı×Ö [6]¾­Àí°ì¹«ÊÒ[Q]Àë¿ª\033[m");
+		    ("\033[1;44m é€‰å• \033[1;46m [1]éª°å® [2]777 [3]MONKEY [4]æ¸¸æˆæŠ½å¥– [5]çŒœæ•°å­— [6]ç»ç†åŠå…¬å®¤[Q]ç¦»å¼€\033[m");
 		ch = igetkey();
 		switch (ch) {
 		case '1':
@@ -3051,8 +3051,8 @@ money_gamble()
 			whoTakeCharge(3, uident);
 			if (strcmp(currentuser->userid, uident))
 				break;
-			nomoney_show_stat("¶Ä³¡¾­Àí°ì¹«ÊÒ");
-			showAt(12, 4, "\033[1;32mÕıÔÚ½¨ÉèÖĞ¡£\033[m", YEA);
+			nomoney_show_stat("èµŒåœºç»ç†åŠå…¬å®¤");
+			showAt(12, 4, "\033[1;32mæ­£åœ¨å»ºè®¾ä¸­ã€‚\033[m", YEA);
 			break;
 		case 'q':
 		case 'Q':
@@ -3063,89 +3063,89 @@ money_gamble()
 	return 0;
 }
 
-//  ----------------------------    ÉçÍÅ    --------------------------  // 
+//  ----------------------------    ç¤¾å›¢    --------------------------  // 
 static int
 forceGetMoney(int type)
 {
 	int money, cost_health;
 	time_t currtime;
 	char uident[IDLEN + 1], buf[256], place[STRLEN];
-	char *actionDesc[] = { "ÀÕË÷", "ÆòÌÖ", "ÇÀ½Ù", "ÃîÊÖ¿Õ¿Õ", NULL };
+	char *actionDesc[] = { "å‹’ç´¢", "ä¹è®¨", "æŠ¢åŠ«", "å¦™æ‰‹ç©ºç©º", NULL };
 	void *buffer = NULL;
 	struct mcUserInfo *mcuInfo;
 
 	if ((type == 2 && myInfo->robExp < 50)
 	    || (type == 3 && myInfo->begExp < 50)) {
 		move(10, 8);
-		prints("Äã»¹Ã»ÓĞ×ã¹»µÄ%sÀ´×ö%sÕâÃ´´óµÄÊÂÇé¡£",
-		       type % 2 ? "Éí·¨" : "µ¨Ê¶", actionDesc[type]);
+		prints("ä½ è¿˜æ²¡æœ‰è¶³å¤Ÿçš„%sæ¥åš%sè¿™ä¹ˆå¤§çš„äº‹æƒ…ã€‚",
+		       type % 2 ? "èº«æ³•" : "èƒ†è¯†", actionDesc[type]);
 		pressanykey();
 		return 0;
 	}
 	move(4, 4);
 	switch (type) {
 	case 0:
-		strcpy(place, "¸»ÈËÇø");
+		strcpy(place, "å¯ŒäººåŒº");
 		break;
 	case 1:
-		strcpy(place, "ÖĞĞÄµØ¶Î");
+		strcpy(place, "ä¸­å¿ƒåœ°æ®µ");
 		break;
 	case 2:
-		strcpy(place, "ÀäÇåĞ¡Ïï");
+		strcpy(place, "å†·æ¸…å°å··");
 		break;
 	case 3:
-		strcpy(place, "ÉÌÒµ½Ö");
+		strcpy(place, "å•†ä¸šè¡—");
 		break;
 	}
-	prints("ÕâÀïÊÇ%sµÄ%s£¬ÊµÔÚÊÇ%sµÄºÃµØ·½¡£", CENTER_NAME, place,
+	prints("è¿™é‡Œæ˜¯%sçš„%sï¼Œå®åœ¨æ˜¯%sçš„å¥½åœ°æ–¹ã€‚", CENTER_NAME, place,
 	       actionDesc[type]);
-	if (!getOkUser("ÄãÒªÏòË­ÏÂÊÖ£¿", uident, 6, 4)) {
+	if (!getOkUser("ä½ è¦å‘è°ä¸‹æ‰‹ï¼Ÿ", uident, 6, 4)) {
 		move(7, 4);
-		prints("²éÎŞ´ËÈË");
+		prints("æŸ¥æ— æ­¤äºº");
 		pressanykey();
 		return 0;
 	}
 	if (!strcmp(uident, currentuser->userid)) {
-		showAt(7, 4, "Å£Ä§Íõ£º¡°ÀÏÆÅ¡«¿ìÀ´¿´Éñ¾­²¡À²¡«¡±", YEA);
+		showAt(7, 4, "ç‰›é­”ç‹ï¼šâ€œè€å©†ï½å¿«æ¥çœ‹ç¥ç»ç—…å•¦ï½â€", YEA);
 		return 0;
 	}
 	move(7, 4);
 	if ((type % 2 == 0 && !seek_in_file(ROBUNION, currentuser->userid))
 	    || (type % 2 == 1 && !seek_in_file(BEGGAR, currentuser->userid))) {
-		prints("ÔõÃ´¿´ÄãÒ²²»ÏñÊÇ»á%sµÄÈË°¡£¡", actionDesc[type]);
+		prints("æ€ä¹ˆçœ‹ä½ ä¹Ÿä¸åƒæ˜¯ä¼š%sçš„äººå•Šï¼", actionDesc[type]);
 		pressanykey();
 		return 0;
 	}
 	if (!t_search(uident, NA, 1)) {
 		if (type == 0)
-			prints("Äã¿´´íÈËÁË°É£¿¸Õ¹ıÕâ¸öÈË²»ÊÇ%s°¡£¡", uident);
+			prints("ä½ çœ‹é”™äººäº†å§ï¼Ÿåˆšè¿‡è¿™ä¸ªäººä¸æ˜¯%så•Šï¼", uident);
 		else if (type == 1)
-			prints("%s²»ÔÚ¼Ò£¬ÄãÇÃÁË°ëÌìÃÅÒ²Ã»ÈËÓ¦¡£", uident);
+			prints("%sä¸åœ¨å®¶ï¼Œä½ æ•²äº†åŠå¤©é—¨ä¹Ÿæ²¡äººåº”ã€‚", uident);
 		else if (type == 2)
-			prints("ÀäÇåĞ¡ÏïÈ·ÊµÀäÇå°¡£¬¾ÓÈ»Ò»¸öÈË¶¼Ã»ÓĞ¡£¡£¡£¡£");
+			prints("å†·æ¸…å°å··ç¡®å®å†·æ¸…å•Šï¼Œå±…ç„¶ä¸€ä¸ªäººéƒ½æ²¡æœ‰ã€‚ã€‚ã€‚ã€‚");
 		else
-			prints("Ê®×ÖÂ·¿ÚÈËÀ´ÈËÍù£¬ÄãÕÒÁË°ëÌìÃ»ÕÒµ½ÒªÕÒµÄ%s¡£",
+			prints("åå­—è·¯å£äººæ¥äººå¾€ï¼Œä½ æ‰¾äº†åŠå¤©æ²¡æ‰¾åˆ°è¦æ‰¾çš„%sã€‚",
 			       uident);
 		pressanykey();
 		return 0;
 	}
 	cost_health = 5 + (type % 2 * 10);
-	if (check_health(cost_health, 12, 4, "ÄãÄÄÓĞÄÇÃ´¶àÌåÁ¦×öÊÂ°¡£¿", YEA))
+	if (check_health(cost_health, 12, 4, "ä½ å“ªæœ‰é‚£ä¹ˆå¤šä½“åŠ›åšäº‹å•Šï¼Ÿ", YEA))
 		return 0;
 
 	currtime = time(NULL);
 	if (currtime < 1200 + myInfo->lastActiveTime) {
 		if (type % 2 == 0)
 			prints
-			    ("Äã¸Õ×öÍê»µÊÂ£¬ÈË¼Ò¼ÇÒäÓÌĞÂ¡£%sÒ»¿´¼ûÄã¾ÍÔ¶Ô¶µÄ¶ã¿ªÁË£¬Ñ¹¸ù²»ÍùÕâ±ß×ß¡£",
+			    ("ä½ åˆšåšå®Œåäº‹ï¼Œäººå®¶è®°å¿†çŠ¹æ–°ã€‚%sä¸€çœ‹è§ä½ å°±è¿œè¿œçš„èº²å¼€äº†ï¼Œå‹æ ¹ä¸å¾€è¿™è¾¹èµ°ã€‚",
 			     uident);
 		else if (type == 1)
 			prints
-			    ("%sÅ­²»¿É¶ô£¬ÂîµÀ£º¡°³ôÒª·¹µÄ£¬·³ËÀÁË£¬»¹²»¿ì¹ö£¡¡±",
+			    ("%sæ€’ä¸å¯éï¼Œéª‚é“ï¼šâ€œè‡­è¦é¥­çš„ï¼Œçƒ¦æ­»äº†ï¼Œè¿˜ä¸å¿«æ»šï¼â€",
 			     uident);
-		else		//ÃîÊÖ¿Õ¿Õ 
+		else		//å¦™æ‰‹ç©ºç©º 
 			prints
-			    ("ÄãÕıÒªÏÂÊÖ£¬¾ÍÌı¼û±ßÉÏÓĞÈËº°£º¡±°¡£¬ÎÒµÄÇ®°ü²»¼ûÁË£¡¡° \n    %sÒ»Ìı£¬ÂíÉÏ°ÑÇ®°ü¸øÎæ×¡ÁË¡£¡±",
+			    ("ä½ æ­£è¦ä¸‹æ‰‹ï¼Œå°±å¬è§è¾¹ä¸Šæœ‰äººå–Šï¼šâ€å•Šï¼Œæˆ‘çš„é’±åŒ…ä¸è§äº†ï¼â€œ \n    %sä¸€å¬ï¼Œé©¬ä¸ŠæŠŠé’±åŒ…ç»™æ‚ä½äº†ã€‚â€",
 			     uident);
 		pressanykey();
 		return 0;
@@ -3157,22 +3157,22 @@ forceGetMoney(int type)
 	myInfo->luck--;
 	switch (type) {
 	case 0:
-		prints("ÄãÊÖÀï»Î×ÅÖ¸¼×µ¶, ¶Ô×Å%sºÙºÙ¼éĞ¦µÀ: ¡°ÊÕÈ¡¹ıÂ··Ñ£¡¡±\n",
+		prints("ä½ æ‰‹é‡Œæ™ƒç€æŒ‡ç”²åˆ€, å¯¹ç€%så˜¿å˜¿å¥¸ç¬‘é“: â€œæ”¶å–è¿‡è·¯è´¹ï¼â€\n",
 		       uident);
 		break;
 	case 1:
 		prints
-		    ("Äã¶Ô×Å%s¿Şº°µÀ£º¡°Âò¶äÃµ¹å»¨°É¡«ÎÒÒÑ¾­ºÃ¼¸·ÖÖÓÃ»³Ô·¹ÁË£¬ÎÒºÃ¶ö°¡£¡¡±\n",
+		    ("ä½ å¯¹ç€%så“­å–Šé“ï¼šâ€œä¹°æœµç«ç‘°èŠ±å§ï½æˆ‘å·²ç»å¥½å‡ åˆ†é’Ÿæ²¡åƒé¥­äº†ï¼Œæˆ‘å¥½é¥¿å•Šï¼â€\n",
 		     uident);
 		break;
 	case 2:
 		prints
-		    ("ÄãÊÖÄÃÆ¬µ¶¶Ô×Å%s¶ñºİºİµÄº°µÀ£º¡°IC~IP~IQ~~¿¨£¬Í³Í³¸æËßÎÒÃÜÂë£¡£¡¡±\n",
+		    ("ä½ æ‰‹æ‹¿ç‰‡åˆ€å¯¹ç€%sæ¶ç‹ ç‹ çš„å–Šé“ï¼šâ€œIC~IP~IQ~~å¡ï¼Œç»Ÿç»Ÿå‘Šè¯‰æˆ‘å¯†ç ï¼ï¼â€\n",
 		     uident);
 		break;
 	case 3:
 		prints
-		    ("Äã²»¶¯ÉùÉ«µÄ¿¿½ü%s£¬Éñ²»Öª¹í²»¾õµÄ°ÑÊÖÉìÏòËûµÄÒÂ¶µ¡£¡£¡£\n",
+		    ("ä½ ä¸åŠ¨å£°è‰²çš„é è¿‘%sï¼Œç¥ä¸çŸ¥é¬¼ä¸è§‰çš„æŠŠæ‰‹ä¼¸å‘ä»–çš„è¡£å…œã€‚ã€‚ã€‚\n",
 		     uident);
 		break;
 	}
@@ -3187,14 +3187,14 @@ forceGetMoney(int type)
 
 	if (random() % 2 || mcuInfo->luck - myInfo->luck >= 100) {
 		if (type % 2 == 1) {
-			prints("    %sÒ»½Å°ÑÄãõß¿ª¡£ÂîµÀ£º¡°³ô½Ğ»¯×ÓÒ»±ßÈ¥£¡¡±\n",
+			prints("    %sä¸€è„šæŠŠä½ è¸¹å¼€ã€‚éª‚é“ï¼šâ€œè‡­å«åŒ–å­ä¸€è¾¹å»ï¼â€\n",
 			       uident);
 		} else {
 			prints
-			    ("    %s·ÉÆğÒ»½Å°ÑÄãÌß·É¡£ºßµÀ£º¡°ÎÒ×îÇÆ²»ÆğÀÕË÷´ò½ÙµÄ£¬Ò»µã¼¼Êõº¬Á¿¶¼Ã»ÓĞ¡£¡±\n",
+			    ("    %sé£èµ·ä¸€è„šæŠŠä½ è¸¢é£ã€‚å“¼é“ï¼šâ€œæˆ‘æœ€ç§ä¸èµ·å‹’ç´¢æ‰“åŠ«çš„ï¼Œä¸€ç‚¹æŠ€æœ¯å«é‡éƒ½æ²¡æœ‰ã€‚â€\n",
 			     uident);
 		}
-		prints("\n    ÄãÁ³Ò»ºì£¬¸Ï½ô»ÒÁïÁïµÄÅÜ¿ªÁË");
+		prints("\n    ä½ è„¸ä¸€çº¢ï¼Œèµ¶ç´§ç°æºœæºœçš„è·‘å¼€äº†");
 		pressanykey();
 		return 0;
 	}
@@ -3202,7 +3202,7 @@ forceGetMoney(int type)
 	money = MIN_XY(mcuInfo->cash / 10, 100000);
 	move(8, 4);
 	if (money == 0) {
-		prints("%sÉíÉÏÃ»Ç®£¬ÅöÉÏÁËÇî¹íÕæµ¹Ã¹...", uident);
+		prints("%sèº«ä¸Šæ²¡é’±ï¼Œç¢°ä¸Šäº†ç©·é¬¼çœŸå€’éœ‰...", uident);
 		goto UNMAP;
 	}
 	if (type == 0) {
@@ -3211,18 +3211,18 @@ forceGetMoney(int type)
 			myInfo->cash += money;
 			myInfo->robExp += 1;
 			prints
-			    ("%sÏÅµÃÖ±´ò¶ßàÂ, ¸Ï½ô´ÓÉíÉÏÄÃ³ö %d %s¸øÄã¡£\n\n\033[32m    ÄãµÄµ¨Ê¶Ôö¼ÓÁË£¡\033[m",
+			    ("%så“å¾—ç›´æ‰“å“†å—¦, èµ¶ç´§ä»èº«ä¸Šæ‹¿å‡º %d %sç»™ä½ ã€‚\n\n\033[32m    ä½ çš„èƒ†è¯†å¢åŠ äº†ï¼\033[m",
 			     uident, money, MONEY_NAME);
 			if (myInfo->luck > -100) {
 				myInfo->luck -= 1;
-				prints("\n\033[31m    ÄãµÄÈËÆ·½µµÍÁË£¡");
+				prints("\n\033[31m    ä½ çš„äººå“é™ä½äº†ï¼");
 			}
-			sprintf(genbuf, "Äã±»%s ÀÕË÷ÁË %d%s£¬Ì«²»ĞÒÁË¡£",
+			sprintf(genbuf, "ä½ è¢«%s å‹’ç´¢äº† %d%sï¼Œå¤ªä¸å¹¸äº†ã€‚",
 				currentuser->userid, money, MONEY_NAME);
-			sprintf(buf, "ÄãÔâµ½ÀÕË÷");
-			mcLog("ÀÕË÷µ½", money, uident);
+			sprintf(buf, "ä½ é­åˆ°å‹’ç´¢");
+			mcLog("å‹’ç´¢åˆ°", money, uident);
 		} else {
-			prints("°¡£¬ÓĞ¾¯²ì¹ıÀ´ÁË£¡·ç½ô£¬³¶ºõ¡«\n");
+			prints("å•Šï¼Œæœ‰è­¦å¯Ÿè¿‡æ¥äº†ï¼é£ç´§ï¼Œæ‰¯ä¹ï½\n");
 			pressanykey();
 			return 0;
 		}
@@ -3233,19 +3233,19 @@ forceGetMoney(int type)
 			myInfo->cash += money;
 			myInfo->begExp += 1;
 			prints
-			    ("%sÑÛÈ¦¶ÙÊ±ºìÁË£¬¸Ï½ô´ÓÉíÉÏÄÃ³ö %d %s´ÓÄãÊÖÀï½Ó¹ıÒ»¶ä¡£\n\n\032[m    ÄãµÄÉí·¨Ìá¸ßÁË£¡\033[m",
+			    ("%sçœ¼åœˆé¡¿æ—¶çº¢äº†ï¼Œèµ¶ç´§ä»èº«ä¸Šæ‹¿å‡º %d %sä»ä½ æ‰‹é‡Œæ¥è¿‡ä¸€æœµã€‚\n\n\032[m    ä½ çš„èº«æ³•æé«˜äº†ï¼\033[m",
 			     uident, money, MONEY_NAME);
 			if (myInfo->luck > -100) {
 				myInfo->luck -= 1;
-				prints("\n\033[31m    ÄãµÄÈËÆ·½µµÍÁË£¡");
+				prints("\n\033[31m    ä½ çš„äººå“é™ä½äº†ï¼");
 			}
 			sprintf(genbuf,
-				"ÄãÒ»Ê±ºÃĞÄ£¬»¨ÁË%d%s´Ó%sÄÇÂòÁË¶ä»¨ £¬¹ıºó·¢ÏÖÊÇ¹·Î²°Í²İ¡£¡£¡£",
+				"ä½ ä¸€æ—¶å¥½å¿ƒï¼ŒèŠ±äº†%d%sä»%sé‚£ä¹°äº†æœµèŠ± ï¼Œè¿‡åå‘ç°æ˜¯ç‹—å°¾å·´è‰ã€‚ã€‚ã€‚",
 				money, MONEY_NAME, currentuser->userid);
-			sprintf(buf, "ÄãÓöµ½Âô»¨Ğ¡º¢");
-			mcLog("Âô»¨×¬ÁË", money, uident);
+			sprintf(buf, "ä½ é‡åˆ°å–èŠ±å°å­©");
+			mcLog("å–èŠ±èµšäº†", money, uident);
 		} else {
-			prints("ÍÛÍÛ£¬³Ç¹ÜÀ´ÁË£¬¿ìÅÜ°¡¡«\n");
+			prints("å“‡å“‡ï¼ŒåŸç®¡æ¥äº†ï¼Œå¿«è·‘å•Šï½\n");
 			pressanykey();
 			return 0;
 		}
@@ -3257,30 +3257,30 @@ forceGetMoney(int type)
 			myInfo->cash += money;
 			myInfo->robExp += 5;
 			prints
-			    ("%sÏÅµÃ°ÑÉíÉÏµÄ%d%sÈ«ÌÍÁË³öÀ´£¬¿ŞµÀ£º¡±Äú¿ÉÇ§Íò±ğ½ÙÉ«°¡¡«¡°\n\n\033[32m    ÄãµÄµ¨Ê¶Ôö¼ÓÁË£¡\033[m",
+			    ("%så“å¾—æŠŠèº«ä¸Šçš„%d%så…¨æäº†å‡ºæ¥ï¼Œå“­é“ï¼šâ€æ‚¨å¯åƒä¸‡åˆ«åŠ«è‰²å•Šï½â€œ\n\n\033[32m    ä½ çš„èƒ†è¯†å¢åŠ äº†ï¼\033[m",
 			     uident, money, MONEY_NAME);
 			if (myInfo->luck > -100) {
 				myInfo->luck = MAX_XY((myInfo->luck - 5), -100);
-				prints("\n\033[31m    ÄãµÄÈËÆ·½µµÍÁË£¡");
+				prints("\n\033[31m    ä½ çš„äººå“é™ä½äº†ï¼");
 			}
 			sprintf(genbuf,
-				"ÄãÓöµ½½Ù·Ë£¬±» %s ÇÀ×ß %d%s£¬ÕæÊÇÓû¿ŞÎŞÀá°¡¡£\n",
+				"ä½ é‡åˆ°åŠ«åŒªï¼Œè¢« %s æŠ¢èµ° %d%sï¼ŒçœŸæ˜¯æ¬²å“­æ— æ³ªå•Šã€‚\n",
 				currentuser->userid, money, MONEY_NAME);
-			sprintf(buf, "Äã±»ÇÀ½Ù");
-			mcLog("ÇÀ½Ùµ½", money, uident);
+			sprintf(buf, "ä½ è¢«æŠ¢åŠ«");
+			mcLog("æŠ¢åŠ«åˆ°", money, uident);
 		} else {
 			money = MIN_XY(myInfo->cash / 2, 10000000);
 			mcuInfo->cash += money;
 			myInfo->cash -= money;
 			myInfo->robExp = MAX_XY((myInfo->robExp - 10), 0);
 			prints
-			    ("%s²»»Å²»Ã¦µÄ´Ó¶µÀïÌÍ³öÒ»°ÑÊÖÇ¹£¬¶¥×¡ÄãÄÔÃÅ£º»¹ÊÇÄã°ÑÇ®½»³öÀ´°É¡£\n\n    ÄãÓöµ½ÍöÃüÖ®Í½£¬ËğÊ§ÁË%d%s...\n\n\033[31m    ÄãµÄµ¨Ê¶´ó¼õ£¡\033[m",
+			    ("%sä¸æ…Œä¸å¿™çš„ä»å…œé‡Œæå‡ºä¸€æŠŠæ‰‹æªï¼Œé¡¶ä½ä½ è„‘é—¨ï¼šè¿˜æ˜¯ä½ æŠŠé’±äº¤å‡ºæ¥å§ã€‚\n\n    ä½ é‡åˆ°äº¡å‘½ä¹‹å¾’ï¼ŒæŸå¤±äº†%d%s...\n\n\033[31m    ä½ çš„èƒ†è¯†å¤§å‡ï¼\033[m",
 			     uident, money, MONEY_NAME);
 			sprintf(genbuf,
-				"½Ù·Ë %s ±»ÄãºÚ³ÔºÚ£¬ÇÀµ½ %d%s£¬¹§Ï²Äã¡«\n",
+				"åŠ«åŒª %s è¢«ä½ é»‘åƒé»‘ï¼ŒæŠ¢åˆ° %d%sï¼Œæ­å–œä½ ï½\n",
 				currentuser->userid, money, MONEY_NAME);
-			sprintf(buf, "ÄãºÚ³ÔºÚ³É¹¦");
-			mcLog("ÇÀ½ÙÓöµ½ºÚ³ÔºÚ£¬ËğÊ§", money, uident);
+			sprintf(buf, "ä½ é»‘åƒé»‘æˆåŠŸ");
+			mcLog("æŠ¢åŠ«é‡åˆ°é»‘åƒé»‘ï¼ŒæŸå¤±", money, uident);
 		}
 	} else {
 		if (((myInfo->begExp >= (mcuInfo->begExp * 5 + 50)) || (random() % 4))
@@ -3290,30 +3290,30 @@ forceGetMoney(int type)
 			myInfo->cash += money;
 			myInfo->begExp += 5;
 			prints
-			    ("¹ş¹ş£¬³É¹¦ÁË£¡ÄãÓÃµ¶Æ¬ÔÚ%sµÄÒÂ¶µ¸îÁËÒ»¸ö¿Ú×Ó,Íµµ½%d%s¡£\n\n\033[32m    ÄãµÄÉí·¨Ìá¸ßÁË£¡\033[m",
+			    ("å“ˆå“ˆï¼ŒæˆåŠŸäº†ï¼ä½ ç”¨åˆ€ç‰‡åœ¨%sçš„è¡£å…œå‰²äº†ä¸€ä¸ªå£å­,å·åˆ°%d%sã€‚\n\n\033[32m    ä½ çš„èº«æ³•æé«˜äº†ï¼\033[m",
 			     uident, money, MONEY_NAME);
 			if (myInfo->luck > -100) {
 				myInfo->luck = MAX_XY((myInfo->luck - 5), -100);
-				prints("\n\033[31m    ÄãµÄÈËÆ·½µµÍÁË£¡");
+				prints("\n\033[31m    ä½ çš„äººå“é™ä½äº†ï¼");
 			}
 			sprintf(genbuf,
-				"ÄãÈ¥¿´¡¶ÌìÏÂÎŞÔô¡·£¬½á¹ûÔÚµçÓ°Ôº±»Íµ×ß %d%s£¬ÕæÊÇÓû¿ŞÎŞÀá°¡¡£\n",
+				"ä½ å»çœ‹ã€Šå¤©ä¸‹æ— è´¼ã€‹ï¼Œç»“æœåœ¨ç”µå½±é™¢è¢«å·èµ° %d%sï¼ŒçœŸæ˜¯æ¬²å“­æ— æ³ªå•Šã€‚\n",
 				money, MONEY_NAME);
-			sprintf(buf, "ÄãÓöµ½ÇÔÔô");
-			mcLog("Íµµ½", money, uident);
+			sprintf(buf, "ä½ é‡åˆ°çªƒè´¼");
+			mcLog("å·åˆ°", money, uident);
 		} else {
 			money = MIN_XY(myInfo->cash / 2, 10000000);
 			mcuInfo->cash += money;
 			myInfo->cash -= money;
 			myInfo->begExp = MAX_XY((myInfo->begExp - 10), 0);
 			prints
-			    ("¹ş¹ş£¬³É¹¦ÁË£¡ÄãÓÃµ¶Æ¬ÔÚ%sµÄÒÂ¶µ¸îÁËÒ»¸ö¿Ú×Ó£¬Íµµ½...ß×£¿\n    Ò»ÕÅ×ÖÌõ£º¡°21ÊÀ¼Í×îÈ±Ê²Ã´£¿¡£¡£¡£¡£¡±\n    ÄãÓöµ½ÀèÊå£¬ËğÊ§ÁË%d%s...\n\n\033[31m    ÄãµÄÉí·¨´ó½µ£¡\033[m",
+			    ("å“ˆå“ˆï¼ŒæˆåŠŸäº†ï¼ä½ ç”¨åˆ€ç‰‡åœ¨%sçš„è¡£å…œå‰²äº†ä¸€ä¸ªå£å­ï¼Œå·åˆ°...å’¦ï¼Ÿ\n    ä¸€å¼ å­—æ¡ï¼šâ€œ21ä¸–çºªæœ€ç¼ºä»€ä¹ˆï¼Ÿã€‚ã€‚ã€‚ã€‚â€\n    ä½ é‡åˆ°é»å”ï¼ŒæŸå¤±äº†%d%s...\n\n\033[31m    ä½ çš„èº«æ³•å¤§é™ï¼\033[m",
 			     uident, money, MONEY_NAME);
 			sprintf(genbuf,
-				"%s Íµ¼¦²»³É·´Ê´°ÑÃ×£¬±»ÄãË³ÊÖÇ£ÑòÄÃ×ß %d%s£¬ºÙºÙ¡«\n",
+				"%s å·é¸¡ä¸æˆåèš€æŠŠç±³ï¼Œè¢«ä½ é¡ºæ‰‹ç‰µç¾Šæ‹¿èµ° %d%sï¼Œå˜¿å˜¿ï½\n",
 				currentuser->userid, money, MONEY_NAME);
-			sprintf(buf, "ÒÆ»¨½ÓÄ¾³É¹¦");
-			mcLog("ĞĞÇÔÓöµ½ÀèÊå£¬ËğÊ§", money, uident);
+			sprintf(buf, "ç§»èŠ±æ¥æœ¨æˆåŠŸ");
+			mcLog("è¡Œçªƒé‡åˆ°é»å”ï¼ŒæŸå¤±", money, uident);
 		}
 	}
 
@@ -3335,53 +3335,53 @@ RobPeople(int type)
 	
 	switch (type) {
 	case 0:
-		showAt(4, 4, "ºÚ°ï³ÉÔ±¾ÍÊÇÒªÎŞ¶ñ²»×÷¡£", YEA);
-        	if (!getOkUser("ÄãÏë°ó¼ÜË­£¿", uident, 5, 4)) {
-			showAt(7, 4, "²éÎŞ´ËÈË", YEA);
+		showAt(4, 4, "é»‘å¸®æˆå‘˜å°±æ˜¯è¦æ— æ¶ä¸ä½œã€‚", YEA);
+        	if (!getOkUser("ä½ æƒ³ç»‘æ¶è°ï¼Ÿ", uident, 5, 4)) {
+			showAt(7, 4, "æŸ¥æ— æ­¤äºº", YEA);
 			return 0;   
 		}
 		if (!strcmp(uident, currentuser->userid)) {
-			showAt(7, 4, "Å£Ä§Íõ£º¡°ÀÏÆÅ¡«¿ìÀ´¿´Éñ¾­²¡À²¡«¡±", YEA);
+			showAt(7, 4, "ç‰›é­”ç‹ï¼šâ€œè€å©†ï½å¿«æ¥çœ‹ç¥ç»ç—…å•¦ï½â€", YEA);
 			return 0;
 		}
 		move(6, 4);
-		if (askyn("ÄãÈ·¶¨Òª°ó¼ÜËûÂğ£¿", NA, NA) == NA) {
-			showAt(7, 4, "Ê²Ã´£¿Äã»¹Ã»ÏëºÃ£¿£¿ÏëºÃÁËÔÙÀ´£¡£¡", YEA);
+		if (askyn("ä½ ç¡®å®šè¦ç»‘æ¶ä»–å—ï¼Ÿ", NA, NA) == NA) {
+			showAt(7, 4, "ä»€ä¹ˆï¼Ÿä½ è¿˜æ²¡æƒ³å¥½ï¼Ÿï¼Ÿæƒ³å¥½äº†å†æ¥ï¼ï¼", YEA);
 			return 0;
 		}
 		update_health();
-		if (check_health(100, 7, 4, "ÄãÃ»ÓĞÄÇÃ´¶àÌåÁ¦°ó¼Ü±ğÈË¡£", YEA)) {
+		if (check_health(100, 7, 4, "ä½ æ²¡æœ‰é‚£ä¹ˆå¤šä½“åŠ›ç»‘æ¶åˆ«äººã€‚", YEA)) {
 			return 0;
 		}
 		if (myInfo->robExp < 1000 || myInfo->begExp < 1000) {
-			showAt(7, 4, "ÄãÃ»ÓĞ×ã¹»µÄ¾­ÑéÀ´¸ÉÕâÃ´´óµÄÊÂÇé¡£", YEA);
+			showAt(7, 4, "ä½ æ²¡æœ‰è¶³å¤Ÿçš„ç»éªŒæ¥å¹²è¿™ä¹ˆå¤§çš„äº‹æƒ…ã€‚", YEA);
 			return 0;
 		}
 		if (myInfo->luck < 80) {
-			showAt(7, 4, "ÓÉÓÚÄãÓĞÇ°¿Æ£¬¾¯²ìÊ±¿Ì¼à¿Ø×ÅÄãµÄ»î¶¯£¬ÄãÃ»·¨ĞĞ¶¯", YEA);
+			showAt(7, 4, "ç”±äºä½ æœ‰å‰ç§‘ï¼Œè­¦å¯Ÿæ—¶åˆ»ç›‘æ§ç€ä½ çš„æ´»åŠ¨ï¼Œä½ æ²¡æ³•è¡ŒåŠ¨", YEA);
 			return 0;
 		}
 		currtime = time(NULL);
 		if (currtime <myInfo->lastActiveTime + 7200) {
-			showAt(7, 4, "Äã¸Õ×öÁË¸ö´ó°¸×Ó£¬»¹ÊÇ¼ÌĞø¶ã±ÜÒ»ÏÂ·çÉù°É¡£", YEA);
+			showAt(7, 4, "ä½ åˆšåšäº†ä¸ªå¤§æ¡ˆå­ï¼Œè¿˜æ˜¯ç»§ç»­èº²é¿ä¸€ä¸‹é£å£°å§ã€‚", YEA);
 			return 0;
 		}
-		showAt(7, 4, "Äã¿´¼ûÓĞ¾¯²ìÔÚËûµÄ×¡ËùÍâÃæÑ²Âß¡£", YEA);
+		showAt(7, 4, "ä½ çœ‹è§æœ‰è­¦å¯Ÿåœ¨ä»–çš„ä½æ‰€å¤–é¢å·¡é€»ã€‚", YEA);
 		myInfo->lastActiveTime = currtime;
 		myInfo->luck -= 10;
 		if (random() % 5 != 0) {
-			showAt(8, 4, "Äã±»ÆÈÈ¡ÏûÁË°ó¼ÜĞĞ¶¯¡£", YEA);
-			sprintf(title, "¡¾ºÚ°ï¡¿ÓĞÈËÔÚ²ß»®°ó¼ÜĞĞ¶¯");
-			sprintf(content, "    ´ó¼ÒÒª¶à¼ÓĞ¡ĞÄ¡£\n");
+			showAt(8, 4, "ä½ è¢«è¿«å–æ¶ˆäº†ç»‘æ¶è¡ŒåŠ¨ã€‚", YEA);
+			sprintf(title, "ã€é»‘å¸®ã€‘æœ‰äººåœ¨ç­–åˆ’ç»‘æ¶è¡ŒåŠ¨");
+			sprintf(content, "    å¤§å®¶è¦å¤šåŠ å°å¿ƒã€‚\n");
 			deliverreport(title, content);
 			return 0;
 		}
-		if (askyn("Äã»¹Òª¼ÌĞø½øĞĞ°ó¼ÜĞĞ¶¯Âğ£¿", NA, NA) == NA) {
-			showAt(8, 4, "Äã±»ÆÈÈ¡ÏûÁË°ó¼ÜĞĞ¶¯¡£", YEA);
+		if (askyn("ä½ è¿˜è¦ç»§ç»­è¿›è¡Œç»‘æ¶è¡ŒåŠ¨å—ï¼Ÿ", NA, NA) == NA) {
+			showAt(8, 4, "ä½ è¢«è¿«å–æ¶ˆäº†ç»‘æ¶è¡ŒåŠ¨ã€‚", YEA);
 			myInfo->luck -= 10;
 			myInfo->health -= 50;
-			sprintf(title, "¡¾ºÚ°ï¡¿ÓĞÈËÔ¤Ä±°ó¼Ü±ğÈË");
-			sprintf(content, "    ĞÒ¿÷ËûÔÚ" MY_BBS_NAME "ÉÏ×ßÂ©ÁË·çÉù£¬ÔÚ´ó¼ÒµÄ½Ì»åÏÂËû¸ÄĞ°¹éÕıÁË¡£\n");
+			sprintf(title, "ã€é»‘å¸®ã€‘æœ‰äººé¢„è°‹ç»‘æ¶åˆ«äºº");
+			sprintf(content, "    å¹¸äºä»–åœ¨" MY_BBS_NAME "ä¸Šèµ°æ¼äº†é£å£°ï¼Œåœ¨å¤§å®¶çš„æ•™è¯²ä¸‹ä»–æ”¹é‚ªå½’æ­£äº†ã€‚\n");
 			deliverreport(title, content);
 			return 0;
 		}
@@ -3395,20 +3395,20 @@ RobPeople(int type)
 			myInfo->credit += myInfo->cash;
 			myInfo->cash = 0;
 			move(9, 0);
-			prints("    Äã±»¾¯²ì×¥×¡ÁË£¡\n"
-				"    ÄãµÄµ¨Ê¶ºÍÉí·¨¸÷½µ50µã£¡\n"
-				"    ÄãµÄÌåÁ¦½µÎª0£¡\n"
-				"    ÄãµÄÈËÆ·ÏÂ½µ20µã£¡\n"
-				"    Äã±»¾¯²ì¹ØÑº3Ğ¡Ê±£¡\n"
-				"    ÄãÍµ¼¦²»³É·´Ê´°ÑÃ×£¬ÕæÊÇÓû¿ŞÎŞÀá°¡£¡");
-			sprintf(title, "¡¾ºÚ°ï¡¿%s°ó¼ÜÊ§°Ü", currentuser->userid);
-			sprintf(content, "    ºÚ°ï³ÉÔ±%sÍıÍ¼°ó¼ÜËûÈË£¬ĞÒºÃ±»¾¯²ì¼°Ê±·¢ÏÖ¡£\n"
-					"    Ëû±»¾¯²ì¹ØÑº3Ğ¡Ê±¡£\n", currentuser->userid);
+			prints("    ä½ è¢«è­¦å¯ŸæŠ“ä½äº†ï¼\n"
+				"    ä½ çš„èƒ†è¯†å’Œèº«æ³•å„é™50ç‚¹ï¼\n"
+				"    ä½ çš„ä½“åŠ›é™ä¸º0ï¼\n"
+				"    ä½ çš„äººå“ä¸‹é™20ç‚¹ï¼\n"
+				"    ä½ è¢«è­¦å¯Ÿå…³æŠ¼3å°æ—¶ï¼\n"
+				"    ä½ å·é¸¡ä¸æˆåèš€æŠŠç±³ï¼ŒçœŸæ˜¯æ¬²å“­æ— æ³ªå•Šï¼");
+			sprintf(title, "ã€é»‘å¸®ã€‘%sç»‘æ¶å¤±è´¥", currentuser->userid);
+			sprintf(content, "    é»‘å¸®æˆå‘˜%så¦„å›¾ç»‘æ¶ä»–äººï¼Œå¹¸å¥½è¢«è­¦å¯ŸåŠæ—¶å‘ç°ã€‚\n"
+					"    ä»–è¢«è­¦å¯Ÿå…³æŠ¼3å°æ—¶ã€‚\n", currentuser->userid);
 			deliverreport(title, content);
 			saveData(myInfo, sizeof (struct mcUserInfo));
 			saveData(mcEnv, sizeof (struct MC_Env));
 			pressanykey();
-			mcLog("°ó¼ÜÊ§°Ü", 0, uident);
+			mcLog("ç»‘æ¶å¤±è´¥", 0, uident);
 			Q_Goodbye();
 		}
 		sethomefile(buf, uident, "mc.save");
@@ -3432,77 +3432,77 @@ RobPeople(int type)
 		myInfo->credit += after_tax(transcredit);
 		myInfo->health = 0;
 		move(9, 0);
-		prints("    Äã°ó¼Ü³É¹¦£¡\n"
-			"    ÄãµÄµ¨Ê¶ºÍÉí·¨¸÷¼Ó50µã£¡\n"
-			"    ÄãµÄÈËÆ·ÏÂ½µ20µã£¡\n");
+		prints("    ä½ ç»‘æ¶æˆåŠŸï¼\n"
+			"    ä½ çš„èƒ†è¯†å’Œèº«æ³•å„åŠ 50ç‚¹ï¼\n"
+			"    ä½ çš„äººå“ä¸‹é™20ç‚¹ï¼\n");
 		if (currtime < mcuInfo->insuranceTime)
-			prints("    ËûÍ¶±£ÁË£¬ËğÊ§¼õÉÙÒ»°ë£¡\n");
-		prints("    ËûÄÃ³öÁË%dÀ´ÊêÉí£¡\n"
-			"    ¾­ÀúÁËÕâÃ´´óµÄÊÂ£¬ÄãĞéÍÑÁË¡£", transcash + transcredit);
-		mcLog("°ó¼Ü³É¹¦£¬»ñµÃÏÖ½ğ", transcash, uident);
-		mcLog("°ó¼Ü³É¹¦£¬»ñµÃ´æ¿î", transcredit, uident);
-		sprintf(title, "¡¾ºÚ°ï¡¿ºÚ°ïÓÖÊµÊ©Ò»´Î°ó¼ÜĞĞ¶¯");
+			prints("    ä»–æŠ•ä¿äº†ï¼ŒæŸå¤±å‡å°‘ä¸€åŠï¼\n");
+		prints("    ä»–æ‹¿å‡ºäº†%dæ¥èµèº«ï¼\n"
+			"    ç»å†äº†è¿™ä¹ˆå¤§çš„äº‹ï¼Œä½ è™šè„±äº†ã€‚", transcash + transcredit);
+		mcLog("ç»‘æ¶æˆåŠŸï¼Œè·å¾—ç°é‡‘", transcash, uident);
+		mcLog("ç»‘æ¶æˆåŠŸï¼Œè·å¾—å­˜æ¬¾", transcredit, uident);
+		sprintf(title, "ã€é»‘å¸®ã€‘é»‘å¸®åˆå®æ–½ä¸€æ¬¡ç»‘æ¶è¡ŒåŠ¨");
 		if (currtime < mcuInfo->insuranceTime)
-			sprintf(content, "    Ä³¸»ÎÌ²»ĞÒ±»ºÚ°ï°ó¼Ü¡£\n"
-					"    ĞÒºÃËûÍ¶±£ÁË£¬½»³öÁË²Æ²úµÄ1/10×÷ÎªÊêÉí·Ñ²ÅÖØ»ñ×ÔÓÉ¡£");
+			sprintf(content, "    æŸå¯Œç¿ä¸å¹¸è¢«é»‘å¸®ç»‘æ¶ã€‚\n"
+					"    å¹¸å¥½ä»–æŠ•ä¿äº†ï¼Œäº¤å‡ºäº†è´¢äº§çš„1/10ä½œä¸ºèµèº«è´¹æ‰é‡è·è‡ªç”±ã€‚");
 		else
-			sprintf(content, "    Ä³¸»ÎÌ²»ĞÒ±»ºÚ°ï°ó¼Ü¡£\n"
-					"    ½»³öÁË²Æ²úµÄ1/5×÷ÎªÊêÉí·Ñ²ÅÖØ»ñ×ÔÓÉ¡£\n");
+			sprintf(content, "    æŸå¯Œç¿ä¸å¹¸è¢«é»‘å¸®ç»‘æ¶ã€‚\n"
+					"    äº¤å‡ºäº†è´¢äº§çš„1/5ä½œä¸ºèµèº«è´¹æ‰é‡è·è‡ªç”±ã€‚\n");
 		saveData(mcuInfo, sizeof (struct mcUserInfo));
 		deliverreport(title, content);
-		sprintf(title, "Äã±»ºÚ°ï°ó¼Ü£¡");
-		sprintf(content, "    Äã²»ĞÒ±»ºÚ°ï°ó¼Ü£¬½»ÁË%dµÄÊêÉí·Ñ", transcash + transcredit);
+		sprintf(title, "ä½ è¢«é»‘å¸®ç»‘æ¶ï¼");
+		sprintf(content, "    ä½ ä¸å¹¸è¢«é»‘å¸®ç»‘æ¶ï¼Œäº¤äº†%dçš„èµèº«è´¹", transcash + transcredit);
 		system_mail_buf(content, strlen(content), uident, title, currentuser->userid);
 		pressanykey();
 		break;
 	case 1:
-		showAt(4, 4, "Ø¤°ïµÜ×Ó×ÜÊÇÊÜÆÛÑ¹£¬ÄãÁ·³ÉÁËÎüĞÇ´ó·¨ÓĞËûÃÇºÃ¿´µÄ£¡", YEA);
-		if (!getOkUser("ÄãÒªÏòË­ÏÂÊÖ£¿", uident, 5, 4)) {
-			showAt(7, 4, "²éÎŞ´ËÈË", YEA);
+		showAt(4, 4, "ä¸å¸®å¼Ÿå­æ€»æ˜¯å—æ¬ºå‹ï¼Œä½ ç»ƒæˆäº†å¸æ˜Ÿå¤§æ³•æœ‰ä»–ä»¬å¥½çœ‹çš„ï¼", YEA);
+		if (!getOkUser("ä½ è¦å‘è°ä¸‹æ‰‹ï¼Ÿ", uident, 5, 4)) {
+			showAt(7, 4, "æŸ¥æ— æ­¤äºº", YEA);
 			return 0;   
 		}                    
 	        if (!strcmp(uident, currentuser->userid)) {
-			showAt(7, 4, "Å£Ä§Íõ£º¡°ÀÏÆÅ¡«¿ìÀ´¿´Éñ¾­²¡À²¡«¡±", YEA);
+			showAt(7, 4, "ç‰›é­”ç‹ï¼šâ€œè€å©†ï½å¿«æ¥çœ‹ç¥ç»ç—…å•¦ï½â€", YEA);
 			return 0;   
 		}
 		move(6, 4);
-		if (askyn("ÄãÈ·¶¨Òª¶ÔËûÊ©Õ¹ÎüĞÇ´ó·¨Âğ£¿", NA, NA) == NA) {
-			showAt(7, 4, "Å¶£¿Äã»¹²»ÈÌĞÄÏÂÊÖ£¿°ÑĞÄ³¦Á·Ó²ÁËÔÙÀ´°É¡£", YEA);
+		if (askyn("ä½ ç¡®å®šè¦å¯¹ä»–æ–½å±•å¸æ˜Ÿå¤§æ³•å—ï¼Ÿ", NA, NA) == NA) {
+			showAt(7, 4, "å“¦ï¼Ÿä½ è¿˜ä¸å¿å¿ƒä¸‹æ‰‹ï¼ŸæŠŠå¿ƒè‚ ç»ƒç¡¬äº†å†æ¥å§ã€‚", YEA);
 			return 0;
 		}
 		update_health();
-		if (check_health(100, 7, 4, "ÄãÃ»ÓĞÄÇÃ´¶àÌåÁ¦Ê©Õ¹ÎüĞÇ´ó·¨¡£", YEA)) {
+		if (check_health(100, 7, 4, "ä½ æ²¡æœ‰é‚£ä¹ˆå¤šä½“åŠ›æ–½å±•å¸æ˜Ÿå¤§æ³•ã€‚", YEA)) {
 			return 0;
 		}
 		if (myInfo->robExp < 1000 || myInfo->begExp < 1000) {
-			showAt(7, 4, "ÄãµÄÉñ¹¦»¹²îµã»ğºò£¬¼ÌĞøĞŞÁ¶°É¡£", YEA);
+			showAt(7, 4, "ä½ çš„ç¥åŠŸè¿˜å·®ç‚¹ç«å€™ï¼Œç»§ç»­ä¿®ç‚¼å§ã€‚", YEA);
 			return 0;
 		}
 		if (myInfo->luck < 80) {
-			showAt(7, 4, "ÓÉÓÚÄãÁÓ¼£°ß°ß£¬Ëû²»ºÍÄã½Ó½ü£¬ÄãÃ»·¨ÏÂÊÖ¡£", YEA);
+			showAt(7, 4, "ç”±äºä½ åŠ£è¿¹æ–‘æ–‘ï¼Œä»–ä¸å’Œä½ æ¥è¿‘ï¼Œä½ æ²¡æ³•ä¸‹æ‰‹ã€‚", YEA);
 			return 0;
 		}
 		currtime = time(NULL);
 		if (currtime < myInfo->lastActiveTime + 7200) {
-			showAt(7, 4, "Äã»¹ĞèÒª¼ÌĞøÔË¹¦²ÅÄÜÊ©Õ¹ÎüĞÇ´ó·¨¡£", YEA);
+			showAt(7, 4, "ä½ è¿˜éœ€è¦ç»§ç»­è¿åŠŸæ‰èƒ½æ–½å±•å¸æ˜Ÿå¤§æ³•ã€‚", YEA);
 			return 0;
 		}
-		showAt(7, 4, "Äã¸Ğ¾õ²»µ½ËûµÄÄÚÏ¢£¬ÄÑµÀËûÁ·³ÉÁË½ğÖÓÕÖÌú²¼ÉÀ£¿", YEA);
+		showAt(7, 4, "ä½ æ„Ÿè§‰ä¸åˆ°ä»–çš„å†…æ¯ï¼Œéš¾é“ä»–ç»ƒæˆäº†é‡‘é’Ÿç½©é“å¸ƒè¡«ï¼Ÿ", YEA);
 		myInfo->lastActiveTime = currtime;
 		myInfo->luck -= 10;
 		if (random() % 5 != 0) {
-			showAt(8, 4, "Äã´òÏûÁËÊ©Õ¹ÎüĞÇ´ó·¨µÄÄîÍ·¡£", YEA);
-			sprintf(title, "¡¾Ø¤°ï¡¿ÓĞÈËÔÚĞŞÁ¶ÎüĞÇ´ó·¨");
-			sprintf(content, "    ´ó¼ÒÒª¶à¼ÓĞ¡ĞÄ£¬²»Òª×ÅÁËµÀ¡£\n");
+			showAt(8, 4, "ä½ æ‰“æ¶ˆäº†æ–½å±•å¸æ˜Ÿå¤§æ³•çš„å¿µå¤´ã€‚", YEA);
+			sprintf(title, "ã€ä¸å¸®ã€‘æœ‰äººåœ¨ä¿®ç‚¼å¸æ˜Ÿå¤§æ³•");
+			sprintf(content, "    å¤§å®¶è¦å¤šåŠ å°å¿ƒï¼Œä¸è¦ç€äº†é“ã€‚\n");
 			deliverreport(title, content);
 			return 0;
 		}
-		if (askyn("Äã»¹ÒªÔÙ³¢ÊÔÒ»ÏÂÂğ£¿", NA, NA) == NA) {
-			showAt(8, 4, "Äã´òÏûÁËÊ©Õ¹ÎüĞÇ´ó·¨µÄÄîÍ·¡£", YEA);
+		if (askyn("ä½ è¿˜è¦å†å°è¯•ä¸€ä¸‹å—ï¼Ÿ", NA, NA) == NA) {
+			showAt(8, 4, "ä½ æ‰“æ¶ˆäº†æ–½å±•å¸æ˜Ÿå¤§æ³•çš„å¿µå¤´ã€‚", YEA);
 			myInfo->luck -= 20;
 			myInfo->health -= 50;
-			sprintf(title, "¡¾Ø¤°ï¡¿ÓĞÈËÔÚÊ©Õ¹ÎüĞÇ´ó·¨");
-			sprintf(content, "    ĞÒ¿÷ËûĞüÑÂÀÕÂí£¬Ã»ÓĞ¼ÌĞø×öÉËÌìº¦ÀíµÄÊÂ¡£\n");
+			sprintf(title, "ã€ä¸å¸®ã€‘æœ‰äººåœ¨æ–½å±•å¸æ˜Ÿå¤§æ³•");
+			sprintf(content, "    å¹¸äºä»–æ‚¬å´–å‹’é©¬ï¼Œæ²¡æœ‰ç»§ç»­åšä¼¤å¤©å®³ç†çš„äº‹ã€‚\n");
 			deliverreport(title, content);
 			return 0;
 		}
@@ -3522,34 +3522,34 @@ RobPeople(int type)
 			mcuInfo->robExp += 10;
 			mcuInfo->begExp += 10;
 			move(9, 0);
-			prints("    ²»ºÃ£¡Äã±»ËûµÄÄÚÁ¦·´Õğ£¬ÊÜÁËÄÚÉË£¡\n"
-				"    ÄãµÄµ¨Ê¶ºÍÉí·¨¸÷½µ50µã£¡\n"
-				"    ÄãµÄÌåÁ¦½µÎª0£¡\n"
-				"    ÄãµÄÈËÆ·ÏÂ½µ20µã£¡\n"
-				"    ÄãÍµ¼¦²»³É·´Ê´°ÑÃ×£¬ÕæÊÇÓû¿ŞÎŞÀá°¡£¡");
-			sprintf(title, "¡¾Ø¤°ï¡¿%sÊ©Õ¹ÎüĞÇ´ó·¨Ê§°Ü", currentuser->userid);
-			sprintf(content, "    Ø¤°ï³ÉÔ±%sÍıÍ¼Ê¹ÓÃÎüĞÇ´ó·¨ÎüÈ¡ËûÈË¹¦Á¦£¬½á¹û¼¼²»ÈçÈË·´±»ÕğÉË¡£\n"
-					"    ĞèÒªĞŞÑø4Ğ¡Ê±²ÅÄÜÔÙ´ÎÊ©Õ¹ÎüĞÇ´ó·¨¡£\n", currentuser->userid);
+			prints("    ä¸å¥½ï¼ä½ è¢«ä»–çš„å†…åŠ›åéœ‡ï¼Œå—äº†å†…ä¼¤ï¼\n"
+				"    ä½ çš„èƒ†è¯†å’Œèº«æ³•å„é™50ç‚¹ï¼\n"
+				"    ä½ çš„ä½“åŠ›é™ä¸º0ï¼\n"
+				"    ä½ çš„äººå“ä¸‹é™20ç‚¹ï¼\n"
+				"    ä½ å·é¸¡ä¸æˆåèš€æŠŠç±³ï¼ŒçœŸæ˜¯æ¬²å“­æ— æ³ªå•Šï¼");
+			sprintf(title, "ã€ä¸å¸®ã€‘%sæ–½å±•å¸æ˜Ÿå¤§æ³•å¤±è´¥", currentuser->userid);
+			sprintf(content, "    ä¸å¸®æˆå‘˜%så¦„å›¾ä½¿ç”¨å¸æ˜Ÿå¤§æ³•å¸å–ä»–äººåŠŸåŠ›ï¼Œç»“æœæŠ€ä¸å¦‚äººåè¢«éœ‡ä¼¤ã€‚\n"
+					"    éœ€è¦ä¿®å…»4å°æ—¶æ‰èƒ½å†æ¬¡æ–½å±•å¸æ˜Ÿå¤§æ³•ã€‚\n", currentuser->userid);
 			deliverreport(title, content);
-			sprintf(title, "Äã½«%sÕğÉË£¡", currentuser->userid);
-			sprintf(content, "    %sÊÔÍ¼ÓÃÎüĞÇ´ó·¨¶Ô¸¶Äã£¬½á¹û·´±»ÄãÕğÉË¡£\n"
-					"    ÄãµÄµ¨Ê¶ºÍÉí·¨¸÷Ôö¼ÓÁË10µã£¡\n", currentuser->userid);
+			sprintf(title, "ä½ å°†%séœ‡ä¼¤ï¼", currentuser->userid);
+			sprintf(content, "    %sè¯•å›¾ç”¨å¸æ˜Ÿå¤§æ³•å¯¹ä»˜ä½ ï¼Œç»“æœåè¢«ä½ éœ‡ä¼¤ã€‚\n"
+					"    ä½ çš„èƒ†è¯†å’Œèº«æ³•å„å¢åŠ äº†10ç‚¹ï¼\n", currentuser->userid);
 			system_mail_buf(content, strlen(content), uident, title, currentuser->userid);
 			pressanykey();
-			mcLog("ÎüĞÇ´ó·¨Ê§°Ü", -50, uident);
+			mcLog("å¸æ˜Ÿå¤§æ³•å¤±è´¥", -50, uident);
 			return 0;
 		}
 		if (mcuInfo->robExp < 900 || mcuInfo->begExp < 900) {
 			myInfo->luck -= 10;
 			move(9, 0);
-			prints("    ¶Ô·½ÄÇÃ´ÈõÄã¾¹È»»¹ÈÌĞÄÏÂÊÖ£¡\n"
-				"    ÄãµÄÈËÆ·ÏÂ½µ10µã£¡");
-			sprintf(title, "¡¾Ø¤°ï¡¿%sÊ©Õ¹ÎüĞÇ´ó·¨Î´¹û", currentuser->userid);
-			sprintf(content, "    Ø¤°ï³ÉÔ±%s²»¹Ë½­ºşÕıÒå£¬Ê¹ÓÃÎüĞÇ´ó·¨"
-					"¶Ô¸¶ÈõÕß£¬ÈËÆ·ÏÂ½µ10µã£¡\n", currentuser->userid);
+			prints("    å¯¹æ–¹é‚£ä¹ˆå¼±ä½ ç«Ÿç„¶è¿˜å¿å¿ƒä¸‹æ‰‹ï¼\n"
+				"    ä½ çš„äººå“ä¸‹é™10ç‚¹ï¼");
+			sprintf(title, "ã€ä¸å¸®ã€‘%sæ–½å±•å¸æ˜Ÿå¤§æ³•æœªæœ", currentuser->userid);
+			sprintf(content, "    ä¸å¸®æˆå‘˜%sä¸é¡¾æ±Ÿæ¹–æ­£ä¹‰ï¼Œä½¿ç”¨å¸æ˜Ÿå¤§æ³•"
+					"å¯¹ä»˜å¼±è€…ï¼Œäººå“ä¸‹é™10ç‚¹ï¼\n", currentuser->userid);
 			deliverreport(title, content);
 			pressanykey();
-			mcLog("ÎüĞÇ´ó·¨¶Ô¸¶ÈõÕß", -10, uident);
+			mcLog("å¸æ˜Ÿå¤§æ³•å¯¹ä»˜å¼±è€…", -10, uident);
 			saveData(mcuInfo, sizeof (struct mcUserInfo));
 			return 0;
 		}
@@ -3562,18 +3562,18 @@ RobPeople(int type)
 		myInfo->luck -= 20;
 		myInfo->health = 0;
 		move(9, 0);
-		prints("    ÄãÊ©Õ¹ÎüĞÇ´ó·¨³É¹¦£¡\n"
-			"    ÄãµÄµ¨Ê¶Ôö¼Ó%dµã£¬Éí·¨Ôö¼Ó%dµã£¡\n"
-			"    ÄãµÄÈËÆ·ÏÂ½µ20µã£¡\n"
-			"    ¾­ÀúÁËÕâÃ´´óµÄÊÂ£¬ÄãĞéÍÑÁË¡£", transrob, transbeg);
-		mcLog("ÎüĞÇ´ó·¨³É¹¦£¬»ñµÃµ¨Ê¶", transrob, uident);
-		mcLog("ÎüĞÇ´ó·¨³É¹¦£¬»ñµÃÉí·¨", transbeg, uident);
+		prints("    ä½ æ–½å±•å¸æ˜Ÿå¤§æ³•æˆåŠŸï¼\n"
+			"    ä½ çš„èƒ†è¯†å¢åŠ %dç‚¹ï¼Œèº«æ³•å¢åŠ %dç‚¹ï¼\n"
+			"    ä½ çš„äººå“ä¸‹é™20ç‚¹ï¼\n"
+			"    ç»å†äº†è¿™ä¹ˆå¤§çš„äº‹ï¼Œä½ è™šè„±äº†ã€‚", transrob, transbeg);
+		mcLog("å¸æ˜Ÿå¤§æ³•æˆåŠŸï¼Œè·å¾—èƒ†è¯†", transrob, uident);
+		mcLog("å¸æ˜Ÿå¤§æ³•æˆåŠŸï¼Œè·å¾—èº«æ³•", transbeg, uident);
 		saveData(mcuInfo, sizeof (struct mcUserInfo));
-		sprintf(title, "¡¾Ø¤°ï¡¿%s²»ĞÒ³ÉÎªÎüĞÇ´ó·¨µÄÊÜº¦Õß", uident);
-		sprintf(content, "    %s¹¦Á¦ËğÊ§ÁË1/5¡£\n", uident);
+		sprintf(title, "ã€ä¸å¸®ã€‘%sä¸å¹¸æˆä¸ºå¸æ˜Ÿå¤§æ³•çš„å—å®³è€…", uident);
+		sprintf(content, "    %såŠŸåŠ›æŸå¤±äº†1/5ã€‚\n", uident);
 		deliverreport(title, content);
-		sprintf(title, "Äã±»ÎüĞÇ´ó·¨ÃüÖĞ£¡");
-		sprintf(content, "    Äã²»ĞÒ±»ÈËÊ©ÁËÎüĞÇ´ó·¨£¬ËğÊ§ÁË%dµÄµ¨Ê¶ºÍ%dµÄÉí·¨",
+		sprintf(title, "ä½ è¢«å¸æ˜Ÿå¤§æ³•å‘½ä¸­ï¼");
+		sprintf(content, "    ä½ ä¸å¹¸è¢«äººæ–½äº†å¸æ˜Ÿå¤§æ³•ï¼ŒæŸå¤±äº†%dçš„èƒ†è¯†å’Œ%dçš„èº«æ³•",
 				transrob, transbeg);
 		system_mail_buf(content, strlen(content), uident, title, currentuser->userid);
 		pressanykey();
@@ -3592,62 +3592,62 @@ money_pat()
 	void *buffer = NULL;
 	struct mcUserInfo *mcuInfo;
 
-	sprintf(buf, "%sºÚ°ï", CENTER_NAME);
+	sprintf(buf, "%sé»‘å¸®", CENTER_NAME);
 	money_show_stat(buf);
 	move(4, 4);
-	if (check_health(5, 12, 4, "ÄúµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+	if (check_health(5, 12, 4, "æ‚¨çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 		return 0;
-	prints("ÕâÀïµÄ°å×©ÖÊµØÓÅÁ¼£¬ÄÃÈ¥ÅÄÈËÒ»¶¨Í´¿ì¡£\n"
-	       "    ÏÖÔÚ´ó³ê±ö£¬Ò»¿é°å×©²Å %d %s¡£", BRICK_PRICE, MONEY_NAME);
+	prints("è¿™é‡Œçš„æ¿ç –è´¨åœ°ä¼˜è‰¯ï¼Œæ‹¿å»æ‹äººä¸€å®šç—›å¿«ã€‚\n"
+	       "    ç°åœ¨å¤§é…¬å®¾ï¼Œä¸€å—æ¿ç –æ‰ %d %sã€‚", BRICK_PRICE, MONEY_NAME);
 	move(6, 4);
-	usercomplete("ÄãÒªÅÄË­:", uident);
+	usercomplete("ä½ è¦æ‹è°:", uident);
 	if (uident[0] == '\0')
 		return 0;
 	if (!getuser(uident, &lookupuser)) {
-		showAt(7, 4, "´íÎóµÄÊ¹ÓÃÕß´úºÅ...", YEA);
+		showAt(7, 4, "é”™è¯¯çš„ä½¿ç”¨è€…ä»£å·...", YEA);
 		return 0;
 	}
 	if (!strcmp(uident, currentuser->userid)) {
-		showAt(7, 4, "Å£Ä§Íõ£º¡°ÀÏÆÅ¡«¿ìÀ´¿´Éñ¾­²¡À²¡«¡±", YEA);
+		showAt(7, 4, "ç‰›é­”ç‹ï¼šâ€œè€å©†ï½å¿«æ¥çœ‹ç¥ç»ç—…å•¦ï½â€", YEA);
 		return 0;
 	}
 	if (t_search(uident, NA, 1)) {
-		showAt(7, 4, "ËûÒÑ¾­ÓĞÁË·À±¸£¬ÄãÃ»·¨ÏÂÊÖ£¬Ö»ºÃ×÷°Õ¡£", YEA);
+		showAt(7, 4, "ä»–å·²ç»æœ‰äº†é˜²å¤‡ï¼Œä½ æ²¡æ³•ä¸‹æ‰‹ï¼Œåªå¥½ä½œç½¢ã€‚", YEA);
 		return 0;
 	}
-	count = userInputValue(7, 4, "ÅÄ", "¿é×©", 1, 100);
+	count = userInputValue(7, 4, "æ‹", "å—ç –", 1, 100);
 	if (count < 0)
 		return 0;
 	num = count * BRICK_PRICE;
 	if (myInfo->cash < num) {
 		move(9, 4);
-		prints("ÄúµÄÇ®²»¹»...ĞèÒª %d %s", num, MONEY_NAME);
+		prints("æ‚¨çš„é’±ä¸å¤Ÿ...éœ€è¦ %d %s", num, MONEY_NAME);
 		pressanykey();
 		return 0;
 	}
 	if (myInfo->luck > -100) {
 		myInfo->luck = MAX_XY((myInfo->luck - 1), -100);
-		prints("\033[31m    ÄãµÄÈËÆ·½µµÍÁË£¡\033[m");
+		prints("\033[31m    ä½ çš„äººå“é™ä½äº†ï¼\033[m");
 	}
-	mcLog("ÂòÁË", num, "ÔªÇ®µÄ°å×©");
+	mcLog("ä¹°äº†", num, "å…ƒé’±çš„æ¿ç –");
 	myInfo->cash -= num;
-	mcEnv->prize777 += after_tax(num);	//ÅÄ×©µÄÇ®Á÷»Ø777 
+	mcEnv->prize777 += after_tax(num);	//æ‹ç –çš„é’±æµå›777 
 	move(10, 8);
-	prints("¾­¹ı¼¸ÌìµÄÍµ¿úºÍ¸ú×Ù£¬Äã·¢ÏÖÃ¿ÌìÔçÉÏ7µã10·Ö%s»áÂ·¹ıÆ§¾²µÄ",
+	prints("ç»è¿‡å‡ å¤©çš„å·çª¥å’Œè·Ÿè¸ªï¼Œä½ å‘ç°æ¯å¤©æ—©ä¸Š7ç‚¹10åˆ†%sä¼šè·¯è¿‡åƒ»é™çš„",
 	       uident);
 	move(11, 4);
-	prints("Èı½ÇµØ¡£½ñÌìÄãÄÃ×ÅÂòÀ´µÄ°å×©£¬×¼±¸ĞĞ¶¯ÁË...");
+	prints("ä¸‰è§’åœ°ã€‚ä»Šå¤©ä½ æ‹¿ç€ä¹°æ¥çš„æ¿ç –ï¼Œå‡†å¤‡è¡ŒåŠ¨äº†...");
 	move(12, 8);
-	prints("ÅÄ×©ÊÇºÜÎ£ÏÕµÄà¸£¡ ¸ã²»ºÃ»á³öÈËÃüµÄ£¬Ğ¡ĞÄ°¡£¡");
+	prints("æ‹ç –æ˜¯å¾ˆå±é™©çš„å–”ï¼ æä¸å¥½ä¼šå‡ºäººå‘½çš„ï¼Œå°å¿ƒå•Šï¼");
 	move(13, 4);
-	if (askyn("·Ï»°ÉÙËµ£¬Äã»¹ÏëÅÄÃ´£¿", YEA, NA) == NA) {
+	if (askyn("åºŸè¯å°‘è¯´ï¼Œä½ è¿˜æƒ³æ‹ä¹ˆï¼Ÿ", YEA, NA) == NA) {
 		move(15, 4);
 		myInfo->robExp = MAX_XY((myInfo->robExp - 1), 0);
 		update_health();
 		myInfo->health--;
 		myInfo->Actived++;
 		prints
-		    ("°¦£¬×îºó¹ØÍ·Äãº¦ÅÂÁË£¬ËùÒÔ²»ÅÄÁË¡£\n    ÄãµÄµ¨Ê¶¼õÉÙÁË¡£");
+		    ("å”‰ï¼Œæœ€åå…³å¤´ä½ å®³æ€•äº†ï¼Œæ‰€ä»¥ä¸æ‹äº†ã€‚\n    ä½ çš„èƒ†è¯†å‡å°‘äº†ã€‚");
 		pressanykey();
 		return 0;
 	}
@@ -3664,93 +3664,93 @@ money_pat()
 	x = myInfo->robExp * myInfo->robExp + 1;
 	y = mcuInfo->robExp * mcuInfo->robExp;
 	r = x / (x + y + 1) * 100;
-	num = count * BRICK_PRICE/2 + 1000;	//Ò½Ò©·Ñ 
+	num = count * BRICK_PRICE/2 + 1000;	//åŒ»è¯è´¹ 
 	update_health();
 	myInfo->health -= 5;
 	myInfo->Actived += 2;
 	move(16, 4);
-	if (r + count < 101) {	//Ä¿±êµ¨Ê¶´óÓÚ×Ô¼ºÔ¼10±¶¾Í»á±Ø·´µ¯£¬ºÙºÙ 
-		prints("ºÜ²»ĞÒ£¬ÄãÃ»ÓĞÅÄÖĞ¡£·´¶ø±»ÔÒÖĞĞ¡ÄÔ´ü¹Ï...");
+	if (r + count < 101) {	//ç›®æ ‡èƒ†è¯†å¤§äºè‡ªå·±çº¦10å€å°±ä¼šå¿…åå¼¹ï¼Œå˜¿å˜¿ 
+		prints("å¾ˆä¸å¹¸ï¼Œä½ æ²¡æœ‰æ‹ä¸­ã€‚åè€Œè¢«ç ¸ä¸­å°è„‘è¢‹ç“œ...");
 		move(17, 4);
-		prints("ÄãÁ÷Ñª²»Ö¹£¬±»ËÍµ½Ò½Ôº·ìÁËÊ®¶àÕë£¬ºÃ²Ò°¡£¡");
+		prints("ä½ æµè¡€ä¸æ­¢ï¼Œè¢«é€åˆ°åŒ»é™¢ç¼äº†åå¤šé’ˆï¼Œå¥½æƒ¨å•Šï¼");
 		move(18, 4);
 		if (random() % 2) {
 			myInfo->robExp = MAX_XY((myInfo->robExp - 1), 0);
-			prints("ÄãµÄµ¨Ê¶¼õÉÙÁË¡£\n    ");
+			prints("ä½ çš„èƒ†è¯†å‡å°‘äº†ã€‚\n    ");
 		}
 		if (random() % 2) {
 			myInfo->robExp = MAX_XY((myInfo->robExp - 1), 0);
-			prints("ÄãµÄÉí·¨½µµÍÁË¡£\n    ");
+			prints("ä½ çš„èº«æ³•é™ä½äº†ã€‚\n    ");
 		}
 		mcEnv->prize777 += after_tax(MIN_XY(myInfo->cash, num * 2));
 		myInfo->cash = MAX_XY((myInfo->cash - num * 2), 0);
 		update_health();
 		myInfo->health = 0;
-		prints("×îºó»¹½áÁË %d %sµÄÒ½Ò©·Ñ£¬¿´ÄãÒÔºó»¹¸Ò²»¡£", num * 2,
+		prints("æœ€åè¿˜ç»“äº† %d %sçš„åŒ»è¯è´¹ï¼Œçœ‹ä½ ä»¥åè¿˜æ•¢ä¸ã€‚", num * 2,
 		       MONEY_NAME);
 		pressanykey();
-		mcLog("ÅÄ×©Ê§°Ü£¬»¨ÁË", num*2, "µÄÒ½ÁÆ·Ñ");
+		mcLog("æ‹ç –å¤±è´¥ï¼ŒèŠ±äº†", num*2, "çš„åŒ»ç–—è´¹");
 		return 0;
 	}
 	if (myInfo->begExp > mcuInfo->begExp * 20 + 50) {
 		myInfo->luck--;
-		prints("¶Ô·½ÄÇÃ´ÈõÄã¾ÓÈ»ÈÌĞÄÏÂÊÖ£¡\n    ÄãµÄÈËÆ·½µµÍÁË¡£");
+		prints("å¯¹æ–¹é‚£ä¹ˆå¼±ä½ å±…ç„¶å¿å¿ƒä¸‹æ‰‹ï¼\n    ä½ çš„äººå“é™ä½äº†ã€‚");
 		pressanykey();
 		return 0;
 	}
 	if (mcuInfo->guard > 0 && rand() % 3) {
-		prints("Ğ±´ÌÀïÍ»È»³å³öÒ»Ö»´óÀÇ¹·£¬ÄãÒ»»ÅÉñ£¬°å×©È«ÔÒ¿ÕÁË¡£\n"
-		       "    ÍÛ£¬´óÀÇ¹·³¯ÄãÆË¹ıÀ´ÁË£¡");
-		if (askyn("ÄãÒª²»ÒªÅÜ£¿", YEA, NA) == YEA) {
+		prints("æ–œåˆºé‡Œçªç„¶å†²å‡ºä¸€åªå¤§ç‹¼ç‹—ï¼Œä½ ä¸€æ…Œç¥ï¼Œæ¿ç –å…¨ç ¸ç©ºäº†ã€‚\n"
+		       "    å“‡ï¼Œå¤§ç‹¼ç‹—æœä½ æ‰‘è¿‡æ¥äº†ï¼");
+		if (askyn("ä½ è¦ä¸è¦è·‘ï¼Ÿ", YEA, NA) == YEA) {
 			if (random() % 2) {
 				myInfo->robExp =
 				    MAX_XY((myInfo->robExp - 1), 0);
-				prints("ÄãµÄµ¨Ê¶¼õÉÙÁË¡£\n    ");
+				prints("ä½ çš„èƒ†è¯†å‡å°‘äº†ã€‚\n    ");
 			}
 			if (random() % 4) {
 				prints
-				    ("\n    ÄãÒ»¿´²»Ãî£¬·É¿ìµÄ×ê½øÒ»ÌõĞ¡ÏïÅÜµôÁË¡£ºÃÏÕ°¡¡«");
+				    ("\n    ä½ ä¸€çœ‹ä¸å¦™ï¼Œé£å¿«çš„é’»è¿›ä¸€æ¡å°å··è·‘æ‰äº†ã€‚å¥½é™©å•Šï½");
 				pressanykey();
 				return 0;
 			} else
 				prints
-				    ("\n    Äã¾ÓÈ»ÅÜ½øÁËÒ»ÌõËÀºúÍ¬£¬ÀÇ¹·¸úÉÏÀ´ÁË¡£¡£¡£");
+				    ("\n    ä½ å±…ç„¶è·‘è¿›äº†ä¸€æ¡æ­»èƒ¡åŒï¼Œç‹¼ç‹—è·Ÿä¸Šæ¥äº†ã€‚ã€‚ã€‚");
 		}
 
 		if (random() % 3) {
 			mcuInfo->guard--;
 			myInfo->health -= 5;
 			sleep(1);
-			prints("\n    ¾­¹ı¼¤ÁÒ²«¶·£¬ÄãÖÕÓÚ¸ÉµôÁË´óÀÇ¹·£¬¹ş¹ş");
+			prints("\n    ç»è¿‡æ¿€çƒˆææ–—ï¼Œä½ ç»ˆäºå¹²æ‰äº†å¤§ç‹¼ç‹—ï¼Œå“ˆå“ˆ");
 			sprintf(buf,
-				"ÄãµÄÒ»Ö»´óÀÇ¹·±»%s¸ÉµôÁË£¬ÄãÏÖÔÚ»¹Ê£%dÖ»´óÀÇ¹·¡£",
+				"ä½ çš„ä¸€åªå¤§ç‹¼ç‹—è¢«%så¹²æ‰äº†ï¼Œä½ ç°åœ¨è¿˜å‰©%dåªå¤§ç‹¼ç‹—ã€‚",
 				currentuser->userid, mcuInfo->guard);
 			system_mail_buf(buf, strlen(buf), uident,
-					"ÄãµÄÒ»Ö»´óÀÇ¹·×³ÁÒÎşÉü",
+					"ä½ çš„ä¸€åªå¤§ç‹¼ç‹—å£®çƒˆç‰ºç‰²",
 					currentuser->userid);
 			if (!(random() % 4)) {
 				myInfo->robExp++;
-				prints("\n    ÄãµÄµ¨Ê¶Ôö¼ÓÁË£¡");
+				prints("\n    ä½ çš„èƒ†è¯†å¢åŠ äº†ï¼");
 			}
-			prints("\n    ÄãÆø´­ÓõÓõ£¬ÌåÁ¦ÏÂ½µ£¡");
-			mcLog("¸Éµô´óÀÇ¹·", 1, uident);
+			prints("\n    ä½ æ°”å–˜ååï¼Œä½“åŠ›ä¸‹é™ï¼");
+			mcLog("å¹²æ‰å¤§ç‹¼ç‹—", 1, uident);
 		} else {
 			sleep(1);
 			prints
-			    ("\n    ÄãËä·ÜÁ¦²«¶·£¬×îºó»¹ÊÇ±»´óÀÇ¹·ÔÚÍÈÉÏÒ§ÁËÒ»¿Ú¡£");
+			    ("\n    ä½ è™½å¥‹åŠ›ææ–—ï¼Œæœ€åè¿˜æ˜¯è¢«å¤§ç‹¼ç‹—åœ¨è…¿ä¸Šå’¬äº†ä¸€å£ã€‚");
 			if (!(random() % 3)) {
 				if (myInfo->begExp) {
 					myInfo->begExp--;
-					prints("\n    ÄãµÄÉí·¨½µµÍÁË£¡");
+					prints("\n    ä½ çš„èº«æ³•é™ä½äº†ï¼");
 				}
 				update_health();
 				myInfo->health = myInfo->health / 2;
-				prints("\n    ÄãµÄÌåÁ¦¼õ°ë£¡");
+				prints("\n    ä½ çš„ä½“åŠ›å‡åŠï¼");
 				sprintf(buf,
-					"%s±»ÄãµÄ´óÀÇ¹·Ò§ÉË£¬¼ÇµÃ½±ÀøÀÇ¹·¼¸¿é¹ÇÍ·Å¶£¡",
+					"%sè¢«ä½ çš„å¤§ç‹¼ç‹—å’¬ä¼¤ï¼Œè®°å¾—å¥–åŠ±ç‹¼ç‹—å‡ å—éª¨å¤´å“¦ï¼",
 					currentuser->userid);
 				system_mail_buf(buf, strlen(buf), uident,
-						"ÄãµÄ´óÀÇ¹·³É¹¦±£»¤Äã",
+						"ä½ çš„å¤§ç‹¼ç‹—æˆåŠŸä¿æŠ¤ä½ ",
 						currentuser->userid);
 			}
 		}
@@ -3758,65 +3758,65 @@ money_pat()
 	}
 	if ((random() % 5 || (myInfo->begExp > mcuInfo->begExp * 10 + 50)) &&
 	    !(mcuInfo->begExp > myInfo->begExp * 10 + 50)) {
-		prints("ÄãÕâ»µµ°£¬±³ºóÍµÏ®£¬ÔÒÖĞ%sµÄĞ¡ÄÔ´ü¹Ï¡£", uident);
+		prints("ä½ è¿™åè›‹ï¼ŒèƒŒåå·è¢­ï¼Œç ¸ä¸­%sçš„å°è„‘è¢‹ç“œã€‚", uident);
 		if (mcuInfo->cash < num) {
 			move(17, 4);
 			update_health();
 			mcuInfo->health = 0;
-			mcLog("ÅÄ×©³É¹¦£¬Ëû»¨Ò½ÁÆ·Ñ", mcuInfo->cash, uident);
+			mcLog("æ‹ç –æˆåŠŸï¼Œä»–èŠ±åŒ»ç–—è´¹", mcuInfo->cash, uident);
 			mcEnv->prize777 += after_tax(mcuInfo->cash);
 			mcuInfo->cash = 0;
-			prints("Äã¶¼ÅÄµ½ÈË¼ÒÃ»Ç®ÁËÖÎÉËÁË...»ıµãÒõµÂ°É£¡");
+			prints("ä½ éƒ½æ‹åˆ°äººå®¶æ²¡é’±äº†æ²»ä¼¤äº†...ç§¯ç‚¹é˜´å¾·å§ï¼");
 			sprintf(buf,
-				"Äã±»%sÅÄÁË°å×©£¬ÄãÃ»Ç®ÖÎÉË£¬Ö»ÄÜÒ§ÑÀÈÌÍ´...",
+				"ä½ è¢«%sæ‹äº†æ¿ç –ï¼Œä½ æ²¡é’±æ²»ä¼¤ï¼Œåªèƒ½å’¬ç‰™å¿ç—›...",
 				currentuser->userid);
 			if (!(random() % 5)) {
 				myInfo->robExp++;
-				prints("\n    ÄãµÄµ¨Ê¶Ôö¼ÓÁË£¡");
+				prints("\n    ä½ çš„èƒ†è¯†å¢åŠ äº†ï¼");
 			}
 			if (!(random() % 5)) {
 				myInfo->begExp++;
-				prints("\n    ÄãµÄÉí·¨Ôö¼ÓÁË£¡");
+				prints("\n    ä½ çš„èº«æ³•å¢åŠ äº†ï¼");
 			}
 		} else {
 			mcEnv->prize777 += after_tax(num);
 			mcuInfo->cash -= num;
 			mcuInfo->health -= 10;
-			mcLog("ÅÄ×©³É¹¦£¬Ëû»¨Ò½ÁÆ·Ñ", num, uident);
+			mcLog("æ‹ç –æˆåŠŸï¼Œä»–èŠ±åŒ»ç–—è´¹", num, uident);
 			if (!(random() % 5))
 				mcuInfo->begExp = MAX_XY(0, mcuInfo->begExp--);
 			move(17, 4);
-			prints("¹ş¹ş£¬%s»¨ÁË%d%sÖÎÉË£¬ÔÚÒ½ÔºÀïÌÉÁËºÃ¶àÌì£¡",
+			prints("å“ˆå“ˆï¼Œ%sèŠ±äº†%d%sæ²»ä¼¤ï¼Œåœ¨åŒ»é™¢é‡Œèººäº†å¥½å¤šå¤©ï¼",
 			       uident, num, MONEY_NAME);
-			sprintf(buf, "Äã±»%sÅÄÁË°å×©£¬»¨ÁË%d%sÖÎÉË£¬ÎØÎØÎØ...",
+			sprintf(buf, "ä½ è¢«%sæ‹äº†æ¿ç –ï¼ŒèŠ±äº†%d%sæ²»ä¼¤ï¼Œå‘œå‘œå‘œ...",
 				currentuser->userid, num, MONEY_NAME);
 			if (random() % 2) {
 				myInfo->robExp++;
-				prints("\n    ÄãµÄµ¨Ê¶Ôö¼ÓÁË£¡");
+				prints("\n    ä½ çš„èƒ†è¯†å¢åŠ äº†ï¼");
 			}
 			if (random() % 2) {
 				myInfo->begExp++;
-				prints("\n    ÄãµÄÉí·¨Ôö¼ÓÁË£¡");
+				prints("\n    ä½ çš„èº«æ³•å¢åŠ äº†ï¼");
 			}
 		}
-		system_mail_buf(buf, strlen(buf), uident, "Äã±»ÅÄÁË°å×©",
+		system_mail_buf(buf, strlen(buf), uident, "ä½ è¢«æ‹äº†æ¿ç –",
 				currentuser->userid);
 	} else {
 		if (random() % 2) {
 			mcuInfo->begExp++;
 			sprintf(buf,
-				"%sÄÃ°å×©ÅÄÄãÂä¿Õ£¬ÄãµÄÉí·¨Ôö¼ÓÁË£¬Å¶Ò®¡«\n",
+				"%sæ‹¿æ¿ç –æ‹ä½ è½ç©ºï¼Œä½ çš„èº«æ³•å¢åŠ äº†ï¼Œå“¦è€¶ï½\n",
 				currentuser->userid);
 		} else {
 			mcuInfo->robExp++;
 			sprintf(buf,
-				"%sÄÃ°å×©ÅÄÄãÂä¿Õ£¬ÄãµÄµ¨Ê¶Ôö¼ÓÁË£¬Å¶Ò®¡«\n",
+				"%sæ‹¿æ¿ç –æ‹ä½ è½ç©ºï¼Œä½ çš„èƒ†è¯†å¢åŠ äº†ï¼Œå“¦è€¶ï½\n",
 				currentuser->userid);
 		}
-		mcLog("ÅÄ×©Âä¿Õ", count, uident);
-		system_mail_buf(buf, strlen(buf), uident, "Äã¶ã¹ı°å×©Ï®»÷",
+		mcLog("æ‹ç –è½ç©º", count, uident);
+		system_mail_buf(buf, strlen(buf), uident, "ä½ èº²è¿‡æ¿ç –è¢­å‡»",
 				currentuser->userid);
-		prints("°¡Ñ½Ñ½£¬Ã»ÅÄÖĞ¡£¡£¡£");
+		prints("å•Šå‘€å‘€ï¼Œæ²¡æ‹ä¸­ã€‚ã€‚ã€‚");
 
 	}
 
@@ -3832,57 +3832,57 @@ RobShop()
 	char buf[256], title[STRLEN];
 	time_t currtime;
 
-	if (check_health(90, 12, 4, "ÕâÃ´´óµÄÊÂÇéÃ»ÓĞ³äÅæÌåÁ¦ÎŞ·¨Íê³É¡£", YEA))
+	if (check_health(90, 12, 4, "è¿™ä¹ˆå¤§çš„äº‹æƒ…æ²¡æœ‰å……æ²›ä½“åŠ›æ— æ³•å®Œæˆã€‚", YEA))
 		return;
 	if (myInfo->robExp < 100) {
-		showAt(12, 4, "ÄãÓÌÔ¥ÁË°ëÌì£¬»¹ÊÇÃ»¸Ò¶¯ÊÖ¡£¡£¡£", YEA);
+		showAt(12, 4, "ä½ çŠ¹è±«äº†åŠå¤©ï¼Œè¿˜æ˜¯æ²¡æ•¢åŠ¨æ‰‹ã€‚ã€‚ã€‚", YEA);
 		return;
 	}
 	if (myInfo->begExp < 50) {
 		showAt(12, 4,
-		       "Äã¸ÕÏë¶¯ÊÖ£¬½á¹û¸ÕÕ¾ÆğÀ´¾Í±»±ßÉÏµÄµÊ×Ó°íµ¹ÁË¡£¡£¡£",
+		       "ä½ åˆšæƒ³åŠ¨æ‰‹ï¼Œç»“æœåˆšç«™èµ·æ¥å°±è¢«è¾¹ä¸Šçš„å‡³å­ç»Šå€’äº†ã€‚ã€‚ã€‚",
 		       YEA);
 		return;
 	}
 	if (myInfo->luck < 60) {
-		showAt(12, 4, "Äã×Ü¾õµÃ±³ºóÓĞË«ÑÛ¾¦ÔÚ¶¢×ÅÄã¿´¡£", YEA);
+		showAt(12, 4, "ä½ æ€»è§‰å¾—èƒŒåæœ‰åŒçœ¼ç›åœ¨ç›¯ç€ä½ çœ‹ã€‚", YEA);
 		return;
 	}
 
-	nomoney_show_stat("ºÚÊĞ");
+	nomoney_show_stat("é»‘å¸‚");
 	move(4, 4);
 	currtime = time(NULL);
 	if (currtime < 3600 + myInfo->lastActiveTime) {
 		showAt(12, 4,
-		       "¸Õ²Å³öÁË¸ö°¸×Ó£¬ÓĞ¾¯²ìÔÚ¸½½üÑ²ÊÓ£¬ÏÈ²»Òª¶¯ÊÖÎªºÃ¡£",
+		       "åˆšæ‰å‡ºäº†ä¸ªæ¡ˆå­ï¼Œæœ‰è­¦å¯Ÿåœ¨é™„è¿‘å·¡è§†ï¼Œå…ˆä¸è¦åŠ¨æ‰‹ä¸ºå¥½ã€‚",
 		       YEA);
 		return;
 	}
 
-	if (askyn("Îä×°ÇÀ½Ù¾ÍÒªÂòÎäÆ÷£¬×°±¸ĞèÒª20Íò£¬ÄãÈ·¶¨ÒªÂòÂğ£¿", NA, NA) ==
+	if (askyn("æ­¦è£…æŠ¢åŠ«å°±è¦ä¹°æ­¦å™¨ï¼Œè£…å¤‡éœ€è¦20ä¸‡ï¼Œä½ ç¡®å®šè¦ä¹°å—ï¼Ÿ", NA, NA) ==
 	    NA) {
 		myInfo->robExp--;
-		prints("\n    Äã¾ö¶¨²»ÂòÁË¡£\n    ÄãµÄµ¨Ê¶½µµÍ£¡");
+		prints("\n    ä½ å†³å®šä¸ä¹°äº†ã€‚\n    ä½ çš„èƒ†è¯†é™ä½ï¼");
 		return;
 	}
 	if (myInfo->cash < 200000) {
-		showAt(12, 4, "Ò»ÊÖ½»Ç®Ò»ÊÖ½»»õ£¬ÄãÃ»´ø×ã¹»µÄÏÖ½ğ¡£", YEA);
+		showAt(12, 4, "ä¸€æ‰‹äº¤é’±ä¸€æ‰‹äº¤è´§ï¼Œä½ æ²¡å¸¦è¶³å¤Ÿçš„ç°é‡‘ã€‚", YEA);
 		return;
 	}
 	update_health();
 	myInfo->health -= 10;
-	prints("\n    ÄãÁàÉÏ%sÅÆ³å·æÇ¹£¬´©ÉÏ%sÅÆĞ¡Âí¼×£¬ÍÛ£¡Ë§´ôÁË£¡",
+	prints("\n    ä½ æ‹ä¸Š%sç‰Œå†²é”‹æªï¼Œç©¿ä¸Š%sç‰Œå°é©¬ç”²ï¼Œå“‡ï¼å¸…å‘†äº†ï¼",
 	       CENTER_NAME, CENTER_NAME);
 	pressanykey();
 
-	nomoney_show_stat("¶Ä³¡´óÌü");
+	nomoney_show_stat("èµŒåœºå¤§å…");
 	move(4, 4);
-	if (askyn("ÇÀ¶Ä³¡ºÜÎ£ÏÕµÄ£¬ÄãÕæµÄÒª¶¯ÊÖÂğ£¿", NA, NA) == NA) {
+	if (askyn("æŠ¢èµŒåœºå¾ˆå±é™©çš„ï¼Œä½ çœŸçš„è¦åŠ¨æ‰‹å—ï¼Ÿ", NA, NA) == NA) {
 		myInfo->robExp -= 2;
 		prints
-		    ("\n    Äã¾ö¶¨·ÅÆúÁË£¡»¹ÍµÍµ°Ñ×°±¸ÈÓ½øÁË¸½½üµÄÀ¬»øÍ°¡£\n    ÄãµÄµ¨Ê¶½µµÍ£¡");
+		    ("\n    ä½ å†³å®šæ”¾å¼ƒäº†ï¼è¿˜å·å·æŠŠè£…å¤‡æ‰”è¿›äº†é™„è¿‘çš„åƒåœ¾æ¡¶ã€‚\n    ä½ çš„èƒ†è¯†é™ä½ï¼");
 		pressanykey();
-		mcLog("·ÅÆúÇÀ½Ù¶Ä³¡", 0, "");
+		mcLog("æ”¾å¼ƒæŠ¢åŠ«èµŒåœº", 0, "");
 		return;
 	}
 
@@ -3894,7 +3894,7 @@ RobShop()
 
 	move(6, 4);
 	prints
-	    ("ÄãÒ»°ÑÁÁ³ö³å·æÇ¹£¬¶Ô×Å¶Ä¿Í´óº°£º¡±Î¹¡«°²¾²µã£¬Ã»¿´ÕâÀïÇÀ½ÙÂğ£¿£¡¡°");
+	    ("ä½ ä¸€æŠŠäº®å‡ºå†²é”‹æªï¼Œå¯¹ç€èµŒå®¢å¤§å–Šï¼šâ€å–‚ï½å®‰é™ç‚¹ï¼Œæ²¡çœ‹è¿™é‡ŒæŠ¢åŠ«å—ï¼Ÿï¼â€œ");
 	pressanykey();
 
 	sleep(1);
@@ -3903,13 +3903,13 @@ RobShop()
 	if (random() % 2) {
 		myInfo->robExp -= 10;
 		prints
-		    ("ÖÜÎ§µÄÈË¹ş¹ş´óĞ¦£¬Éñ¾­²¡£¬ÄãÄÃ°ÑË®Ç¹¸ÉÂğ°¡£¿£¡\n    °¡£¬±»ºÚµêÆ­ÁË£¡Äã×ªÉí¾ÍÅÜ¡£\n    ÄãµÄÌåÁ¦¼õ°ë\n    ÄãµÄµ¨Ê¶¼õÉÙ10µã¡£");
+		    ("å‘¨å›´çš„äººå“ˆå“ˆå¤§ç¬‘ï¼Œç¥ç»ç—…ï¼Œä½ æ‹¿æŠŠæ°´æªå¹²å—å•Šï¼Ÿï¼\n    å•Šï¼Œè¢«é»‘åº—éª—äº†ï¼ä½ è½¬èº«å°±è·‘ã€‚\n    ä½ çš„ä½“åŠ›å‡åŠ\n    ä½ çš„èƒ†è¯†å‡å°‘10ç‚¹ã€‚");
 		sprintf(buf,
-			"    Ò»¸öÄÃ×ÅË®Ç¹Éí´©Âí¼×µÄÉñ¾­²¡ÔÚ¶Ä³¡·¢±ëºóÌÓÒİ¡£\n"
-			"    Ï£ÍûÓĞÖªÇéÕßÄÜÏò¾¯·½Ìá¹©ÓĞ¹ØÏûÏ¢¡£\n");
-		deliverreport("¡¾ĞÂÎÅ¡¿Éñ¾­²¡¶Ä³¡·¢±ë", buf);
+			"    ä¸€ä¸ªæ‹¿ç€æ°´æªèº«ç©¿é©¬ç”²çš„ç¥ç»ç—…åœ¨èµŒåœºå‘å½ªåé€ƒé€¸ã€‚\n"
+			"    å¸Œæœ›æœ‰çŸ¥æƒ…è€…èƒ½å‘è­¦æ–¹æä¾›æœ‰å…³æ¶ˆæ¯ã€‚\n");
+		deliverreport("ã€æ–°é—»ã€‘ç¥ç»ç—…èµŒåœºå‘å½ª", buf);
 		pressreturn();
-		mcLog("ÇÀ½Ù¶Ä³¡±»µ±Éñ¾­²¡", 0, "");
+		mcLog("æŠ¢åŠ«èµŒåœºè¢«å½“ç¥ç»ç—…", 0, "");
 		return;
 	}
 
@@ -3921,26 +3921,26 @@ RobShop()
 		myInfo->begExp += 30;
 		myInfo->robExp += 30;
 		prints
-		    ("\n    ³Ë×ÅÖÜÎ§µÄÈËÄ¿µÉ¿Ú´ôÖ®¼Ê£¬ÄãÄÃ³ö²¼´ü°Ñ777Ì¨ÉÏµÄÇ®ÍùÀï×°Âú¡£\n    È»ºóäìÈ÷µÄÒ»×ªÉí×ß³ö´óÃÅ¡£\n    ÄãµÄµ¨Ê¶Ôö¼Ó£¡\n    ÄãµÄÉí·¨Ôö¼Ó£¡");
-		sprintf(title, "¡¾ĞÂÎÅ¡¿ÃÉÃæÈËÎä×°ÇÀ½Ù¶Ä³¡");
+		    ("\n    ä¹˜ç€å‘¨å›´çš„äººç›®çªå£å‘†ä¹‹é™…ï¼Œä½ æ‹¿å‡ºå¸ƒè¢‹æŠŠ777å°ä¸Šçš„é’±å¾€é‡Œè£…æ»¡ã€‚\n    ç„¶åæ½‡æ´’çš„ä¸€è½¬èº«èµ°å‡ºå¤§é—¨ã€‚\n    ä½ çš„èƒ†è¯†å¢åŠ ï¼\n    ä½ çš„èº«æ³•å¢åŠ ï¼");
+		sprintf(title, "ã€æ–°é—»ã€‘è’™é¢äººæ­¦è£…æŠ¢åŠ«èµŒåœº");
 		sprintf(buf,
-			"    ±¾Õ¾¸Õ¸ÕÊÕµ½µÄÏûÏ¢£ºÔçĞ©Ê±ºò£¬Ò»ÃÉÃæÈËÎä×°ÇÀ½Ù¶Ä³¡ºóÌÓÒİ¡£\n"
-			"    Ä¿Ç°¾¯ÊğÕıÊ½½éÈëµ÷²é´ËÊÂ¡£Ï£ÍûÕıÒåÊĞÃñÌá¹©Ïà¹ØÏßË÷¡£\n");
-		mcLog("ÇÀ½Ù¶Ä³¡³É¹¦£¬»ñµÃ", num, "");
+			"    æœ¬ç«™åˆšåˆšæ”¶åˆ°çš„æ¶ˆæ¯ï¼šæ—©äº›æ—¶å€™ï¼Œä¸€è’™é¢äººæ­¦è£…æŠ¢åŠ«èµŒåœºåé€ƒé€¸ã€‚\n"
+			"    ç›®å‰è­¦ç½²æ­£å¼ä»‹å…¥è°ƒæŸ¥æ­¤äº‹ã€‚å¸Œæœ›æ­£ä¹‰å¸‚æ°‘æä¾›ç›¸å…³çº¿ç´¢ã€‚\n");
+		mcLog("æŠ¢åŠ«èµŒåœºæˆåŠŸï¼Œè·å¾—", num, "");
 	} else {
 		myInfo->health = 0;
 		myInfo->robExp -= 20;
 		myInfo->luck -= 20;
 		prints
-		    ("\n    Ë¢Ë¢Ë¢£¬ÖÜÎ§³öÏÖÒ»¶ÑÈ«¸±Îä×°µÄ¾¯²ì£¬ÄãÖ»ºÃÊøÊÖ¾ÍÇÜ£¡\n    Ô­À´¾¯·½Ôç¾ÍµÃµ½ÁËÏß±¨£¬cmft\n"
-		     "    ÄãµÄÌåÁ¦È«Ê§£¡\n    ÄãµÄÈËÆ·½µµÍ£¡\n    ÄãµÄµ¨Ê¶¼õÉÙ20µã!\n");
-		sprintf(title, "¡¾ĞÂÎÅ¡¿¾¯·½ÊØÖê´ıÍÃ %sÊøÊÖ¾ÍÇÜ",
+		    ("\n    åˆ·åˆ·åˆ·ï¼Œå‘¨å›´å‡ºç°ä¸€å †å…¨å‰¯æ­¦è£…çš„è­¦å¯Ÿï¼Œä½ åªå¥½æŸæ‰‹å°±æ“’ï¼\n    åŸæ¥è­¦æ–¹æ—©å°±å¾—åˆ°äº†çº¿æŠ¥ï¼Œcmft\n"
+		     "    ä½ çš„ä½“åŠ›å…¨å¤±ï¼\n    ä½ çš„äººå“é™ä½ï¼\n    ä½ çš„èƒ†è¯†å‡å°‘20ç‚¹!\n");
+		sprintf(title, "ã€æ–°é—»ã€‘è­¦æ–¹å®ˆæ ªå¾…å…” %sæŸæ‰‹å°±æ“’",
 			currentuser->userid);
 		sprintf(buf,
-			"    ¾¯·½¸ù¾İÔçÏÈµÃµ½µÄÏß±¨Âñ·üÔÚ%s¶Ä³¡£¬ÔÚ%sÎä×°ÇÀ½ÙµÄÊ±ºò£¬³É¹¦½«ÆäÇÜ»ñ\n"
-			"    ÔÚÉóÑ¶¹ı³ÌÖĞ·¢ÏÖ%sÎª¾«Éñ²¡»¼Õß£¬ËùÒÔÃâÓÚĞÌÊÂËßËÏ£¬È¡±£¾ÍÒ½¡£\n",
+			"    è­¦æ–¹æ ¹æ®æ—©å…ˆå¾—åˆ°çš„çº¿æŠ¥åŸ‹ä¼åœ¨%sèµŒåœºï¼Œåœ¨%sæ­¦è£…æŠ¢åŠ«çš„æ—¶å€™ï¼ŒæˆåŠŸå°†å…¶æ“’è·\n"
+			"    åœ¨å®¡è®¯è¿‡ç¨‹ä¸­å‘ç°%sä¸ºç²¾ç¥ç—…æ‚£è€…ï¼Œæ‰€ä»¥å…äºåˆ‘äº‹è¯‰è®¼ï¼Œå–ä¿å°±åŒ»ã€‚\n",
 			CENTER_NAME, currentuser->userid, currentuser->userid);
-		mcLog("ÇÀ½Ù¶Ä³¡Ê§°Ü", 0, "");
+		mcLog("æŠ¢åŠ«èµŒåœºå¤±è´¥", 0, "");
 	}
 	deliverreport(title, buf);
 	pressanykey();
@@ -3955,22 +3955,22 @@ money_robber()
 	char uident[IDLEN + 1], title[70], content[256];
 
 	while (!quit) {
-		money_show_stat("ºÚ°ï×Ü²¿");
+		money_show_stat("é»‘å¸®æ€»éƒ¨");
 		move(4, 4);
 		prints
-		    ("Á½ÄêÇ°µÄ%sºÚ°ïÎŞ¶ñ²»×÷£¬ÃûÔëÒ»Ê±£¬±»¾¯²ìÑÏ´òºóÓĞÒ»¶ÎÊ±¼äÏûÉùÄä¼£¡£"
-		     "\n    ²»¹ı×î½üÓÖÖğ½¥»îÔ¾ÆğÀ´£¬×÷°¸ÊÖ¶ÎÒ²Ç÷ÓÚÒş±Î»¯¶àÑù»¯¡£",
+		    ("ä¸¤å¹´å‰çš„%sé»‘å¸®æ— æ¶ä¸ä½œï¼Œåå™ªä¸€æ—¶ï¼Œè¢«è­¦å¯Ÿä¸¥æ‰“åæœ‰ä¸€æ®µæ—¶é—´æ¶ˆå£°åŒ¿è¿¹ã€‚"
+		     "\n    ä¸è¿‡æœ€è¿‘åˆé€æ¸æ´»è·ƒèµ·æ¥ï¼Œä½œæ¡ˆæ‰‹æ®µä¹Ÿè¶‹äºéšè”½åŒ–å¤šæ ·åŒ–ã€‚",
 		     CENTER_NAME);
 		move(7, 4);
 		prints
-		    ("Ò»¸öºÚÒÂÈË×ß¹ıÀ´Ğ¡ÉùËµ£º¡°Òª°å×©Ã´£¿ÅÄÈËºÜÌÛµÄ¡£ÅÄºÃÁË»¹ÄÜ³¤µ¨Ê¶Éí·¨¡£¡±");
+		    ("ä¸€ä¸ªé»‘è¡£äººèµ°è¿‡æ¥å°å£°è¯´ï¼šâ€œè¦æ¿ç –ä¹ˆï¼Ÿæ‹äººå¾ˆç–¼çš„ã€‚æ‹å¥½äº†è¿˜èƒ½é•¿èƒ†è¯†èº«æ³•ã€‚â€");
 		move(t_lines - 1, 0);
 #if 0
 		prints
-		    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]ÅÄ×© [2]½»±£»¤·Ñ [3]ºÚ°ï»î¶¯ [4] °ïÖ÷ºÅÁî [Q]Àë¿ª\033[m");
+		    ("\033[1;44m é€‰å• \033[1;46m [1]æ‹ç – [2]äº¤ä¿æŠ¤è´¹ [3]é»‘å¸®æ´»åŠ¨ [4] å¸®ä¸»å·ä»¤ [Q]ç¦»å¼€\033[m");
 #else
 		prints
-		    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]ÅÄ×© [2]ºÚ°ï»î¶¯ [3] °ïÖ÷ºÅÁî [4] ½»±£»¤·Ñ [Q]Àë¿ª\033[m");
+		    ("\033[1;44m é€‰å• \033[1;46m [1]æ‹ç – [2]é»‘å¸®æ´»åŠ¨ [3] å¸®ä¸»å·ä»¤ [4] äº¤ä¿æŠ¤è´¹ [Q]ç¦»å¼€\033[m");
 #endif
 		ch = igetkey();
 		switch (ch) {
@@ -3979,17 +3979,17 @@ money_robber()
 			break;
 #if 0
 		case '2':
-			money_show_stat("ºÚ°ï±£»¤·ÑÊÕ·Ñ´¦");
+			money_show_stat("é»‘å¸®ä¿æŠ¤è´¹æ”¶è´¹å¤„");
 			move(6, 4);
 			prints
-			    ("ËùÎ½Ïû²ÆÃâÔÖ£¬½»ÁË±£»¤·Ñ£¬¾ÍÄÜ±£Ò»¶ÎÊ±¼äÆ½°²£¬²»ÔÚºÚ°ïĞĞ¶¯¶ÔÏóÖ®ÄÚ¡£");
-			showAt(12, 4, "\033[1;32mÕıÔÚ²ß»®ÖĞ¡£\033[m", YEA);
+			    ("æ‰€è°“æ¶ˆè´¢å…ç¾ï¼Œäº¤äº†ä¿æŠ¤è´¹ï¼Œå°±èƒ½ä¿ä¸€æ®µæ—¶é—´å¹³å®‰ï¼Œä¸åœ¨é»‘å¸®è¡ŒåŠ¨å¯¹è±¡ä¹‹å†…ã€‚");
+			showAt(12, 4, "\033[1;32mæ­£åœ¨ç­–åˆ’ä¸­ã€‚\033[m", YEA);
 			break;
 #endif
 		case '2':
 			if (!seek_in_file(ROBUNION, currentuser->userid)) {
 				move(12, 4);
-				prints("Äã²»ÊÇºÚ°ïµÄ£¡±ğÏë»ì½øÀ´£¡£¡£¡");
+				prints("ä½ ä¸æ˜¯é»‘å¸®çš„ï¼åˆ«æƒ³æ··è¿›æ¥ï¼ï¼ï¼");
 				pressanykey();
 				break;
 			}
@@ -3997,35 +3997,35 @@ money_robber()
 				&& seek_in_file(BEGGAR, currentuser->userid)) {
 				move(12, 4);
 				prints
-				    ("ºÚÒÂÈË£ºĞê¡«×î½üºÚ°ï¸úØ¤°ïË®»ğ²»Èİ£¬Äã½ÅÌ¤Á½Ö»´¬£¬»¹ÊÇ²»Òª±©Â¶ÎªºÃ¡£");
+				    ("é»‘è¡£äººï¼šå˜˜ï½æœ€è¿‘é»‘å¸®è·Ÿä¸å¸®æ°´ç«ä¸å®¹ï¼Œä½ è„šè¸ä¸¤åªèˆ¹ï¼Œè¿˜æ˜¯ä¸è¦æš´éœ²ä¸ºå¥½ã€‚");
 				pressanykey();
 				break;
 			}
 			while (!quit) {
-				money_show_stat("ºÚ°ï»î¶¯");
+				money_show_stat("é»‘å¸®æ´»åŠ¨");
 				move(t_lines - 1, 0);
 				prints
-				    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]ÀÕË÷ [2]ÇÀ½Ù [3]½Ù¶Ä³¡ [4]°óÆ± [5]ÍË³öºÚ°ï [Q]Àë¿ª\033[m");
+				    ("\033[1;44m é€‰å• \033[1;46m [1]å‹’ç´¢ [2]æŠ¢åŠ« [3]åŠ«èµŒåœº [4]ç»‘ç¥¨ [5]é€€å‡ºé»‘å¸® [Q]ç¦»å¼€\033[m");
 				ch = igetkey();
 				switch (ch) {
 				case '1':
-					money_show_stat("±³ÒõÏï");
+					money_show_stat("èƒŒé˜´å··");
 					forceGetMoney(0);
 					break;
 				case '2':
-					money_show_stat("¹âÌì»¯ÈÕ");
+					money_show_stat("å…‰å¤©åŒ–æ—¥");
 					forceGetMoney(2);
 					break;
 				case '3':
-					money_show_stat("¶Ä³¡");
+					money_show_stat("èµŒåœº");
 					RobShop();
 					break;
 				case '4':
-					money_show_stat("ºÚÎÑ");
+					money_show_stat("é»‘çª");
 					RobPeople(0);
 					break;
 				case '5':
-					money_show_stat("½Ì»¯Ëù");
+					money_show_stat("æ•™åŒ–æ‰€");
 					quitsociety(0);
 					quit = 1;
 					break;
@@ -4042,29 +4042,29 @@ money_robber()
 			if (strcmp(currentuser->userid, uident))
 				break;
 			while (!quit) {
-				nomoney_show_stat("ºÚ°ï°ïÖ÷");
+				nomoney_show_stat("é»‘å¸®å¸®ä¸»");
 				move(t_lines - 1, 0);
 				prints
-				    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]ÏÂÁî·ÖÔß [2]ºÚ³ÔºÚ [3]²é¿´±¾°ï×Ê²ú [Q]Àë¿ª\033[m");
+				    ("\033[1;44m é€‰å• \033[1;46m [1]ä¸‹ä»¤åˆ†èµƒ [2]é»‘åƒé»‘ [3]æŸ¥çœ‹æœ¬å¸®èµ„äº§ [Q]ç¦»å¼€\033[m");
 				ch = igetkey();
 				switch (ch) {
 				case '1':
-					nomoney_show_stat("Ïú½ğ¿ß");
+					nomoney_show_stat("é”€é‡‘çªŸ");
 					showAt(12, 4,
-					       "\033[1;32mÕıÔÚ½¨ÉèÖĞ¡£\033[m",
+					       "\033[1;32mæ­£åœ¨å»ºè®¾ä¸­ã€‚\033[m",
 					       YEA);
 					break;
 				case '2':
-					money_show_stat("ºÚ³ÔºÚ");
+					money_show_stat("é»‘åƒé»‘");
 					showAt(12, 4,
-					       "\033[1;32m¿àÁ·¾øÕĞÖĞ¡£\033[m",
+					       "\033[1;32mè‹¦ç»ƒç»æ‹›ä¸­ã€‚\033[m",
 					       YEA);
 //forcerobMoney(2); 
 					break;
 				case '3':
-					money_show_stat("Ğ¡½ğ¿â");
+					money_show_stat("å°é‡‘åº“");
 					showAt(12, 4,
-					       "\033[1;32m»á¼ÆÕıÔÚµãÇ®£¬ÇëÉÔºò¡£\033[m",
+					       "\033[1;32mä¼šè®¡æ­£åœ¨ç‚¹é’±ï¼Œè¯·ç¨å€™ã€‚\033[m",
 					       YEA);
 					break;
 				case 'q':
@@ -4076,23 +4076,23 @@ money_robber()
 			quit = 0;
 			break;
 		case '4':
-			money_show_stat("±£»¤·Ñ½»·Ñµã");
+			money_show_stat("ä¿æŠ¤è´¹äº¤è´¹ç‚¹");
 			move(12, 4);
-			if (askyn("\033[1;32m×î½üºÚ°ïµ½´¦´ò½Ù£¬ÄãÒª²»ÒªÕÒÈËÕÖ×ÅÄã£¿\033[m", YEA, NA)==YEA){
-				tempMoney = userInputValue(13, 4, "Òª³ö×Ê","Íò", 5, 100) * 10000;
+			if (askyn("\033[1;32mæœ€è¿‘é»‘å¸®åˆ°å¤„æ‰“åŠ«ï¼Œä½ è¦ä¸è¦æ‰¾äººç½©ç€ä½ ï¼Ÿ\033[m", YEA, NA)==YEA){
+				tempMoney = userInputValue(13, 4, "è¦å‡ºèµ„","ä¸‡", 5, 100) * 10000;
 				if (tempMoney < 0) break;
 				if (myInfo->cash < tempMoney){
-					showAt(15, 4, "\033[1;37mÄãµ¨¸ÒÏ·Ë£ºÚ°ï£¬ÊÇ²»ÊÇ»îµÄ²»ÄÍ·³ÁË£¡\033[m", YEA);
+					showAt(15, 4, "\033[1;37mä½ èƒ†æ•¢æˆè€é»‘å¸®ï¼Œæ˜¯ä¸æ˜¯æ´»çš„ä¸è€çƒ¦äº†ï¼\033[m", YEA);
 					break;
 				}
 				update_health();
-				if (check_health(1, 15, 4, "ÄãµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+				if (check_health(1, 15, 4, "ä½ çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 					break;
 				move(15, 4);
-				prints("\033[1;37mÄã½»ÁË%d%s±£»¤·Ñ\n"
-				       "    ÄãµÄµ¨Ê¶Ôö¼ÓÁË%dµã£¡\033[m\n", 
+				prints("\033[1;37mä½ äº¤äº†%d%sä¿æŠ¤è´¹\n"
+				       "    ä½ çš„èƒ†è¯†å¢åŠ äº†%dç‚¹ï¼\033[m\n", 
 				       tempMoney, MONEY_NAME, tempMoney / 50000);
-				mcLog("½»ÄÉ±£»¤·Ñ", tempMoney, "Ôª");
+				mcLog("äº¤çº³ä¿æŠ¤è´¹", tempMoney, "å…ƒ");
 				myInfo->health--;
 				myInfo->Actived += tempMoney / 25000;
 				myInfo->cash -= tempMoney;
@@ -4100,35 +4100,35 @@ money_robber()
 				mcEnv->Treasury += tempMoney;
 				if (tempMoney == 100000 &&
 					(!seek_in_file(ROBUNION, currentuser->userid))) {
-					if(askyn("    ÄãÒª¼ÓÈëºÚ°ïÂğ£¿", YEA, NA) == NA)
+					if(askyn("    ä½ è¦åŠ å…¥é»‘å¸®å—ï¼Ÿ", YEA, NA) == NA)
 						break;
 					if(seek_in_file(BEGGAR, currentuser->userid)) {
-						showAt(17, 4, "ÄãÒÑ¾­ÊÇØ¤°ï³ÉÔ±ÁË£¡\n", NA);
-						if(askyn("    ÄãÒªÍË³öØ¤°ïÂğ£¿", YEA, NA) == NA)
+						showAt(17, 4, "ä½ å·²ç»æ˜¯ä¸å¸®æˆå‘˜äº†ï¼\n", NA);
+						if(askyn("    ä½ è¦é€€å‡ºä¸å¸®å—ï¼Ÿ", YEA, NA) == NA)
 							break;
 						del_from_file(BEGGAR, currentuser->userid);
-						mcLog("ÍË³öØ¤°ï", 0, "");
-						showAt(19, 4, "ÄãÒÑ¾­ÍË³öØ¤°ïÁË¡£", YEA);
+						mcLog("é€€å‡ºä¸å¸®", 0, "");
+						showAt(19, 4, "ä½ å·²ç»é€€å‡ºä¸å¸®äº†ã€‚", YEA);
 					}
 					if(seek_in_file(POLICE, currentuser->userid)) {
-						showAt(17, 4, "ÄãÒÑ¾­ÊÇ¾¯²ìÁË£¡    \n", NA);
-						if(askyn("    ÄãÒªÍË³ö¾¯²ì¶ÓÎéÂğ£¿", YEA, NA) == NA)
+						showAt(17, 4, "ä½ å·²ç»æ˜¯è­¦å¯Ÿäº†ï¼    \n", NA);
+						if(askyn("    ä½ è¦é€€å‡ºè­¦å¯Ÿé˜Ÿä¼å—ï¼Ÿ", YEA, NA) == NA)
 							break;
 						del_from_file(POLICE, currentuser->userid);
 						myInfo->luck = MAX_XY(-100, myInfo->luck - 50);
-						mcLog("ÍË³ö¾¯½ç", 0, "");
-						showAt(19, 4, "ÄãÒÑ¾­²»ÔÙÊÇ¾¯²ìÁË¡£", YEA);
+						mcLog("é€€å‡ºè­¦ç•Œ", 0, "");
+						showAt(19, 4, "ä½ å·²ç»ä¸å†æ˜¯è­¦å¯Ÿäº†ã€‚", YEA);
 					}
 					addtofile(ROBUNION, currentuser->userid);
-					showAt(20, 4, "ÄãÒÑ¾­¼ÓÈëÁËºÚ°ï£¡", NA);
-					sprintf(title, "¡¾ºÚ°ï¡¿%s¼ÓÈëºÚ°ï", currentuser->userid);
-					sprintf(content, "    ´ó¼ÒĞ¡ĞÄ£¬Ëû¿ÉÄÜ»áÇÀ¶Ä³¡»òÕß°ó¼ÜÒÚÍò¸»ÎÌ£¡\n");
+					showAt(20, 4, "ä½ å·²ç»åŠ å…¥äº†é»‘å¸®ï¼", NA);
+					sprintf(title, "ã€é»‘å¸®ã€‘%såŠ å…¥é»‘å¸®", currentuser->userid);
+					sprintf(content, "    å¤§å®¶å°å¿ƒï¼Œä»–å¯èƒ½ä¼šæŠ¢èµŒåœºæˆ–è€…ç»‘æ¶äº¿ä¸‡å¯Œç¿ï¼\n");
 					deliverreport(title, content);
-					mcLog("¼ÓÈëºÚ°ï", 0, "");
+					mcLog("åŠ å…¥é»‘å¸®", 0, "");
 				}
 				pressanykey();
 			}else{
-				showAt(14, 4, "\033[1;33mÓöµ½ÈË´ò½Ù¿É±ğËµÎÒÃ»¾¯¸æ¹ıÄã£¡\033[m", YEA);
+				showAt(14, 4, "\033[1;33mé‡åˆ°äººæ‰“åŠ«å¯åˆ«è¯´æˆ‘æ²¡è­¦å‘Šè¿‡ä½ ï¼\033[m", YEA);
 			}
 			break;
 		case 'q':
@@ -4151,39 +4151,39 @@ stealbank()
 	struct mcUserInfo *mcuInfo;
 	time_t currtime;
 
-	if (check_health(90, 12, 4, "ÕâÃ´´óµÄÊÂÇéÃ»ÓĞ³äÅæÌåÁ¦ÎŞ·¨Íê³É¡£", YEA))
+	if (check_health(90, 12, 4, "è¿™ä¹ˆå¤§çš„äº‹æƒ…æ²¡æœ‰å……æ²›ä½“åŠ›æ— æ³•å®Œæˆã€‚", YEA))
 		return;
 	if (myInfo->robExp < 50) {
-		showAt(12, 4, "±ğÅÂ±ğÅÂ¡£¡£¡£ÄãµÄÊÖ¶¶µÄÌ«À÷º¦ÁË¡£¡£¡£", YEA);
+		showAt(12, 4, "åˆ«æ€•åˆ«æ€•ã€‚ã€‚ã€‚ä½ çš„æ‰‹æŠ–çš„å¤ªå‰å®³äº†ã€‚ã€‚ã€‚", YEA);
 		return;
 	}
 	if (myInfo->begExp < 100) {
-		showAt(12, 4, "Æ¾ÄãÏÖÔÚµÄÉí·¨£¬±ØËÀÎŞÒÉ£¡ÔÙÈ¥Á·Á·°É¡£¡£¡£",
+		showAt(12, 4, "å‡­ä½ ç°åœ¨çš„èº«æ³•ï¼Œå¿…æ­»æ— ç–‘ï¼å†å»ç»ƒç»ƒå§ã€‚ã€‚ã€‚",
 		       YEA);
 		return;
 	}
 	if (myInfo->luck < 60) {
-		showAt(12, 4, "Äã¸ù±¾´òÌı²»µ½¹Ø¼üµÄÇé±¨¡£¡£¡£", YEA);
+		showAt(12, 4, "ä½ æ ¹æœ¬æ‰“å¬ä¸åˆ°å…³é”®çš„æƒ…æŠ¥ã€‚ã€‚ã€‚", YEA);
 		return;
 	}
 
 	currtime = time(NULL);
 	if (currtime < 3600 + myInfo->lastActiveTime) {
-		showAt(12, 4, "ÒøĞĞÏµÍ³¸Õ¸Õ»»¹ı£¬Äã»¹Òª»¨µãÊ±¼äÊìÏ¤Ò»ÏÂ¡£",
+		showAt(12, 4, "é“¶è¡Œç³»ç»Ÿåˆšåˆšæ¢è¿‡ï¼Œä½ è¿˜è¦èŠ±ç‚¹æ—¶é—´ç†Ÿæ‚‰ä¸€ä¸‹ã€‚",
 		       YEA);
 		return;
 	}
 	move(4, 4);
-        if (askyn("ÈëÇÖÒøĞĞÏµÍ³ĞèÒª¹ºÂòµçÄÔ£¬Èí¼ş£¬ĞèÒª20Íò£¬ÄãÈ·¶¨ÒªÂòÂğ£¿"
+        if (askyn("å…¥ä¾µé“¶è¡Œç³»ç»Ÿéœ€è¦è´­ä¹°ç”µè„‘ï¼Œè½¯ä»¶ï¼Œéœ€è¦20ä¸‡ï¼Œä½ ç¡®å®šè¦ä¹°å—ï¼Ÿ"
 			, NA, NA) == NA) {
 		myInfo->begExp--;
-		prints("\n    Äã¾ö¶¨²»ÂòÁË¡£\n    ÄãµÄÉí·¨½µµÍ£¡");
+		prints("\n    ä½ å†³å®šä¸ä¹°äº†ã€‚\n    ä½ çš„èº«æ³•é™ä½ï¼");
 		return;
 	}
 	myInfo->health -= 10;
 	
 	if (myInfo->cash < 200000) {
-		showAt(12, 4, "Ò»ÊÖ½»Ç®Ò»ÊÖ½»»õ£¬ÄãÃ»´ø×ã¹»µÄÏÖ½ğ¡£", YEA);
+		showAt(12, 4, "ä¸€æ‰‹äº¤é’±ä¸€æ‰‹äº¤è´§ï¼Œä½ æ²¡å¸¦è¶³å¤Ÿçš„ç°é‡‘ã€‚", YEA);
 		return;
 	}
 		 
@@ -4194,44 +4194,44 @@ stealbank()
 	myInfo->Actived += 10;
 	move(5, 4);
 	prints
-	    ("Äã×øÔÚµçÄÔÇ°Ãæ£¬´ÓÈİµÄµãÉÏÒ»¸ùÑÌ£¬È»ºó¿ìËÙÇÃÁË¼¸ÏÂ¼üÅÌ¡£\n    ÆÁÄ»ÉÏÏÔÊ¾£º¿ªÊ¼ÈëÇÖ%sÒøĞĞÏµÍ³£¡",
+	    ("ä½ ååœ¨ç”µè„‘å‰é¢ï¼Œä»å®¹çš„ç‚¹ä¸Šä¸€æ ¹çƒŸï¼Œç„¶åå¿«é€Ÿæ•²äº†å‡ ä¸‹é”®ç›˜ã€‚\n    å±å¹•ä¸Šæ˜¾ç¤ºï¼šå¼€å§‹å…¥ä¾µ%sé“¶è¡Œç³»ç»Ÿï¼",
 	     CENTER_NAME);
 	pressanykey();
 	move(7, 4);
-	prints("ÕıÔÚÁ¬½Ó¡£¡£¡£ÇëÉÔºò");
+	prints("æ­£åœ¨è¿æ¥ã€‚ã€‚ã€‚è¯·ç¨å€™");
 	sleep(1);
 
 	move(8, 4);
 	if (random() % 2) {
 		myInfo->begExp -= 10;
 		prints
-		    ("à½à½à½£¬ÒøĞĞµÄ³¬¼¶¼ÆËã»ú·¢ÏÖÁËÄãµÄÈëÇÖ£¬Äã¸Ï½ô¶Ï¿ªÁËÁ¬½Ó¡£ºÃÏÕ£¡\n    ÄãµÄÌåÁ¦¼õ°ë\n    ÄãµÄÉí·¨¼õÉÙ10µã¡£");
+		    ("å˜Ÿå˜Ÿå˜Ÿï¼Œé“¶è¡Œçš„è¶…çº§è®¡ç®—æœºå‘ç°äº†ä½ çš„å…¥ä¾µï¼Œä½ èµ¶ç´§æ–­å¼€äº†è¿æ¥ã€‚å¥½é™©ï¼\n    ä½ çš„ä½“åŠ›å‡åŠ\n    ä½ çš„èº«æ³•å‡å°‘10ç‚¹ã€‚");
 		sprintf(buf,
-			"    ³¬¼¶¼ÆËã»ú¸Õ¸Õ¼àÊÓµ½ÁËÒ»´ÎÈëÇÖÒøĞĞÏµÍ³µÄĞĞÎª£¬ÔÚÊÔÍ¼½«ÈëÇÖÕßËø¶¨µÄÊ±ºò£¬\n"
-			"    ±»Æä²ì¾õ¶øÌÓÍÑ¡£Ï£ÍûÓĞÖªÇéÕßÄÜÏò¾¯·½Ìá¹©ÓĞ¹ØÏûÏ¢¡£\n");
-		deliverreport("¡¾ĞÂÎÅ¡¿²»Ã÷ÈËÊ¿ÈëÇÖÒøĞĞÏµÍ³Ê§°Ü", buf);
+			"    è¶…çº§è®¡ç®—æœºåˆšåˆšç›‘è§†åˆ°äº†ä¸€æ¬¡å…¥ä¾µé“¶è¡Œç³»ç»Ÿçš„è¡Œä¸ºï¼Œåœ¨è¯•å›¾å°†å…¥ä¾µè€…é”å®šçš„æ—¶å€™ï¼Œ\n"
+			"    è¢«å…¶å¯Ÿè§‰è€Œé€ƒè„±ã€‚å¸Œæœ›æœ‰çŸ¥æƒ…è€…èƒ½å‘è­¦æ–¹æä¾›æœ‰å…³æ¶ˆæ¯ã€‚\n");
+		deliverreport("ã€æ–°é—»ã€‘ä¸æ˜äººå£«å…¥ä¾µé“¶è¡Œç³»ç»Ÿå¤±è´¥", buf);
 		pressreturn();
-		mcLog("ÈëÇÖÒøĞĞÊ§°Ü", 0, "");
+		mcLog("å…¥ä¾µé“¶è¡Œå¤±è´¥", 0, "");
 		return;
 	}
 	prints
-	    ("¹§Ï²Äã£¡ÒÑ¾­³É¹¦Á¬½Óµ½ÁËÒøĞĞ×ªÕÊÏµÍ³¡£\n    ÄãÓĞÒ»´Î»ú»á´Ó±ğÈËµÄÕÊ»§×ªÕÊµ½ÄãÕÊ»§¡£\n");
-	usercomplete("    ÄãÒª´ÓË­ÄÇÀï×ªÕÊ¹ıÀ´£¿°´EnterÈ¡Ïû¡£", uident);
+	    ("æ­å–œä½ ï¼å·²ç»æˆåŠŸè¿æ¥åˆ°äº†é“¶è¡Œè½¬å¸ç³»ç»Ÿã€‚\n    ä½ æœ‰ä¸€æ¬¡æœºä¼šä»åˆ«äººçš„å¸æˆ·è½¬å¸åˆ°ä½ å¸æˆ·ã€‚\n");
+	usercomplete("    ä½ è¦ä»è°é‚£é‡Œè½¬å¸è¿‡æ¥ï¼ŸæŒ‰Enterå–æ¶ˆã€‚", uident);
 	if (uident[0] == '\0') {
 		myInfo->robExp -= 10;
 		prints
-		    ("\n    Äãµ¨ÇÓ·ÅÆúÁË¡£¡£¡£¡£\n    ÄãµÄÌåÁ¦¼õ°ë\n    ÄãµÄµ¨Ê¶¼õÉÙ10µã¡£");
+		    ("\n    ä½ èƒ†æ€¯æ”¾å¼ƒäº†ã€‚ã€‚ã€‚ã€‚\n    ä½ çš„ä½“åŠ›å‡åŠ\n    ä½ çš„èƒ†è¯†å‡å°‘10ç‚¹ã€‚");
 		return;
 	}
 	if (!getuser(uident, &lookupuser)) {
 		myInfo->begExp -= 10;
 		showAt(12, 4,
-		       "\n    ÄãÊÖÒ»¶¶Êä´íÁË£¬»¹°ÑÈÈ¿§·ÈÅöµ¹ÔÚ¿ã×ÓÉÏÁË\n    ÄãµÄÌåÁ¦¼õ°ë\n    ÄãµÄÉí·¨¼õÉÙ10µã¡£",
+		       "\n    ä½ æ‰‹ä¸€æŠ–è¾“é”™äº†ï¼Œè¿˜æŠŠçƒ­å’–å•¡ç¢°å€’åœ¨è£¤å­ä¸Šäº†\n    ä½ çš„ä½“åŠ›å‡åŠ\n    ä½ çš„èº«æ³•å‡å°‘10ç‚¹ã€‚",
 		       YEA);
 		return;
 	}
 	if (!strcmp(uident, currentuser->userid)) {
-		showAt(7, 4, "°¡Å¶£¬ÇàÉ½Ò½Ôº»¶Ó­Äú¡«£¡¡±", YEA);
+		showAt(7, 4, "å•Šå“¦ï¼Œé’å±±åŒ»é™¢æ¬¢è¿æ‚¨ï½ï¼â€", YEA);
 		myInfo->robExp -= 10;
 		myInfo->begExp -= 10;
 		myInfo->luck -= 10;
@@ -4246,11 +4246,11 @@ stealbank()
 	num =
 	    MIN_XY(MIN_XY(MAX_MONEY_NUM / 2, mcuInfo->credit / 5),
 		   myInfo->credit);
-	sprintf(buf, "Òª´Ó%sµÄÕÊ»§×ª¹ıÀ´", uident);
+	sprintf(buf, "è¦ä»%sçš„å¸æˆ·è½¬è¿‡æ¥", uident);
 	num = userInputValue(12, 4, buf, MONEY_NAME, 0, num);
 	if (num < 0) {
 		myInfo->robExp -= 20;
-		prints("\n    Äãµ¨ÇÓ·ÅÆúÁË¡£¡£¡£¡£\n    ÄãµÄÌåÁ¦¼õ°ë\n    ÄãµÄµ¨Ê¶¼õÉÙ20µã¡£");
+		prints("\n    ä½ èƒ†æ€¯æ”¾å¼ƒäº†ã€‚ã€‚ã€‚ã€‚\n    ä½ çš„ä½“åŠ›å‡åŠ\n    ä½ çš„èƒ†è¯†å‡å°‘20ç‚¹ã€‚");
 		return;
 	}
 	if ((num > (myInfo->credit + myInfo->cash) * 5)
@@ -4270,21 +4270,21 @@ stealbank()
 		mcEnv->prize777 += after_tax(200000);
 		myInfo->begExp += 30;
 		myInfo->robExp += 30;
-		sprintf(buf, "¼ÇµÃ¾­³£È¥ÄãµÄÒøĞĞÕÊ»§²é²éÓà¶îÅ¶¡£");
-		system_mail_buf(buf, strlen(buf), uident, "ÓÑÇéÌáĞÑ",
+		sprintf(buf, "è®°å¾—ç»å¸¸å»ä½ çš„é“¶è¡Œå¸æˆ·æŸ¥æŸ¥ä½™é¢å“¦ã€‚");
+		system_mail_buf(buf, strlen(buf), uident, "å‹æƒ…æé†’",
 				"deliver");
 		prints
-		    ("\n    ¹§Ï²Äã£¡×ªÕÊ³É¹¦£¡\n    ÄãµÄµ¨Ê¶Ôö¼Ó£¡\n"
-		       "    ÄãµÄÉí·¨Ôö¼Ó£¡\n    ÄãµÄÌåÁ¦ºÄ¾¡£¡\n");
+		    ("\n    æ­å–œä½ ï¼è½¬å¸æˆåŠŸï¼\n    ä½ çš„èƒ†è¯†å¢åŠ ï¼\n"
+		       "    ä½ çš„èº«æ³•å¢åŠ ï¼\n    ä½ çš„ä½“åŠ›è€—å°½ï¼\n");
 		if (currtime < mcuInfo->insuranceTime)
-			prints("    ÓÉÓÚËûÍ¶±£ÁË£¬ÄãÖ»µÃµ½ÁËÒ»°ëµÄÇ®¡£");
-		sprintf(title, "¡¾Ò¥ÑÔ¡¿¿ÉÒÉÈËÎïÈëÇÖÒøĞĞ×ªÕÊÏµÍ³");
+			prints("    ç”±äºä»–æŠ•ä¿äº†ï¼Œä½ åªå¾—åˆ°äº†ä¸€åŠçš„é’±ã€‚");
+		sprintf(title, "ã€è°£è¨€ã€‘å¯ç–‘äººç‰©å…¥ä¾µé“¶è¡Œè½¬å¸ç³»ç»Ÿ");
 		sprintf(buf,
-			"    ¾İ·»¼äÁ÷´«µÄÒ¥ÑÔ£¬ÓĞÈË³É¹¦ÈëÇÖÁËÒøĞĞÏµÍ³¡£\n"
-			"    µ«ÒøĞĞµÄ³¬¼¶¼ÆËã»ú²¢ÎŞ¼àÊÓµ½ÈëÇÖĞĞÎª¡£\n"
-			"    Ä¿Ç°¾¯ÊğÕıÔÚµ÷²é´ËÏûÏ¢µÄÕæÊµ¶È¡£\n"
-			"    Çë¸÷Î»¹Ø×¢×Ô¼ºµÄÕÊ»§£¬¼°Ê±Ìá¹©Ïà¹ØÏûÏ¢¡£\n");
-		mcLog("ÈëÇÖÒøĞĞ³É¹¦£¬»ñµÃ", num, uident);
+			"    æ®åŠé—´æµä¼ çš„è°£è¨€ï¼Œæœ‰äººæˆåŠŸå…¥ä¾µäº†é“¶è¡Œç³»ç»Ÿã€‚\n"
+			"    ä½†é“¶è¡Œçš„è¶…çº§è®¡ç®—æœºå¹¶æ— ç›‘è§†åˆ°å…¥ä¾µè¡Œä¸ºã€‚\n"
+			"    ç›®å‰è­¦ç½²æ­£åœ¨è°ƒæŸ¥æ­¤æ¶ˆæ¯çš„çœŸå®åº¦ã€‚\n"
+			"    è¯·å„ä½å…³æ³¨è‡ªå·±çš„å¸æˆ·ï¼ŒåŠæ—¶æä¾›ç›¸å…³æ¶ˆæ¯ã€‚\n");
+		mcLog("å…¥ä¾µé“¶è¡ŒæˆåŠŸï¼Œè·å¾—", num, uident);
 	} else {
 	      FAILED:myInfo->health = 0;
 		myInfo->begExp -= 20;
@@ -4296,21 +4296,21 @@ stealbank()
 		mcEnv->prize777 += num / 2;
 		myInfo->credit -= num;
 		prints
-		    ("    ³¬¼¶¼ÆËã»ú¼àÊÓµ½ÁËÄãµÄ¿ÉÒÉĞĞ¶¯£¬Äã±»×¥×¡ÁË£¡\n    ÄãµÄÌåÁ¦¹éÁã£¡\n"
-		     "    ÄãµÄÈËÆ·¼õÉÙ20µã£¡\n    ÄãµÄÉí·¨¼õÉÙ20µã!\n");
+		    ("    è¶…çº§è®¡ç®—æœºç›‘è§†åˆ°äº†ä½ çš„å¯ç–‘è¡ŒåŠ¨ï¼Œä½ è¢«æŠ“ä½äº†ï¼\n    ä½ çš„ä½“åŠ›å½’é›¶ï¼\n"
+		     "    ä½ çš„äººå“å‡å°‘20ç‚¹ï¼\n    ä½ çš„èº«æ³•å‡å°‘20ç‚¹!\n");
 		if (currtime < myInfo->insuranceTime)
-			prints("    ĞÒºÃÄãÍ¶±£ÁË£¬Äã±»·£¿î%d%s!", num, MONEY_NAME);
+			prints("    å¹¸å¥½ä½ æŠ•ä¿äº†ï¼Œä½ è¢«ç½šæ¬¾%d%s!", num, MONEY_NAME);
 		else
-			prints("    Äã±»·£¿î%d%s!", num, MONEY_NAME);
-		sprintf(title, "¡¾ĞÂÎÅ¡¿%sÈëÇÖÒøĞĞÏµÍ³±»×¥»ñ",
+			prints("    ä½ è¢«ç½šæ¬¾%d%s!", num, MONEY_NAME);
+		sprintf(title, "ã€æ–°é—»ã€‘%så…¥ä¾µé“¶è¡Œç³»ç»Ÿè¢«æŠ“è·",
 			currentuser->userid);
 		sprintf(buf,
-			"    ³¬¼¶¼ÆËã»ú¸Õ¸Õ¼àÊÓµ½ÁË%sÈëÇÖÒøĞĞÏµÍ³µÄĞĞÎª£¬²¢³É¹¦½«ÆäËø¶¨£¡\n"
-			"    ¼øÓÚÆäÈÏ×ïÌ¬¶È½ÏºÃ£¬±¾×ÅÖÎ²¡¾ÈÈËµÄÔ­Ôò¡£·£¿î%d%s!\n"
-			"    ÆäÖĞÒ»°ë¹éÊÜº¦Õß×öÎªÑ¹¾ª·Ñ£¬Ò»°ë×¢Èë777¡£\n"
-			"    Öî¾ıÒıÒÔÎª½ä£¡\n",
+			"    è¶…çº§è®¡ç®—æœºåˆšåˆšç›‘è§†åˆ°äº†%så…¥ä¾µé“¶è¡Œç³»ç»Ÿçš„è¡Œä¸ºï¼Œå¹¶æˆåŠŸå°†å…¶é”å®šï¼\n"
+			"    é‰´äºå…¶è®¤ç½ªæ€åº¦è¾ƒå¥½ï¼Œæœ¬ç€æ²»ç—…æ•‘äººçš„åŸåˆ™ã€‚ç½šæ¬¾%d%s!\n"
+			"    å…¶ä¸­ä¸€åŠå½’å—å®³è€…åšä¸ºå‹æƒŠè´¹ï¼Œä¸€åŠæ³¨å…¥777ã€‚\n"
+			"    è¯¸å›å¼•ä»¥ä¸ºæˆ’ï¼\n",
 			currentuser->userid, num, MONEY_NAME);
-		mcLog("ÈëÇÖÒøĞĞ±»×¥£¬ËğÊ§", num, uident);
+		mcLog("å…¥ä¾µé“¶è¡Œè¢«æŠ“ï¼ŒæŸå¤±", num, uident);
 	}
 	deliverreport(title, buf);
 	saveData(mcuInfo, sizeof (struct mcUserInfo));
@@ -4329,19 +4329,19 @@ money_beggar()
 	struct mcUserInfo *mcuInfo;
 
 	while (!quit) {
-		money_show_stat("Ø¤°ï×Ü¶æ");
+		money_show_stat("ä¸å¸®æ€»èˆµ");
 		showAt(4, 4,
-		       "Ø¤°ï×Ô¹ÅÌìÏÂµÚÒ»´ó°ï£¬ÏÖÔÚÆ¶¸»²î¾àÔ½À´Ô½´ó£¬×öÆòØ¤µÄÈËÒ²¶àÆğÁË¡£\n"
-		       "    ÎªÁËÉú¼Æ£¬Ãâ²»µÃÓĞÍµ¼¦Ãş¹·¿ÏÃÉ¹ÕÆ­Ö®ÊÂ£¬µ±È»Ò²ÓĞ½Ù¸»¼ÃÆ¶Ö®¾Ù¡£\n\n"
-		       "    Ò»¸öÆòØ¤×ß¹ıÀ´ÎÊµÀ£º¡°Òª´òÌıÏûÏ¢Ã´£¿Ø¤°ïÌìÉÏµØÏÂÎŞËù²»Öª£¬ÎŞËù²»Ïş¡£¡±",
+		       "ä¸å¸®è‡ªå¤å¤©ä¸‹ç¬¬ä¸€å¤§å¸®ï¼Œç°åœ¨è´«å¯Œå·®è·è¶Šæ¥è¶Šå¤§ï¼Œåšä¹ä¸çš„äººä¹Ÿå¤šèµ·äº†ã€‚\n"
+		       "    ä¸ºäº†ç”Ÿè®¡ï¼Œå…ä¸å¾—æœ‰å·é¸¡æ‘¸ç‹—è‚¯è’™æ‹éª—ä¹‹äº‹ï¼Œå½“ç„¶ä¹Ÿæœ‰åŠ«å¯Œæµè´«ä¹‹ä¸¾ã€‚\n\n"
+		       "    ä¸€ä¸ªä¹ä¸èµ°è¿‡æ¥é—®é“ï¼šâ€œè¦æ‰“å¬æ¶ˆæ¯ä¹ˆï¼Ÿä¸å¸®å¤©ä¸Šåœ°ä¸‹æ— æ‰€ä¸çŸ¥ï¼Œæ— æ‰€ä¸æ™“ã€‚â€",
 		       NA);
 		move(t_lines - 1, 0);
 #if 0
 		prints
-		    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]´òÌ½ [2]¼¦Ã«ĞÅ [3]Ø¤°ï»î¶¯ [4]°ïÖ÷ºÅÁî [Q]Àë¿ª\033[m");
+		    ("\033[1;44m é€‰å• \033[1;46m [1]æ‰“æ¢ [2]é¸¡æ¯›ä¿¡ [3]ä¸å¸®æ´»åŠ¨ [4]å¸®ä¸»å·ä»¤ [Q]ç¦»å¼€\033[m");
 #else
 		prints
-		    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]´òÌ½ [2]Ø¤°ï»î¶¯ [3]°ïÖ÷ºÅÁî [4]¾È¼ÃÇîÈË [Q]Àë¿ª\033[m");
+		    ("\033[1;44m é€‰å• \033[1;46m [1]æ‰“æ¢ [2]ä¸å¸®æ´»åŠ¨ [3]å¸®ä¸»å·ä»¤ [4]æ•‘æµç©·äºº [Q]ç¦»å¼€\033[m");
 #endif
 		ch = igetkey();
 
@@ -4349,12 +4349,12 @@ money_beggar()
 		case '1':
 			update_health();
 			if (check_health
-			    (2, 12, 4, "Ğª»áĞª»á£¬ÉñÖ¾²»Çå¾Í²»Òª²éÁË£¡", YEA))
+			    (2, 12, 4, "æ­‡ä¼šæ­‡ä¼šï¼Œç¥å¿—ä¸æ¸…å°±ä¸è¦æŸ¥äº†ï¼", YEA))
 				break;
-			if (!getOkUser("²éË­µÄ¼Òµ×£¿", uident, 8, 4))
+			if (!getOkUser("æŸ¥è°çš„å®¶åº•ï¼Ÿ", uident, 8, 4))
 				break;
 			if (myInfo->cash < 1000) {
-				showAt(9, 4, "°¡£¬ÄãÖ»´øÁËÕâÃ´µãÇ®Âğ£¿", YEA);
+				showAt(9, 4, "å•Šï¼Œä½ åªå¸¦äº†è¿™ä¹ˆç‚¹é’±å—ï¼Ÿ", YEA);
 				break;
 			}
 			myInfo->cash -= 1000;
@@ -4372,34 +4372,34 @@ money_beggar()
 				break;
 			move(10, 4);
 			prints
-			    ("\033[1;31m%s\033[m ´óÔ¼ÓĞ \033[1;31m%d\033[m Íò%sµÄÏÖ½ğ"
-			     "£¬ÒÔ¼° \033[1;31m%d\033[m Íò%sµÄ´æ¿î¡£", uident,
+			    ("\033[1;31m%s\033[m å¤§çº¦æœ‰ \033[1;31m%d\033[m ä¸‡%sçš„ç°é‡‘"
+			     "ï¼Œä»¥åŠ \033[1;31m%d\033[m ä¸‡%sçš„å­˜æ¬¾ã€‚", uident,
 			     mcuInfo->cash / 100000 * 10, MONEY_NAME,
 			     mcuInfo->credit / 100000 * 10, MONEY_NAME);
 			move(11, 4);
 			prints
-			    ("\033[1;31m%s\033[m µÄµ¨Ê¶ \033[1;31m%d\033[m  Éí·¨ "
-			     "\033[1;31m%d\033[m  ÈËÆ· \033[1;31m%d\033[m  ÌåÁ¦ "
-			     "\033[1;31m%d\033[m  ´óÀÇ¹· \033[1;31m%d\033[m Ìõ\n",
+			    ("\033[1;31m%s\033[m çš„èƒ†è¯† \033[1;31m%d\033[m  èº«æ³• "
+			     "\033[1;31m%d\033[m  äººå“ \033[1;31m%d\033[m  ä½“åŠ› "
+			     "\033[1;31m%d\033[m  å¤§ç‹¼ç‹— \033[1;31m%d\033[m æ¡\n",
 			     uident, mcuInfo->robExp, mcuInfo->begExp,
 			     mcuInfo->luck, MAX_XY(100, mcuInfo->health),
 			     mcuInfo->guard);
-			mcLog("´òÌ½", 0, uident);
+			mcLog("æ‰“æ¢", 0, uident);
 			if (myInfo->cash < 10000) {
 				saveData(mcuInfo, sizeof (struct mcUserInfo));
 				pressanykey();
 				break;
 			}
 			move(13, 4);
-			if (askyn("ÄãÒª¹ÍÓ¶Ë½¼ÒÕìÌ½µ÷²éËûµÄÏêÏ¸¾­¼ÃÇé¿öÂğ£¿", NA, NA) == YEA) {
+			if (askyn("ä½ è¦é›‡ä½£ç§å®¶ä¾¦æ¢è°ƒæŸ¥ä»–çš„è¯¦ç»†ç»æµæƒ…å†µå—ï¼Ÿ", NA, NA) == YEA) {
 				myInfo->cash -= 10000;
 				mcEnv->Treasury += 10000;
 				move(14, 4);
-				prints("\033[1;31m%s\033[m ÓĞ \033[1;31m%d\033[m %sµÄÏÖ½ğ£¬"
-				       "\033[1;31m%d\033[m %sµÄ´æ¿î£¬\n    "
-				       "\033[1;31m%s\033[m »¹ÓĞ \033[1;31m%d\033[m %sµÄÀûÏ¢£¬"
-				       "\033[1;31m%d\033[m %sµÄ´û¿î£¬\n    "
-				       "ÒÔ¼° \033[1;31m%d\033[m %s·ÅÔÚ±£ÏÕÏäÀï¡£",
+				prints("\033[1;31m%s\033[m æœ‰ \033[1;31m%d\033[m %sçš„ç°é‡‘ï¼Œ"
+				       "\033[1;31m%d\033[m %sçš„å­˜æ¬¾ï¼Œ\n    "
+				       "\033[1;31m%s\033[m è¿˜æœ‰ \033[1;31m%d\033[m %sçš„åˆ©æ¯ï¼Œ"
+				       "\033[1;31m%d\033[m %sçš„è´·æ¬¾ï¼Œ\n    "
+				       "ä»¥åŠ \033[1;31m%d\033[m %sæ”¾åœ¨ä¿é™©ç®±é‡Œã€‚",
 				       uident, mcuInfo->cash, MONEY_NAME,
 				       mcuInfo->credit, MONEY_NAME,
 				       uident, mcuInfo->interest, MONEY_NAME,
@@ -4411,19 +4411,19 @@ money_beggar()
 			break;
 #if 0
 		case '2':
-			money_show_stat("Ñø¼¦³¡");
+			money_show_stat("å…»é¸¡åœº");
 			move(6, 4);
 			prints
-			    ("ÓĞ²ÆÔÚÉí£¬Ãâ²»µÃÓĞÈË°µµØÀïÑÛºì¡£²»¹ıºÃÔÚØ¤°ïÏûÏ¢ÁéÍ¨¡£\n"
-			     "Ô¤½»Ò»±Ê¼¦Ã«ĞÅÓÊ·Ñ£¬ÓĞÈË°µËãÄãµÄÊ±ºò£¬¾ÍÄÜ»ñÖª¼¦Ã«ĞÅ£¬\n"
-			     "Ê¹µÃ°²È»ÎŞí¦µÄ¼¸ÂÊÔö¼Ó¡£");
-			showAt(12, 4, "\033[1;32mÕıÔÚ²ß»®ÖĞ¡£\033[m", YEA);
+			    ("æœ‰è´¢åœ¨èº«ï¼Œå…ä¸å¾—æœ‰äººæš—åœ°é‡Œçœ¼çº¢ã€‚ä¸è¿‡å¥½åœ¨ä¸å¸®æ¶ˆæ¯çµé€šã€‚\n"
+			     "é¢„äº¤ä¸€ç¬”é¸¡æ¯›ä¿¡é‚®è´¹ï¼Œæœ‰äººæš—ç®—ä½ çš„æ—¶å€™ï¼Œå°±èƒ½è·çŸ¥é¸¡æ¯›ä¿¡ï¼Œ\n"
+			     "ä½¿å¾—å®‰ç„¶æ— æ™çš„å‡ ç‡å¢åŠ ã€‚");
+			showAt(12, 4, "\033[1;32mæ­£åœ¨ç­–åˆ’ä¸­ã€‚\033[m", YEA);
 			break;
 #endif
 		case '2':
 			if (!seek_in_file(BEGGAR, currentuser->userid)) {
 				move(12, 4);
-				prints("ÄãÒÂ¹ÚÕûÕû£¬ÔõÃ´×öÆòØ¤°¡¡£¡£¡£");
+				prints("ä½ è¡£å† æ•´æ•´ï¼Œæ€ä¹ˆåšä¹ä¸å•Šã€‚ã€‚ã€‚");
 				pressanykey();
 				break;
 			}
@@ -4431,35 +4431,35 @@ money_beggar()
 				&& seek_in_file(BEGGAR, currentuser->userid)) {
 				move(12, 4);
 				prints
-				    ("ºÚÒÂÈË£ºĞê¡«×î½üºÚ°ï¸úØ¤°ïË®»ğ²»Èİ£¬Äã½ÅÌ¤Á½Ö»´¬£¬»¹ÊÇ²»Òª±©Â¶ÎªºÃ¡£");
+				    ("é»‘è¡£äººï¼šå˜˜ï½æœ€è¿‘é»‘å¸®è·Ÿä¸å¸®æ°´ç«ä¸å®¹ï¼Œä½ è„šè¸ä¸¤åªèˆ¹ï¼Œè¿˜æ˜¯ä¸è¦æš´éœ²ä¸ºå¥½ã€‚");
 				pressanykey();
 				break;
 			}
 			while (!quit) {
-				money_show_stat("Ø¤°ï»î¶¯");
+				money_show_stat("ä¸å¸®æ´»åŠ¨");
 				move(t_lines - 1, 0);
 				prints
-				    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]Âô»¨ [2]ÃîÊÖ¿Õ¿Õ [3] Â÷Ìì¹ıº£ [4]ÎüĞÇ´ó·¨ [5] ÍË³öØ¤°ï [Q]Àë¿ª\033[m");
+				    ("\033[1;44m é€‰å• \033[1;46m [1]å–èŠ± [2]å¦™æ‰‹ç©ºç©º [3] ç’å¤©è¿‡æµ· [4]å¸æ˜Ÿå¤§æ³• [5] é€€å‡ºä¸å¸® [Q]ç¦»å¼€\033[m");
 				ch = igetkey();
 				switch (ch) {
 				case '1':
-					money_show_stat("ÄÖÊĞÇø");
+					money_show_stat("é—¹å¸‚åŒº");
 					forceGetMoney(1);
 					break;
 				case '2':
-					money_show_stat("ÉÌÒµ½Ö");
+					money_show_stat("å•†ä¸šè¡—");
 					forceGetMoney(3);
 					break;
 				case '3':
-					money_show_stat("ºÚ¿ÍµÛ¹ú");
+					money_show_stat("é»‘å®¢å¸å›½");
 					stealbank();
 					break;
 				case '4':
-					money_show_stat("±Õ¹ØĞ¡Îİ");
+					money_show_stat("é—­å…³å°å±‹");
 					RobPeople(1);
 					break;
 				case '5':
-					money_show_stat("´ÓÁ¼¾Ö");
+					money_show_stat("ä»è‰¯å±€");
 					quitsociety(1);
 					quit = 1;
 					break;
@@ -4476,28 +4476,28 @@ money_beggar()
 			if (strcmp(currentuser->userid, uident))
 				break;
 			while (!quit) {
-				nomoney_show_stat("Ø¤°ï°ïÖ÷");
+				nomoney_show_stat("ä¸å¸®å¸®ä¸»");
 				move(t_lines - 1, 0);
 				prints
-				    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]¾ùÆ¶¸» [2]´ò¹·°ô·¨ [3]²é¿´±¾°ï×Ê²ú [Q]Àë¿ª\033[m");
+				    ("\033[1;44m é€‰å• \033[1;46m [1]å‡è´«å¯Œ [2]æ‰“ç‹—æ£’æ³• [3]æŸ¥çœ‹æœ¬å¸®èµ„äº§ [Q]ç¦»å¼€\033[m");
 				ch = igetkey();
 				switch (ch) {
 				case '1':
-					nomoney_show_stat("´óÒåÌü");
+					nomoney_show_stat("å¤§ä¹‰å…");
 					showAt(12, 4,
-					       "\033[1;32mÕıÔÚ½¨ÉèÖĞ¡£\033[m",
+					       "\033[1;32mæ­£åœ¨å»ºè®¾ä¸­ã€‚\033[m",
 					       YEA);
 					break;
 				case '2':
-					money_show_stat("ÌìÏÂÎŞ¹·");
+					money_show_stat("å¤©ä¸‹æ— ç‹—");
 					showAt(12, 4,
-					       "\033[1;32mÁ·Ï°ÖĞ¡£\033[m", YEA);
+					       "\033[1;32mç»ƒä¹ ä¸­ã€‚\033[m", YEA);
 //forcerobMoney(2); 
 					break;
 				case '3':
-					money_show_stat("Ğ¡½ğ¿â");
+					money_show_stat("å°é‡‘åº“");
 					showAt(12, 4,
-					       "\033[1;32m»á¼ÆÕıÔÚµãÇ®£¬ÇëÉÔºò¡£\033[m",
+					       "\033[1;32mä¼šè®¡æ­£åœ¨ç‚¹é’±ï¼Œè¯·ç¨å€™ã€‚\033[m",
 					       YEA);
 					break;
 				case 'q':
@@ -4509,23 +4509,23 @@ money_beggar()
 			quit = 0;
 			break;
 		case '4':
-			money_show_stat("ÖàÅï");
+			money_show_stat("ç²¥æ£š");
 			move(12, 4);
-			if(askyn("\033[1;33mÌìÏÂ´óºµ£¬¿ÅÁ£ÎŞÊÕ¡£ÄãÒª²»Òª¾È¼ÃÒ»ÏÂÇîÈË£¿\033[m", YEA, NA)==YEA){
-				tempMoney = userInputValue(13, 4, "Òª³ö×Ê","Íò", 5, 100) * 10000;
+			if(askyn("\033[1;33må¤©ä¸‹å¤§æ—±ï¼Œé¢—ç²’æ— æ”¶ã€‚ä½ è¦ä¸è¦æ•‘æµä¸€ä¸‹ç©·äººï¼Ÿ\033[m", YEA, NA)==YEA){
+				tempMoney = userInputValue(13, 4, "è¦å‡ºèµ„","ä¸‡", 5, 100) * 10000;
 				if (tempMoney < 0) break;
 				if (myInfo->cash < tempMoney){
-					showAt(15, 4, "\033[1;37mÃ»Ç®»¹µ±Ê²Ã´ÉÆÈË¡£\033[m", YEA);
+					showAt(15, 4, "\033[1;37mæ²¡é’±è¿˜å½“ä»€ä¹ˆå–„äººã€‚\033[m", YEA);
 					break;
 				}
 				update_health();
-				if (check_health(1, 15, 4, "ÄãµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+				if (check_health(1, 15, 4, "ä½ çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 					break;
 				move(15, 4);
-				prints("\033[1;37mÄã¸øÇîÈË·¢ÁË%d%sµÄÁ¸Ê³\n"
-				       "    ÄãµÄÉí·¨Ôö¼ÓÁË%dµã£¡\033[m\n", 
+				prints("\033[1;37mä½ ç»™ç©·äººå‘äº†%d%sçš„ç²®é£Ÿ\n"
+				       "    ä½ çš„èº«æ³•å¢åŠ äº†%dç‚¹ï¼\033[m\n", 
 				       tempMoney, MONEY_NAME, tempMoney / 50000);
-				mcLog("¾È¼ÃÔÖÃñ£¬ÂòÁË", tempMoney, "ÔªµÄÁ¸Ê³");
+				mcLog("æ•‘æµç¾æ°‘ï¼Œä¹°äº†", tempMoney, "å…ƒçš„ç²®é£Ÿ");
 				myInfo->health--;
 				myInfo->Actived += tempMoney / 25000;
 				myInfo->cash -= tempMoney;
@@ -4533,35 +4533,35 @@ money_beggar()
 				mcEnv->Treasury += tempMoney;
 				if (tempMoney == 100000 && 
 					(!seek_in_file(BEGGAR, currentuser->userid))) {
-					if(askyn("    ÄãÒª¼ÓÈëØ¤°ïÂğ£¿", YEA, NA) == NA)
+					if(askyn("    ä½ è¦åŠ å…¥ä¸å¸®å—ï¼Ÿ", YEA, NA) == NA)
 						break;
 					if(seek_in_file(ROBUNION, currentuser->userid)) {
-						showAt(17, 4, "ÄãÒÑ¾­ÊÇºÚ°ï³ÉÔ±ÁË£¡\n", NA);
-						if(askyn("    ÄãÒªÍË³öºÚ°ïÂğ£¿", YEA, NA) == NA)
+						showAt(17, 4, "ä½ å·²ç»æ˜¯é»‘å¸®æˆå‘˜äº†ï¼\n", NA);
+						if(askyn("    ä½ è¦é€€å‡ºé»‘å¸®å—ï¼Ÿ", YEA, NA) == NA)
 							break;
 						del_from_file(ROBUNION, currentuser->userid);
-						mcLog("ÍË³öºÚ°ï", 0, "");
-						showAt(19, 4, "ÄãÒÑ¾­ÍË³öÁËºÚ°ï¡£", YEA);
+						mcLog("é€€å‡ºé»‘å¸®", 0, "");
+						showAt(19, 4, "ä½ å·²ç»é€€å‡ºäº†é»‘å¸®ã€‚", YEA);
 					}
 					if(seek_in_file(POLICE, currentuser->userid)) {
-						showAt(17, 4, "ÄãÒÑ¾­ÊÇ¾¯Ô±ÁË£¡    \n", NA);
-						if(askyn("    ÄãÒªÍË³ö¾¯²ì¶ÓÎéÂğ£¿", YEA, NA) == NA)
+						showAt(17, 4, "ä½ å·²ç»æ˜¯è­¦å‘˜äº†ï¼    \n", NA);
+						if(askyn("    ä½ è¦é€€å‡ºè­¦å¯Ÿé˜Ÿä¼å—ï¼Ÿ", YEA, NA) == NA)
 							break;
 						del_from_file(POLICE, currentuser->userid);
 						myInfo->luck = MAX_XY(-100, myInfo->luck - 50);
-						mcLog("ÍË³ö¾¯½ç", 0, "");
-						showAt(19, 4, "ÄãÒÑ¾­²»ÔÙÊÇ¾¯²ìÁË¡£", YEA);
+						mcLog("é€€å‡ºè­¦ç•Œ", 0, "");
+						showAt(19, 4, "ä½ å·²ç»ä¸å†æ˜¯è­¦å¯Ÿäº†ã€‚", YEA);
 					}
 					addtofile(BEGGAR, currentuser->userid);
-					showAt(20, 4, "ÄãÒÑ¾­¼ÓÈëÁËØ¤°ï£¡", NA);
-					sprintf(title, "¡¾Ø¤°ï¡¿%s¼ÓÈëØ¤°ï", currentuser->userid);
-					sprintf(content, "    ´ó¼ÒĞ¡ĞÄ£¬Ëû¿ÉÄÜ»áÇÀÒøĞĞ»òÕßÊ©Õ¹ÎüĞÇ´ó·¨£¡\n");
+					showAt(20, 4, "ä½ å·²ç»åŠ å…¥äº†ä¸å¸®ï¼", NA);
+					sprintf(title, "ã€ä¸å¸®ã€‘%såŠ å…¥ä¸å¸®", currentuser->userid);
+					sprintf(content, "    å¤§å®¶å°å¿ƒï¼Œä»–å¯èƒ½ä¼šæŠ¢é“¶è¡Œæˆ–è€…æ–½å±•å¸æ˜Ÿå¤§æ³•ï¼\n");
 					deliverreport(title, content);
-					mcLog("¼ÓÈëØ¤°ï", 0, "");
+					mcLog("åŠ å…¥ä¸å¸®", 0, "");
 				}
 				pressanykey();
 			}else{
-				showAt(14, 4, "\033[1;32m¸ğÀÊÌ¨£¡ÒªÄÇÃ´¶àÇ®ÓĞÊ²Ã´ÓÃ£¡\033[m", YEA);
+				showAt(14, 4, "\033[1;32mè‘›æœ—å°ï¼è¦é‚£ä¹ˆå¤šé’±æœ‰ä»€ä¹ˆç”¨ï¼\033[m", YEA);
 			}
 			break;
 		case 'q':
@@ -4574,7 +4574,7 @@ money_beggar()
 	return 0;
 }
 
-//---------------------------------  ¹ÉÊĞ  ---------------------------------// 
+//---------------------------------  è‚¡å¸‚  ---------------------------------// 
 
 static int
 userSelectStock(int n, int x, int y)
@@ -4582,7 +4582,7 @@ userSelectStock(int n, int x, int y)
 	int stockid;
 	char buf[8];
 
-	sprintf(genbuf, "ÇëÊäÈë¹ÉÆ±µÄ´úºÅ[0-%d  \033[1;33mENTER\033[m·ÅÆú]:",
+	sprintf(genbuf, "è¯·è¾“å…¥è‚¡ç¥¨çš„ä»£å·[0-%d  \033[1;33mENTER\033[mæ”¾å¼ƒ]:",
 		n - 1);
 	while (1) {
 		move(x, y);
@@ -4597,21 +4597,21 @@ userSelectStock(int n, int x, int y)
 
 static int
 stockAdmin(void *stockMem, int n)
-{				//¹ÜÀí¹ÉÊĞ 
+{				//ç®¡ç†è‚¡å¸‚ 
 	int ch, quit = 0, stockid;
 	struct BoardStock *bs;
 
 	while (!quit) {
-		nomoney_show_stat("Ö¤¼à»á");
+		nomoney_show_stat("è¯ç›‘ä¼š");
 		move(4, 4);
-		prints("ÕâÀïÊÇ¹ÜÀí¹ÉÊĞµÄ»ú¹¹¡£Çë½÷É÷²Ù×÷£¬¶Ô¹ã´ó¹ÉÃñ¸ºÔğ¡£");
-		showAt(6, 0, "        1. ¹ÉÆ±ÉÏÊĞ        2. ¿ªÆô/¹Ø±Õ¹ÉÊĞ\n"
-		             "        3. ¹ÉÆ±ÍËÊĞ        4. ÔİÍ£/»Ö¸´¹ÉÆ± Q. ÍË³ö\n\n"
-		             "    ÇëÑ¡Ôñ²Ù×÷´úºÅ: ", NA);
+		prints("è¿™é‡Œæ˜¯ç®¡ç†è‚¡å¸‚çš„æœºæ„ã€‚è¯·è°¨æ…æ“ä½œï¼Œå¯¹å¹¿å¤§è‚¡æ°‘è´Ÿè´£ã€‚");
+		showAt(6, 0, "        1. è‚¡ç¥¨ä¸Šå¸‚        2. å¼€å¯/å…³é—­è‚¡å¸‚\n"
+		             "        3. è‚¡ç¥¨é€€å¸‚        4. æš‚åœ/æ¢å¤è‚¡ç¥¨ Q. é€€å‡º\n\n"
+		             "    è¯·é€‰æ‹©æ“ä½œä»£å·: ", NA);
 		ch = igetkey();
 		update_health();
 		if (check_health
-		    (1, 12, 4, "²»ÒªÌ«ĞÁ¿à£¬ºÈ±­¿§·ÈĞªÒ»»á°É£¡", YEA))
+		    (1, 12, 4, "ä¸è¦å¤ªè¾›è‹¦ï¼Œå–æ¯å’–å•¡æ­‡ä¸€ä¼šå§ï¼", YEA))
 			continue;
 		switch (ch) {
 		case '1':
@@ -4621,34 +4621,34 @@ stockAdmin(void *stockMem, int n)
 			break;
 		case '2':
 			if (!mcEnv->stockOpen)
-				sprintf(genbuf, "%s", "È·¶¨Òª¿ªÆô¹ÉÊĞÂğ");
+				sprintf(genbuf, "%s", "ç¡®å®šè¦å¼€å¯è‚¡å¸‚å—");
 			else
-				sprintf(genbuf, "%s", "È·¶¨Òª¹Ø±Õ¹ÉÊĞÂğ");
+				sprintf(genbuf, "%s", "ç¡®å®šè¦å…³é—­è‚¡å¸‚å—");
 			move(10, 4);
 			if (askyn(genbuf, NA, NA) == NA)
 				break;
 			mcEnv->stockOpen = !mcEnv->stockOpen;
-			mcLog(mcEnv->stockOpen?"¹Ø±Õ¹ÉÊĞ":"¿ªÆô¹ÉÊĞ", 0, "");
+			mcLog(mcEnv->stockOpen?"å…³é—­è‚¡å¸‚":"å¼€å¯è‚¡å¸‚", 0, "");
 			update_health();
 			myInfo->health--;
 			myInfo->Actived++;
-			showAt(11, 4, "²Ù×÷Íê³É¡£", YEA);
+			showAt(11, 4, "æ“ä½œå®Œæˆã€‚", YEA);
 			break;
 		case '3':
 			if ((stockid = userSelectStock(n, 10, 4)) == -1)
 				break;
 			bs = stockMem + stockid * sizeof (struct BoardStock);
 			sprintf(genbuf,
-				"\033[5;31m¾¯¸æ£º\033[0mÈ·¶¨Òª½«¹ÉÆ± %s ÍËÊĞÃ´",
+				"\033[5;31mè­¦å‘Šï¼š\033[0mç¡®å®šè¦å°†è‚¡ç¥¨ %s é€€å¸‚ä¹ˆ",
 				bs->boardname);
 			move(11, 4);
 			if (askyn(genbuf, NA, NA) == YEA) {
-				bs->timeStamp = 0;	//¹ÉÆ±·ÏÆú±êÖ¾ 
+				bs->timeStamp = 0;	//è‚¡ç¥¨åºŸå¼ƒæ ‡å¿— 
 				bs->status = 3;
 				deleteList(stockid);
-				showAt(12, 4, "²Ù×÷Íê³É¡£", YEA);
+				showAt(12, 4, "æ“ä½œå®Œæˆã€‚", YEA);
 			}
-			mcLog("¹ÉÆ±ÍËÊĞ", 0, bs->boardname);
+			mcLog("è‚¡ç¥¨é€€å¸‚", 0, bs->boardname);
 			update_health();
 			myInfo->health--;
 			myInfo->Actived++;
@@ -4657,15 +4657,15 @@ stockAdmin(void *stockMem, int n)
 			if ((stockid = userSelectStock(n, 10, 4)) == -1)
 				break;
 			bs = stockMem + stockid * sizeof (struct BoardStock);
-			sprintf(genbuf, "È·¶¨Òª\033[1;32m%s\033[0m¹ÉÆ± %s Âğ",
-				(bs->status == 3) ? "»Ö¸´" : "ÔİÍ£",
+			sprintf(genbuf, "ç¡®å®šè¦\033[1;32m%s\033[0mè‚¡ç¥¨ %s å—",
+				(bs->status == 3) ? "æ¢å¤" : "æš‚åœ",
 				bs->boardname);
 			move(11, 4);
 			if (askyn(genbuf, NA, NA) == YEA) {
-				mcLog((bs->status == 3) ? "»Ö¸´¹ÉÊĞ":"ÔİÍ£¹ÉÊĞ",
+				mcLog((bs->status == 3) ? "æ¢å¤è‚¡å¸‚":"æš‚åœè‚¡å¸‚",
 						0, bs->boardname);
 				bs->status = (bs->status == 3) ? 0 : 3;
-				showAt(12, 4, "²Ù×÷Íê³É¡£", YEA);
+				showAt(12, 4, "æ“ä½œå®Œæˆã€‚", YEA);
 			}
 			update_health();
 			myInfo->health--;
@@ -4682,7 +4682,7 @@ stockAdmin(void *stockMem, int n)
 
 static int
 trendInfo(void *stockMem, int n)
-{				//ÏÔÊ¾´óÅÌ×ßÊÆ 
+{				//æ˜¾ç¤ºå¤§ç›˜èµ°åŠ¿ 
 	int i, yeste, today, change, stockid;
 	char buf[STRLEN];
 	struct BoardStock *bs;
@@ -4690,23 +4690,23 @@ trendInfo(void *stockMem, int n)
 	struct tm *thist = localtime(&currTime);
 
 	today = thist->tm_wday;
-	yeste = (today <= 1) ? 6 : (today - 1);	//ÖÜÈÕĞİÊĞ, ¹ÊÖÜÒ»µÄ×òÈÕËãÖÜÁù 
+	yeste = (today <= 1) ? 6 : (today - 1);	//å‘¨æ—¥ä¼‘å¸‚, æ•…å‘¨ä¸€çš„æ˜¨æ—¥ç®—å‘¨å…­ 
 	change = mcEnv->stockPoint[today] - mcEnv->stockPoint[yeste];
-	nomoney_show_stat("¼´Ê±µç×Ó¹«¸æÅÆ");
-	sprintf(buf, "µ±Ç°Ö¸Êı: %d        %s: %dµã", mcEnv->stockPoint[today],
-		change > 0 ? "ÕÇ" : "µø", abs(change));
+	nomoney_show_stat("å³æ—¶ç”µå­å…¬å‘Šç‰Œ");
+	sprintf(buf, "å½“å‰æŒ‡æ•°: %d        %s: %dç‚¹", mcEnv->stockPoint[today],
+		change > 0 ? "æ¶¨" : "è·Œ", abs(change));
 	showAt(4, 4, buf, NA);
 	showAt(6, 0,
-	       "                  ÖÜÒ»\t  ÖÜ¶ş\t  ÖÜÈı\t  ÖÜËÄ\t  ÖÜÎå\t  ÖÜÁù\n\n"
-	       "    \033[1;36m´óÅÌ×ßÊÆ\033[0m    ", NA);
-	showAt(11, 0, "    \033[1;36m  ³É½»ÊÖ\033[0m    ", NA);
+	       "                  å‘¨ä¸€\t  å‘¨äºŒ\t  å‘¨ä¸‰\t  å‘¨å››\t  å‘¨äº”\t  å‘¨å…­\n\n"
+	       "    \033[1;36må¤§ç›˜èµ°åŠ¿\033[0m    ", NA);
+	showAt(11, 0, "    \033[1;36m  æˆäº¤æ‰‹\033[0m    ", NA);
 	move(8, 16);
 	for (i = 1; i < 7; i++)
 		prints("%6d\t", mcEnv->stockPoint[i]);
 	move(11, 16);
 	for (i = 1; i < 7; i++)
 		prints("%6d\t", mcEnv->tradeNum[i] / 100);
-	showAt(14, 0, "    \033[1;33mÒ»ÖÜÊÕÅÌ\033[0m    ", NA);
+	showAt(14, 0, "    \033[1;33mä¸€å‘¨æ”¶ç›˜\033[0m    ", NA);
 	while (1) {
 		if ((stockid = userSelectStock(n, 20, 4)) == -1)
 			break;
@@ -4723,8 +4723,8 @@ trendInfo(void *stockMem, int n)
 
 static int
 tryPutStock(void *stockMem, int n, struct BoardStock *new_bs)
-{				//ÊÔÍ¼½«Ò»Ö§ĞÂ¹ÉÆ±¼ÓÈë¿ÕÎ»£¬³É¹¦·µ»ØÏÂ±êÖµ 
-//Èô¹ÉÆ±ÒÑ´æÔÚ»òÃ»ÓĞ¿ÕÎ», ·µ»Ø-1 
+{				//è¯•å›¾å°†ä¸€æ”¯æ–°è‚¡ç¥¨åŠ å…¥ç©ºä½ï¼ŒæˆåŠŸè¿”å›ä¸‹æ ‡å€¼ 
+//è‹¥è‚¡ç¥¨å·²å­˜åœ¨æˆ–æ²¡æœ‰ç©ºä½, è¿”å›-1 
 	int i, slot = -1;
 	struct BoardStock *bs;
 
@@ -4732,7 +4732,7 @@ tryPutStock(void *stockMem, int n, struct BoardStock *new_bs)
 		bs = stockMem + i * sizeof (struct BoardStock);
 		if (!strcmp(bs->boardname, new_bs->boardname) && bs->timeStamp)
 			return -1;
-		if (bs->timeStamp == 0 && slot == -1)	//·Åµ½µÚÒ»¸ö¿ÕÎ» 
+		if (bs->timeStamp == 0 && slot == -1)	//æ”¾åˆ°ç¬¬ä¸€ä¸ªç©ºä½ 
 			slot = i;
 	}
 	if (slot >= 0) {
@@ -4744,7 +4744,7 @@ tryPutStock(void *stockMem, int n, struct BoardStock *new_bs)
 
 static int
 newStock(void *stockMem, int n)
-{				//¹ÉÆ±ÉÏÊĞ 
+{				//è‚¡ç¥¨ä¸Šå¸‚ 
 	int i, money, num;
 	float price;
 	char boardname[24], buf[256], title[STRLEN];
@@ -4753,19 +4753,19 @@ newStock(void *stockMem, int n)
 
 	make_blist_full();
 	move(10, 4);
-	namecomplete("ÇëÊäÈë½«ÒªÉÏÊĞµÄÌÖÂÛÇø: ", boardname);
+	namecomplete("è¯·è¾“å…¥å°†è¦ä¸Šå¸‚çš„è®¨è®ºåŒº: ", boardname);
 	FreeNameList();
 	if (boardname[0] == '\0') {
-		showAt(11, 4, "´íÎóµÄÌÖÂÛÇøÃû³Æ...", YEA);
+		showAt(11, 4, "é”™è¯¯çš„è®¨è®ºåŒºåç§°...", YEA);
 		return 0;
 	}
 	bp = getbcache(boardname);
 	if (bp == NULL) {
-		showAt(11, 4, "´íÎóµÄÌÖÂÛÇøÃû³Æ...", YEA);
+		showAt(11, 4, "é”™è¯¯çš„è®¨è®ºåŒºåç§°...", YEA);
 		return 0;
 	}
 	while (1) {
-		getdata(11, 4, "ÇëÊäÈëÊĞÖµ[µ¥Î»:Ç§Íò, [1-10]]:", genbuf, 4,
+		getdata(11, 4, "è¯·è¾“å…¥å¸‚å€¼[å•ä½:åƒä¸‡, [1-10]]:", genbuf, 4,
 			DOECHO, YEA);
 		money = atoi(genbuf);
 		if (money >= 1 && money <= 10)
@@ -4774,14 +4774,14 @@ newStock(void *stockMem, int n)
 	price = bp->score / 1000.0;
 	money *= 10000000;
 	num = money / price;
-	sprintf(buf, "    ¸ÃÌÖÂÛÇø½«·¢ĞĞ %d %sµÄ¹ÉÆ±¡£\n"
-		"    ¹²·¢ĞĞ %d ¹É, Ã¿¹É¼Û¸ñ %.2f %s¡£\n", money, MONEY_NAME, num,
+	sprintf(buf, "    è¯¥è®¨è®ºåŒºå°†å‘è¡Œ %d %sçš„è‚¡ç¥¨ã€‚\n"
+		"    å…±å‘è¡Œ %d è‚¡, æ¯è‚¡ä»·æ ¼ %.2f %sã€‚\n", money, MONEY_NAME, num,
 		price, MONEY_NAME);
 	showAt(12, 0, buf, NA);
 	move(15, 4);
-	if (askyn("È·¶¨·¢ĞĞÂğ", NA, NA) == NA)
+	if (askyn("ç¡®å®šå‘è¡Œå—", NA, NA) == NA)
 		return 0;
-//³õÊ¼»¯ 
+//åˆå§‹åŒ– 
 	bzero(&bs, sizeof (struct BoardStock));
 	strcpy(bs.boardname, boardname);
 	bs.totalStockNum = num;
@@ -4796,17 +4796,17 @@ newStock(void *stockMem, int n)
 	if (tryPutStock(stockMem, n, &bs) == -1)
 		append_record(DIR_STOCK "stock", &bs,
 			      sizeof (struct BoardStock));
-	sprintf(title, "¡¾¹ÉÊĞ¡¿%s°æ½ñÈÕÉÏÊĞ", boardname);
+	sprintf(title, "ã€è‚¡å¸‚ã€‘%sç‰ˆä»Šæ—¥ä¸Šå¸‚", boardname);
 	deliverreport(title, buf);
-	showAt(16, 4, "²Ù×÷Íê³É¡£", YEA);
-	mcLog("¹ÉÆ±ÉÏÊĞ£¬ÊĞÖµ", money, boardname);
-	mcLog("¹ÉÆ±ÉÏÊĞ£¬Ã¿¹É", price, boardname);
+	showAt(16, 4, "æ“ä½œå®Œæˆã€‚", YEA);
+	mcLog("è‚¡ç¥¨ä¸Šå¸‚ï¼Œå¸‚å€¼", money, boardname);
+	mcLog("è‚¡ç¥¨ä¸Šå¸‚ï¼Œæ¯è‚¡", price, boardname);
 	return 1;
 }
 
 static void
 deleteList(short stockid)
-{				//É¾³ıÒ»Ö§¹ÉÆ±µÄ±¨¼Û¶ÓÁĞ 
+{				//åˆ é™¤ä¸€æ”¯è‚¡ç¥¨çš„æŠ¥ä»·é˜Ÿåˆ— 
 	char listpath[256];
 	sprintf(listpath, "%s%d.sell", DIR_STOCK, stockid);
 	unlink(listpath);
@@ -4824,21 +4824,21 @@ stockNews(struct BoardStock *bs)
 	if (n < 20) {
 		bs->status = 3;
 		sprintf(newsbuf,
-			"¹ÉÆ±%sÒò¶ñÒâ²Ù×İ¹À¼Û±»Ö¤¼à»áÀÕÁîÍ£Ö¹±¾ÖÜ½»Ò×¡£\n",
+			"è‚¡ç¥¨%så› æ¶æ„æ“çºµä¼°ä»·è¢«è¯ç›‘ä¼šå‹’ä»¤åœæ­¢æœ¬å‘¨äº¤æ˜“ã€‚\n",
 			bs->boardname);
 	} else if (n < 30) {
 		rate = random() % 6 + 5;
 		bs->boardscore *= (1 + rate / 100.0);
-		sprintf(newsbuf, "¹ÉÆ±%s½ñÈÕÔÚÀûºÃÏûÏ¢´Ì¼¤ÏÂ¹É¼ÛÓĞÍûÉÏÑï%d%%¡£\n",
+		sprintf(newsbuf, "è‚¡ç¥¨%sä»Šæ—¥åœ¨åˆ©å¥½æ¶ˆæ¯åˆºæ¿€ä¸‹è‚¡ä»·æœ‰æœ›ä¸Šæ‰¬%d%%ã€‚\n",
 			bs->boardname, rate);
 	} else if (n < 50) {
 		rate = random() % 6 + 5;
 		bs->boardscore *= (1 - rate / 100.0);
-		sprintf(newsbuf, "¹ÉÆ±%s¾İ´«Ó¯Àû±¯¹Û£¬ÓĞ·ÖÎöÖ¸¹É¼Û½«ÏÂ´ì%d%%¡£\n",
+		sprintf(newsbuf, "è‚¡ç¥¨%sæ®ä¼ ç›ˆåˆ©æ‚²è§‚ï¼Œæœ‰åˆ†ææŒ‡è‚¡ä»·å°†ä¸‹æŒ«%d%%ã€‚\n",
 			bs->boardname, rate);
 	}
 	if (n < 50) {
-		sprintf(titlebuf, "¡¾¹ÉÊĞ¡¿%s¹ÉÊĞ×îĞÂÏûÏ¢", CENTER_NAME);
+		sprintf(titlebuf, "ã€è‚¡å¸‚ã€‘%sè‚¡å¸‚æœ€æ–°æ¶ˆæ¯", CENTER_NAME);
 		deliverreport(titlebuf, newsbuf);
 		mcLog(newsbuf, 0, "");
 	}
@@ -4846,7 +4846,7 @@ stockNews(struct BoardStock *bs)
 
 static void
 UpdateBSStatus(struct BoardStock *bs, short today, int newday, int stockid)
-{				//¸üĞÂÒ»Ö§¹ÉÆ±µÄ×´Ì¬ 
+{				//æ›´æ–°ä¸€æ”¯è‚¡ç¥¨çš„çŠ¶æ€ 
 
 	int yeste = (today <= 1) ? 6 : (today - 1);
 	float delta = bs->todayPrice[3] / bs->weekPrice[yeste];
@@ -4856,11 +4856,11 @@ UpdateBSStatus(struct BoardStock *bs, short today, int newday, int stockid)
 	if (bs->status == 3)
 		return;
 	if (delta >= 1.1)
-		bs->status = 1;	//ÕÇÍ£ 
+		bs->status = 1;	//æ¶¨åœ 
 	else if (delta <= 0.9)
-		bs->status = 2;	//µøÍ£ 
+		bs->status = 2;	//è·Œåœ 
 	else
-		bs->status = 0;	//»Ö¸´Õı³£ 
+		bs->status = 0;	//æ¢å¤æ­£å¸¸ 
 	if (newday) {
 		deleteList(stockid);
 		bs->tradeNum = 0;
@@ -4875,7 +4875,7 @@ UpdateBSStatus(struct BoardStock *bs, short today, int newday, int stockid)
 			    (bp->score + bs->boardscore * 29) / 30.0;
 			stockNews(bs);
 		} else {
-			sprintf(buf, "Ã»ÓĞÕÒµ½%s°æÊı¾İ£¬ÎŞ·¨¸üĞÂ¹ÉÆ±", bs->boardname);
+			sprintf(buf, "æ²¡æœ‰æ‰¾åˆ°%sç‰ˆæ•°æ®ï¼Œæ— æ³•æ›´æ–°è‚¡ç¥¨", bs->boardname);
 			deliverreport(buf, "");
 		}
 	}
@@ -4883,7 +4883,7 @@ UpdateBSStatus(struct BoardStock *bs, short today, int newday, int stockid)
 
 static int
 updateStockEnv(void *stockMem, int n, int flag)
-{				//¸üĞÂ¹ÉÊĞÍ³¼ÆĞÅÏ¢ 
+{				//æ›´æ–°è‚¡å¸‚ç»Ÿè®¡ä¿¡æ¯ 
 
 	int i, hour, newday = 0, totalTradeNum = 0;
 	float megaStockNum = 0, megaTotalValue = 0, avgPrice;
@@ -4891,40 +4891,40 @@ updateStockEnv(void *stockMem, int n, int flag)
 	struct tm thist, lastt;
 	time_t currTime = time(NULL);
 
-	if (currTime < mcEnv->lastUpdateStock + 60)	//²»ÓÃÆµ·±¸üĞÂ 
+	if (currTime < mcEnv->lastUpdateStock + 60)	//ä¸ç”¨é¢‘ç¹æ›´æ–° 
 		return 0;
 	localtime_r(&currTime, &thist);
 	hour = thist.tm_hour;
 	mcEnv->stockTime = (hour >= 9 && hour < 22) && !(hour >= 13
 							 && hour < 15)
 	    && thist.tm_wday;
-	if (!mcEnv->stockTime)	//ĞİÊĞ×´Ì¬ÏÂ²»¸üĞÂ 
+	if (!mcEnv->stockTime)	//ä¼‘å¸‚çŠ¶æ€ä¸‹ä¸æ›´æ–° 
 		return 0;
 	localtime_r(&mcEnv->lastUpdateStock, &lastt);
 	mcEnv->lastUpdateStock = currTime;
-	if (thist.tm_wday != lastt.tm_wday || flag)	//×Ô¶¯É¾³ı×òÈÕ½»Ò×µ¥ 
+	if (thist.tm_wday != lastt.tm_wday || flag)	//è‡ªåŠ¨åˆ é™¤æ˜¨æ—¥äº¤æ˜“å• 
 		newday = 1;
 	for (i = 0; i < n; i++) {
 		bs = stockMem + i * sizeof (struct BoardStock);
-		if (!bs->timeStamp)	//ÎŞĞ§¹ÉÆ± 
+		if (!bs->timeStamp)	//æ— æ•ˆè‚¡ç¥¨ 
 			continue;
 		megaStockNum += bs->totalStockNum / 1000000.0;
 		megaTotalValue += megaStockNum * bs->todayPrice[3];
-		UpdateBSStatus(bs, thist.tm_wday, newday, i);	//¸üĞÂ¹ÉÆ±×´Ì¬ 
+		UpdateBSStatus(bs, thist.tm_wday, newday, i);	//æ›´æ–°è‚¡ç¥¨çŠ¶æ€ 
 		totalTradeNum += bs->tradeNum;
 	}
-// ¸üĞÂ¹ÉÊĞÖ¸Êı 
+// æ›´æ–°è‚¡å¸‚æŒ‡æ•° 
 	avgPrice = megaTotalValue / megaStockNum;
 //	mcEnv->stockPoint[thist.tm_wday] = avgPrice * n;
 	mcEnv->stockPoint[thist.tm_wday] = bbsinfo.utmpshm->mc.ave_score;
-// ¸üĞÂ³É½»Á¿ 
+// æ›´æ–°æˆäº¤é‡ 
 	mcEnv->tradeNum[thist.tm_wday] = totalTradeNum;
 	return 0;
 }
 
 static void
 showTradeInfo(void *stockMem, int n)
-{				//ÏÔÊ¾Ò»Ö§¹ÉÆ±µÄµ±Ç°½»Ò×ĞÅÏ¢ 
+{				//æ˜¾ç¤ºä¸€æ”¯è‚¡ç¥¨çš„å½“å‰äº¤æ˜“ä¿¡æ¯ 
 	int i, j, m, stockid, col, line;
 	int buyerNum = 0, sellerNum = 0;
 	size_t filesize;
@@ -4933,17 +4933,17 @@ showTradeInfo(void *stockMem, int n)
 	struct BoardStock *bs;
 	struct TradeRecord *tr;
 
-	money_show_stat("½»Ò×ĞÅÏ¢ÖĞĞÄ");
-	showAt(4, 4, "ÕâÀï¿ÉÒÔ²éÑ¯¹ÉÆ±µÄµ±Ç°±¨¼ÛĞÅÏ¢¡£", NA);
+	money_show_stat("äº¤æ˜“ä¿¡æ¯ä¸­å¿ƒ");
+	showAt(4, 4, "è¿™é‡Œå¯ä»¥æŸ¥è¯¢è‚¡ç¥¨çš„å½“å‰æŠ¥ä»·ä¿¡æ¯ã€‚", NA);
 	if ((stockid = userSelectStock(n, 6, 4)) == -1)
 		return;
 	bs = stockMem + stockid * sizeof (struct BoardStock);
-	sprintf(genbuf, "È·¶¨Òª²éÑ¯¹ÉÆ± %s µÄ½»Ò×ĞÅÏ¢Ã´", bs->boardname);
+	sprintf(genbuf, "ç¡®å®šè¦æŸ¥è¯¢è‚¡ç¥¨ %s çš„äº¤æ˜“ä¿¡æ¯ä¹ˆ", bs->boardname);
 	move(7, 4);
 	if (askyn(genbuf, NA, NA) == NA)
 		return;
-	showAt(9, 0, "    ²éÑ¯½á¹ûÈçÏÂ[Ç°10Ìõ] £º\n"
-	       "    [ĞòºÅ  ÂòÈë±¨¼Û    Óà½»Ò×Á¿]  ========  [ĞòºÅ  Âô³ö±¨¼Û    Óà½»Ò×Á¿]",
+	showAt(9, 0, "    æŸ¥è¯¢ç»“æœå¦‚ä¸‹[å‰10æ¡] ï¼š\n"
+	       "    [åºå·  ä¹°å…¥æŠ¥ä»·    ä½™äº¤æ˜“é‡]  ========  [åºå·  å–å‡ºæŠ¥ä»·    ä½™äº¤æ˜“é‡]",
 	       NA);
 	sprintf(listpath[0], "%s%d.buy", DIR_STOCK, stockid);
 	sprintf(listpath[1], "%s%d.sell", DIR_STOCK, stockid);
@@ -4951,14 +4951,14 @@ showTradeInfo(void *stockMem, int n)
 		col = (i == 0) ? 5 : 45;
 		m = get_num_records(listpath[i], sizeof (struct TradeRecord));
 		if (m <= 0) {
-			showAt(11, col, "Ã»ÓĞ½»Ò×±¨¼Û¡£", NA);
+			showAt(11, col, "æ²¡æœ‰äº¤æ˜“æŠ¥ä»·ã€‚", NA);
 			continue;
 		}
 		filesize = sizeof (struct TradeRecord) * m;
 		listMem = loadData(listpath[i], buffer, filesize);
 		if (listMem == (void *) -1)
 			continue;
-		for (j = 0, line = 11; j < m && j < 10; j++) {	//½öÏÔÊ¾Ç°10 
+		for (j = 0, line = 11; j < m && j < 10; j++) {	//ä»…æ˜¾ç¤ºå‰10 
 			tr = listMem + j * sizeof (struct TradeRecord);
 			if (tr->num <= 0)
 				continue;
@@ -4972,37 +4972,37 @@ showTradeInfo(void *stockMem, int n)
 		}
 		saveData(listMem, filesize);
 	}
-	bs->buyerNum = buyerNum;	//Ë³±ãÍ³¼ÆÂòÂô¼ÒÊı, µ«²»×¼È· 
-	bs->sellerNum = sellerNum;	//ÒòÎªÖ»scanÁËÇ°10¸ö¼ÇÂ¼ 
+	bs->buyerNum = buyerNum;	//é¡ºä¾¿ç»Ÿè®¡ä¹°å–å®¶æ•°, ä½†ä¸å‡†ç¡® 
+	bs->sellerNum = sellerNum;	//å› ä¸ºåªscanäº†å‰10ä¸ªè®°å½• 
 	sleep(1);
 	pressanykey();
 }
 
 static void
 showStockDetail(struct BoardStock *bs)
-{				//ÏÔÊ¾Ò»Ö§¹ÉÆ±µÄÏêÏ¸ĞÅÏ¢ 
+{				//æ˜¾ç¤ºä¸€æ”¯è‚¡ç¥¨çš„è¯¦ç»†ä¿¡æ¯ 
 	char strTime[16];
 	struct tm *timeStamp = localtime(&(bs->timeStamp));
-	char *status[] = { "\033[1;37mÕı³£\033[0m", "\033[1;31mÕÇÍ£\033[0m",
-		"\033[1;32mµøÍ£\033[0m", "\033[1;34mÔİÍ£\033[0m"
+	char *status[] = { "\033[1;37mæ­£å¸¸\033[0m", "\033[1;31mæ¶¨åœ\033[0m",
+		"\033[1;32mè·Œåœ\033[0m", "\033[1;34mæš‚åœ\033[0m"
 	};
 
 	sprintf(strTime, "%4d-%2d-%2d", timeStamp->tm_year + 1900,
 		timeStamp->tm_mon + 1, timeStamp->tm_mday);
-	money_show_stat("½»Ò×´óÌü");
+	money_show_stat("äº¤æ˜“å¤§å…");
 	move(4, 4);
-	prints("ÒÔÏÂÊÇ¹ÉÆ± %s µÄÏêÏ¸ĞÅÏ¢:", bs->boardname);
+	prints("ä»¥ä¸‹æ˜¯è‚¡ç¥¨ %s çš„è¯¦ç»†ä¿¡æ¯:", bs->boardname);
 	move(6, 0);
-	prints("      ÉÏÊĞÈÕÆÚ: %10s\t  ·¢ĞĞÁ¿: %10d\n"
-	       "      ÏµÍ³¿Ø¹É: %10d\t  É¢»§Êı: %10d\n"
-	       "      µ±Ç°Âô¼Ò: %10d\tµ±Ç°Âò¼Ò: %10d\n"
-	       "        ½»Ò×Á¿: %10d\t    ×´Ì¬:   %s\n",
+	prints("      ä¸Šå¸‚æ—¥æœŸ: %10s\t  å‘è¡Œé‡: %10d\n"
+	       "      ç³»ç»Ÿæ§è‚¡: %10d\t  æ•£æˆ·æ•°: %10d\n"
+	       "      å½“å‰å–å®¶: %10d\tå½“å‰ä¹°å®¶: %10d\n"
+	       "        äº¤æ˜“é‡: %10d\t    çŠ¶æ€:   %s\n",
 	       strTime, bs->totalStockNum, bs->remainNum,
 	       bs->holderNum, bs->sellerNum, bs->buyerNum, bs->tradeNum,
 	       status[bs->status]);
 	sprintf(genbuf,
-		"       ½ñÈÕ¿ªÅÌ: %7.2f\t×î¸ß: %7.2f\t×îµÍ: %7.2f\tÆ½¾ù: %7.2f\n"
-		"       ÀúÊ·×î¸ß: %7.2f\t×îµÍ: %7.2f\n",
+		"       ä»Šæ—¥å¼€ç›˜: %7.2f\tæœ€é«˜: %7.2f\tæœ€ä½: %7.2f\tå¹³å‡: %7.2f\n"
+		"       å†å²æœ€é«˜: %7.2f\tæœ€ä½: %7.2f\n",
 		bs->todayPrice[0], bs->todayPrice[1], bs->todayPrice[2],
 		bs->todayPrice[3], bs->high, bs->low);
 	move(11, 0);
@@ -5012,9 +5012,9 @@ showStockDetail(struct BoardStock *bs)
 static int
 getMyStock(struct mcUserInfo *mcuInfo, int stockid)
 {
-//°´¸ø¶¨µÄstockidËÑË÷Ò»Ö§¹ÉÆ± 
-//Èç¹ûÃ»ÓĞ¸Ã¹ÉÆ±, ÄÇÃ´ÕÒµ½Ò»¸ö¿ÕÎ», ³õÊ¼»¯ 
-//·µ»ØÖµÊÇ¹ÉÆ±µÄÎ»ÖÃÏÂ±ê, Èç¹ûÒÑ¾­ÂúÁË, ÄÇÃ´·µ»Ø -1 
+//æŒ‰ç»™å®šçš„stockidæœç´¢ä¸€æ”¯è‚¡ç¥¨ 
+//å¦‚æœæ²¡æœ‰è¯¥è‚¡ç¥¨, é‚£ä¹ˆæ‰¾åˆ°ä¸€ä¸ªç©ºä½, åˆå§‹åŒ– 
+//è¿”å›å€¼æ˜¯è‚¡ç¥¨çš„ä½ç½®ä¸‹æ ‡, å¦‚æœå·²ç»æ»¡äº†, é‚£ä¹ˆè¿”å› -1 
 	int i, slot = -1;
 
 	for (i = 0; i < STOCK_NUM; i++) {
@@ -5032,7 +5032,7 @@ getMyStock(struct mcUserInfo *mcuInfo, int stockid)
 
 static void
 newRecord(struct BoardStock *bs, int tradeNum, float tradePrice, int tradeType)
-{				//¸üĞÂÒ»Ö§¹ÉÆ±µÄÀúÊ·¼ÇÂ¼ 
+{				//æ›´æ–°ä¸€æ”¯è‚¡ç¥¨çš„å†å²è®°å½• 
 	time_t currTime = time(NULL);
 	struct tm *thist = localtime(&currTime);
 
@@ -5040,9 +5040,9 @@ newRecord(struct BoardStock *bs, int tradeNum, float tradePrice, int tradeType)
 		return;
 	bs->high = MAX_XY(tradePrice, bs->high);
 	bs->low = MIN_XY(tradePrice, bs->low);
-	if (bs->todayPrice[0] == 0)	//Ã¿ÈÕ¿ªÅÌ¼Û 
+	if (bs->todayPrice[0] == 0)	//æ¯æ—¥å¼€ç›˜ä»· 
 		bs->todayPrice[0] = tradePrice;
-	bs->todayPrice[1] = MAX_XY(tradePrice, bs->todayPrice[1]);	//Ã¿ÈÕ×î¸ß¼Û 
+	bs->todayPrice[1] = MAX_XY(tradePrice, bs->todayPrice[1]);	//æ¯æ—¥æœ€é«˜ä»· 
 	bs->todayPrice[2] =
 	    MIN_XY(tradePrice, (bs->todayPrice[2] == 0) ? 999 : bs->todayPrice[2]);
 	bs->todayPrice[3] =
@@ -5054,7 +5054,7 @@ newRecord(struct BoardStock *bs, int tradeNum, float tradePrice, int tradeType)
 
 static int
 addToWaitingList(struct TradeRecord *mytr, int stockid)
-{				//½«Ò»¸ö´ı½»Ò×µ¥¼ÓÈë¶ÓÁĞ 
+{				//å°†ä¸€ä¸ªå¾…äº¤æ˜“å•åŠ å…¥é˜Ÿåˆ— 
 	int i, n, slot = -1;
 	char filepath[256];
 	void *listMem, *buffer = NULL;
@@ -5067,7 +5067,7 @@ addToWaitingList(struct TradeRecord *mytr, int stockid)
 	n = get_num_records(filepath, sizeof (struct TradeRecord));
 	if (n > 128)		//filesize <= 4k 
 		return 0;
-	if (n <= 0) {		//Ö±½Óappend_record 
+	if (n <= 0) {		//ç›´æ¥append_record 
 		append_record(filepath, mytr, sizeof (struct TradeRecord));
 		return 1;
 	}
@@ -5080,10 +5080,10 @@ addToWaitingList(struct TradeRecord *mytr, int stockid)
 			slot = i;
 			break;
 		}
-		if (slot == -1 && tr->num <= 0)	//ÕÒµ½µÚÒ»¸öÎŞĞ§µÄ½»Ò×ÇëÇó 
+		if (slot == -1 && tr->num <= 0)	//æ‰¾åˆ°ç¬¬ä¸€ä¸ªæ— æ•ˆçš„äº¤æ˜“è¯·æ±‚ 
 			slot = i;
 	}
-	if (slot >= 0) {	//Ìæ»» 
+	if (slot >= 0) {	//æ›¿æ¢ 
 		tr = listMem + slot * sizeof (struct TradeRecord);
 		memcpy(tr, mytr, sizeof (struct TradeRecord));
 		saveData(listMem, sizeof (struct TradeRecord) * n);
@@ -5098,64 +5098,64 @@ static int
 tradeArithmetic(struct BoardStock *bs, struct TradeRecord *trbuy,
 		struct TradeRecord *trsell, struct mcUserInfo *buyer,
 		struct mcUserInfo *seller)
-{				//¹ÉÆ±½»Ò×µÄºËĞÄº¯Êı 
+{				//è‚¡ç¥¨äº¤æ˜“çš„æ ¸å¿ƒå‡½æ•° 
 	int idx, slot, iCanBuyNum, tradeNum, tradeMoney;
 
 	if (buyer->cash < trsell->price || trbuy->price < trsell->price)
-		return 0;	//Ã»Ç®Âò»ò¿ª¼Û²»¹» 
+		return 0;	//æ²¡é’±ä¹°æˆ–å¼€ä»·ä¸å¤Ÿ 
 	idx = getMyStock(seller, trsell->stockid);
-	if (idx == -1)		//Âô·½ÒÑ¾­Ã»ÓĞÕâÖ§¹ÉÆ±ÁË 
+	if (idx == -1)		//å–æ–¹å·²ç»æ²¡æœ‰è¿™æ”¯è‚¡ç¥¨äº† 
 		return 0;
 	tradeNum = MIN_XY(trbuy->num, trsell->num);
 	iCanBuyNum = buyer->cash / trsell->price;
 	tradeNum = MIN_XY(tradeNum, iCanBuyNum);
 	tradeNum = MIN_XY(tradeNum, seller->stock[idx].num);
-	if (tradeNum <= 0)	//ÉÏÃæÈ·¶¨×îÖÕË«·½¿ÉÒÔ½»Ò×µÄÊıÁ¿ 
+	if (tradeNum <= 0)	//ä¸Šé¢ç¡®å®šæœ€ç»ˆåŒæ–¹å¯ä»¥äº¤æ˜“çš„æ•°é‡ 
 		return 0;
 	tradeMoney = tradeNum * trsell->price;
 	if ((slot = getMyStock(buyer, trbuy->stockid)) == -1)
 		return 0;
-	buyer->cash -= tradeMoney;	//Âò·½¿ÛÇ® 
-	seller->stock[idx].num -= tradeNum;	//Âô·½³ÖÓĞ¹ÉÊıÒª¼õ 
-	if (seller->stock[idx].num <= 0)	//Âô·½ÂôÍê,³Ö¹ÉÈË-- 
+	buyer->cash -= tradeMoney;	//ä¹°æ–¹æ‰£é’± 
+	seller->stock[idx].num -= tradeNum;	//å–æ–¹æŒæœ‰è‚¡æ•°è¦å‡ 
+	if (seller->stock[idx].num <= 0)	//å–æ–¹å–å®Œ,æŒè‚¡äºº-- 
 		bs->holderNum--;
-	if (buyer->stock[slot].num <= 0)	//ĞÂÂòÖ÷,³Ö¹ÉÈË++ 
+	if (buyer->stock[slot].num <= 0)	//æ–°ä¹°ä¸»,æŒè‚¡äºº++ 
 		bs->holderNum++;
-	buyer->stock[slot].num += tradeNum;	//Âò·½ÂòÈë 
+	buyer->stock[slot].num += tradeNum;	//ä¹°æ–¹ä¹°å…¥ 
 	buyer->stock[slot].stockid = trbuy->stockid;
-	seller->cash += 0.999 * tradeMoney;	//Âô·½µÃÇ® 
-	trsell->num -= tradeNum;	//Âô·½Âô³öµ¥ÊıÁ¿¼õÉÙ 
-	trbuy->num -= tradeNum;	//Âò·½¹ºÂòĞèÇóÒ²Òª¼õ 
+	seller->cash += 0.999 * tradeMoney;	//å–æ–¹å¾—é’± 
+	trsell->num -= tradeNum;	//å–æ–¹å–å‡ºå•æ•°é‡å‡å°‘ 
+	trbuy->num -= tradeNum;	//ä¹°æ–¹è´­ä¹°éœ€æ±‚ä¹Ÿè¦å‡ 
 	return tradeNum;
 }
 
 static int
 tradeWithSys(struct BoardStock *bs, struct TradeRecord *mytr, float sysPrice)
-{				//ÓÃ»§ÓëÏµÍ³½»Ò× 
+{				//ç”¨æˆ·ä¸ç³»ç»Ÿäº¤æ˜“ 
 	int sysTradeNum;
 	struct mcUserInfo mcuInfo;
 	struct TradeRecord systr;
 
-	if (mytr->num <= 0)	//Èç¹ûÃ»ÓĞÁ¿ 
+	if (mytr->num <= 0)	//å¦‚æœæ²¡æœ‰é‡ 
 		return 0;
 	bzero(&systr, sizeof (struct TradeRecord));
-	if (mytr->tradeType == 0) {	//ÓÃ»§ÂòÈë 
+	if (mytr->tradeType == 0) {	//ç”¨æˆ·ä¹°å…¥ 
 		systr.price = MAX_XY(mytr->price, sysPrice);
 		systr.num = bs->remainNum;
 	} else {
 		systr.price = MIN_XY(sysPrice, mytr->price);
-		systr.num = mytr->num;	//ÏµÍ³¹ºÂò×ÜÊÇÓĞ¹ºÂòÓûÍû 
+		systr.num = mytr->num;	//ç³»ç»Ÿè´­ä¹°æ€»æ˜¯æœ‰è´­ä¹°æ¬²æœ› 
 	}
-//ÏÂÃæ¹¹ÔìÏµÍ³µÄ½»Ò×µ¥ºÍ½»Ò×Õß 
+//ä¸‹é¢æ„é€ ç³»ç»Ÿçš„äº¤æ˜“å•å’Œäº¤æ˜“è€… 
 	systr.stockid = mytr->stockid;
 	systr.tradeType = 1 - mytr->tradeType;
 	strcpy(systr.userid, "_SYS_");
 
 	bzero(&mcuInfo, sizeof (struct mcUserInfo));
-	mcuInfo.cash = 1000000000;	//ÏµÍ³×ÜÊÇÓĞ×ã¹»µÄÇ® 
+	mcuInfo.cash = 1000000000;	//ç³»ç»Ÿæ€»æ˜¯æœ‰è¶³å¤Ÿçš„é’± 
 	mcuInfo.stock[0].stockid = mytr->stockid;
 	mcuInfo.stock[0].num = bs->remainNum;	//! 
-	if (mytr->tradeType == 0)	//ÓÃ»§ÂòÈë 
+	if (mytr->tradeType == 0)	//ç”¨æˆ·ä¹°å…¥ 
 		sysTradeNum =
 		    tradeArithmetic(bs, mytr, &systr, myInfo, &mcuInfo);
 	else
@@ -5170,15 +5170,15 @@ tradeWithSys(struct BoardStock *bs, struct TradeRecord *mytr, float sysPrice)
 
 static void
 sendTradeMail(struct TradeRecord *utr, int tradeNum, float tradePrice)
-{				//ĞÅ¼şÍ¨Öª½»Ò×¶Ô·½ 
+{				//ä¿¡ä»¶é€šçŸ¥äº¤æ˜“å¯¹æ–¹ 
 	char content[STRLEN], title[STRLEN];
-	char *actionDesc[] = { "ÂòÈë", "Âô³ö" };
-	char *moneyDesc[] = { "Ö§¸¶", "»ñÈ¡" };
+	char *actionDesc[] = { "ä¹°å…¥", "å–å‡º" };
+	char *moneyDesc[] = { "æ”¯ä»˜", "è·å–" };
 	int type = utr->tradeType;
 
-	sprintf(title, "Äã%s¹ÉÆ± %d µÄ½»Ò×Íê³É", actionDesc[type],
+	sprintf(title, "ä½ %sè‚¡ç¥¨ %d çš„äº¤æ˜“å®Œæˆ", actionDesc[type],
 		utr->stockid);
-	sprintf(content, "´Ë´Î½»Ò×Á¿Îª %d ¹É, ³É½»¼Û %.2f, %s%s %d", tradeNum,
+	sprintf(content, "æ­¤æ¬¡äº¤æ˜“é‡ä¸º %d è‚¡, æˆäº¤ä»· %.2f, %s%s %d", tradeNum,
 		tradePrice, moneyDesc[type], MONEY_NAME,
 		(int) (tradeNum * tradePrice));
 	system_mail_buf(content, strlen(content), utr->userid, title,
@@ -5187,7 +5187,7 @@ sendTradeMail(struct TradeRecord *utr, int tradeNum, float tradePrice)
 
 static int
 tradeWithUser(struct BoardStock *bs, struct TradeRecord *mytr)
-{				//ÓÃ»§¼äµÄ½»Ò× 
+{				//ç”¨æˆ·é—´çš„äº¤æ˜“ 
 	int i, n, tradeNum, tradeMoney = 0;
 	float tradePrice;
 	char mcu_path[256], list_path[256];
@@ -5195,7 +5195,7 @@ tradeWithUser(struct BoardStock *bs, struct TradeRecord *mytr)
 	struct mcUserInfo *mcuInfo;
 	struct TradeRecord *utr;
 
-	if (mytr->tradeType == 0)	//currentuserÂòÈë 
+	if (mytr->tradeType == 0)	//currentuserä¹°å…¥ 
 		sprintf(list_path, "%s%d.sell", DIR_STOCK, mytr->stockid);
 	else
 		sprintf(list_path, "%s%d.buy", DIR_STOCK, mytr->stockid);
@@ -5206,7 +5206,7 @@ tradeWithUser(struct BoardStock *bs, struct TradeRecord *mytr)
 	    loadData(list_path, buffer_list, sizeof (struct TradeRecord) * n);
 	if (tradeList == (void *) -1)
 		return 0;
-	for (i = 0; i < n && mytr->num > 0; i++) {	//±¨¼Û¶ÓÁĞ 
+	for (i = 0; i < n && mytr->num > 0; i++) {	//æŠ¥ä»·é˜Ÿåˆ— 
 		utr = tradeList + i * sizeof (struct TradeRecord);
 		if (utr->userid[0] == '\0' || utr->num <= 0)
 			continue;
@@ -5215,13 +5215,13 @@ tradeWithUser(struct BoardStock *bs, struct TradeRecord *mytr)
 		    loadData(mcu_path, buffer_mcu, sizeof (struct mcUserInfo));
 		if (mcuInfo == (void *) -1)
 			continue;
-		if (mytr->tradeType == 0)	//currentuserÂòÈë 
+		if (mytr->tradeType == 0)	//currentuserä¹°å…¥ 
 			tradeNum =
 			    tradeArithmetic(bs, mytr, utr, myInfo, mcuInfo);
-		else		//currentuserÂô³ö, Ïàµ±ÓÚ¶Ô·½ÂòÈë 
+		else		//currentuserå–å‡º, ç›¸å½“äºå¯¹æ–¹ä¹°å…¥ 
 			tradeNum =
 			    tradeArithmetic(bs, utr, mytr, mcuInfo, myInfo);
-		if (tradeNum > 0) {	//¸üĞÂ¼ÇÂ¼ºÍÍ¨Öª½»Ò×·½ 
+		if (tradeNum > 0) {	//æ›´æ–°è®°å½•å’Œé€šçŸ¥äº¤æ˜“æ–¹ 
 			tradePrice = mytr->tradeType ? mytr->price : utr->price;
 			newRecord(bs, tradeNum, tradePrice, mytr->tradeType);
 			tradeMoney += tradeNum * tradePrice;
@@ -5235,7 +5235,7 @@ tradeWithUser(struct BoardStock *bs, struct TradeRecord *mytr)
 
 static int
 tradeInteractive(struct BoardStock *bs, int stockid, int today, int type)
-{				//½»Ò×µÄ½»»¥¹ı³Ì 
+{				//äº¤æ˜“çš„äº¤äº’è¿‡ç¨‹ 
 	int idx, inList = 0;
 	int iHaveNum, inputNum, userTradeNum, sysTradeNum;
 	int userTradeMoney, sysTradeMoney, totalMoney;
@@ -5244,28 +5244,28 @@ tradeInteractive(struct BoardStock *bs, int stockid, int today, int type)
 	float inf = bs->weekPrice[yeste] * 0.9;
 	float inputPrice, sysPrice, guidePrice;
 	char buf[256];
-	char *actionDesc[] = { "ÂòÈë", "Âô³ö", NULL };
+	char *actionDesc[] = { "ä¹°å…¥", "å–å‡º", NULL };
 	struct TradeRecord mytr;
 
 	idx = getMyStock(myInfo, stockid);
 	if (idx == -1 && type == 0) {
-		showAt(14, 4, "ÄãÒÑ¾­ÂòÁË10Ö§ÆäËü¹ÉÆ±ÁË, ²»ÄÜÔÙ¶àÂòÁË", YEA);
+		showAt(14, 4, "ä½ å·²ç»ä¹°äº†10æ”¯å…¶å®ƒè‚¡ç¥¨äº†, ä¸èƒ½å†å¤šä¹°äº†", YEA);
 		return 0;
 	}
 	if (myInfo->stock[idx].num <= 0 && type == 1) {
-		showAt(14, 4, "ÄãÃ»ÓĞ³ÖÕâÖ§¹ÉÆ±", YEA);
+		showAt(14, 4, "ä½ æ²¡æœ‰æŒè¿™æ”¯è‚¡ç¥¨", YEA);
 		return 0;
 	}
 	if (bs->status == 3) {
-		showAt(14, 4, "ÕâÖ§¹ÉÆ±ÒÑÍ£Ö¹½»Ò×", YEA);
+		showAt(14, 4, "è¿™æ”¯è‚¡ç¥¨å·²åœæ­¢äº¤æ˜“", YEA);
 		return 0;
 	}
 	iHaveNum = myInfo->stock[idx].num;
 	move(14, 4);
-	sprintf(genbuf, "Ä¿Ç°Äú³ÖÓĞ %d ¹ÉÕâÖ§¹ÉÆ±, ¿Ø¹ÉÂÊ %.4f£¥.",
+	sprintf(genbuf, "ç›®å‰æ‚¨æŒæœ‰ %d è‚¡è¿™æ”¯è‚¡ç¥¨, æ§è‚¡ç‡ %.4fï¼….",
 		iHaveNum, iHaveNum / (bs->totalStockNum / 100.0));
 	prints("%s", genbuf);
-	sprintf(genbuf, "ÇëÊäÈëÒª%sµÄ¹ÉÊı[100]: ", actionDesc[type]);
+	sprintf(genbuf, "è¯·è¾“å…¥è¦%sçš„è‚¡æ•°[100]: ", actionDesc[type]);
 	while (1) {
 		inputNum = 100;
 		getdata(15, 4, genbuf, buf, 8, DOECHO, YEA);
@@ -5273,75 +5273,75 @@ tradeInteractive(struct BoardStock *bs, int stockid, int today, int type)
 			break;
 	}
 	guidePrice = bs->boardscore / 1000.0;
-	if (type == 0)		//currentuserÂòÈë, ÏµÍ³ÒªÈ¡¸ß¼ÛÂô 
+	if (type == 0)		//currentuserä¹°å…¥, ç³»ç»Ÿè¦å–é«˜ä»·å– 
 		sysPrice = MAX_XY(guidePrice, bs->todayPrice[3]);
-	else			//currentuserÂô³ö, ÏµÍ³µÍ¼ÛÂòÈë 
+	else			//currentuserå–å‡º, ç³»ç»Ÿä½ä»·ä¹°å…¥ 
 		sysPrice = MIN_XY(0.95 * guidePrice, bs->todayPrice[3]);
-	sprintf(genbuf, "ÇëÊäÈë%s±¨¼Û[%.2f]: ", actionDesc[type], sysPrice);
+	sprintf(genbuf, "è¯·è¾“å…¥%sæŠ¥ä»·[%.2f]: ", actionDesc[type], sysPrice);
 	while (1) {
 		inputPrice = sysPrice;
 		getdata(16, 4, genbuf, buf, 7, DOECHO, YEA);
 		if (buf[0] != '\0')
 			inputPrice = atof(buf);
 		if (inputPrice < inf - 0.01 || inputPrice > sup + 0.01) {
-			showAt(17, 4, "¶Ô²»Æğ, ÄãµÄ±¨¼Û³¬¹ıÕÇÍ£(µøÍ£)¼ÛÎ»!",
+			showAt(17, 4, "å¯¹ä¸èµ·, ä½ çš„æŠ¥ä»·è¶…è¿‡æ¶¨åœ(è·Œåœ)ä»·ä½!",
 			       YEA);
 		} else
 			break;
 	}
-	sprintf(buf, "È·¶¨ÒÔ %.2f µÄ±¨¼Û%s %d ¹ÉµÄ %s ¹ÉÆ±Âğ?", inputPrice,
+	sprintf(buf, "ç¡®å®šä»¥ %.2f çš„æŠ¥ä»·%s %d è‚¡çš„ %s è‚¡ç¥¨å—?", inputPrice,
 		actionDesc[type], inputNum, bs->boardname);
 	move(17, 4);
 	if (askyn(buf, NA, NA) == NA)
 		return 0;
 	if (type == 0 && myInfo->cash < inputNum * inputPrice) {
-		showAt(18, 4, "ÄãµÄÏÖ½ğ²»¹»´Ë´Î½»Ò×...", YEA);
+		showAt(18, 4, "ä½ çš„ç°é‡‘ä¸å¤Ÿæ­¤æ¬¡äº¤æ˜“...", YEA);
 		return 0;
 	}
 	if (type == 1 && myInfo->stock[idx].num < inputNum) {
-		showAt(18, 4, "ÄãÃ»ÓĞÕâÃ´¶à¹ÉÆ±...", YEA);
+		showAt(18, 4, "ä½ æ²¡æœ‰è¿™ä¹ˆå¤šè‚¡ç¥¨...", YEA);
 		return 0;
 	}
-//¹¹ÔìÎÒµÄ½»Ò×µ¥ 
+//æ„é€ æˆ‘çš„äº¤æ˜“å• 
 	bzero(&mytr, sizeof (struct TradeRecord));
 	mytr.num = inputNum;
 	mytr.tradeType = type;
 	mytr.price = inputPrice;
 	mytr.stockid = stockid;
 	strcpy(mytr.userid, currentuser->userid);
-//ÓÃ»§¼ä½»Ò× 
+//ç”¨æˆ·é—´äº¤æ˜“ 
 	userTradeMoney = tradeWithUser(bs, &mytr);
 	userTradeNum = abs(inputNum - mytr.num);
 	if (userTradeNum > 0) {
-		sprintf(buf, "ÓÃ»§%sÁË %d ¹É, ³É½»¼ÛÃ¿¹É %.2f %s",
+		sprintf(buf, "ç”¨æˆ·%säº† %d è‚¡, æˆäº¤ä»·æ¯è‚¡ %.2f %s",
 			actionDesc[1 - type], userTradeNum,
 			1.0 * userTradeMoney / userTradeNum, MONEY_NAME);
 		showAt(18, 4, buf, YEA);
 	}
-//Èç¹û»¹ÓĞÊ£ÓàÁ¿Î´Íê³É, ÄÇÃ´ÓëÏµÍ³½»Ò× 
+//å¦‚æœè¿˜æœ‰å‰©ä½™é‡æœªå®Œæˆ, é‚£ä¹ˆä¸ç³»ç»Ÿäº¤æ˜“ 
 	sysTradeMoney = tradeWithSys(bs, &mytr, sysPrice);
 	sysTradeNum = abs(inputNum - mytr.num - userTradeNum);
 	if (sysTradeNum > 0) {
-		sprintf(buf, "ÏµÍ³%sÁË %d ¹É, ³É½»¼ÛÃ¿¹É %.2f %s",
+		sprintf(buf, "ç³»ç»Ÿ%säº† %d è‚¡, æˆäº¤ä»·æ¯è‚¡ %.2f %s",
 			actionDesc[1 - type], sysTradeNum,
 			1.0 * sysTradeMoney / sysTradeNum, MONEY_NAME);
 		showAt(19, 4, buf, YEA);
 	}
-//Èç¹û»¹ÓĞ½Ï¶àÊ£ÓàÁ¿Î´½»Ò×, ÄÇÃ´¼ÓÈë½»Ò×¶ÓÁĞ 
+//å¦‚æœè¿˜æœ‰è¾ƒå¤šå‰©ä½™é‡æœªäº¤æ˜“, é‚£ä¹ˆåŠ å…¥äº¤æ˜“é˜Ÿåˆ— 
 	if (mytr.num >= 100)
 		inList = addToWaitingList(&mytr, stockid);
 	move(20, 4);
-	if (mytr.num < inputNum) {	//Èç¹ûÓĞ½»Ò×Á¿ 
+	if (mytr.num < inputNum) {	//å¦‚æœæœ‰äº¤æ˜“é‡ 
 		totalMoney = userTradeMoney + sysTradeMoney;
-		prints("½»Ò×³É¹¦! ¹²%s %d¹É, ½»Ò×½ğ¶î %d %s(º¬ÊÖĞø·Ñ)",
+		prints("äº¤æ˜“æˆåŠŸ! å…±%s %dè‚¡, äº¤æ˜“é‡‘é¢ %d %s(å«æ‰‹ç»­è´¹)",
 		       actionDesc[type], abs(inputNum - mytr.num), totalMoney,
 		       MONEY_NAME);
 	}
-	if (mytr.num > 0) {	//½»Ò×Î´Íê³É 
+	if (mytr.num > 0) {	//äº¤æ˜“æœªå®Œæˆ 
 		myInfo->stock[idx].status = type + 1;
 		move(21, 4);
-		prints("Ê£Óà %d ¹ÉÎ´½»Ò×%s", mytr.num,
-		       inList ? ", ÒÑ¾­¼ÓÈë±¨¼Û¶ÓÁĞ" : ".");
+		prints("å‰©ä½™ %d è‚¡æœªäº¤æ˜“%s", mytr.num,
+		       inList ? ", å·²ç»åŠ å…¥æŠ¥ä»·é˜Ÿåˆ—" : ".");
 	}
 	pressanykey();
 	sleep(1);
@@ -5350,33 +5350,33 @@ tradeInteractive(struct BoardStock *bs, int stockid, int today, int type)
 
 static int
 stockTrade(void *stockMem, int n, int type)
-{				//½»Ò×´óÌü½çÃæ 
+{				//äº¤æ˜“å¤§å…ç•Œé¢ 
 	int i, j, yeste, today, pages, offset, stockid;
 	float delta;
 	char buf[256];
 	struct BoardStock *bs;
 	struct tm *thist;
 	time_t currTime = time(NULL);
-	char *status[] = { "\033[1;37mÕı³£\033[0m", "\033[1;31mÕÇÍ£\033[0m",
-		"\033[1;32mµøÍ£\033[0m", "\033[1;34mÔİÍ£\033[0m"
+	char *status[] = { "\033[1;37mæ­£å¸¸\033[0m", "\033[1;31mæ¶¨åœ\033[0m",
+		"\033[1;32mè·Œåœ\033[0m", "\033[1;34mæš‚åœ\033[0m"
 	};
 
 	thist = localtime(&currTime);
 	today = thist->tm_wday;
 	yeste = (today <= 1) ? 6 : (today - 1);
 	move(4, 4);
-	prints("Ä¿Ç°ÓĞ %d Ö§¹ÉÆ±, ×òÈÕÊÕÅÌÖ¸Êı %d µã, µ±Ç°Ö¸Êı %d µã  ×´Ì¬: %s",
+	prints("ç›®å‰æœ‰ %d æ”¯è‚¡ç¥¨, æ˜¨æ—¥æ”¶ç›˜æŒ‡æ•° %d ç‚¹, å½“å‰æŒ‡æ•° %d ç‚¹  çŠ¶æ€: %s",
 	       n, mcEnv->stockPoint[yeste], mcEnv->stockPoint[today],
-	       mcEnv->stockTime ? "½»Ò×ÖĞ" : "\033[1;31mĞİÊĞÖĞ\033[0m");
-	sprintf(buf, "\033[1;36m´úºÅ  %20s  %8s  %8s  %8s \t%s\033[0m",
-		"°æÃû", "×òÈÕÊÕÅÌ", "½ñÈÕ³É½»", "ÕÇ·ù", "×´Ì¬");
+	       mcEnv->stockTime ? "äº¤æ˜“ä¸­" : "\033[1;31mä¼‘å¸‚ä¸­\033[0m");
+	sprintf(buf, "\033[1;36mä»£å·  %20s  %8s  %8s  %8s \t%s\033[0m",
+		"ç‰ˆå", "æ˜¨æ—¥æ”¶ç›˜", "ä»Šæ—¥æˆäº¤", "æ¶¨å¹…", "çŠ¶æ€");
 	showAt(6, 4, buf, NA);
 	move(7, 4);
 	prints
 	    ("----------------------------------------------------------------------------------");
 	pages = n / 10 + 1;
-	for (i = 0;; i++) {	//iÓÃÓÚ¿ØÖÆÒ³Êı 
-		for (j = 0; j < 10; j++) {	//Ã¿ÆÁÏÔÊ¾×î¶à10Ö§¹ÉÆ± 
+	for (i = 0;; i++) {	//iç”¨äºæ§åˆ¶é¡µæ•° 
+		for (j = 0; j < 10; j++) {	//æ¯å±æ˜¾ç¤ºæœ€å¤š10æ”¯è‚¡ç¥¨ 
 			offset = i * 10 + j;
 			move(8 + j, 4);
 			if (offset >= n || offset < 0) {
@@ -5392,7 +5392,7 @@ stockTrade(void *stockMem, int n, int type)
 			prints("%s", buf);
 			offset++;
 		}
-		getdata(19, 4, "[B]Ç°Ò³ [C]ÏÂÒ³ [T]½»Ò× [Q]ÍË³ö: [C]", buf, 2,
+		getdata(19, 4, "[B]å‰é¡µ [C]ä¸‹é¡µ [T]äº¤æ˜“ [Q]é€€å‡º: [C]", buf, 2,
 			DOECHO, YEA);
 		if (toupper(buf[0]) == 'Q')
 			return 0;
@@ -5413,14 +5413,14 @@ stockTrade(void *stockMem, int n, int type)
 
 static void
 myStockInfo()
-{				//ÏÔÊ¾¸öÈË³ÖÓĞ¹ÉÆ± 
+{				//æ˜¾ç¤ºä¸ªäººæŒæœ‰è‚¡ç¥¨ 
 	int i, count = 0;
-	char *status[] = { "³ÖÓĞ", "±¨¼ÛÂòÈë", "±¨¼ÛÂô³ö", NULL };
+	char *status[] = { "æŒæœ‰", "æŠ¥ä»·ä¹°å…¥", "æŠ¥ä»·å–å‡º", NULL };
 
-	nomoney_show_stat("¹ÉÊĞ¸öÈË·şÎñÖĞĞÄ");
+	nomoney_show_stat("è‚¡å¸‚ä¸ªäººæœåŠ¡ä¸­å¿ƒ");
 
-	showAt(4, 0, "    ÒÔÏÂÊÇÄã¸öÈË³ÖÓĞ¹ÉÆ±Çé¿ö: \n"
-	       "    [´úºÅ]\t\t³Ö  ÓĞ  Á¿\t\t×´  Ì¬", NA);
+	showAt(4, 0, "    ä»¥ä¸‹æ˜¯ä½ ä¸ªäººæŒæœ‰è‚¡ç¥¨æƒ…å†µ: \n"
+	       "    [ä»£å·]\t\tæŒ  æœ‰  é‡\t\tçŠ¶  æ€", NA);
 	for (i = 0; i < STOCK_NUM; i++) {
 		if (myInfo->stock[i].num <= 0)
 			continue;
@@ -5441,7 +5441,7 @@ money_stock()
 
 	clear();
 	if (!mcEnv->stockOpen && !USERPERM(currentuser, PERM_SYSOP)) {
-		showAt(6, 16, "\033[1;31m¹ÉÊĞÔİÍ£½»Ò×  ÇëÉÔºóÔÙÀ´\033[0m", YEA);
+		showAt(6, 16, "\033[1;31mè‚¡å¸‚æš‚åœäº¤æ˜“  è¯·ç¨åå†æ¥\033[0m", YEA);
 		return 0;
 	}
 	if (!file_exist(DIR_STOCK "stock"))
@@ -5450,24 +5450,24 @@ money_stock()
 	if (n <= 0)
 		return 0;
 	filesize = sizeof (struct BoardStock) * n;
-//¼ÓÔØ¹ÉÊĞĞÅÏ¢ 
+//åŠ è½½è‚¡å¸‚ä¿¡æ¯ 
 	stockMem = loadData(DIR_STOCK "stock", buffer, filesize);
 	if (stockMem == (void *) -1)
 		return -1;
 	while (!quit) {
 		limit_cpu();
-		sprintf(buf, "%s¹ÉÊĞ", CENTER_NAME);
+		sprintf(buf, "%sè‚¡å¸‚", CENTER_NAME);
 		money_show_stat(buf);
-		showAt(4, 4, "\033[1;33m¹ÉÆ±ÓĞ·çÏÕ£¬ÕÇµøÄÑÔ¤ÁÏ¡£\n"
-		       "    ÈëÊĞĞè½÷É÷£¬ÆÆ²úÔğ×Ô¸º!\033[0m\n\n", NA);
+		showAt(4, 4, "\033[1;33mè‚¡ç¥¨æœ‰é£é™©ï¼Œæ¶¨è·Œéš¾é¢„æ–™ã€‚\n"
+		       "    å…¥å¸‚éœ€è°¨æ…ï¼Œç ´äº§è´£è‡ªè´Ÿ!\033[0m\n\n", NA);
 		move(t_lines - 1, 0);
-		prints("\033[1;44m Ñ¡µ¥ \033[1;46m [1]ÂòÈë [2]Âô³ö [3]ĞÅÏ¢ "
-		       "[4]×ßÊÆ [5]¸öÈË [9]Ö¤¼à»á [Q]Àë¿ª\033[m");
+		prints("\033[1;44m é€‰å• \033[1;46m [1]ä¹°å…¥ [2]å–å‡º [3]ä¿¡æ¯ "
+		       "[4]èµ°åŠ¿ [5]ä¸ªäºº [9]è¯ç›‘ä¼š [Q]ç¦»å¼€\033[m");
 		ch = igetkey();
 		switch (ch) {
 		case '1':
 		case '2':
-			money_show_stat("½»Ò×´óÌü");
+			money_show_stat("äº¤æ˜“å¤§å…");
 			stockTrade(stockMem, n, ch - '1');
 			break;
 		case '3':
@@ -5489,14 +5489,14 @@ money_stock()
 			break;
 		}
 		updateStockEnv(stockMem, n, 0);
-		if (!mcEnv->stockOpen)	//Ìßµô´ôÔÚÀïÃæµÄÈË 
+		if (!mcEnv->stockOpen)	//è¸¢æ‰å‘†åœ¨é‡Œé¢çš„äºº 
 			break;
 	}
 	saveData(stockMem, filesize);
 	return 0;
 }
 
-// -------------------------   ÉÌµê   --------------------------  // 
+// -------------------------   å•†åº—   --------------------------  // 
 static int
 buy_card(char *cardname, char *filepath)
 {
@@ -5506,21 +5506,21 @@ buy_card(char *cardname, char *filepath)
 	clear();
 	ansimore2(filepath, 0, 0, 25);
 	move(t_lines - 2, 4);
-	sprintf(genbuf, "ÄãÈ·¶¨ÒªÂòºØ¿¨%sÃ´", cardname);
+	sprintf(genbuf, "ä½ ç¡®å®šè¦ä¹°è´ºå¡%sä¹ˆ", cardname);
 	if (askyn(genbuf, YEA, NA) == NA)
 		return 0;
 	if (myInfo->cash < 1000) {
 		showAt(t_lines - 2, 60, 
-			"ÄãµÄÇ®²»¹»°¡£¡", YEA);
+			"ä½ çš„é’±ä¸å¤Ÿå•Šï¼", YEA);
 		return 0;
 	}
 	myInfo->cash -= 1000;
 	mcEnv->Treasury += 1000;
 	clear();
-	if (!getOkUser("Òª°ÑÕâ¿¨Æ¬ËÍ¸øË­? ", uident, 0, 0))
+	if (!getOkUser("è¦æŠŠè¿™å¡ç‰‡é€ç»™è°? ", uident, 0, 0))
 		return 0;
 	move(2, 0);
-	prints("ÓĞ»°ÒªÔÚ¿¨Æ¬ÀïËµÂğ£¿[¿ÉÒÔĞ´3ĞĞà¸]");
+	prints("æœ‰è¯è¦åœ¨å¡ç‰‡é‡Œè¯´å—ï¼Ÿ[å¯ä»¥å†™3è¡Œå–”]");
 	bzero(note, sizeof (note));
 	for (i = 0; i < 3; i++) {
 		getdata(3 + i, 0, ": ", note[i], STRLEN - 1, DOECHO, NA);
@@ -5533,19 +5533,19 @@ buy_card(char *cardname, char *filepath)
 	if (i > 0) {
 		int j;
 		FILE *fp = fopen(tmpname, "a");
-		fprintf(fp, "\nÒÔÏÂÊÇ %s µÄ¸½ÑÔ:\n", currentuser->userid);
+		fprintf(fp, "\nä»¥ä¸‹æ˜¯ %s çš„é™„è¨€:\n", currentuser->userid);
 		for (j = 0; j < i; j++)
 			fprintf(fp, "%s", note[j]);
 		fclose(fp);
 	}
 	if (mail_file
-	    (tmpname, uident, "¿´¿´ÎÒ´ÓÉÌµêÀïÌô¸øÄãµÄºØ¿¨£¬Ï²»¶Âğ£¿",
+	    (tmpname, uident, "çœ‹çœ‹æˆ‘ä»å•†åº—é‡ŒæŒ‘ç»™ä½ çš„è´ºå¡ï¼Œå–œæ¬¢å—ï¼Ÿ",
 	     currentuser->userid) >= 0) {
-		showAt(8, 0, "ÄãµÄºØ¿¨ÒÑ¾­·¢³öÈ¥ÁË", YEA);
-		mcLog("·¢ËÍºØ¿¨³É¹¦", 0, uident);
+		showAt(8, 0, "ä½ çš„è´ºå¡å·²ç»å‘å‡ºå»äº†", YEA);
+		mcLog("å‘é€è´ºå¡æˆåŠŸ", 0, uident);
 	} else {
-		showAt(8, 0, "ºØ¿¨·¢ËÍÊ§°Ü£¬¶Ô·½ĞÅ¼ş³¬Èİ", YEA);
-		mcLog("·¢ËÍºØ¿¨Ê§°Ü", 0, uident);
+		showAt(8, 0, "è´ºå¡å‘é€å¤±è´¥ï¼Œå¯¹æ–¹ä¿¡ä»¶è¶…å®¹", YEA);
+		mcLog("å‘é€è´ºå¡å¤±è´¥", 0, uident);
 	}
 	unlink(tmpname);
 	return 0;
@@ -5562,14 +5562,14 @@ shop_card_show()
 
 	clear();
 	snprintf(buf, sizeof(buf),
-	"    ±¾µêºØ¿¨¾ù·Ç±¾µêÖÆ×÷£¬²¿·ÖºØ¿¨ÓÉÓÚÖÖÖÖÔ­Òò£¬Î´ÄÜ±êÃ÷×÷Õß¡£\n"
-	"    ÈçºØ¿¨´´×÷Õß¶ÔÆä×÷Æ·ÓÃÓÚ±¾µê³ÖÓĞÒìÒé£¬ÇëÓë±¾Õ¾ÏµÍ³Î¬»¤ÁªÏµ\n"
-	"    ±¾Õ¾½«¼°Ê±¸ù¾İ×÷ÕßÒâÔ¸×÷³öµ÷Õû¡£\n\n"
-	"                    \033[1;32m%sºØ¿¨µê\033[0m\n", CENTER_NAME);
+	"    æœ¬åº—è´ºå¡å‡éæœ¬åº—åˆ¶ä½œï¼Œéƒ¨åˆ†è´ºå¡ç”±äºç§ç§åŸå› ï¼Œæœªèƒ½æ ‡æ˜ä½œè€…ã€‚\n"
+	"    å¦‚è´ºå¡åˆ›ä½œè€…å¯¹å…¶ä½œå“ç”¨äºæœ¬åº—æŒæœ‰å¼‚è®®ï¼Œè¯·ä¸æœ¬ç«™ç³»ç»Ÿç»´æŠ¤è”ç³»\n"
+	"    æœ¬ç«™å°†åŠæ—¶æ ¹æ®ä½œè€…æ„æ„¿ä½œå‡ºè°ƒæ•´ã€‚\n\n"
+	"                    \033[1;32m%sè´ºå¡åº—\033[0m\n", CENTER_NAME);
 	showAt(6, 0, buf, YEA);
-	sprintf(buf, "%sºØ¿¨µê", CENTER_NAME);
+	sprintf(buf, "%sè´ºå¡åº—", CENTER_NAME);
 	nomoney_show_stat(buf);
-	showAt(4, 4, "±¾µê³öÊÛÈçÏÂÀàĞÍµÄºØ¿¨: ", NA);
+	showAt(4, 4, "æœ¬åº—å‡ºå”®å¦‚ä¸‹ç±»å‹çš„è´ºå¡: ", NA);
 	if ((dp = opendir(DIR_SHOP)) == NULL)
 		return -1;
 	for (numDir = 0; (dirp = readdir(dp)) != NULL && numDir < 10;) {
@@ -5586,7 +5586,7 @@ shop_card_show()
 	}
 	closedir(dp);
 	while (1) {
-		getdata(16, 4, "ÇëÑ¡ÔñÀàĞÍ:", buf, 3, DOECHO, YEA);
+		getdata(16, 4, "è¯·é€‰æ‹©ç±»å‹:", buf, 3, DOECHO, YEA);
 		if (buf[0] == '\0')
 			return 0;
 		dirIndex = atoi(buf);
@@ -5604,7 +5604,7 @@ shop_card_show()
 	closedir(dp);
 	move(17, 4);
 	snprintf(genbuf, sizeof(genbuf),
-		"%s ÀàĞÍµÄ¿¨Æ¬¹²ÓĞ %d ÕÅ. ÇëÑ¡ÔñÒªÔ¤ÀÀµÄ¿¨ºÅ[ENTER·ÅÆú]: ",
+		"%s ç±»å‹çš„å¡ç‰‡å…±æœ‰ %d å¼ . è¯·é€‰æ‹©è¦é¢„è§ˆçš„å¡å·[ENTERæ”¾å¼ƒ]: ",
 		dirNameBuffer[dirIndex], numFile);
 	while (1) {
 		getdata(18, 4, genbuf, buf, 3, DOECHO, YEA);
@@ -5629,14 +5629,14 @@ shop_sellExp()
 	char buf[256];
 
 	clear();
-	sprintf(buf, "%sµ±ÆÌ", CENTER_NAME);
+	sprintf(buf, "%så½“é“º", CENTER_NAME);
 	money_show_stat(buf);
 	convertRate = MIN_XY(bbsinfo.utmpshm->mc.ave_score / 1000.0 + 0.1, 10) * 1000;
-	sprintf(genbuf, "    Äú¿ÉÒÔÍ¨¹ı±äÂô¾­ÑéÖµ»ñµÃ%s¡£½ñÌìµÄ±¨¼ÛÊÇ\n"
-			"    [1]¾­ÑéÖµ£º%.1fÃ¿µã\t"
-//			"[2]µ¨Ê¶£º30000Ã¿µã\t"
-//			"[3]Éí·¨£º30000Ã¿µã\n    [4]ÈËÆ·£º6000Ã¿µã\t\t"
-			"[Q]ÍË³ö\t\tÇëÑ¡Ôñ£º",
+	sprintf(genbuf, "    æ‚¨å¯ä»¥é€šè¿‡å˜å–ç»éªŒå€¼è·å¾—%sã€‚ä»Šå¤©çš„æŠ¥ä»·æ˜¯\n"
+			"    [1]ç»éªŒå€¼ï¼š%.1fæ¯ç‚¹\t"
+//			"[2]èƒ†è¯†ï¼š30000æ¯ç‚¹\t"
+//			"[3]èº«æ³•ï¼š30000æ¯ç‚¹\n    [4]äººå“ï¼š6000æ¯ç‚¹\t\t"
+			"[Q]é€€å‡º\t\tè¯·é€‰æ‹©ï¼š",
 		MONEY_NAME, convertRate);
 	move(4, 0);
 	prints("%s", genbuf);
@@ -5649,11 +5649,11 @@ shop_sellExp()
 			convertMoney = 
 				MIN_XY(mcEnv->Treasury, (exp - myInfo->soldExp) * convertRate);
 			if (convertMoney <= 0) {
-				showAt(7, 4, "ÄãÎŞ·¨±äÂô¾­ÑéÖµ¡£", YEA);
+				showAt(7, 4, "ä½ æ— æ³•å˜å–ç»éªŒå€¼ã€‚", YEA);
 				quit = 1;
 				break;
 			}
-			sprintf(genbuf, "°´ÏÖÔÚµÄ¾­ÑéÖµ,µ±ÆÌ×î¶à¸øÄú %d %s, »¹Òª±äÂôÂğ",
+			sprintf(genbuf, "æŒ‰ç°åœ¨çš„ç»éªŒå€¼,å½“é“ºæœ€å¤šç»™æ‚¨ %d %s, è¿˜è¦å˜å–å—",
 					convertMoney, MONEY_NAME);
 			move(7, 4);
 			if (askyn(genbuf, NA, NA) == NA)
@@ -5664,63 +5664,63 @@ shop_sellExp()
 				myInfo->soldExp += convertMoney / convertRate;
 				myInfo->cash += convertMoney;
 				move(8, 4);
-				prints("½»Ò×³É¹¦£¬ÕâÀïÊÇÄúµÄ %d %s¡£", convertMoney, MONEY_NAME);
-				mcLog("Âô¾­Ñé»ñµÃ", convertMoney, "");
+				prints("äº¤æ˜“æˆåŠŸï¼Œè¿™é‡Œæ˜¯æ‚¨çš„ %d %sã€‚", convertMoney, MONEY_NAME);
+				mcLog("å–ç»éªŒè·å¾—", convertMoney, "");
 			}else{
 				move(8, 4);
-				prints("¹ú¿âÃ»ÓĞÄÇÃ´¶àÇ®¡­¡­");
+				prints("å›½åº“æ²¡æœ‰é‚£ä¹ˆå¤šé’±â€¦â€¦");
 			}
 			break;
 /*		case '2':
-			convertMoney = userInputValue(7, 4, "Âô", "µãµ¨Ê¶", 1, 100);
+			convertMoney = userInputValue(7, 4, "å–", "ç‚¹èƒ†è¯†", 1, 100);
 			if (convertMoney < 0)	break;
 			if (convertMoney > myInfo->robExp) {
-				showAt(8, 4, "ÄãÃ»ÓĞÄÇÃ´¸ßµÄµ¨Ê¶£¡", YEA);
+				showAt(8, 4, "ä½ æ²¡æœ‰é‚£ä¹ˆé«˜çš„èƒ†è¯†ï¼", YEA);
 				break;
 			}
 			if (mcEnv->Treasury < convertMoney * 30000) {
-				showAt(8, 4, "¹ú¿âÃ»ÓĞÄÇÃ´¶àÇ®¡­¡­", YEA);
+				showAt(8, 4, "å›½åº“æ²¡æœ‰é‚£ä¹ˆå¤šé’±â€¦â€¦", YEA);
 				break;
 			}
 			myInfo->Actived++;
 			myInfo->robExp -= convertMoney;
 			myInfo->cash += convertMoney * 30000;
 			mcEnv->Treasury -= convertMoney * 30000;
-			showAt(9, 4, "½»Ò×³É¹¦£¡", YEA);
+			showAt(9, 4, "äº¤æ˜“æˆåŠŸï¼", YEA);
 			break;
 		case '3':
-                        convertMoney = userInputValue(7, 4, "Âô", "µãÉí·¨", 1, 100);
+                        convertMoney = userInputValue(7, 4, "å–", "ç‚¹èº«æ³•", 1, 100);
 			if (convertMoney < 0)   break;
 			if (convertMoney > myInfo->begExp) {
-				showAt(8, 4, "ÄãÃ»ÓĞÄÇÃ´¸ßµÄÉí·¨£¡", YEA);
+				showAt(8, 4, "ä½ æ²¡æœ‰é‚£ä¹ˆé«˜çš„èº«æ³•ï¼", YEA);
 				break;
 			}
 			if (mcEnv->Treasury < convertMoney * 30000) {
-				showAt(8, 4, "¹ú¿âÃ»ÓĞÄÇÃ´¶àÇ®¡­¡­", YEA);
+				showAt(8, 4, "å›½åº“æ²¡æœ‰é‚£ä¹ˆå¤šé’±â€¦â€¦", YEA);
 				break;
 			}
 			myInfo->Actived++;
 			myInfo->begExp -= convertMoney;
 			myInfo->cash += convertMoney * 30000;
 			mcEnv->Treasury -= convertMoney * 30000;
-			showAt(9, 4, "½»Ò×³É¹¦£¡", YEA);
+			showAt(9, 4, "äº¤æ˜“æˆåŠŸï¼", YEA);
 			break;
 		case '4':
-                        convertMoney = userInputValue(7, 4, "Âô", "µãÈËÆ·", 1, 100);
+                        convertMoney = userInputValue(7, 4, "å–", "ç‚¹äººå“", 1, 100);
 			if (convertMoney < 0)   break;
 			if (convertMoney > myInfo->luck + 100) {
-				showAt(8, 4, "ÄãÃ»ÓĞÄÇÃ´ºÃµÄÈËÆ·£¡", YEA);
+				showAt(8, 4, "ä½ æ²¡æœ‰é‚£ä¹ˆå¥½çš„äººå“ï¼", YEA);
 				break;
 			}
 			if (mcEnv->Treasury < convertMoney * 6000) {
-				showAt(8, 4, "¹ú¿âÃ»ÓĞÄÇÃ´¶àÇ®¡­¡­", YEA);
+				showAt(8, 4, "å›½åº“æ²¡æœ‰é‚£ä¹ˆå¤šé’±â€¦â€¦", YEA);
 				break;
 			}
 			myInfo->Actived++;
 			myInfo->luck -= convertMoney;
 			myInfo->cash += convertMoney * 6000;
 			mcEnv->Treasury -= convertMoney * 6000;
-			showAt(9, 4, "½»Ò×³É¹¦£¡", YEA);
+			showAt(9, 4, "äº¤æ˜“æˆåŠŸï¼", YEA);
 			break;
 */		case 'q':
 		case 'Q':
@@ -5737,45 +5737,45 @@ buydog()
 {
 	int guard_num;
 
-	nomoney_show_stat("ÃÍÊŞÔ°");
+	nomoney_show_stat("çŒ›å…½å›­");
 	move(4, 4);
 	prints
-	    ("%sÃÍÊŞÔ°³öÊÛ´¿ÖÖ´óÀÇ¹·¸øÓĞĞèÒª±£»¤µÄÈËÊ¿£¬Ã¿Ö»10000%s¡£",
+	    ("%sçŒ›å…½å›­å‡ºå”®çº¯ç§å¤§ç‹¼ç‹—ç»™æœ‰éœ€è¦ä¿æŠ¤çš„äººå£«ï¼Œæ¯åª10000%sã€‚",
 	     CENTER_NAME, MONEY_NAME);
 #if 0
 	if (myInfo->cash < 100000) {
-		showAt(8, 4, "Äã»¹ÊÇÊ¡Ê¡°É?Ã»ÈË»á´òÄãµÄÖ÷ÒâµÄ¡£", YEA);
+		showAt(8, 4, "ä½ è¿˜æ˜¯çœçœå§?æ²¡äººä¼šæ‰“ä½ çš„ä¸»æ„çš„ã€‚", YEA);
 		return;
 	}
 #endif
 	guard_num = (myInfo->robExp / 100) + 1;
 	guard_num = (guard_num > 8) ? 8 : guard_num;
 	if (myInfo->guard >= guard_num) {
-		showAt(8, 4, "ÄãÒÑ¾­ÓĞ×ã¹»µÄ´óÀÇ¹·ÁË°¡¡£²»ÓÃÕâÃ´µ¨Ğ¡°É£¿", YEA);
+		showAt(8, 4, "ä½ å·²ç»æœ‰è¶³å¤Ÿçš„å¤§ç‹¼ç‹—äº†å•Šã€‚ä¸ç”¨è¿™ä¹ˆèƒ†å°å§ï¼Ÿ", YEA);
 		return;
 	}
 
 	move(6, 4);
-	prints("°´ÕÕÄúÄ¿Ç°µÄÉí·İµØÎ»£¬ÔÙÂò%dÖ»´óÀÇ¹·¾Í¹»ÁË¡£",
+	prints("æŒ‰ç…§æ‚¨ç›®å‰çš„èº«ä»½åœ°ä½ï¼Œå†ä¹°%dåªå¤§ç‹¼ç‹—å°±å¤Ÿäº†ã€‚",
 	       guard_num - myInfo->guard);
 	guard_num =
-	    userInputValue(7, 4, "Âò", "Ö»´óÀÇ¹·", 1,
+	    userInputValue(7, 4, "ä¹°", "åªå¤§ç‹¼ç‹—", 1,
 			   guard_num - myInfo->guard);
 	if (guard_num == -1) {
-		showAt(8, 4, "Å¶£¬Äú²»ÏëÂòÁË°¡¡£¡£¡£ÄÇ»¶Ó­ÏÂ´ÎÔÙÀ´£¡", YEA);
+		showAt(8, 4, "å“¦ï¼Œæ‚¨ä¸æƒ³ä¹°äº†å•Šã€‚ã€‚ã€‚é‚£æ¬¢è¿ä¸‹æ¬¡å†æ¥ï¼", YEA);
 		return;
 	}
 
 	if (myInfo->cash < guard_num * 10000) {
-		showAt(8, 4, "²»ºÃÒâË¼£¬ÄúµÄÇ®²»¹»£¬Âı×ß²»ËÍ¡«", YEA);
+		showAt(8, 4, "ä¸å¥½æ„æ€ï¼Œæ‚¨çš„é’±ä¸å¤Ÿï¼Œæ…¢èµ°ä¸é€ï½", YEA);
 		return;
 	}
 	myInfo->cash -= guard_num * 10000;
 	mcEnv->prize777 += after_tax(guard_num * 10000);
 	myInfo->guard += guard_num;
 	move(8, 4);
-	showAt(9, 4, "Âò´óÀÇ¹·³É¹¦,Äã¿ÉÒÔÓĞÒ»¶ÎÊ±¼ä°²ÏíÌ«Æ½ÁË¡£", YEA);
-	mcLog("Âò´óÀÇ¹·", guard_num, "Ö»");
+	showAt(9, 4, "ä¹°å¤§ç‹¼ç‹—æˆåŠŸ,ä½ å¯ä»¥æœ‰ä¸€æ®µæ—¶é—´å®‰äº«å¤ªå¹³äº†ã€‚", YEA);
+	mcLog("ä¹°å¤§ç‹¼ç‹—", guard_num, "åª");
 	return;
 }
 
@@ -5786,61 +5786,61 @@ money_shop()
 	char buf[256], uident[IDLEN + 1];
 
 	while (!quit) {
-		sprintf(buf, "%s°Ù»õ¹«Ë¾", CENTER_NAME);
+		sprintf(buf, "%sç™¾è´§å…¬å¸", CENTER_NAME);
 		nomoney_show_stat(buf);
 		move(6, 4);
-		prints("%sÉÌ³¡×î½üÉúÒâºì»ğ£¬´ó¼Ò¾¡ĞË£¡", CENTER_NAME);
+		prints("%så•†åœºæœ€è¿‘ç”Ÿæ„çº¢ç«ï¼Œå¤§å®¶å°½å…´ï¼", CENTER_NAME);
 		move(t_lines - 1, 0);
 		prints
-		    ("\033[1;44m Ñ¡Ïî \033[1;46m [1]µÀ¾ß [2]ºØ¿¨ [3]µ±ÆÌ [4]ÉÌ³¡¾­Àí°ì¹«ÊÒ [Q]Àë¿ª\033[m");
+		    ("\033[1;44m é€‰é¡¹ \033[1;46m [1]é“å…· [2]è´ºå¡ [3]å½“é“º [4]å•†åœºç»ç†åŠå…¬å®¤ [Q]ç¦»å¼€\033[m");
 		ch = igetkey();
 		switch (ch) {
 		case '1':
-			money_show_stat("ÉÌ³¡¹ºÎï¹ñÌ¨");
+			money_show_stat("å•†åœºè´­ç‰©æŸœå°");
 			move(5, 0);
-			prints("\033[1;42m±àºÅ ÎïÆ·    ¼Û  ¸ñ ¹¦  ÄÜ  ¼ò  ½é             \033[m\n"
-					 "  1  ´óÀÇ¹·  1Íò/Ö» ¼õÉÙ±»ÅÄ×©¿ÉÄÜ\n"
-					 "  2  Èâ°ü×Ó  1Íò/¸ö Ëæ»úÔö¼ÓÌåÁ¦1¡«5µã\n"
-					 "  3  Æ½ºâÆ÷ 10Íò/´Î Æ½ºâµ¨Ê¶ºÍÉí·¨£©\n"
-					 "  4  ÆĞÌá×Ó 20Íò/¸ö Ëæ»úÔö¼Óµ¨Ê¶ºÍÉí·¨¸÷1¡«10µã\n"
-					 "  5  ÅÜ²½»ú  5Íò/´Î Ôö¼Ó25´Î»î¶¯´ÎÊı\n"
-					 "  6  Ê±¹â»ú 10Íò/´Î ÌáÇ°ÏÂ´Î»î¶¯Ê±¼ä10·ÖÖÓ"
+			prints("\033[1;42mç¼–å· ç‰©å“    ä»·  æ ¼ åŠŸ  èƒ½  ç®€  ä»‹             \033[m\n"
+					 "  1  å¤§ç‹¼ç‹—  1ä¸‡/åª å‡å°‘è¢«æ‹ç –å¯èƒ½\n"
+					 "  2  è‚‰åŒ…å­  1ä¸‡/ä¸ª éšæœºå¢åŠ ä½“åŠ›1ï½5ç‚¹\n"
+					 "  3  å¹³è¡¡å™¨ 10ä¸‡/æ¬¡ å¹³è¡¡èƒ†è¯†å’Œèº«æ³•ï¼‰\n"
+					 "  4  è©æå­ 20ä¸‡/ä¸ª éšæœºå¢åŠ èƒ†è¯†å’Œèº«æ³•å„1ï½10ç‚¹\n"
+					 "  5  è·‘æ­¥æœº  5ä¸‡/æ¬¡ å¢åŠ 25æ¬¡æ´»åŠ¨æ¬¡æ•°\n"
+					 "  6  æ—¶å…‰æœº 10ä¸‡/æ¬¡ æå‰ä¸‹æ¬¡æ´»åŠ¨æ—¶é—´10åˆ†é’Ÿ"
 #if 0
-			       "ºÃÔËÍè£¨Ê¹ÓÃ¶ÔÏó£º×Ô¼º¡£×÷ÓÃ£º¶ÌÆÚ¼ÓÔËÆø£©\n"
-			       "¶òÔËµ¤£¨Ê¹ÓÃ¶ÔÏó£º¿ÉÖ¸¶¨¡£×÷ÓÃ£º³É¹¦ºó¿É¶ÌÆÚ¼õÆäÔËÆø£©\n"
-			       "³¤Í²Íà (Ê¹ÓÃ¶ÔÏó£º×Ô¼º¡£×÷ÓÃ£º¶ÌÆÚ¼Óµ¨Ê¶)\n"
-			       "ÍµÅÄ»ú£¨Ê¹ÓÃ¶ÔÏó£º¿ÉÖ¸¶¨¡£×÷ÓÃ£º³É¹¦ºó¿É¼õÆäµ¨Ê¶£©\n"
-			       "×ÔĞĞ³µ£¨Ê¹ÓÃ¶ÔÏó£º×Ô¼º¡£×÷ÓÃ£º¶ÌÆÚ¼ÓÉí·¨)\n"
-			       "Î÷¹ÏÆ¤£¨Ê¹ÓÃ¶ÔÏó£º¿ÉÖ¸¶¨¡£×÷ÓÃ£º³É¹¦ºó¿É¶ÌÆÚ¼õÆäÉí·¨£©"
+			       "å¥½è¿ä¸¸ï¼ˆä½¿ç”¨å¯¹è±¡ï¼šè‡ªå·±ã€‚ä½œç”¨ï¼šçŸ­æœŸåŠ è¿æ°”ï¼‰\n"
+			       "å„è¿ä¸¹ï¼ˆä½¿ç”¨å¯¹è±¡ï¼šå¯æŒ‡å®šã€‚ä½œç”¨ï¼šæˆåŠŸåå¯çŸ­æœŸå‡å…¶è¿æ°”ï¼‰\n"
+			       "é•¿ç­’è¢œ (ä½¿ç”¨å¯¹è±¡ï¼šè‡ªå·±ã€‚ä½œç”¨ï¼šçŸ­æœŸåŠ èƒ†è¯†)\n"
+			       "å·æ‹æœºï¼ˆä½¿ç”¨å¯¹è±¡ï¼šå¯æŒ‡å®šã€‚ä½œç”¨ï¼šæˆåŠŸåå¯å‡å…¶èƒ†è¯†ï¼‰\n"
+			       "è‡ªè¡Œè½¦ï¼ˆä½¿ç”¨å¯¹è±¡ï¼šè‡ªå·±ã€‚ä½œç”¨ï¼šçŸ­æœŸåŠ èº«æ³•)\n"
+			       "è¥¿ç“œçš®ï¼ˆä½¿ç”¨å¯¹è±¡ï¼šå¯æŒ‡å®šã€‚ä½œç”¨ï¼šæˆåŠŸåå¯çŸ­æœŸå‡å…¶èº«æ³•ï¼‰"
 #endif
 			    );
 
 			move(t_lines - 2, 0);
 #if 0
 			prints
-			    ("\033[1;44m ÄúÒª¹ºÂò \033[1;46m [1]´óÀÇ¹· [2]Èâ°ü×Ó [3]ºÃÔËÍè [4]¶òÔËµ¤\n"
-			     "\033[1;44m          \033[1;46m [5]³¤Í²Íà [6]ÍµÅÄ»ú [7]×ÔĞĞ³µ [8]Î÷¹ÏÆ¤ [Q]Àë¿ª\033[m");
+			    ("\033[1;44m æ‚¨è¦è´­ä¹° \033[1;46m [1]å¤§ç‹¼ç‹— [2]è‚‰åŒ…å­ [3]å¥½è¿ä¸¸ [4]å„è¿ä¸¹\n"
+			     "\033[1;44m          \033[1;46m [5]é•¿ç­’è¢œ [6]å·æ‹æœº [7]è‡ªè¡Œè½¦ [8]è¥¿ç“œçš® [Q]ç¦»å¼€\033[m");
 #else
 			prints
-			    ("\033[1;44m ÄúÒª¹ºÂò \033[1;46m [1] ´óÀÇ¹· [2] Èâ°ü×Ó [3] Æ½ºâÆ÷         \n"
-			     "\033[1;44m          \033[1;46m [4] ÆĞÌá×Ó [5] ÅÜ²½»ú [6] Ê±¹â»ú [Q] Àë¿ª\033[m");
+			    ("\033[1;44m æ‚¨è¦è´­ä¹° \033[1;46m [1] å¤§ç‹¼ç‹— [2] è‚‰åŒ…å­ [3] å¹³è¡¡å™¨         \n"
+			     "\033[1;44m          \033[1;46m [4] è©æå­ [5] è·‘æ­¥æœº [6] æ—¶å…‰æœº [Q] ç¦»å¼€\033[m");
 #endif
 			ch = igetkey();
 			switch (ch) {
 			case '1':
 				update_health();
-				if (check_health(1, 13, 4, "ÌåÁ¦²»¹»ÁË£¡", YEA))
+				if (check_health(1, 13, 4, "ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 					break;
 				myInfo->health--;
 				myInfo->Actived++;
 				buydog();
 				break;
 			case '2':
-				bonusExp = userInputValue(13, 4, "Òª³Ô","¸öÈâ°ü×Ó", 1, 20);
+				bonusExp = userInputValue(13, 4, "è¦åƒ","ä¸ªè‚‰åŒ…å­", 1, 20);
 				if (bonusExp < 0)
 					break;
 				if (myInfo->cash < bonusExp * 10000) {
-					showAt(15, 4, "ÄãÃ»´øÄÇÃ´¶àÏÖ½ğ£¡", YEA);
+					showAt(15, 4, "ä½ æ²¡å¸¦é‚£ä¹ˆå¤šç°é‡‘ï¼", YEA);
 					break;
 				}
 				myInfo->cash -= bonusExp * 10000;
@@ -5849,8 +5849,8 @@ money_shop()
 				for (i = 0; i < bonusExp; i++)
 					myInfo->health += random() % 5 + 1;
 				myInfo->Actived++;
-				showAt(15, 4, "\033[1;32mÄãµÄÌåÁ¦Ôö¼ÓÁË£¡\033[m", YEA);
-				mcLog("Âò", bonusExp, "¸öÈâ°ü×Ó");
+				showAt(15, 4, "\033[1;32mä½ çš„ä½“åŠ›å¢åŠ äº†ï¼\033[m", YEA);
+				mcLog("ä¹°", bonusExp, "ä¸ªè‚‰åŒ…å­");
 				break;
 #if 0
 			case '3':
@@ -5863,34 +5863,34 @@ money_shop()
 			case '3':
 				update_health();
 				move(13, 4);
-				if (askyn("Æ½ºâÆ÷100,000ÔªÒ»¸ö£¬È·ÊµÒª¹ºÂòÂğ£¿", NA, NA)==NA)
+				if (askyn("å¹³è¡¡å™¨100,000å…ƒä¸€ä¸ªï¼Œç¡®å®è¦è´­ä¹°å—ï¼Ÿ", NA, NA)==NA)
 					break;
-				if (check_health(1, 14, 4, "ÄãµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+				if (check_health(1, 14, 4, "ä½ çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 					break;
 				myInfo->health--;
 				myInfo->Actived += 10;
 				if (myInfo->cash < 100000) {
-					showAt(15, 4, "ÄãÃ»´øÄÇÃ´¶àÏÖ½ğ£¡", YEA);
+					showAt(15, 4, "ä½ æ²¡å¸¦é‚£ä¹ˆå¤šç°é‡‘ï¼", YEA);
 					break;
 				}
 				myInfo->cash -= 100000;
 				mcEnv->Treasury += 100000;
 				myInfo->robExp = (myInfo->robExp + myInfo->begExp) / 2;
 				myInfo->begExp = myInfo->robExp;
-				showAt(16, 4, "×ª»»³É¹¦£¡", YEA);
-				mcLog("ÂòÆ½ºâÆ÷£¬µ¨Ê¶Éí·¨¾ùÎª", myInfo->robExp, "");
+				showAt(16, 4, "è½¬æ¢æˆåŠŸï¼", YEA);
+				mcLog("ä¹°å¹³è¡¡å™¨ï¼Œèƒ†è¯†èº«æ³•å‡ä¸º", myInfo->robExp, "");
 				break;
 			case '4':
 				update_health();
 				move(13, 4);
-				if (askyn("ÆĞÌá×Ó200,000ÔªÒ»¸ö£¬È·ÊµÒª¹ºÂòÂğ£¿", NA, NA)==NA)
+				if (askyn("è©æå­200,000å…ƒä¸€ä¸ªï¼Œç¡®å®è¦è´­ä¹°å—ï¼Ÿ", NA, NA)==NA)
 					break;
-				if (check_health(20, 14, 4, "ÄãµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+				if (check_health(20, 14, 4, "ä½ çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 					break;
 				myInfo->health -= 20;
 				myInfo->Actived += 20;
 				if (myInfo->cash < 200000) {
-					showAt(15, 4, "ÄãÃ»´ø¹»ÏÖ½ğ¡£", YEA);
+					showAt(15, 4, "ä½ æ²¡å¸¦å¤Ÿç°é‡‘ã€‚", YEA);
 					break;
 				}
 				myInfo->cash -= 200000;
@@ -5899,40 +5899,40 @@ money_shop()
 				myInfo->robExp += bonusExp;
 				myInfo->begExp += bonusExp;
 				move(16, 4);
-				prints("\033[1;31m¹§Ï²£¡ÄãµÄÉí·¨ºÍµ¨Ê¶¸÷Ôö¼ÓÁË%dµã£¡£¡", bonusExp);
-				mcLog("³ÔÁËÆĞÌá×Ó£¬µ¨Ê¶Éí·¨¸÷Ôö¼Ó", bonusExp, "µã");
+				prints("\033[1;31mæ­å–œï¼ä½ çš„èº«æ³•å’Œèƒ†è¯†å„å¢åŠ äº†%dç‚¹ï¼ï¼", bonusExp);
+				mcLog("åƒäº†è©æå­ï¼Œèƒ†è¯†èº«æ³•å„å¢åŠ ", bonusExp, "ç‚¹");
 				pressanykey();
 				break;
 			case '5':
 				update_health();
 				move(13, 4);
-				if (askyn("ÅÜ²½»ú50,000ÔªÒ»¸ö£¬È·ÊµÒª¹ºÂòÂğ£¿", NA, NA) == NA)
+				if (askyn("è·‘æ­¥æœº50,000å…ƒä¸€ä¸ªï¼Œç¡®å®è¦è´­ä¹°å—ï¼Ÿ", NA, NA) == NA)
 					break;
-				if (check_health(10, 14, 4, "ÄãµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+				if (check_health(10, 14, 4, "ä½ çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 					break;
 				myInfo->health -= 10;
 				if (myInfo->cash < 50000) {
-					showAt(14, 4, "ÄãÃ»´ø¹»ÏÖ½ğ¡£", YEA);
+					showAt(14, 4, "ä½ æ²¡å¸¦å¤Ÿç°é‡‘ã€‚", YEA);
 					break;
 				}
 				myInfo->cash -= 50000;
 				mcEnv->Treasury += 50000;
 				myInfo->Actived += 25;
 				myInfo->luck -= 5;
-				showAt(15, 4, "\033[1;32mÄãµÄ»î¶¯´ÎÊıÔö¼ÓÁË25µã£¡", NA);
-				showAt(16, 4, "ÄãµÄÈËÆ·ÏÂ½µ5µã£¡£¡\033[m", YEA);
-				mcLog("Ê¹ÓÃÅÜ²½»ú", 0, "");
+				showAt(15, 4, "\033[1;32mä½ çš„æ´»åŠ¨æ¬¡æ•°å¢åŠ äº†25ç‚¹ï¼", NA);
+				showAt(16, 4, "ä½ çš„äººå“ä¸‹é™5ç‚¹ï¼ï¼\033[m", YEA);
+				mcLog("ä½¿ç”¨è·‘æ­¥æœº", 0, "");
 				break;
 			case '6':
 				update_health();
 				move(13, 4);
-				if (askyn("Ê±¹â»ú100,000ÔªÒ»¸ö£¬È·ÊµÒª¹ºÂòÂğ£¿", NA, NA) == NA)
+				if (askyn("æ—¶å…‰æœº100,000å…ƒä¸€ä¸ªï¼Œç¡®å®è¦è´­ä¹°å—ï¼Ÿ", NA, NA) == NA)
 					break;
-				if (check_health(20, 14, 4, "ÄãµÄÌåÁ¦²»¹»ÁË£¡", YEA))
+				if (check_health(20, 14, 4, "ä½ çš„ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 					break;
 				myInfo->health -= 20;
 				if (myInfo->cash < 100000) {
-					showAt(14, 4, "ÄãÃ»´ø¹»ÏÖ½ğ¡£", YEA);
+					showAt(14, 4, "ä½ æ²¡å¸¦å¤Ÿç°é‡‘ã€‚", YEA);
 					break;
 				}
 				myInfo->cash -= 100000;
@@ -5940,9 +5940,9 @@ money_shop()
 				myInfo->lastActiveTime -= 600;
 				myInfo->luck -= 5;
 				myInfo->Actived += 10;
-				showAt(15, 4, "\033[1;33mÄãÏÂ´Î»î¶¯Ê±¼äÌáÇ°ÁË10·ÖÖÓ£¡", NA);
-				showAt(16, 4, "ÄãµÄÈËÆ·ÏÂ½µ5µã£¡£¡\033[m", YEA);
-				mcLog("Ê¹ÓÃÊ±¿Õ»ú", 0, "");
+				showAt(15, 4, "\033[1;33mä½ ä¸‹æ¬¡æ´»åŠ¨æ—¶é—´æå‰äº†10åˆ†é’Ÿï¼", NA);
+				showAt(16, 4, "ä½ çš„äººå“ä¸‹é™5ç‚¹ï¼ï¼\033[m", YEA);
+				mcLog("ä½¿ç”¨æ—¶ç©ºæœº", 0, "");
 				break;
 			case 'q':
 			case 'Q':
@@ -5955,43 +5955,43 @@ money_shop()
 			shop_card_show();
 			break;
 		case '3':
-			money_show_stat("µ±ÆÌ¹ñÌ¨");
+			money_show_stat("å½“é“ºæŸœå°");
 			update_health();
-			if (check_health(1, 12, 4, "ÌåÁ¦²»¹»ÁË£¡", YEA))
+			if (check_health(1, 12, 4, "ä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 				break;
 			myInfo->health--;
 			shop_sellExp();
 			break;
 		case '4':
-			money_show_stat("ÉÌ³¡¾­Àí°ì¹«ÊÒ");
+			money_show_stat("å•†åœºç»ç†åŠå…¬å®¤");
 			whoTakeCharge(7, uident);
 			if (strcmp(currentuser->userid, uident))
 				break;
 			while (!quit) {
-				nomoney_show_stat("ÉÌ³¡ÒµÎñ");
+				nomoney_show_stat("å•†åœºä¸šåŠ¡");
 				update_health();
 				if (check_health
-				    (1, 12, 4, "Ğª»áĞª»á£¬ÌåÁ¦²»¹»ÁË£¡", YEA))
+				    (1, 12, 4, "æ­‡ä¼šæ­‡ä¼šï¼Œä½“åŠ›ä¸å¤Ÿäº†ï¼", YEA))
 					break;
 				move(t_lines - 1, 0);
 				prints
-				    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]²É¹º [2]¶¨¼Û [3]²é¿´ÉÌµê×Ê²ú [Q]Àë¿ª\033[m");
+				    ("\033[1;44m é€‰å• \033[1;46m [1]é‡‡è´­ [2]å®šä»· [3]æŸ¥çœ‹å•†åº—èµ„äº§ [Q]ç¦»å¼€\033[m");
 				ch = igetkey();
 				switch (ch) {
 				case '1':
-					nomoney_show_stat("²É¹º²¿");
+					nomoney_show_stat("é‡‡è´­éƒ¨");
 					showAt(12, 4,
-					       "\033[1;32m¹æ»®ÖĞ¡£\033[m", YEA);
+					       "\033[1;32mè§„åˆ’ä¸­ã€‚\033[m", YEA);
 					break;
 				case '2':
-					money_show_stat("ÊĞ³¡²¿");
+					money_show_stat("å¸‚åœºéƒ¨");
 					showAt(12, 4,
-					       "\033[1;32m¹æ»®ÖĞ¡£\033[m", YEA);
+					       "\033[1;32mè§„åˆ’ä¸­ã€‚\033[m", YEA);
 					break;
 				case '3':
-					money_show_stat("Ğ¡½ğ¿â");
+					money_show_stat("å°é‡‘åº“");
 					showAt(12, 4,
-					       "\033[1;32m»á¼ÆÕıÔÚµãÇ®£¬ÇëÉÔºò¡£\033[m",
+					       "\033[1;32mä¼šè®¡æ­£åœ¨ç‚¹é’±ï¼Œè¯·ç¨å€™ã€‚\033[m",
 					       YEA);
 					break;
 				case 'q':
@@ -6011,7 +6011,7 @@ money_shop()
 	return 0;
 }
 
-//  ---------------------------   ¾¯Êğ     --------------------------  // 
+//  ---------------------------   è­¦ç½²     --------------------------  // 
 
 static int
 cop_accuse()
@@ -6024,27 +6024,27 @@ cop_accuse()
 	FILE *fp;
 
 	move(4, 4);
-	prints("Èç¹ûÄúÔâÓöÇÀ½Ù»òÍµÇÔ£¬Èç¹ûÄúÓĞÈÎºÎÏßË÷£¬ÇëÏò¾¯·½±¨¸æ¡£");
+	prints("å¦‚æœæ‚¨é­é‡æŠ¢åŠ«æˆ–å·çªƒï¼Œå¦‚æœæ‚¨æœ‰ä»»ä½•çº¿ç´¢ï¼Œè¯·å‘è­¦æ–¹æŠ¥å‘Šã€‚");
 	move(5, 4);
-	prints("\033[1;32m¾¯ÃñºÏ×÷£¬¹²´´°²¶¨´óºÃ¾ÖÃæ£¡(¾Ù±¨·Ñ10000Ôª)\033[0m");
+	prints("\033[1;32mè­¦æ°‘åˆä½œï¼Œå…±åˆ›å®‰å®šå¤§å¥½å±€é¢ï¼(ä¸¾æŠ¥è´¹10000å…ƒ)\033[0m");
 	if (myInfo->cash < 10000) {
-		showAt(7, 4, "ÄãÃ»ÓĞ´ø¹»ÏÖ½ğ¡£", YEA);
+		showAt(7, 4, "ä½ æ²¡æœ‰å¸¦å¤Ÿç°é‡‘ã€‚", YEA);
 		return 0;
 	}
-	if (!getOkUser("¾Ù±¨Ë­£¿", uident, 7, 4))
+	if (!getOkUser("ä¸¾æŠ¥è°ï¼Ÿ", uident, 7, 4))
 		return 0;
 	if (seek_in_file(POLICE, uident)) {
-		showAt(8, 4, "´óµ¨£¡ÏëÎÜÏİ¾¯ÎñÈËÔ±Âğ£¿£¡", YEA);
+		showAt(8, 4, "å¤§èƒ†ï¼æƒ³è¯¬é™·è­¦åŠ¡äººå‘˜å—ï¼Ÿï¼", YEA);
 		return 0;
 	}
-	award = userInputValue(8, 4, "Äã³ö×Ê", MONEY_NAME "×½ÄÃËû",
+	award = userInputValue(8, 4, "ä½ å‡ºèµ„", MONEY_NAME "æ‰æ‹¿ä»–",
 			10000, myInfo->cash);
 	if (award < 0) {
-		showAt(10, 4, "Äã²»Ïë¾Ù±¨ËûÁË¡£", YEA);
+		showAt(10, 4, "ä½ ä¸æƒ³ä¸¾æŠ¥ä»–äº†ã€‚", YEA);
 		return 0;
 	}
 	move(10, 4);
-	if (askyn("\033[1;33mÄãÏò¾¯·½Ìá¹©µÄÉÏÊöĞÅÏ¢ÕæÊµÂğ\033[0m", NA, NA) ==
+	if (askyn("\033[1;33mä½ å‘è­¦æ–¹æä¾›çš„ä¸Šè¿°ä¿¡æ¯çœŸå®å—\033[0m", NA, NA) ==
 	    NA)
 		return 0;
 	myInfo->cash -= award;
@@ -6058,14 +6058,14 @@ cop_accuse()
 	currtime = time(NULL);
 	if (mcuInfo->robExp == 0 || mcuInfo->begExp == 0
 		|| mcuInfo->lastActiveTime + 21600 < currtime) {
-		showAt(8, 4, "Õâ¸öÈË×î½üºÜ°²·Ö°¡£¡Äã²»Òª·Ì°ù±ğÈËÅ¶£¡", YEA);
+		showAt(8, 4, "è¿™ä¸ªäººæœ€è¿‘å¾ˆå®‰åˆ†å•Šï¼ä½ ä¸è¦è¯½è°¤åˆ«äººå“¦ï¼", YEA);
 		goto UNMAP;
 	}
 	if (mcuInfo->freeTime > 0) {
-		showAt(11, 4, "Õâ¸öÈËÒÑ¾­±»¾¯Êğ¼à½ûÁË¡£", YEA);
+		showAt(11, 4, "è¿™ä¸ªäººå·²ç»è¢«è­¦ç½²ç›‘ç¦äº†ã€‚", YEA);
 		goto UNMAP;
 	}
-	mcLog("¾Ù±¨", award, uident);
+	mcLog("ä¸¾æŠ¥", award, uident);
 	if (seek_in_file(CRIMINAL, uident)) {
 		fp = fopen(CRIMINAL, "r");
 		while(fscanf(fp, "%s %d\n", buf, &oldaward)) {
@@ -6079,7 +6079,7 @@ cop_accuse()
 	}
 	sprintf(buf, "%s %d", uident, award-10000);
 	addtofile(CRIMINAL, buf);
-	showAt(11, 4, "¾¯·½·Ç³£¸ĞĞ»ÄúÌá¹©µÄÏßË÷£¬ÎÒÃÇ½«¾¡Á¦¾¡¿ìÆÆ°¸¡£", YEA);
+	showAt(11, 4, "è­¦æ–¹éå¸¸æ„Ÿè°¢æ‚¨æä¾›çš„çº¿ç´¢ï¼Œæˆ‘ä»¬å°†å°½åŠ›å°½å¿«ç ´æ¡ˆã€‚", YEA);
 	return 1;
 
       UNMAP:saveData(mcuInfo, 1);
@@ -6091,37 +6091,37 @@ cop_arrange(int type)
 {
 	int found;
 	char uident[IDLEN + 1], buf[STRLEN], title[STRLEN];
-	char *actionDesc[] = { "-", "ÕĞÄ¼", "½âÖ°", NULL };
+	char *actionDesc[] = { "-", "æ‹›å‹Ÿ", "è§£èŒ", NULL };
 	void *buffer = NULL;
 	struct mcUserInfo *mcuInfo;
 
-	if (!getOkUser("ÇëÊäÈëID: ", uident, 12, 4))
+	if (!getOkUser("è¯·è¾“å…¥ID: ", uident, 12, 4))
 		return 0;
 	found = seek_in_file(POLICE, uident);
 	move(13, 4);
 	if (type == 1 && found) {
-		showAt(13, 4, "¸ÃIDÒÑ¾­ÊÇ¾¯Ô±ÁË¡£", YEA);
+		showAt(13, 4, "è¯¥IDå·²ç»æ˜¯è­¦å‘˜äº†ã€‚", YEA);
 		return 0;
 	} else if (type == 2 && !found) {
-		showAt(13, 4, "¸ÃID²»ÊÇ¾¯Êğ¾¯Ô±¡£", YEA);
+		showAt(13, 4, "è¯¥IDä¸æ˜¯è­¦ç½²è­¦å‘˜ã€‚", YEA);
 		return 0;
 	}
 	if (type == 1 && 
 		(seek_in_file(ROBUNION, currentuser->userid)
 			|| seek_in_file(BEGGAR, currentuser->userid))) {
-		showAt(13, 4, "´ËÈËÉç»á¹ØÏµ²»Ã÷£¬²»ÒË¹ÍÓÃÎª¾¯Ô±¡£", YEA);
+		showAt(13, 4, "æ­¤äººç¤¾ä¼šå…³ç³»ä¸æ˜ï¼Œä¸å®œé›‡ç”¨ä¸ºè­¦å‘˜ã€‚", YEA);
 		return 0;
 	}
 
-	sprintf(buf, "%sÈ·¶¨%sÂğ£¿",
-		type == 2 ? "±»½â¹Í¾¯Ô±»áËğÊ§Ò»°ëµ¨Ê¶¸úÉí·¨£¬" 
-		          : "ÄãĞèÒª»¨·Ñ100000ÔªÕĞÄ¼¾¯Ô±£¬",
+	sprintf(buf, "%sç¡®å®š%så—ï¼Ÿ",
+		type == 2 ? "è¢«è§£é›‡è­¦å‘˜ä¼šæŸå¤±ä¸€åŠèƒ†è¯†è·Ÿèº«æ³•ï¼Œ" 
+		          : "ä½ éœ€è¦èŠ±è´¹100000å…ƒæ‹›å‹Ÿè­¦å‘˜ï¼Œ",
 		actionDesc[type]);
 	if (askyn(buf, NA, NA) == NA)
 		return 0;
 	if (type == 1) {
 		if (myInfo->cash < 100000) {
-			showAt(14, 4, "ÄãÃ»ÓĞ×ã¹»µÄÏÖ½ğÕĞÄ¼¾¯Ô±£¡", YEA);
+			showAt(14, 4, "ä½ æ²¡æœ‰è¶³å¤Ÿçš„ç°é‡‘æ‹›å‹Ÿè­¦å‘˜ï¼", YEA);
 			return 0;
 		}
 		addtofile(POLICE, uident);
@@ -6141,12 +6141,12 @@ cop_arrange(int type)
 		saveData(mcuInfo, sizeof (struct mcUserInfo));
 	}
 	mcLog(actionDesc[type], 0, uident);
-	sprintf(title, "¡¾¾¯Êğ¡¿%s¾¯Ô± %s", actionDesc[type], uident);
-	sprintf(buf, "    ¾¯ÊğÊğ³¤%s %s¾¯Ô± %s\n", currentuser->userid,
+	sprintf(title, "ã€è­¦ç½²ã€‘%sè­¦å‘˜ %s", actionDesc[type], uident);
+	sprintf(buf, "    è­¦ç½²ç½²é•¿%s %sè­¦å‘˜ %s\n", currentuser->userid,
 		actionDesc[type], uident);
 	deliverreport(title, buf);
 	system_mail_buf(buf, strlen(buf), uident, title, currentuser->userid);
-	showAt(14, 4, "²Ù×÷³É¹¦¡£", YEA);
+	showAt(14, 4, "æ“ä½œæˆåŠŸã€‚", YEA);
 	return 1;
 }
 
@@ -6161,49 +6161,49 @@ cop_Arrest(void)
 	FILE *fp;
 
 	if (!seek_in_file(POLICE, currentuser->userid)) {
-		showAt(12, 4, "¾¯²ìÖ´ĞĞÈÎÎñ£¬ÏĞÔÓÈËµÈÇë»Ø±Ü£¬ÒÔÃâÎóÉË¡£", YEA);
+		showAt(12, 4, "è­¦å¯Ÿæ‰§è¡Œä»»åŠ¡ï¼Œé—²æ‚äººç­‰è¯·å›é¿ï¼Œä»¥å…è¯¯ä¼¤ã€‚", YEA);
 		return;
 	}
 	if (seek_in_file(ROBUNION, currentuser->userid)
 		|| seek_in_file(BEGGAR, currentuser->userid)) {
-		showAt(12, 4, "¡¶ÎŞ¼äµÀ¡·¿´¶àÁË°ÉÄã£¿", YEA);
+		showAt(12, 4, "ã€Šæ— é—´é“ã€‹çœ‹å¤šäº†å§ä½ ï¼Ÿ", YEA);
 		return;
 	}
 
 	if (myInfo->robExp < 50 || myInfo->begExp < 50) {
-		showAt(12, 4, "ĞÂ¾¯²ì°É£¿ÏÈÈ¥Á·Á·»ù±¾¹¦£¬²»È»¾ÍÊÇËÍËÀÁË¡£",
+		showAt(12, 4, "æ–°è­¦å¯Ÿå§ï¼Ÿå…ˆå»ç»ƒç»ƒåŸºæœ¬åŠŸï¼Œä¸ç„¶å°±æ˜¯é€æ­»äº†ã€‚",
 		       YEA);
 		return;
 	}
-	if (check_health(60, 12, 4, "ÄãÃ»ÓĞ³äÅæµÄÌåÁ¦À´Ö´ĞĞÈÎÎñ¡£", YEA))
+	if (check_health(60, 12, 4, "ä½ æ²¡æœ‰å……æ²›çš„ä½“åŠ›æ¥æ‰§è¡Œä»»åŠ¡ã€‚", YEA))
 		return;
 
 	currtime = time(NULL);
 	if (currtime < 3600 + myInfo->lastActiveTime) {
-		showAt(12, 4, "²»Òª×Å¼±£¬ÉÏ¼¶»¹Ã»ÓĞĞĞ¶¯Ö¸Ê¾¡£", YEA);
+		showAt(12, 4, "ä¸è¦ç€æ€¥ï¼Œä¸Šçº§è¿˜æ²¡æœ‰è¡ŒåŠ¨æŒ‡ç¤ºã€‚", YEA);
 		return;
 	}
 
 	move(4, 4);
-	prints("¸Õ¸Õ½Óµ½ÉÏ¼¶Ö¸Ê¾£¬ÂíÉÏÒª½øĞĞÒ»´Î×¥²¶ĞĞ¶¯¡£");
+	prints("åˆšåˆšæ¥åˆ°ä¸Šçº§æŒ‡ç¤ºï¼Œé©¬ä¸Šè¦è¿›è¡Œä¸€æ¬¡æŠ“æ•è¡ŒåŠ¨ã€‚");
 
-	if (!getOkUser("\nÇëÑ¡ÔñÄãµÄÄ¿±ê£º", uident, 6, 4)) {
+	if (!getOkUser("\nè¯·é€‰æ‹©ä½ çš„ç›®æ ‡ï¼š", uident, 6, 4)) {
 		move(8, 4);
-		prints("²éÎŞ´ËÈË");
+		prints("æŸ¥æ— æ­¤äºº");
 		pressanykey();
 		return;
 	}
 	if (!strcmp(uident, currentuser->userid)) {
-		showAt(8, 4, "Å£Ä§Íõ£º¡°ÀÏÆÅ¡«¿ìÀ´¿´Éñ¾­²¡À²¡«¡±", YEA);
+		showAt(8, 4, "ç‰›é­”ç‹ï¼šâ€œè€å©†ï½å¿«æ¥çœ‹ç¥ç»ç—…å•¦ï½â€", YEA);
 		return;
 	}
 	if (!seek_in_file(CRIMINAL, uident)) {
-		showAt(8, 4, "´ËÈË²»ÔÚÍ¨¼©Ãûµ¥ÉÏÃæ¡£¡±", YEA);
+		showAt(8, 4, "æ­¤äººä¸åœ¨é€šç¼‰åå•ä¸Šé¢ã€‚â€", YEA);
 		return;
 	}
 	myInfo->Actived += 5;
 	move(10, 4);
-	prints("ÄãÂñ·üÔÚ´ó¸»ÎÌÊÀ½çµÄ±Ø¾­Ö®Â·£¬µÈ´ıÄ¿±êµÄ³öÏÖ¡£");
+	prints("ä½ åŸ‹ä¼åœ¨å¤§å¯Œç¿ä¸–ç•Œçš„å¿…ç»ä¹‹è·¯ï¼Œç­‰å¾…ç›®æ ‡çš„å‡ºç°ã€‚");
 
 	sethomefile(buf, uident, "mc.save");
 	if (!file_exist(buf))
@@ -6217,17 +6217,17 @@ cop_Arrest(void)
 			currtime < mcuInfo->lastActiveTime) {
 		myInfo->health -= 10;
 		del_from_file(CRIMINAL, uident);
-		showAt(12, 4, "ÄãµÈÁËÕûÕûÒ»Ìì£¬Ä¿±ê»¹ÊÇÃ»ÓĞ³öÏÖ£¬Ö»ºÃ·ÅÆúÁË¡£",
+		showAt(12, 4, "ä½ ç­‰äº†æ•´æ•´ä¸€å¤©ï¼Œç›®æ ‡è¿˜æ˜¯æ²¡æœ‰å‡ºç°ï¼Œåªå¥½æ”¾å¼ƒäº†ã€‚",
 		       YEA);
-		mcLog("¾¯²ìÃ»·¢ÏÖ×ï·¸", 0, uident);
+		mcLog("è­¦å¯Ÿæ²¡å‘ç°ç½ªçŠ¯", 0, uident);
 		return;
 	}
 
 	if (!(random() % 3)) {
 		myInfo->health -= 10;
-		showAt(12, 4, "ÄãÑÛ¿´ÀÏÔ¶´¦ÈËÓ°Ò»»Î£¬Ä¿±êµÃµ½·çÉùÅÜµôÁË¡£",
+		showAt(12, 4, "ä½ çœ¼çœ‹è€è¿œå¤„äººå½±ä¸€æ™ƒï¼Œç›®æ ‡å¾—åˆ°é£å£°è·‘æ‰äº†ã€‚",
 		       YEA);
-		mcLog("¾¯²ìÃ»×·µ½×ï·¸", 0, uident);
+		mcLog("è­¦å¯Ÿæ²¡è¿½åˆ°ç½ªçŠ¯", 0, uident);
 		return;
 	}
 
@@ -6248,7 +6248,7 @@ cop_Arrest(void)
 		fclose(fp);
 		myInfo->cash += mcuInfo->cash + award;
 		mcEnv->Treasury -= award;
-		mcLog("¾¯²ì×¥×¡×ï·¸£¬Ã»ÊÕÏÖ½ğ", mcuInfo->cash, uident);
+		mcLog("è­¦å¯ŸæŠ“ä½ç½ªçŠ¯ï¼Œæ²¡æ”¶ç°é‡‘", mcuInfo->cash, uident);
 		mcuInfo->cash = 0;
 		mcuInfo->begExp = MAX_XY(0, mcuInfo->begExp - 10);
 		mcuInfo->robExp = MAX_XY(0, mcuInfo->robExp - 10);
@@ -6257,22 +6257,22 @@ cop_Arrest(void)
 
 		myInfo->luck = MIN_XY(100, myInfo->luck + 10);
 		del_from_file(CRIMINAL, uident);
-		prints("\n    Ô¶´¦ÓĞÈË×ßÁË¹ıÀ´£¬Äã¶¨¾¦Ò»¿´£¬ÕıÊÇÄãÒª×¥µÄ%s¡£"
-		       "\n    ÄãÌø³öÀ´°Î³öÊÖÇ¹´óºğµ½£º¡°²»Ğí¶¯£¡Äã±»²¶ÁË£¡¡±"
-		       "\n    %sÄ¿µÉ¿Ú´ô£¬Ö»ºÃÊøÊÖ¾ÍÇÜ¡£"
-		       "\n    ÄãµÄµ¨Ê¶Ôö¼ÓÁË£¡"
-		       "\n    ÄãµÄÉí·¨Ôö¼ÓÁË£¡"
-		       "\n    ÄãµÄÈËÆ·Ôö¼ÓÁË£¡"
-		       "\n    Ã»ÊÕ×ï·¸ËùÓĞÏÖ½ğ×öÎª²¹Öú£¡", uident, uident);
-		sprintf(title, "¡¾¾¯Êğ¡¿¾¯·½×¥»ñÍ¨¼©·¸%s", uident);
+		prints("\n    è¿œå¤„æœ‰äººèµ°äº†è¿‡æ¥ï¼Œä½ å®šç›ä¸€çœ‹ï¼Œæ­£æ˜¯ä½ è¦æŠ“çš„%sã€‚"
+		       "\n    ä½ è·³å‡ºæ¥æ‹”å‡ºæ‰‹æªå¤§å¼åˆ°ï¼šâ€œä¸è®¸åŠ¨ï¼ä½ è¢«æ•äº†ï¼â€"
+		       "\n    %sç›®çªå£å‘†ï¼Œåªå¥½æŸæ‰‹å°±æ“’ã€‚"
+		       "\n    ä½ çš„èƒ†è¯†å¢åŠ äº†ï¼"
+		       "\n    ä½ çš„èº«æ³•å¢åŠ äº†ï¼"
+		       "\n    ä½ çš„äººå“å¢åŠ äº†ï¼"
+		       "\n    æ²¡æ”¶ç½ªçŠ¯æ‰€æœ‰ç°é‡‘åšä¸ºè¡¥åŠ©ï¼", uident, uident);
+		sprintf(title, "ã€è­¦ç½²ã€‘è­¦æ–¹æŠ“è·é€šç¼‰çŠ¯%s", uident);
 		sprintf(buf,
-			"    ¾¯Ô±%sÄÍĞÄÊØºò£¬¹ÂÉíÓÂÇÜÔÚ°ñÍ¨¼©·¸%s£¬ÌØ´Ë¹«¸æ£¬ÒÔÊ¾±íÕÃ¡£\n",
+			"    è­¦å‘˜%sè€å¿ƒå®ˆå€™ï¼Œå­¤èº«å‹‡æ“’åœ¨æ¦œé€šç¼‰çŠ¯%sï¼Œç‰¹æ­¤å…¬å‘Šï¼Œä»¥ç¤ºè¡¨å½°ã€‚\n",
 			currentuser->userid, uident);
 		deliverreport(title, buf);
 		sprintf(buf,
-			"Äã±»¾¯Ô±%sÉè·ü×¥»ñ£¬±»¹Ø½û±Õ2Ğ¡Ê±¡£Ã»ÊÕËùÓĞÏÖ½ğ£¬µ¨Ê¶Éí·¨ÏÂ½µ¡£",
+			"ä½ è¢«è­¦å‘˜%sè®¾ä¼æŠ“è·ï¼Œè¢«å…³ç¦é—­2å°æ—¶ã€‚æ²¡æ”¶æ‰€æœ‰ç°é‡‘ï¼Œèƒ†è¯†èº«æ³•ä¸‹é™ã€‚",
 			currentuser->userid);
-		system_mail_buf(buf, strlen(buf), uident, "Äã±»¾¯·½×¥»ñ",
+		system_mail_buf(buf, strlen(buf), uident, "ä½ è¢«è­¦æ–¹æŠ“è·",
 				currentuser->userid);
 		saveData(mcuInfo, sizeof (struct mcUserInfo));
 		pressreturn();
@@ -6281,22 +6281,22 @@ cop_Arrest(void)
 		myInfo->robExp -= 5;
 		myInfo->health = 0;
 		myInfo->freeTime = currtime + 3600;
-		prints("\n    Ô¶´¦ÓĞÈË×ßÁË¹ıÀ´£¬Äã¶¨¾¦Ò»¿´£¬ÕıÊÇÄãÒª×¥µÄ%s¡£"
-		       "\n    ÄãÌø³öÀ´°Î³öÊÖÇ¹´óºğµ½£º¡°²»Ğí¶¯£¡Äã±»²¶ÁË£¡¡±"
-		       "\n    ÕıµÃÒâÊ±£¬²»ÁÏ±³ºóÓĞÈË´òÁËÄãÒ»¸öÃÆ¹÷¡£"
-		       "\n    ÄãµÄµ¨Ê¶¼õÉÙÁË£¡"
-		       "\n    ÄãµÄÉí·¨¼õÉÙÁË£¡" "\n    Äã»èÁË¹ıÈ¥£¡", uident);
-		sprintf(title, "¡¾¾¯Êğ¡¿¾¯Ô±%sÊÜÉË×¡Ôº", currentuser->userid);
+		prints("\n    è¿œå¤„æœ‰äººèµ°äº†è¿‡æ¥ï¼Œä½ å®šç›ä¸€çœ‹ï¼Œæ­£æ˜¯ä½ è¦æŠ“çš„%sã€‚"
+		       "\n    ä½ è·³å‡ºæ¥æ‹”å‡ºæ‰‹æªå¤§å¼åˆ°ï¼šâ€œä¸è®¸åŠ¨ï¼ä½ è¢«æ•äº†ï¼â€"
+		       "\n    æ­£å¾—æ„æ—¶ï¼Œä¸æ–™èƒŒåæœ‰äººæ‰“äº†ä½ ä¸€ä¸ªé—·æ£ã€‚"
+		       "\n    ä½ çš„èƒ†è¯†å‡å°‘äº†ï¼"
+		       "\n    ä½ çš„èº«æ³•å‡å°‘äº†ï¼" "\n    ä½ æ˜äº†è¿‡å»ï¼", uident);
+		sprintf(title, "ã€è­¦ç½²ã€‘è­¦å‘˜%så—ä¼¤ä½é™¢", currentuser->userid);
 		sprintf(buf,
-			"¾¯Ô±%sÔÚÖ´ĞĞÈÎÎñµÄÊ±ºò£¬±»×ï·¸´òÉË×¡Ôº¡£Ä¿Ç°Çé¿öÎÈ"
-			"¶¨£¬²»¾Ã¼´¿É³öÔº¡£\n", currentuser->userid);
+			"è­¦å‘˜%såœ¨æ‰§è¡Œä»»åŠ¡çš„æ—¶å€™ï¼Œè¢«ç½ªçŠ¯æ‰“ä¼¤ä½é™¢ã€‚ç›®å‰æƒ…å†µç¨³"
+			"å®šï¼Œä¸ä¹…å³å¯å‡ºé™¢ã€‚\n", currentuser->userid);
 		deliverreport(title, buf);
 		sprintf(buf,
-			"Ìõ×Ó%sÉè·ü×¥Äã£¬»¹ºÃÄãÒÕ¸ßÈËµ¨´ó½«Æä¸Éµô£¬×Ô¼º°²È»"
-			"ÎŞí¦¡£", currentuser->userid);
-		system_mail_buf(buf, strlen(buf), uident, "Äã½ğ²õÍÑ¿Ç",
+			"æ¡å­%sè®¾ä¼æŠ“ä½ ï¼Œè¿˜å¥½ä½ è‰ºé«˜äººèƒ†å¤§å°†å…¶å¹²æ‰ï¼Œè‡ªå·±å®‰ç„¶"
+			"æ— æ™ã€‚", currentuser->userid);
+		system_mail_buf(buf, strlen(buf), uident, "ä½ é‡‘è‰è„±å£³",
 				currentuser->userid);
-		mcLog("¾¯²ì±»×ï·¸´òÉË×¡Ôº", 0, uident);
+		mcLog("è­¦å¯Ÿè¢«ç½ªçŠ¯æ‰“ä¼¤ä½é™¢", 0, uident);
 		saveData(myInfo, sizeof (struct mcUserInfo));
 		pressreturn();
 		Q_Goodbye();
@@ -6311,117 +6311,117 @@ money_cop()
 	char uident[IDLEN + 1], title[78], buf[256];
 
 	while (!quit) {
-		sprintf(buf, "%s¾¯Êğ", CENTER_NAME);
+		sprintf(buf, "%sè­¦ç½²", CENTER_NAME);
 		nomoney_show_stat(buf);
 		move(8, 16);
-		prints("´ò»÷·¸×ï£¬Î¬³ÖÖÎ°²£¡");
+		prints("æ‰“å‡»çŠ¯ç½ªï¼Œç»´æŒæ²»å®‰ï¼");
 		move(10, 4);
-		prints("½üÆÚ·¸×ï»î¶¯´ó´óÔö¼Ó£¬ĞÌ¾¯ÃÇÒ²¿ªÊ¼ÈÕÒÔ¼ÌÒ¹µÄ¼Ó°à¡£");
+		prints("è¿‘æœŸçŠ¯ç½ªæ´»åŠ¨å¤§å¤§å¢åŠ ï¼Œåˆ‘è­¦ä»¬ä¹Ÿå¼€å§‹æ—¥ä»¥ç»§å¤œçš„åŠ ç­ã€‚");
 		move(t_lines - 1, 0);
-		prints("\033[1;44m Ñ¡µ¥ \033[1;46m [1]±¨°¸ [2]Í¨¼©°ñ"
-		       " [3]ĞÌ¾¯¶Ó [4] ×ÊÖú¾¯·½ [5]Êğ³¤°ì¹«ÊÒ [Q]Àë¿ª\033[m");
+		prints("\033[1;44m é€‰å• \033[1;46m [1]æŠ¥æ¡ˆ [2]é€šç¼‰æ¦œ"
+		       " [3]åˆ‘è­¦é˜Ÿ [4] èµ„åŠ©è­¦æ–¹ [5]ç½²é•¿åŠå…¬å®¤ [Q]ç¦»å¼€\033[m");
 		ch = igetkey();
 		switch (ch) {
 		case '1':
-			nomoney_show_stat("¾¯Êğ½Ó´ıÌü");
+			nomoney_show_stat("è­¦ç½²æ¥å¾…å…");
 			cop_accuse();
 			break;
 		case '2':
 			clear();
 			move(1, 0);
-			prints("%s¾¯Êğµ±Ç°Í¨¼©µÄ·¸×ïÏÓÒÉÈË:\n"
-				"\033[1;32m×ï·¸Ãûµ¥     \033[33m½±½ğ\033[m", CENTER_NAME);
+			prints("%sè­¦ç½²å½“å‰é€šç¼‰çš„çŠ¯ç½ªå«Œç–‘äºº:\n"
+				"\033[1;32mç½ªçŠ¯åå•     \033[33må¥–é‡‘\033[m", CENTER_NAME);
 			listfilecontent(CRIMINAL);
 			FreeNameList();
 			pressanykey();
 			break;
 		case '3':
-			nomoney_show_stat("ĞÌ¾¯¶Ó");
-//showAt(6, 4, "½Óµ½ÉÏ¼¶ÃüÁî,ĞĞ¶¯±»È¡Ïû...", YEA); 
+			nomoney_show_stat("åˆ‘è­¦é˜Ÿ");
+//showAt(6, 4, "æ¥åˆ°ä¸Šçº§å‘½ä»¤,è¡ŒåŠ¨è¢«å–æ¶ˆ...", YEA); 
 			cop_Arrest();
 			break;
 		case '4':
-			money_show_stat("¾¯Êğ³öÄÉÊÒ");
+			money_show_stat("è­¦ç½²å‡ºçº³å®¤");
 			if (myInfo->cash < 10000) {
-				showAt(6, 4, "Äã´øµÄÏÖ½ğÌ«ÉÙÁË£¬cmft", YEA);
+				showAt(6, 4, "ä½ å¸¦çš„ç°é‡‘å¤ªå°‘äº†ï¼Œcmft", YEA);
 				break;
 			}
-			num =userInputValue(6, 4, "×ÊÖú¾¯·½", "Íò" MONEY_NAME, 
+			num =userInputValue(6, 4, "èµ„åŠ©è­¦æ–¹", "ä¸‡" MONEY_NAME, 
 				1, myInfo->cash / 10000);
 			if (num <= 0)
 				break;
 			myInfo->cash -= num * 10000;
 			mcEnv->Treasury += num * 10000;
 			myInfo->luck = MIN_XY(100, myInfo->luck + num);
-			showAt(8, 4, "¾¯ÊğÊÕµ½ÁËÄúµÄ¾è¿î£¬Ğ»Ğ»£¡", YEA);
-			mcLog("×ÊÖú¾¯·½", num, "ÍòÔª");
+			showAt(8, 4, "è­¦ç½²æ”¶åˆ°äº†æ‚¨çš„ææ¬¾ï¼Œè°¢è°¢ï¼", YEA);
+			mcLog("èµ„åŠ©è­¦æ–¹", num, "ä¸‡å…ƒ");
 			if (num == 10 &&
 				(!seek_in_file(POLICE, currentuser->userid))) {
 				move(9, 4);
-				if(askyn("ÄãÒª¼ÓÈë¾¯²ì¶ÓÎéÂğ£¿", NA, NA) == NA)
+				if(askyn("ä½ è¦åŠ å…¥è­¦å¯Ÿé˜Ÿä¼å—ï¼Ÿ", NA, NA) == NA)
 					break;
 				if(seek_in_file(BEGGAR, currentuser->userid)) {
-					showAt(10, 4, "ÄãÒÑ¾­ÊÇØ¤°ï³ÉÔ±ÁË£¡\n", NA);
-					if(askyn("    ÄãÒªÍË³öØ¤°ïÂğ£¿", YEA, NA) == NA)
+					showAt(10, 4, "ä½ å·²ç»æ˜¯ä¸å¸®æˆå‘˜äº†ï¼\n", NA);
+					if(askyn("    ä½ è¦é€€å‡ºä¸å¸®å—ï¼Ÿ", YEA, NA) == NA)
 						break;
 					del_from_file(BEGGAR, currentuser->userid);
-					mcLog("ÍË³öØ¤°ï", 0, "");
-					showAt(12, 4, "ÄãÒÑ¾­ÍË³öØ¤°ïÁË¡£", YEA);
+					mcLog("é€€å‡ºä¸å¸®", 0, "");
+					showAt(12, 4, "ä½ å·²ç»é€€å‡ºä¸å¸®äº†ã€‚", YEA);
 				}
 				if(seek_in_file(ROBUNION, currentuser->userid)) {
-					showAt(10, 4, "ÄãÒÑ¾­ÊÇºÚ°ï³ÉÔ±ÁË£¡    \n", NA);
-					if(askyn("    ÄãÒªÍË³öºÚ°ïÂğ£¿", YEA, NA) == NA)
+					showAt(10, 4, "ä½ å·²ç»æ˜¯é»‘å¸®æˆå‘˜äº†ï¼    \n", NA);
+					if(askyn("    ä½ è¦é€€å‡ºé»‘å¸®å—ï¼Ÿ", YEA, NA) == NA)
 						break;
 					del_from_file(ROBUNION, currentuser->userid);
-					mcLog("ÍË³öºÚ°ï", 0, "");
-					showAt(12, 4, "ÄãÒÑ¾­ÍË³öºÚ°ïÁË¡£", YEA);
+					mcLog("é€€å‡ºé»‘å¸®", 0, "");
+					showAt(12, 4, "ä½ å·²ç»é€€å‡ºé»‘å¸®äº†ã€‚", YEA);
 				}
 				addtofile(POLICE, currentuser->userid);
-				showAt(14, 4, "ÄãÒÑ¾­¼ÓÈëÁË¾¯²ì¶ÓÎé£¡", YEA);
-				sprintf(title, "¡¾¾¯Êğ¡¿%s³ÉÎª¾¯²ì", currentuser->userid);
-				sprintf(buf, "    ±»Í¨¼©µÄÈËĞ¡ĞÄ£¬Ëû¿ÉÄÜ»áËæÊ±´ş²¶Äã£¡\n");
+				showAt(14, 4, "ä½ å·²ç»åŠ å…¥äº†è­¦å¯Ÿé˜Ÿä¼ï¼", YEA);
+				sprintf(title, "ã€è­¦ç½²ã€‘%sæˆä¸ºè­¦å¯Ÿ", currentuser->userid);
+				sprintf(buf, "    è¢«é€šç¼‰çš„äººå°å¿ƒï¼Œä»–å¯èƒ½ä¼šéšæ—¶é€®æ•ä½ ï¼\n");
 				deliverreport(title, buf);
-				mcLog("³ÉÎª¾¯²ì", 0, "");
+				mcLog("æˆä¸ºè­¦å¯Ÿ", 0, "");
 				break;
 			}				
 			if (num < 100)
 				break;
 			move(16, 0);
-			if (askyn("    ÄúÏë±£ÊÍ×ï·¸Âğ£¿", NA, NA) == NA)
+			if (askyn("    æ‚¨æƒ³ä¿é‡Šç½ªçŠ¯å—ï¼Ÿ", NA, NA) == NA)
 				break;
-			if (!getOkUser("ÇëÊäÈëID: ", uident, 17, 4))
+			if (!getOkUser("è¯·è¾“å…¥ID: ", uident, 17, 4))
 	                	break;
 		        if (!seek_in_file(CRIMINAL, uident)) {
-				prints("    %s ²¢²»ÔÚÍ¨¼©°ñÉÏ¡£", uident);
+				prints("    %s å¹¶ä¸åœ¨é€šç¼‰æ¦œä¸Šã€‚", uident);
 				break;
 			}
 			del_from_file(CRIMINAL, uident);
-			showAt(18, 4, "ÄãÒÑ¾­³É¹¦µÃ±£ÊÍÁËËû£¡", YEA);
-			sprintf(title, "¡¾¾¯Êğ¡¿%s±»±£ÊÍ", uident);
+			showAt(18, 4, "ä½ å·²ç»æˆåŠŸå¾—ä¿é‡Šäº†ä»–ï¼", YEA);
+			sprintf(title, "ã€è­¦ç½²ã€‘%sè¢«ä¿é‡Š", uident);
 			if (!strcmp(currentuser->userid, uident)) {
-				sprintf(buf, "    %s »¨ÁË %d Íò %s ±£ÊÍÁË×Ô¼º¡£\n",
+				sprintf(buf, "    %s èŠ±äº† %d ä¸‡ %s ä¿é‡Šäº†è‡ªå·±ã€‚\n",
 					currentuser->userid, num, MONEY_NAME);
 				deliverreport(title, buf);
 			} else {
-				sprintf(buf, "    %s »¨ÁË %d Íò %s ±£ÊÍÁË %s¡£\n",
+				sprintf(buf, "    %s èŠ±äº† %d ä¸‡ %s ä¿é‡Šäº† %sã€‚\n",
 					currentuser->userid, num, MONEY_NAME, uident);
 				deliverreport(title, buf);
-				sprintf(title, "Äã±» %s ±£ÊÍ", currentuser->userid);
-				sprintf(buf, "    %s »¨ÁË %d Íò %s ½«Äã±£ÊÍ³öÀ´¡£",
+				sprintf(title, "ä½ è¢« %s ä¿é‡Š", currentuser->userid);
+				sprintf(buf, "    %s èŠ±äº† %d ä¸‡ %s å°†ä½ ä¿é‡Šå‡ºæ¥ã€‚",
 					currentuser->userid, num, MONEY_NAME);
                 		system_mail_buf(buf, strlen(buf), uident, title,
 						currentuser->userid);
 			}
-			mcLog("±£ÊÍ×ï·¸£¬»¨·Ñ", num, uident);
+			mcLog("ä¿é‡Šç½ªçŠ¯ï¼ŒèŠ±è´¹", num, uident);
 			break;
 		case '5':
-			nomoney_show_stat("Êğ³¤°ì¹«ÊÒ");
+			nomoney_show_stat("ç½²é•¿åŠå…¬å®¤");
 			whoTakeCharge(8, uident);
 			if (strcmp(currentuser->userid, uident))
 				break;
-			showAt(6, 0, "    ÇëÑ¡Ôñ²Ù×÷´úºÅ:\n"
-			       "        1. ÕĞÄ¼¾¯Ô±         2. ½âÖ°¾¯Ô±\n"
-			       "        3. ¾¯Ô±Ãûµ¥         Q. ÍË³ö",
+			showAt(6, 0, "    è¯·é€‰æ‹©æ“ä½œä»£å·:\n"
+			       "        1. æ‹›å‹Ÿè­¦å‘˜         2. è§£èŒè­¦å‘˜\n"
+			       "        3. è­¦å‘˜åå•         Q. é€€å‡º",
 			       NA);
 			ch = igetkey();
 			switch (ch) {
@@ -6432,7 +6432,7 @@ money_cop()
 			case '3':
 				clear();
 				move(1, 0);
-				prints("Ä¿Ç°%s¾¯Êğ¾¯Ô±Ãûµ¥£º", CENTER_NAME);
+				prints("ç›®å‰%sè­¦ç½²è­¦å‘˜åå•ï¼š", CENTER_NAME);
 				listfilecontent(POLICE);
 				FreeNameList();
 				pressanykey();
@@ -6449,7 +6449,7 @@ money_cop()
 	return 0;
 }
 
-//  --------------------------    ¹ÜÀí    ------------------------  // 
+//  --------------------------    ç®¡ç†    ------------------------  // 
 static void
 special_MoneyGive()
 {
@@ -6458,44 +6458,44 @@ special_MoneyGive()
 	struct mcUserInfo *mcuInfo;
 	void *buffer = NULL;
 
-	money_show_stat("ÌØ±ğ²¦¿îĞ¡½ğ¿â");
-	if (!getOkUser("Äã²¦¿î¸øË­£¿", uident, 16, 4)) {
+	money_show_stat("ç‰¹åˆ«æ‹¨æ¬¾å°é‡‘åº“");
+	if (!getOkUser("ä½ æ‹¨æ¬¾ç»™è°ï¼Ÿ", uident, 16, 4)) {
 		move(17, 4);
-		prints("²éÎŞ´ËÈË");
+		prints("æŸ¥æ— æ­¤äºº");
 		pressanykey();
 		return;
 	}
 	sethomefile(buf, uident, "mc.save");
 	if (!file_exist(buf))
 		initData(1, buf);
-	money = userInputValue(17, 4, "²¦", "Íò", 10, 1000);
+	money = userInputValue(17, 4, "æ‹¨", "ä¸‡", 10, 1000);
 	if (money < 0)
 		return;
-	getdata(19, 4, "ÀíÓÉ£º", reason, 40, DOECHO, YEA);
+	getdata(19, 4, "ç†ç”±ï¼š", reason, 40, DOECHO, YEA);
 
         if (reason[0] == '\0' || reason[0] == ' '){
-                showAt(20, 4, "Ã»ÓĞÀíÓÉ²»ĞíË½×Ô²¦¿î£¡", YEA);
+                showAt(20, 4, "æ²¡æœ‰ç†ç”±ä¸è®¸ç§è‡ªæ‹¨æ¬¾ï¼", YEA);
                 return;
         }
 	move(20, 4);
-	if (askyn("ÄãÈ·¶¨Òª²¦¿îÂğ£¿", YEA, NA) == YEA) {
+	if (askyn("ä½ ç¡®å®šè¦æ‹¨æ¬¾å—ï¼Ÿ", YEA, NA) == YEA) {
 		mcuInfo = loadData(buf, buffer, sizeof (struct mcUserInfo));
 		if (mcuInfo == (void *) -1)
 			return;
 		mcuInfo->credit += 10000 * money;
 		mcEnv->Treasury -= 10000 * money;
 		myInfo->Actived++;
-		sprintf(title, "×Ü¹Ü%sÌØ±ğ²¦¿î%dÍò¸ø%s", currentuser->userid,
+		sprintf(title, "æ€»ç®¡%sç‰¹åˆ«æ‹¨æ¬¾%dä¸‡ç»™%s", currentuser->userid,
 			money, uident);
-		sprintf(buf, "    ×Ü¹Ü%sÌØ±ğ²¦¿î%dÍò¸ø%s \nÀíÓÉ£º%s\n",
+		sprintf(buf, "    æ€»ç®¡%sç‰¹åˆ«æ‹¨æ¬¾%dä¸‡ç»™%s \nç†ç”±ï¼š%s\n",
 			currentuser->userid, money, uident, reason);
 		system_mail_buf(buf, strlen(buf), uident, title,
 				currentuser->userid);
 		deliverreport(title, buf);
 
 		saveData(mcuInfo, sizeof (struct mcUserInfo));
-		showAt(21, 4, "²¦¿î³É¹¦", YEA);
-		mcLog("²¦¿î", money * 10000, uident);
+		showAt(21, 4, "æ‹¨æ¬¾æˆåŠŸ", YEA);
+		mcLog("æ‹¨æ¬¾", money * 10000, uident);
 	}
 	return;
 }
@@ -6510,7 +6510,7 @@ promotion(int type, char *prompt)
 	};
 
 	getdata(16, 4,
-		"Ö°Î»: [0.×Ü¹Ü 1.ÒøĞĞ 2.²ÊÆ± 3.¶Ä³¡ 4.ºÚ°ï 5.Ø¤°ï 6.¹ÉÊĞ 7.ÉÌ³¡ 8.¾¯Êğ ]",
+		"èŒä½: [0.æ€»ç®¡ 1.é“¶è¡Œ 2.å½©ç¥¨ 3.èµŒåœº 4.é»‘å¸® 5.ä¸å¸® 6.è‚¡å¸‚ 7.å•†åœº 8.è­¦ç½² ]",
 		buf, 2, DOECHO, YEA);
 	pos = atoi(buf);
 	if (pos > 8 || pos < 0)
@@ -6518,12 +6518,12 @@ promotion(int type, char *prompt)
 	whoTakeCharge(pos, boss);
 	move(17, 4);
 	if (boss[0] != '\0' && type == 0) {
-		prints("%sÒÑ¾­¸ºÔğ¸ÃÖ°Î»¡£", boss);
+		prints("%så·²ç»è´Ÿè´£è¯¥èŒä½ã€‚", boss);
 		pressanykey();
 		return;
 	}
 	if (boss[0] == '\0' && type == 1) {
-		showAt(17, 4, "Ä¿Ç°²¢ÎŞÈË¸ºÔğ¸ÃÖ°Î»¡£", YEA);
+		showAt(17, 4, "ç›®å‰å¹¶æ— äººè´Ÿè´£è¯¥èŒä½ã€‚", YEA);
 		return;
 	}
 	if (type == 0 && !getOkUser(prompt, boss, 18, 4))
@@ -6548,47 +6548,47 @@ money_admin()
 		clear();
 		move(1, 0);
 		prints
-		("ÄúµÄ´úºÅ£º\033[1;33m%s\033[m      µ¨Ê¶ \033[1;33m%d\033[m  Éí·¨ \033[1;33m%d\033[m  ÈËÆ· \033[1;33m%d\033[m  ÌåÁ¦ \033[1;33m%d\033[m \n",
+		("æ‚¨çš„ä»£å·ï¼š\033[1;33m%s\033[m      èƒ†è¯† \033[1;33m%d\033[m  èº«æ³• \033[1;33m%d\033[m  äººå“ \033[1;33m%d\033[m  ä½“åŠ› \033[1;33m%d\033[m \n",
 		 currentuser->userid, myInfo->robExp, myInfo->begExp, myInfo->luck,myInfo->health);
 		prints
-		("\033[1;32m»¶Ó­¹âÁÙ%s´ó¸»ÎÌÊÀ½ç£¬µ±Ç°Î»ÖÃÊÇ\033[0m \033[1;33m´ó¸»ÎÌÊÀ½ç¹ÜÀí\033[0m", CENTER_NAME);
+		("\033[1;32mæ¬¢è¿å…‰ä¸´%så¤§å¯Œç¿ä¸–ç•Œï¼Œå½“å‰ä½ç½®æ˜¯\033[0m \033[1;33må¤§å¯Œç¿ä¸–ç•Œç®¡ç†\033[0m", CENTER_NAME);
 		move(3, 0);
 		prints
 		("\033[1m--------------------------------------------------------------------------------\033[m");
 					
-		sprintf(buf, "    ÕâÀï¸ºÔğ%s´ó¸»ÎÌÊÀ½çµÄÈËÊÂ¹ÜÀí¡£\n"
-			     "    ÏÖÈÎ×Ü¹ÜÊÇ: \033[1;32m%s\033[m\n"
-			     "    ¹ú¿â´¢±¸½ğ: \033[1;33m%15Ld\033[m %s"
-			     "    ÓÃ»§×Ü²Æ²ú: \033[1;32m%15Ld\033[m %s\n",
+		sprintf(buf, "    è¿™é‡Œè´Ÿè´£%så¤§å¯Œç¿ä¸–ç•Œçš„äººäº‹ç®¡ç†ã€‚\n"
+			     "    ç°ä»»æ€»ç®¡æ˜¯: \033[1;32m%s\033[m\n"
+			     "    å›½åº“å‚¨å¤‡é‡‘: \033[1;33m%15Ld\033[m %s"
+			     "    ç”¨æˆ·æ€»è´¢äº§: \033[1;32m%15Ld\033[m %s\n",
 		             CENTER_NAME, admin, mcEnv->Treasury, MONEY_NAME, 
 			     mcEnv->AllUserMoney, MONEY_NAME);
 		showAt(5, 0, buf, NA);
-		mcLog("×Ü¹Ü²é¿´", 0, buf);
-		sprintf(buf, "    ´ó¸»ÎÌÓÃ»§×ÜÈËÊı: \033[1;32m%9d\033[m ÈË    "
-			     "    ÓÃ»§ÈË¾ù²Æ¸»: \033[1;33m%13Ld\033[m %s",
+		mcLog("æ€»ç®¡æŸ¥çœ‹", 0, buf);
+		sprintf(buf, "    å¤§å¯Œç¿ç”¨æˆ·æ€»äººæ•°: \033[1;32m%9d\033[m äºº    "
+			     "    ç”¨æˆ·äººå‡è´¢å¯Œ: \033[1;33m%13Ld\033[m %s",
 			     mcEnv->userNum, mcEnv->userNum==0?
 			     0:(mcEnv->AllUserMoney/mcEnv->userNum), MONEY_NAME);
 		showAt(8, 0, buf, NA);
-		mcLog("×Ü¹Ü²é¿´", 0, buf);
+		mcLog("æ€»ç®¡æŸ¥çœ‹", 0, buf);
 		showAt(10, 0,
-		       "        1. ÈÎÃüÖ°Î»                    2. ÃâÈ¥Ö°Î»\n"
-		       "        3. ÁĞ³öÖ°Î»Ãûµ¥                4. ¹Ø±Õ/¿ªÆô´ó¸»ÎÌÊÀ½ç\n"
-		       "        5. ÌØ±ğ²¦¿î                    6. ·¢ĞĞ»õ±Ò\n"
-		       "        7. Éè¶¨»µÈËÃûµ¥                8. Ïú»Ù»õ±Ò\n"
-		       "        9. ¸üĞÂÓÃ»§×Ü²Æ²ú              0. ²éÑ¯ÓÃ»§\n"
-		       "        Q. ÍË³ö", NA);
+		       "        1. ä»»å‘½èŒä½                    2. å…å»èŒä½\n"
+		       "        3. åˆ—å‡ºèŒä½åå•                4. å…³é—­/å¼€å¯å¤§å¯Œç¿ä¸–ç•Œ\n"
+		       "        5. ç‰¹åˆ«æ‹¨æ¬¾                    6. å‘è¡Œè´§å¸\n"
+		       "        7. è®¾å®šåäººåå•                8. é”€æ¯è´§å¸\n"
+		       "        9. æ›´æ–°ç”¨æˆ·æ€»è´¢äº§              0. æŸ¥è¯¢ç”¨æˆ·\n"
+		       "        Q. é€€å‡º", NA);
 		ch = igetkey();
 		switch (ch) {
 		case '1':
-			promotion(0, "ÈÎÃüË­£¿");
+			promotion(0, "ä»»å‘½è°ï¼Ÿ");
 			break;
 		case '2':
-			promotion(1, "ÃâÈ¥Ë­£¿");
+			promotion(1, "å…å»è°ï¼Ÿ");
 			break;
 		case '3':
 			clear();
 			move(1, 0);
-			prints("Ä¿Ç°%s´ó¸»ÎÌÊÀ½ç¸÷Ö°Î»Çé¿ö£º", CENTER_NAME);
+			prints("ç›®å‰%så¤§å¯Œç¿ä¸–ç•Œå„èŒä½æƒ…å†µï¼š", CENTER_NAME);
 			listfilecontent(MC_BOSS_FILE);
 			FreeNameList();
 			pressanykey();
@@ -6596,60 +6596,60 @@ money_admin()
 		case '4':
 			move(16, 4);
 			if (mcEnv->closed)
-				sprintf(buf, "%s", "È·¶¨Òª¿ªÆôÃ´");
+				sprintf(buf, "%s", "ç¡®å®šè¦å¼€å¯ä¹ˆ");
 			else
-				sprintf(buf, "%s", "È·¶¨Òª¹Ø±ÕÃ´");
+				sprintf(buf, "%s", "ç¡®å®šè¦å…³é—­ä¹ˆ");
 			if (askyn(buf, NA, NA) == NA)
 				break;
 			mcEnv->closed = !mcEnv->closed;
 			if (!mcEnv->closed)
 				mcEnv->openTime = time(NULL);
-			showAt(17, 4, "²Ù×÷³É¹¦", YEA);
-			mcLog(mcEnv->closed?"¹Ø±Õ´ó¸»ÎÌÊÀ½ç":"¿ªÆô´ó¸»ÎÌÊÀ½ç", 0, "");
+			showAt(17, 4, "æ“ä½œæˆåŠŸ", YEA);
+			mcLog(mcEnv->closed?"å…³é—­å¤§å¯Œç¿ä¸–ç•Œ":"å¼€å¯å¤§å¯Œç¿ä¸–ç•Œ", 0, "");
 			break;
 		case '5':
 			special_MoneyGive();
 			break;
 		case '6':
 			move(17, 4);
-			if (askyn("È·ÊµÒª·¢ĞĞÒ»Ç§Íò»õ±ÒÂğ£¿", NA, NA) == NA)
+			if (askyn("ç¡®å®è¦å‘è¡Œä¸€åƒä¸‡è´§å¸å—ï¼Ÿ", NA, NA) == NA)
 				break;
 			mcEnv->Treasury += 10000000;
 			move(18, 4);
-			prints("ÄãÒÑ¾­Ó¡ÁËÒ»Ç§Íò%s²¢×¢ÈëÁË¹ú¿â¡£", MONEY_NAME);
-			sprintf(title, "¡¾¹ú¿â¡¿%s×Ü¹Ü%sÏò¹ú¿â×¢ÈëÁË10000000%s",
+			prints("ä½ å·²ç»å°äº†ä¸€åƒä¸‡%så¹¶æ³¨å…¥äº†å›½åº“ã€‚", MONEY_NAME);
+			sprintf(title, "ã€å›½åº“ã€‘%sæ€»ç®¡%så‘å›½åº“æ³¨å…¥äº†10000000%s",
 					CENTER_NAME, currentuser->userid, MONEY_NAME);
-			sprintf(buf, "    Îª»º½â¾­¼ÃÎ£»ú£¬×Ü¹Ü%sÅú×¼Ó¡³®10000000%s\n",
+			sprintf(buf, "    ä¸ºç¼“è§£ç»æµå±æœºï¼Œæ€»ç®¡%sæ‰¹å‡†å°é’10000000%s\n",
 					currentuser->userid, MONEY_NAME);
 			deliverreport(title, buf);
-			mcLog("·¢ĞĞ", 10000000, "»õ±Ò");
+			mcLog("å‘è¡Œ", 10000000, "è´§å¸");
 			break;
 		case '7':
 			banID();
 			break;
 		case '8':
 			move(17, 4);
-			if (askyn("È·ÊµÒªÏú»ÙÒ»Ç§Íò»õ±ÒÂğ£¿", NA, NA) == NA)
+			if (askyn("ç¡®å®è¦é”€æ¯ä¸€åƒä¸‡è´§å¸å—ï¼Ÿ", NA, NA) == NA)
 				break;
 			mcEnv->Treasury -= 10000000;
 			move(18, 4);
-			prints("ÄãÒÑ¾­Ïú»ÙÁËÒ»Ç§Íò²ĞÆÆ%s¡£", MONEY_NAME);
-			sprintf(title, "¡¾¹ú¿â¡¿%s×Ü¹Ü%sÏú»ÙÁË10000000²ĞÆÆ%s",
+			prints("ä½ å·²ç»é”€æ¯äº†ä¸€åƒä¸‡æ®‹ç ´%sã€‚", MONEY_NAME);
+			sprintf(title, "ã€å›½åº“ã€‘%sæ€»ç®¡%sé”€æ¯äº†10000000æ®‹ç ´%s",
 					CENTER_NAME, currentuser->userid, MONEY_NAME);
-			sprintf(buf, "    ×Ü¹Ü%sÏú»ÙÁË10000000²ĞÆÆµÄ%s\n",
+			sprintf(buf, "    æ€»ç®¡%sé”€æ¯äº†10000000æ®‹ç ´çš„%s\n",
 					currentuser->userid, MONEY_NAME);
 			deliverreport(title, buf);
-			mcLog("Ïú»Ù", 10000000, "²ĞÆÆ»õ±Ò");
+			mcLog("é”€æ¯", 10000000, "æ®‹ç ´è´§å¸");
 			break;
 		case '9':
-			showAt(17, 4, "¸üĞÂÖĞ¡­¡­", NA);
+			showAt(17, 4, "æ›´æ–°ä¸­â€¦â€¦", NA);
 			refresh();
 			all_user_money();
-			showAt(18, 4, "¸üĞÂÍê³É£¡", YEA);
+			showAt(18, 4, "æ›´æ–°å®Œæˆï¼", YEA);
 			break;
 		case '0':
 			clear();
-			if (!getOkUser("²éÑ¯Ë­µÄÇé¿ö£¿", uident, 0, 0))
+			if (!getOkUser("æŸ¥è¯¢è°çš„æƒ…å†µï¼Ÿ", uident, 0, 0))
 				break;
 			myInfo->Actived++;
 			sethomefile(buf, uident, "mc.save");
@@ -6658,24 +6658,24 @@ money_admin()
 			mcuInfo = loadData(buf, buffer,	sizeof (struct mcUserInfo));
 			if (mcuInfo == (void *) -1)
 				break;
-			prints("°æ±¾£º%12d\tmutex£º%11d\ntemp[0]£º%9d\ttemp[1]£º%9d\n",
+			prints("ç‰ˆæœ¬ï¼š%12d\tmutexï¼š%11d\ntemp[0]ï¼š%9d\ttemp[1]ï¼š%9d\n",
 				mcuInfo->version, mcuInfo->mutex, mcuInfo->temp[0], mcuInfo->temp[1]);
-			prints("ÏÖ½ğ£º%12d\t´æ¿î£º%12d\n´û¿î£º%12d\tÀûÏ¢£º%12d\t±£ÏÕÏä£º%10d\n",
+			prints("ç°é‡‘ï¼š%12d\tå­˜æ¬¾ï¼š%12d\nè´·æ¬¾ï¼š%12d\tåˆ©æ¯ï¼š%12d\tä¿é™©ç®±ï¼š%10d\n",
 				mcuInfo->cash, mcuInfo->credit, mcuInfo->loan, mcuInfo->interest, mcuInfo->safemoney);
-			prints("µ¨Ê¶£º%12d\tpoliceExp£º%7d\tÉí·¨£º%12d\nÒÑÂô¾­ÑéÖµ£º%6d\t»î¶¯´ÎÊı£º%8d\n",
+			prints("èƒ†è¯†ï¼š%12d\tpoliceExpï¼š%7d\tèº«æ³•ï¼š%12d\nå·²å–ç»éªŒå€¼ï¼š%6d\tæ´»åŠ¨æ¬¡æ•°ï¼š%8d\n",
 				mcuInfo->robExp, mcuInfo->policeExp, mcuInfo->begExp, mcuInfo->soldExp, mcuInfo->Actived);
-			prints("ÌåÁ¦£º%12d\tÈËÆ·£º%12d\n´óÀÇ¹·£º%10d\tÃâËÀ½ğÅÆ£º%8d\n",
+			prints("ä½“åŠ›ï¼š%12d\täººå“ï¼š%12d\nå¤§ç‹¼ç‹—ï¼š%10d\tå…æ­»é‡‘ç‰Œï¼š%8d\n",
 				mcuInfo->health, mcuInfo->luck, mcuInfo->guard, mcuInfo->antiban);
-			prints("µ±Ç°Ê±¼ä£º      %s", ctime(&mcuInfo->aliveTime));
-			prints("³öÓü/³öÔºÊ±¼ä£º %s", ctime(&mcuInfo->freeTime));
-			prints("´û¿îÊ±¼ä£º      %s", ctime(&mcuInfo->loanTime));
-			prints("»¹´ûÊ±¼ä£º      %s", ctime(&mcuInfo->backTime));
-			prints("ÉÏ´Î´æ¿îÊ±¼ä£º  %s", ctime(&mcuInfo->depositTime));
-			prints("ÉÏ´ÎÁì¹¤×ÊÊ±¼ä£º%s", ctime(&mcuInfo->lastSalary));
-			prints("ÉÏ´Î»î¶¯Ê±¼ä£º  %s", ctime(&mcuInfo->lastActiveTime));
-			prints("ÉÏ´Î²ØÇ®Ê±¼ä£º  %s", ctime(&mcuInfo->secureTime));
-			prints("±£ÏÕµ½ÆÚÊ±¼ä£º  %s", ctime(&mcuInfo->insuranceTime));
-			mcLog("²éÑ¯",1,uident);
+			prints("å½“å‰æ—¶é—´ï¼š      %s", ctime(&mcuInfo->aliveTime));
+			prints("å‡ºç‹±/å‡ºé™¢æ—¶é—´ï¼š %s", ctime(&mcuInfo->freeTime));
+			prints("è´·æ¬¾æ—¶é—´ï¼š      %s", ctime(&mcuInfo->loanTime));
+			prints("è¿˜è´·æ—¶é—´ï¼š      %s", ctime(&mcuInfo->backTime));
+			prints("ä¸Šæ¬¡å­˜æ¬¾æ—¶é—´ï¼š  %s", ctime(&mcuInfo->depositTime));
+			prints("ä¸Šæ¬¡é¢†å·¥èµ„æ—¶é—´ï¼š%s", ctime(&mcuInfo->lastSalary));
+			prints("ä¸Šæ¬¡æ´»åŠ¨æ—¶é—´ï¼š  %s", ctime(&mcuInfo->lastActiveTime));
+			prints("ä¸Šæ¬¡è—é’±æ—¶é—´ï¼š  %s", ctime(&mcuInfo->secureTime));
+			prints("ä¿é™©åˆ°æœŸæ—¶é—´ï¼š  %s", ctime(&mcuInfo->insuranceTime));
+			mcLog("æŸ¥è¯¢",1,uident);
 			pressanykey();
 			break;
 		case 'Q':
@@ -6695,25 +6695,25 @@ banID(void)
 	void *buffer = NULL;
 	struct mcUserInfo *mcuInfo;
 	
-        if (!getOkUser("ÇëÊäÈëID: ", uident, 16, 4))
+        if (!getOkUser("è¯·è¾“å…¥ID: ", uident, 16, 4))
 		return;
 	found = seek_in_file(BADID, uident);
 	if (found) {
-		sprintf(buf, "%sÒÑÔÚ»µÈËÃûµ¥£¬Òª½«ÆäÊÍ·ÅÂğ£¿", uident);
+		sprintf(buf, "%så·²åœ¨åäººåå•ï¼Œè¦å°†å…¶é‡Šæ”¾å—ï¼Ÿ", uident);
 		move(17, 4);
 		if (askyn(buf, NA, NA) == NA)
 			return;
 		del_from_file(BADID, uident);
-		sprintf(title, "¡¾×Ü¹Ü¡¿ÔÊĞí%s½øÈë´ó¸»ÎÌÊÀ½ç", uident);
-		sprintf(buf, "    ¼øÓÚ%sÒÑÓĞ¸Ä»ÚÖ®ĞÄ£¬´ó¸»ÎÌ×Ü¹Ü%sÔÊĞíËûÖØĞÂ½øÈë´ó¸»ÎÌÊÀ½ç¡£\n", 
+		sprintf(title, "ã€æ€»ç®¡ã€‘å…è®¸%sè¿›å…¥å¤§å¯Œç¿ä¸–ç•Œ", uident);
+		sprintf(buf, "    é‰´äº%så·²æœ‰æ”¹æ‚”ä¹‹å¿ƒï¼Œå¤§å¯Œç¿æ€»ç®¡%så…è®¸ä»–é‡æ–°è¿›å…¥å¤§å¯Œç¿ä¸–ç•Œã€‚\n", 
 				uident, currentuser->userid);
 		deliverreport(title, buf);
 		system_mail_buf(buf, strlen(buf), uident, title, currentuser->userid);
-		showAt(18, 4, "²Ù×÷³É¹¦¡£", YEA);
-		mcLog("ÔÊĞí¸ÃID½øÈë´ó¸»ÎÌÊÀ½ç", 0, uident);
+		showAt(18, 4, "æ“ä½œæˆåŠŸã€‚", YEA);
+		mcLog("å…è®¸è¯¥IDè¿›å…¥å¤§å¯Œç¿ä¸–ç•Œ", 0, uident);
 		return;
 	}else{
-		sprintf(buf, "ÄãÈ·¶¨½«%s¼ÓÈë»µÈËÃûµ¥Âğ£¿ËûµÄËùÓĞÖ¸Êı½«±»ÇåÁã£¡", uident);
+		sprintf(buf, "ä½ ç¡®å®šå°†%såŠ å…¥åäººåå•å—ï¼Ÿä»–çš„æ‰€æœ‰æŒ‡æ•°å°†è¢«æ¸…é›¶ï¼", uident);
 		move(17, 4);
 		if (askyn(buf, NA, NA) == NA)
 			return;
@@ -6725,32 +6725,32 @@ banID(void)
 			return;
 		if (mcuInfo->antiban > 0) {
 			move(18, 4);
-			prints("%s³ÖÓĞÃâËÀ½ğÅÆ%d¿é£¬±¾´Î²Ù×÷¼õÈ¥1¿é¡£", uident, mcuInfo->antiban);
+			prints("%sæŒæœ‰å…æ­»é‡‘ç‰Œ%då—ï¼Œæœ¬æ¬¡æ“ä½œå‡å»1å—ã€‚", uident, mcuInfo->antiban);
 			mcuInfo->antiban--;
-			mcLog("½ûÖ¹¸ÃID½øÈë´ó¸»ÎÌÊÀ½ç¡£ËûÓĞÃâËÀ½ğÅÆ", mcuInfo->antiban, uident);
+			mcLog("ç¦æ­¢è¯¥IDè¿›å…¥å¤§å¯Œç¿ä¸–ç•Œã€‚ä»–æœ‰å…æ­»é‡‘ç‰Œ", mcuInfo->antiban, uident);
 			saveData(mcuInfo, sizeof (struct mcUserInfo));
-			sprintf(title, "¡¾×Ü¹Ü¡¿%sÊ¹ÓÃÁËÒ»¿éÃâËÀ½ğÅÆ", uident);
+			sprintf(title, "ã€æ€»ç®¡ã€‘%sä½¿ç”¨äº†ä¸€å—å…æ­»é‡‘ç‰Œ", uident);
 			sprintf(buf,
-				"    ÓÉÓÚ%sÈÅÂÒ´ó¸»ÎÌÊÀ½ç½ğÈÚÖÈĞò£¬"
-				"±»×Ü¹Ü%sÈ¡Ïû½øÈë´ó¸»ÎÌÊÀ½çµÄ×Ê¸ñ¡£\n"
-				"    ÓÉÓÚËûÓµÓĞÃâËÀ½ğÅÆ£¬Õâ´ÎÃâÓÚĞÌ·££¬ÃâËÀ½ğÅÆÊıÁ¿¼õÒ»¡£\n",
+				"    ç”±äº%sæ‰°ä¹±å¤§å¯Œç¿ä¸–ç•Œé‡‘èç§©åºï¼Œ"
+				"è¢«æ€»ç®¡%så–æ¶ˆè¿›å…¥å¤§å¯Œç¿ä¸–ç•Œçš„èµ„æ ¼ã€‚\n"
+				"    ç”±äºä»–æ‹¥æœ‰å…æ­»é‡‘ç‰Œï¼Œè¿™æ¬¡å…äºåˆ‘ç½šï¼Œå…æ­»é‡‘ç‰Œæ•°é‡å‡ä¸€ã€‚\n",
 				uident, currentuser->userid);
 			deliverreport(title, buf);
 			system_mail_buf(buf, strlen(buf), uident, title, currentuser->userid);
-			showAt(19, 4, "ËûÓÃÁËÃâËÀ½ğÅÆ¡£", YEA);
+			showAt(19, 4, "ä»–ç”¨äº†å…æ­»é‡‘ç‰Œã€‚", YEA);
 			return;
 		}
 		mcuZero(uident);
 		addtofile(BADID, uident);
-		sprintf(title, "¡¾×Ü¹Ü¡¿´ó¸»ÎÌ×Ü¹Ü%sÈ¡Ïû%s½øÈë´ó¸»ÎÌÊÀ½çµÄ×Ê¸ñ",
+		sprintf(title, "ã€æ€»ç®¡ã€‘å¤§å¯Œç¿æ€»ç®¡%så–æ¶ˆ%sè¿›å…¥å¤§å¯Œç¿ä¸–ç•Œçš„èµ„æ ¼",
 				currentuser->userid, uident);
-		sprintf(buf, "    ÓÉÓÚ%sÈÅÂÒ´ó¸»ÎÌÊÀ½ç½ğÈÚÖÈĞò£¬±»È¡Ïû½øÈë´ó¸»ÎÌÊÀ½çµÄ×Ê¸ñ¡£\n"
-			     "    ÆäËùÓĞÖ¸ÊıÒÑ±»ÇåÁã¡£Èç¹ûÏëÖØĞÂ½øÈë´ó¸»ÎÌÊÀ½ç£¬ÇëÓë×Ü¹ÜÁªÏµ¡£\n",
+		sprintf(buf, "    ç”±äº%sæ‰°ä¹±å¤§å¯Œç¿ä¸–ç•Œé‡‘èç§©åºï¼Œè¢«å–æ¶ˆè¿›å…¥å¤§å¯Œç¿ä¸–ç•Œçš„èµ„æ ¼ã€‚\n"
+			     "    å…¶æ‰€æœ‰æŒ‡æ•°å·²è¢«æ¸…é›¶ã€‚å¦‚æœæƒ³é‡æ–°è¿›å…¥å¤§å¯Œç¿ä¸–ç•Œï¼Œè¯·ä¸æ€»ç®¡è”ç³»ã€‚\n",
 			      uident);
 		deliverreport(title, buf);
 		system_mail_buf(buf, strlen(buf), uident, title, currentuser->userid);
-		showAt(18, 4, "²Ù×÷³É¹¦¡£", YEA);
-		mcLog("½ûÖ¹¸ÃID½øÈë´ó¸»ÎÌÊÀ½ç£¬ËûµÄÖ¸Êı¾ù±»ÇåÁã", 0, uident);
+		showAt(18, 4, "æ“ä½œæˆåŠŸã€‚", YEA);
+		mcLog("ç¦æ­¢è¯¥IDè¿›å…¥å¤§å¯Œç¿ä¸–ç•Œï¼Œä»–çš„æŒ‡æ•°å‡è¢«æ¸…é›¶", 0, uident);
 		return;
 	}
 }
@@ -6804,24 +6804,24 @@ void mcuZero(char *uident)
 static void antiban()
 {
 	int num;
-	money_show_stat("Ä»ºóºÚÊÖ°ì¹«ÊÒ");
+	money_show_stat("å¹•åé»‘æ‰‹åŠå…¬å®¤");
 	move(6, 4);
-	if(askyn("ÃâËÀ½ğÅÆ1000ÍòÒ»¿é£¬ÄãÒªÂòÂğ£¿", NA, NA) == NA)
+	if(askyn("å…æ­»é‡‘ç‰Œ1000ä¸‡ä¸€å—ï¼Œä½ è¦ä¹°å—ï¼Ÿ", NA, NA) == NA)
 		return;
 	if(myInfo->cash < 10000000) {
-		showAt(7, 4, "ÄãÃ»´ø¹»ÏÖ½ğ£¡", YEA);
+		showAt(7, 4, "ä½ æ²¡å¸¦å¤Ÿç°é‡‘ï¼", YEA);
 		return;
 	}
-	num = userInputValue(7, 4, "Âò","¿éÃâËÀ½ğÅÆ",1, myInfo->cash / 10000000);
+	num = userInputValue(7, 4, "ä¹°","å—å…æ­»é‡‘ç‰Œ",1, myInfo->cash / 10000000);
 	if (num < 1) {
-		showAt(9, 4, "Äã²»ÂòÁË¡£", YEA);
+		showAt(9, 4, "ä½ ä¸ä¹°äº†ã€‚", YEA);
 		return;
 	}
 	myInfo->cash -= num * 10000000;
 	mcEnv->Treasury += num * 10000000;
 	myInfo->antiban += num;
-	mcLog("ÂòÃâËÀ½ğÅÆ", num, "¿é");
-	showAt(10, 4, "½»Ò×³É¹¦£¡", YEA);
+	mcLog("ä¹°å…æ­»é‡‘ç‰Œ", num, "å—");
+	showAt(10, 4, "äº¤æ˜“æˆåŠŸï¼", YEA);
 	return;
 }
 static void
@@ -6885,15 +6885,15 @@ money_hall()
 	char ch, quit = 0;
 
 	while (!quit) {
-		nomoney_show_stat("´ó¸»ÎÌÊÀ½çÖĞÑë´óÌü");
+		nomoney_show_stat("å¤§å¯Œç¿ä¸–ç•Œä¸­å¤®å¤§å…");
 		move(6, 4);
 		prints
-		    ("ÕâÀïÊÇ%s´ó¸»ÎÌÊÀ½çµÄÖĞÑë´óÌü£¬¿ÉÒÔÍ¨Íù¸÷µØ¡£ÈËÀ´ÈËÍùºÜÊÇÈÈÄÖ¡£"
-		     "\n    ¾İËµ×î½ü»¹¾­³£ÓĞÈËÔÚÕâÀïÓöÉÏÉñÃØÊÂ¼ş¡£¡£¡£",
+		    ("è¿™é‡Œæ˜¯%så¤§å¯Œç¿ä¸–ç•Œçš„ä¸­å¤®å¤§å…ï¼Œå¯ä»¥é€šå¾€å„åœ°ã€‚äººæ¥äººå¾€å¾ˆæ˜¯çƒ­é—¹ã€‚"
+		     "\n    æ®è¯´æœ€è¿‘è¿˜ç»å¸¸æœ‰äººåœ¨è¿™é‡Œé‡ä¸Šç¥ç§˜äº‹ä»¶ã€‚ã€‚ã€‚",
 		     CENTER_NAME);
 		move(t_lines - 1, 0);
 		prints
-		    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1] ´ó¸»ÎÌÅÅĞĞ°ñ [2] ¸öÈË×´Ì¬ [3] ÃâËÀ½ğÅÆ [4] ×Ü¹Ü°ì¹«ÊÒ [Q] Àë¿ª\033[m");
+		    ("\033[1;44m é€‰å• \033[1;46m [1] å¤§å¯Œç¿æ’è¡Œæ¦œ [2] ä¸ªäººçŠ¶æ€ [3] å…æ­»é‡‘ç‰Œ [4] æ€»ç®¡åŠå…¬å®¤ [Q] ç¦»å¼€\033[m");
 		ch = igetkey();
 		switch (ch) {
 		case '1':
@@ -6924,8 +6924,8 @@ show_info()
 	float convertRate;
 	char boss[STRLEN-1], title[78], buf[256];
 	const char feaStr[][20] =
-	{ "×Ü¹Ü", "ÒøĞĞĞĞ³¤", "²ÊÆ±¾­Àí", "¶Ä³¡ÀÏ°å", "ºÚ°ïÀÏ´ó",
-		"Ø¤°ï°ïÖ÷", "Ö¤¼à»á¾­Àí", "ÉÌµê¾­Àí", "¾¯²ì¾Ö³¤"};
+	{ "æ€»ç®¡", "é“¶è¡Œè¡Œé•¿", "å½©ç¥¨ç»ç†", "èµŒåœºè€æ¿", "é»‘å¸®è€å¤§",
+		"ä¸å¸®å¸®ä¸»", "è¯ç›‘ä¼šç»ç†", "å•†åº—ç»ç†", "è­¦å¯Ÿå±€é•¿"};
 	if (myInfo->cash < 0) {
 		mcEnv->Treasury += myInfo->cash;
 		myInfo->cash = 0;
@@ -6936,71 +6936,71 @@ show_info()
 	}
 	if (mcEnv->Treasury > 10000000) {
 		mcEnv->Treasury -= 5000000;
-		sprintf(title, "¡¾¹ú¿â¡¿%s×Ü¹ÜÏú»ÙÁË5000000²ĞÆÆ%s",
+		sprintf(title, "ã€å›½åº“ã€‘%sæ€»ç®¡é”€æ¯äº†5000000æ®‹ç ´%s",
 				CENTER_NAME, MONEY_NAME);
-		sprintf(buf, "    ×Ü¹ÜÏú»ÙÁË5000000²ĞÆÆµÄ%s\n", MONEY_NAME);
+		sprintf(buf, "    æ€»ç®¡é”€æ¯äº†5000000æ®‹ç ´çš„%s\n", MONEY_NAME);
 		deliverreport(title, buf);
-		mcLog("Ïú»Ù", 5000000, "²ĞÆÆ»õ±Ò");
+		mcLog("é”€æ¯", 5000000, "æ®‹ç ´è´§å¸");
 	}
 	if (mcEnv->Treasury < -2500000) {
 		mcEnv->Treasury += 5000000;
-		sprintf(title, "¡¾¹ú¿â¡¿%s×Ü¹ÜÏò¹ú¿â×¢ÈëÁË5000000%s",
+		sprintf(title, "ã€å›½åº“ã€‘%sæ€»ç®¡å‘å›½åº“æ³¨å…¥äº†5000000%s",
 				CENTER_NAME, MONEY_NAME);
-		sprintf(buf, "    Îª»º½â¾­¼ÃÎ£»ú£¬×Ü¹ÜÅú×¼Ó¡³®5000000%s\n",
+		sprintf(buf, "    ä¸ºç¼“è§£ç»æµå±æœºï¼Œæ€»ç®¡æ‰¹å‡†å°é’5000000%s\n",
 				MONEY_NAME);
 		deliverreport(title, buf);
-		mcLog("·¢ĞĞ", 5000000, "»õ±Ò");
+		mcLog("å‘è¡Œ", 5000000, "è´§å¸");
 	}
 	clear();
 	update_health();
-	money_show_stat("¸öÈË×´Ì¬");
+	money_show_stat("ä¸ªäººçŠ¶æ€");
 	move(5, 0);
-	prints("    ÄãµÄ±£ÏÕÏäÓĞ£º%11d %s\n", 
+	prints("    ä½ çš„ä¿é™©ç®±æœ‰ï¼š%11d %s\n", 
 			myInfo->safemoney, MONEY_NAME);
-	prints("    ÄãµÄ´û¿î£º%15d %s\n", 
+	prints("    ä½ çš„è´·æ¬¾ï¼š%15d %s\n", 
 			myInfo->loan, MONEY_NAME);
 	userSalary = makeSalary();
-	prints("    ÄãµÄ¹¤×Ê£º%15d %s\n", 
+	prints("    ä½ çš„å·¥èµ„ï¼š%15d %s\n", 
 		userSalary, MONEY_NAME);
 	convertRate = MIN_XY(bbsinfo.utmpshm->mc.ave_score / 1000.0 + 0.1, 10) * 1000;
 	sellexpmoney = (countexp(currentuser) - myInfo->soldExp) * convertRate;
-	prints("    ÄãÂô¾­Ñé¿ÉµÃ£º%11d %s\n",
+	prints("    ä½ å–ç»éªŒå¯å¾—ï¼š%11d %s\n",
 		sellexpmoney, MONEY_NAME);
-	prints("    777½±½ğ¿âÓĞ£º%12d %s\n",
+	prints("    777å¥–é‡‘åº“æœ‰ï¼š%12d %s\n",
 		mcEnv->prize777, MONEY_NAME);
-	sprintf(buf, "    ¹ú¿â½ğ¶î£º%15Ld %s\n",
+	sprintf(buf, "    å›½åº“é‡‘é¢ï¼š%15Ld %s\n",
 		mcEnv->Treasury, MONEY_NAME);
 	prints(buf);
-	prints("    ÄãÊôÓÚ£º  ");
+	prints("    ä½ å±äºï¼š  ");
 	if (seek_in_file(ROBUNION, currentuser->userid))
-		prints("ºÚ°ï·Ö×Ó ");
+		prints("é»‘å¸®åˆ†å­ ");
 	if (seek_in_file(BEGGAR, currentuser->userid))
-		prints("Ø¤°ïµÜ×Ó ");
+		prints("ä¸å¸®å¼Ÿå­ ");
 	if (seek_in_file(POLICE, currentuser->userid))
-		prints("¾¯²ì ");
+		prints("è­¦å¯Ÿ ");
 	prints("\n");
-	prints("    ÄãµÄÖ°Îñ£º");
+	prints("    ä½ çš„èŒåŠ¡ï¼š");
 	for (pos = 0; pos < 9; pos++) {
 		whoTakeCharge(pos, boss);
 		if (!strcmp(boss, currentuser->userid))
 			prints("%s ", feaStr[pos]);
 	}
 	prints("\n");
-	prints("    ÄãÓĞÃâËÀ½ğÅÆ£º%11d ¿é\n", myInfo->antiban);
-	prints("    ÄãµÄ»î¶¯´ÎÊı£º%11d ´Î\n", myInfo->Actived);
-	prints("    µ±Ç°ÏµÍ³Ê±¼äÊÇ£º  %s",
+	prints("    ä½ æœ‰å…æ­»é‡‘ç‰Œï¼š%11d å—\n", myInfo->antiban);
+	prints("    ä½ çš„æ´»åŠ¨æ¬¡æ•°ï¼š%11d æ¬¡\n", myInfo->Actived);
+	prints("    å½“å‰ç³»ç»Ÿæ—¶é—´æ˜¯ï¼š  %s",
 		ctime(&myInfo->aliveTime));
 	if (userSalary > 0)
-		prints("    ÏÂ´Î·¢¹¤×ÊµÄÊ±¼ä£º%s",
+		prints("    ä¸‹æ¬¡å‘å·¥èµ„çš„æ—¶é—´ï¼š%s",
 			ctime(&mcEnv->salaryEnd));
 	if (myInfo->loan > 0)
-		prints("    ÄãµÄ´û¿îµ½ÆÚÊ±¼ä£º%s",
+		prints("    ä½ çš„è´·æ¬¾åˆ°æœŸæ—¶é—´ï¼š%s",
 			ctime(&myInfo->backTime));
-	prints("    ÄãÉÏ´Î²ØÇ®µÄÊ±¼ä£º%s",
+	prints("    ä½ ä¸Šæ¬¡è—é’±çš„æ—¶é—´ï¼š%s",
 		ctime(&myInfo->secureTime));
-	prints("    ÄãµÄ±£ÏÕµ½ÆÚÊ±¼ä£º%s",
+	prints("    ä½ çš„ä¿é™©åˆ°æœŸæ—¶é—´ï¼š%s",
 		ctime(&myInfo->insuranceTime));
-	prints("    ÄãÉÏ´ÎĞĞ¶¯µÄÊ±¼ä£º%s",
+	prints("    ä½ ä¸Šæ¬¡è¡ŒåŠ¨çš„æ—¶é—´ï¼š%s",
 		ctime(&myInfo->lastActiveTime));
 	pressanykey();
 	return;
@@ -7012,30 +7012,30 @@ game_prize()
 	int quit = 0;
 	char ch;
 	while (!quit) {
-		money_show_stat("³é½±´¦");
+		money_show_stat("æŠ½å¥–å¤„");
 		move (4, 0);
-		prints ("Èç¹ûÄúÍæÓÎÏ·½øÈë¸ßÊÖÅÅĞĞ°ñ£¬¿ÉÒÔÔÚÕâÀï³é½±¡£Ò»´ÎÉÏ°ñ¼ÇÂ¼Ö»ÄÜ³éÒ»´Î½±¡£");
+		prints ("å¦‚æœæ‚¨ç©æ¸¸æˆè¿›å…¥é«˜æ‰‹æ’è¡Œæ¦œï¼Œå¯ä»¥åœ¨è¿™é‡ŒæŠ½å¥–ã€‚ä¸€æ¬¡ä¸Šæ¦œè®°å½•åªèƒ½æŠ½ä¸€æ¬¡å¥–ã€‚");
 		move (t_lines - 1, 0);
 		prints
-		    ("\033[1;37;44m Ñ¡µ¥ \033[1;46m [1]ÍÆÏä×Ó [2]É¨À× [3]¸ĞÓ¦Ê½É¨À× [4]¶íÂŞË¹·½¿é [5]´ò×Ö [Q]Àë¿ª\033[m");
+		    ("\033[1;37;44m é€‰å• \033[1;46m [1]æ¨ç®±å­ [2]æ‰«é›· [3]æ„Ÿåº”å¼æ‰«é›· [4]ä¿„ç½—æ–¯æ–¹å— [5]æ‰“å­— [Q]ç¦»å¼€\033[m");
 		ch = igetkey();
 		switch (ch) {
 		case '1':
-			choujiang(MY_BBS_HOME "/etc/worker/worker.rec", "ÍÆÏä×Ó");
+			choujiang(MY_BBS_HOME "/etc/worker/worker.rec", "æ¨ç®±å­");
 			break;
 		case '2':
-			choujiang(MY_BBS_HOME "/etc/winmine/mine2.rec", "É¨À×");
+			choujiang(MY_BBS_HOME "/etc/winmine/mine2.rec", "æ‰«é›·");
 			break;
 		case '3':
 			choujiang(MY_BBS_HOME "/etc/winmine2/mine3.rec",
-				  "¸ĞÓ¦Ê½É¨À×");
+				  "æ„Ÿåº”å¼æ‰«é›·");
 			break;
 		case '4':
 			choujiang(MY_BBS_HOME "/etc/tetris/tetris.rec",
-				  "¶íÂŞË¹·½¿é");
+				  "ä¿„ç½—æ–¯æ–¹å—");
 			break;
 		case '5':
-			choujiang(MY_BBS_HOME "/etc/tt/tt.dat", "´ò×ÖÁ·Ï°");
+			choujiang(MY_BBS_HOME "/etc/tt/tt.dat", "æ‰“å­—ç»ƒä¹ ");
 			break;
 		case 'q':
 		case 'Q':
@@ -7056,12 +7056,12 @@ choujiang(char *recfile, char *gametype)
 
 	fp = fopen(recfile, "r");
 	chou = 0;
-	if (!strcmp(gametype, "ÍÆÏä×Ó")){
+	if (!strcmp(gametype, "æ¨ç®±å­")){
 		for (n = 0; n <= 19; n++){
 			fscanf(fp, "%s %d %d %s %s\n",
 				topID[n], &topS[n], &topT[n], topFROM[n], prize[n]);
 			if (!strcmp(currentuser->userid, topID[n])
-				&& !strcmp(prize[n], "Î´")){
+				&& !strcmp(prize[n], "æœª")){
 				chou = n + 1;
 			}
 		}
@@ -7070,7 +7070,7 @@ choujiang(char *recfile, char *gametype)
 			fscanf(fp, "%s %d %s %s\n", topID[n], &topT[n], topFROM[n],
 		       		prize[n]);
 			if (!strcmp(currentuser->userid, topID[n])
-			    && !strcmp(prize[n], "Î´")) {
+			    && !strcmp(prize[n], "æœª")) {
 				chou = n + 1;
 			}
 		}
@@ -7078,13 +7078,13 @@ choujiang(char *recfile, char *gametype)
 	fclose(fp);
 	
 	if (chou == 0) {
-		showAt(6, 4, "\033[1;37mÄúÄ¿Ç°ÎŞ·¨³é½±\033[m", YEA);
+		showAt(6, 4, "\033[1;37mæ‚¨ç›®å‰æ— æ³•æŠ½å¥–\033[m", YEA);
 		return;
 	}
 	move(6, 4);
-	prints("\033[1;37mÄúÊÇ %s µÚ %d Ãû\033[m", gametype, chou);
+	prints("\033[1;37mæ‚¨æ˜¯ %s ç¬¬ %d å\033[m", gametype, chou);
 	move(7, 4);
-	if (askyn("Òª³é½±Âğ£¿", YEA, NA) == YEA) {
+	if (askyn("è¦æŠ½å¥–å—ï¼Ÿ", YEA, NA) == YEA) {
 		jiang = 0;
 		if (chou == 1)
 			jiang = random() % 500 + 500;
@@ -7102,24 +7102,24 @@ choujiang(char *recfile, char *gametype)
 			tax = jiang - after_tax(jiang);
 			mcEnv->Treasury -= jiang - tax;
 			myInfo->cash += jiang - tax;
-			strcpy(prize[chou-1], "³é");
+			strcpy(prize[chou-1], "æŠ½");
 			myInfo->Actived += 2;
-			sprintf(buf, "\033[1;32mÄú³éÖĞÁË %d %s£¬¿ÛË°ºóÊµµÃ %d %s\033[m", 
+			sprintf(buf, "\033[1;32mæ‚¨æŠ½ä¸­äº† %d %sï¼Œæ‰£ç¨åå®å¾— %d %s\033[m", 
 				jiang, MONEY_NAME, jiang - tax, MONEY_NAME);
 			showAt(8, 4, buf, YEA);
-			sprintf(title, "¡¾³é½±¡¿%s ³éÖĞÁË %d %s", 
+			sprintf(title, "ã€æŠ½å¥–ã€‘%s æŠ½ä¸­äº† %d %s", 
 				currentuser->userid, jiang, MONEY_NAME);
-			sprintf(buf, "    %s Íæ %s µÃÁËµÚ %d Ãû£¬\n³é½±³éµ½ %d %s£¬\n"
-					"    ¿ÛË°ºóÊµµÃ %d %s\n",
+			sprintf(buf, "    %s ç© %s å¾—äº†ç¬¬ %d åï¼Œ\næŠ½å¥–æŠ½åˆ° %d %sï¼Œ\n"
+					"    æ‰£ç¨åå®å¾— %d %s\n",
 				currentuser->userid, gametype, chou, jiang, MONEY_NAME, 
 				jiang - tax, MONEY_NAME);
 			deliverreport(title, buf);
-			mcLog("³é½±»ñµÃ", jiang, gametype);
+			mcLog("æŠ½å¥–è·å¾—", jiang, gametype);
 		}else{
-			showAt(8, 4, "½±½ğ¿âÃ»Ç®ÁË£¡µÈ»áÔÙ³é°É¡£", YEA);
+			showAt(8, 4, "å¥–é‡‘åº“æ²¡é’±äº†ï¼ç­‰ä¼šå†æŠ½å§ã€‚", YEA);
 		}
 		fp = fopen(recfile, "w");
-		if (!strcmp(gametype, "ÍÆÏä×Ó")){
+		if (!strcmp(gametype, "æ¨ç®±å­")){
 			for (n = 0; n <= 19; n++)
 				fprintf(fp, "%s %d %d %s %s\n", 
 					topID[n], topS[n], topT[n], topFROM[n], prize[n]);
@@ -7132,7 +7132,7 @@ choujiang(char *recfile, char *gametype)
 		fclose(fp);
 	} else {
 		move(8, 4);
-		prints("\033[1;32mÄú²»Ïë³é½±ÁË\033[m");
+		prints("\033[1;32mæ‚¨ä¸æƒ³æŠ½å¥–äº†\033[m");
 	}
 	return;
 }
@@ -7144,20 +7144,20 @@ quitsociety(int type)
 	move(6, 4);
 	switch(type){
 	case 0:
-		if(askyn("ÄãÈ·ÊµÒªÍË³öºÚ°ïÂğ£¿", NA, NA) == NA)
+		if(askyn("ä½ ç¡®å®è¦é€€å‡ºé»‘å¸®å—ï¼Ÿ", NA, NA) == NA)
 			return;
 		del_from_file(ROBUNION, currentuser->userid);
-		showAt(8, 4, "ÄãÒÑ¾­ÍË³öÁËºÚ°ï£¬ÒªºÃºÃ×öÈË°¡£¡", YEA);
-		sprintf(title, "¡¾ºÚ°ï¡¿%sÍË³öºÚ°ï", currentuser->userid);
-		sprintf(content, "    ËûÒÑ¾­½ğÅèÏ´ÊÖÁË¡£\n");
+		showAt(8, 4, "ä½ å·²ç»é€€å‡ºäº†é»‘å¸®ï¼Œè¦å¥½å¥½åšäººå•Šï¼", YEA);
+		sprintf(title, "ã€é»‘å¸®ã€‘%sé€€å‡ºé»‘å¸®", currentuser->userid);
+		sprintf(content, "    ä»–å·²ç»é‡‘ç›†æ´—æ‰‹äº†ã€‚\n");
 		break;
 	case 1:
-		if(askyn("ÄãÈ·ÊµÒªÍË³öØ¤°ïÂğ£¿", NA, NA) == NA)
+		if(askyn("ä½ ç¡®å®è¦é€€å‡ºä¸å¸®å—ï¼Ÿ", NA, NA) == NA)
 			return;
 		del_from_file(BEGGAR, currentuser->userid);
-		showAt(8, 4, "ÄãÒÑ¾­ÍË³öÁËØ¤°ï£¬ÒªºÃºÃ×öÈË°¡£¡", YEA);
-		sprintf(title, "¡¾Ø¤°ï¡¿%sÍË³öØ¤°ï", currentuser->userid);
-		sprintf(content, "    ËûÒÑ¾­ÒÂ½õ»¹ÏçÁË¡£\n");
+		showAt(8, 4, "ä½ å·²ç»é€€å‡ºäº†ä¸å¸®ï¼Œè¦å¥½å¥½åšäººå•Šï¼", YEA);
+		sprintf(title, "ã€ä¸å¸®ã€‘%sé€€å‡ºä¸å¸®", currentuser->userid);
+		sprintf(content, "    ä»–å·²ç»è¡£é”¦è¿˜ä¹¡äº†ã€‚\n");
 		break;
 	}
 	deliverreport(title, content);
@@ -7175,35 +7175,35 @@ mcLog(char *action, long long num, char *object)
 	return;
 }
 
-//ÏÈÂò¶¨ÒåÃ¿´ÎÓÎÏ·»¨·ÑMONKEY_UNIT£¬¿ªÊ¼ºó³öÏÖ3ĞĞ5ÁĞµÄÍ¼°¸¡£
-//¹²ÓĞ5¸ùÏß£º(0,0)-(0,1)-(0,2)-(0,3)-(0,4)£¬(0,0)-(1,1)-(2,2)-(1,3)-(0,4)
+//å…ˆä¹°å®šä¹‰æ¯æ¬¡æ¸¸æˆèŠ±è´¹MONKEY_UNITï¼Œå¼€å§‹åå‡ºç°3è¡Œ5åˆ—çš„å›¾æ¡ˆã€‚
+//å…±æœ‰5æ ¹çº¿ï¼š(0,0)-(0,1)-(0,2)-(0,3)-(0,4)ï¼Œ(0,0)-(1,1)-(2,2)-(1,3)-(0,4)
 //           (1,0)-(1,1)-(1,2)-(1,3)-(1,4)
-//           (2,0)-(1,1)-(0,2)-(1,3)-(2,4)£¬(2,0)-(2,1)-(2,2)-(2,3)-(2,4)
-//Èç¹ûÇ°3£¬4£¬5¸öÊÇÒ»ÑùµÄÍ¼°¸£¬¾Í»á½±Àø£¬ÅâÂÊÔÚDIR_MC "monkey_rate"
-//Ç°12¸öÊıÊÇ4Àà¶«Î÷3£¬4£¬5¸öµÄÅâÂÊ£¬¹©´òÓ¡ÓÎÏ·¹æÔòÓÃ
-//²»Í¬Í¼°¸ÅâÂÊ²»Ò»Ñù£¬¡ğ¿ÉÒÔ´úÌæÈÎºÎÍ¼°¸£¬ÈËºÍºï×Ó²»²ÎÓëÕâĞ©×éºÏ¡£
-//Èç¹ûÇ°3£¬4£¬5ÁĞ³öÏÖÈË£¬»ñµÃ10´ÎÃâ·ÑÓÎÏ·¡£
-//Ãâ·ÑÓÎÏ·ÖĞÈç¹ûµÚÈıÁĞ³öÏÖºï×Ó£¬Ì¨Ãæ½±½ğ¡Á(ÈËÊıÄ¿-1)
-//Ãâ·ÑÓÎÏ·ÖĞ³öÏÖµÄºï×ÓÊıÄ¿×î¶àÖ»ÄÜÊÇ8£¬5£¬4´Î
+//           (2,0)-(1,1)-(0,2)-(1,3)-(2,4)ï¼Œ(2,0)-(2,1)-(2,2)-(2,3)-(2,4)
+//å¦‚æœå‰3ï¼Œ4ï¼Œ5ä¸ªæ˜¯ä¸€æ ·çš„å›¾æ¡ˆï¼Œå°±ä¼šå¥–åŠ±ï¼Œèµ”ç‡åœ¨DIR_MC "monkey_rate"
+//å‰12ä¸ªæ•°æ˜¯4ç±»ä¸œè¥¿3ï¼Œ4ï¼Œ5ä¸ªçš„èµ”ç‡ï¼Œä¾›æ‰“å°æ¸¸æˆè§„åˆ™ç”¨
+//ä¸åŒå›¾æ¡ˆèµ”ç‡ä¸ä¸€æ ·ï¼Œâ—‹å¯ä»¥ä»£æ›¿ä»»ä½•å›¾æ¡ˆï¼Œäººå’ŒçŒ´å­ä¸å‚ä¸è¿™äº›ç»„åˆã€‚
+//å¦‚æœå‰3ï¼Œ4ï¼Œ5åˆ—å‡ºç°äººï¼Œè·å¾—10æ¬¡å…è´¹æ¸¸æˆã€‚
+//å…è´¹æ¸¸æˆä¸­å¦‚æœç¬¬ä¸‰åˆ—å‡ºç°çŒ´å­ï¼Œå°é¢å¥–é‡‘Ã—(äººæ•°ç›®-1)
+//å…è´¹æ¸¸æˆä¸­å‡ºç°çš„çŒ´å­æ•°ç›®æœ€å¤šåªèƒ½æ˜¯8ï¼Œ5ï¼Œ4æ¬¡
 static void
 monkey_business(void)
 {
 	int i,j,MONKEY_UNIT, TempMoney=0, FreeGame=0, total=0;
 	int quit=0, multi=0, man=0, monkey=1;
 	char ch,
-	     pic[12][2] ={"£Á","£Ë","£Ñ","£Ê","10","Ïó",
-		          "Éß","Äñ","Ê¨","¡ğ","ÈË","ºï"};
+	     pic[12][2] ={"ï¼¡","ï¼«","ï¼±","ï¼ª","10","è±¡",
+		          "è›‡","é¸Ÿ","ç‹®","â—‹","äºº","çŒ´"};
 	int pattern[3][5], sum[5]={12345,12345,12345,12345,12345}, winrate[100012];
 	FILE *fp;
 
-	MONKEY_UNIT = userInputValue(6, 4, "Ã¿´ÎÓÎÏ·»¨·Ñ",MONEY_NAME, 200, 10000);
+	MONKEY_UNIT = userInputValue(6, 4, "æ¯æ¬¡æ¸¸æˆèŠ±è´¹",MONEY_NAME, 200, 10000);
 	if(MONKEY_UNIT < 0) {
-		showAt(8, 4, "²»Íæ±ğµ·ÂÒ£¡", YEA);
+		showAt(8, 4, "ä¸ç©åˆ«æ£ä¹±ï¼", YEA);
 		return;
 	}
-	mcLog("½øÈëMONKEY£¬Ã¿´Î»¨·Ñ", MONKEY_UNIT, "");
+	mcLog("è¿›å…¥MONKEYï¼Œæ¯æ¬¡èŠ±è´¹", MONKEY_UNIT, "");
 	if (myInfo->cash < MONKEY_UNIT) {
-		showAt(8, 4, "Ã»Ç®¾Í±ğ¶ÄÁË¡£", YEA);
+		showAt(8, 4, "æ²¡é’±å°±åˆ«èµŒäº†ã€‚", YEA);
 		return;
 	}
 
@@ -7220,63 +7220,63 @@ monkey_business(void)
 		clear();
 		money_show_stat("MONKEY BUSINESS");
 		move(5, 0);
-		prints("      --== ÓÎÏ·¹æÔò ==--      |\n");
+		prints("      --== æ¸¸æˆè§„åˆ™ ==--      |\n");
 		prints("                              |\n");
-		prints("ÔÚÒÔÏÂ5ÌõÏßÖĞ£º               |\n");
+		prints("åœ¨ä»¥ä¸‹5æ¡çº¿ä¸­ï¼š               |\n");
 		prints("(1,1)\033[1;31m-\033[0;37m(1,2)\033[1;31m-\033[0;37m(1,3)"
 			"\033[1;31m-\033[0;37m(1,4)\033[1;31m-\033[0;37m(1,5) |\033[m\n");
-		prints("     \033[1;32m¨v\033[0;37m   \033[1;35m¨u\033[0;37m     "
-			"\033[1;35m¨v\033[0;37m   \033[1;32m¨u\033[0;37m      |\033[m\n");
+		prints("     \033[1;32mâ•²\033[0;37m   \033[1;35mâ•±\033[0;37m     "
+			"\033[1;35mâ•²\033[0;37m   \033[1;32mâ•±\033[0;37m      |\033[m\n");
 		prints("(2,1)\033[1;33m-\033[0;37m(2,2)\033[1;33m-\033[0;37m(2,3)"
 			"\033[1;33m-\033[0;37m(2,4)\033[1;33m-\033[0;37m(2,5) |\033[m\n");
-		prints("     \033[1;35m¨u\033[0;37m   \033[1;32m¨v\033[0;37m     "
-			"\033[1;32m¨u\033[0;37m   \033[1;35m¨v\033[0;37m      |\033[m\n");
+		prints("     \033[1;35mâ•±\033[0;37m   \033[1;32mâ•²\033[0;37m     "
+			"\033[1;32mâ•±\033[0;37m   \033[1;35mâ•²\033[0;37m      |\033[m\n");
 		prints("(3,1)\033[1;36m-\033[0;37m(3,2)\033[1;36m-\033[0;37m(3,3)"
 			"\033[1;36m-\033[0;37m(3,4)\033[1;36m-\033[0;37m(3,5) |\033[m\n");
-		prints("Èç¹ûÇ°3£¬Ç°4£¬Ç°5¸öÍ¼°¸ÏàÍ¬£º |\n");
-		prints("½±½ğ(±¶):  \033[1;44;37m 3\033[40m \033[46;37m 4\033[40m "
+		prints("å¦‚æœå‰3ï¼Œå‰4ï¼Œå‰5ä¸ªå›¾æ¡ˆç›¸åŒï¼š |\n");
+		prints("å¥–é‡‘(å€):  \033[1;44;37m 3\033[40m \033[46;37m 4\033[40m "
 			"\033[44;37m 5\033[0;40;37m           |\033[m\n");
-		prints("\033[1m£Á£Ë£Ñ£Ê10\033[32m \033[44;32m%2d\033[40m \033[46;32m%2d"
+		prints("\033[1mï¼¡ï¼«ï¼±ï¼ª10\033[32m \033[44;32m%2d\033[40m \033[46;32m%2d"
 			"\033[40m \033[44;32m%2d\033[0;40;37m           |\033[m\n",
 			winrate[0], winrate[1], winrate[2]);
-		prints("\033[1m     Ïó Éß\033[33m \033[44;33m%2d\033[40m \033[46;33m%2d"
+		prints("\033[1m     è±¡ è›‡\033[33m \033[44;33m%2d\033[40m \033[46;33m%2d"
 			"\033[40m \033[44;33m%2d\033[0;40;37m           |\033[m\n",
 			winrate[3], winrate[4], winrate[5]);
-		prints("\033[1m        Äñ\033[35m \033[44;35m%2d\033[40m \033[46;35m%2d"
+		prints("\033[1m        é¸Ÿ\033[35m \033[44;35m%2d\033[40m \033[46;35m%2d"
 			"\033[40m \033[44;35m%2d\033[0;40;37m "
-			"\033[5;1;31m¡ğ\033[0;37m¿ÉÒÔ´úÌæ|\033[m\n",
+			"\033[5;1;31mâ—‹\033[0;37må¯ä»¥ä»£æ›¿|\033[m\n",
 			winrate[6], winrate[7], winrate[8]);
-		prints("\033[1m     Ê¨ ¡ğ\033[31m \033[44;31m%2d\033[40m \033[46;31m%2d"
-			"\033[40m \033[44;31m%2d\033[0;40;37m ÈÎºÎÍ¼°¸¡£|\033[m\n",
+		prints("\033[1m     ç‹® â—‹\033[31m \033[44;31m%2d\033[40m \033[46;31m%2d"
+			"\033[40m \033[44;31m%2d\033[0;40;37m ä»»ä½•å›¾æ¡ˆã€‚|\033[m\n",
 			winrate[9], winrate[10], winrate[11]);
-		prints("Èç¹ûÇ°3£¬Ç°4£¬Ç°5ÁĞ³öÏÖ\033[1;33mÈË\033[0;37m£¬Ôò |\033[m\n");
-		prints("¿É»ñµÃ10´ÎÃâ·ÑÓÎÏ·»ú»á£¬´ËÊ±Èç|\n");
-		prints("¹ûµÚ3ÁĞ³öÏÖ\033[1;33mºï×Ó\033[0;37m£¬ÔòÌ¨Ãæ³ïÂë·Ö |\033[m\n");
-		prints("±ğ¡Á2£¬¡Á3£¬¡Á4¡£             |\n");
+		prints("å¦‚æœå‰3ï¼Œå‰4ï¼Œå‰5åˆ—å‡ºç°\033[1;33mäºº\033[0;37mï¼Œåˆ™ |\033[m\n");
+		prints("å¯è·å¾—10æ¬¡å…è´¹æ¸¸æˆæœºä¼šï¼Œæ­¤æ—¶å¦‚|\n");
+		prints("æœç¬¬3åˆ—å‡ºç°\033[1;33mçŒ´å­\033[0;37mï¼Œåˆ™å°é¢ç­¹ç åˆ† |\033[m\n");
+		prints("åˆ«Ã—2ï¼ŒÃ—3ï¼ŒÃ—4ã€‚             |\n");
 		
 		move(5, 34);
-		prints("³ïÂë£º%d\tÍæÒ»´ÎĞèÒª£º%d", myInfo->cash, MONKEY_UNIT);
+		prints("ç­¹ç ï¼š%d\tç©ä¸€æ¬¡éœ€è¦ï¼š%d", myInfo->cash, MONKEY_UNIT);
 		if (FreeGame > 0) {
 			move(6, 34);
-			prints("Ãâ·Ñ´ÎÊı£º%d\tÌ¨Ãæ³ïÂë£º%d", FreeGame, TempMoney);
+			prints("å…è´¹æ¬¡æ•°ï¼š%d\tå°é¢ç­¹ç ï¼š%d", FreeGame, TempMoney);
 		}
 		
-		showAt(7, 34, "°´¿Õ¸ñ¼ü¿ªÊ¼ÓÎÏ·¡£°´\033[1;32mQ\033[mÍË³ö¡£", NA);
+		showAt(7, 34, "æŒ‰ç©ºæ ¼é”®å¼€å§‹æ¸¸æˆã€‚æŒ‰\033[1;32mQ\033[mé€€å‡ºã€‚", NA);
 
 		ch=igetkey();
 
 		if(myInfo->cash < MONKEY_UNIT) {
-			showAt(8, 34, "ÄãÃ»Ç®ÁË£¬Ö»ºÃÍË³öÓÎÏ·¡£", YEA);
+			showAt(8, 34, "ä½ æ²¡é’±äº†ï¼Œåªå¥½é€€å‡ºæ¸¸æˆã€‚", YEA);
 			ch = 'q';
 		}
 		if(myInfo->health == 0)	{
-			showAt(9, 34, "ÄãÃ»ÌåÁ¦ÁË¡£Ö»ºÃÍË³öÓÎÏ·¡£", YEA);
+			showAt(9, 34, "ä½ æ²¡ä½“åŠ›äº†ã€‚åªå¥½é€€å‡ºæ¸¸æˆã€‚", YEA);
 			ch = 'q';
 		}
 		switch(ch) {
 		case 'q':
 		case 'Q':
-			mcLog("ÍË³öMONKEY£¬Ó®ÁË",TempMoney,"");
+			mcLog("é€€å‡ºMONKEYï¼Œèµ¢äº†",TempMoney,"");
 			myInfo->cash += after_tax(TempMoney);
 			TempMoney = 0;
 			quit = 1;
@@ -7488,31 +7488,31 @@ monkey_business(void)
 
 			move(15, 34);
 			if(total > 0)
-				prints("ÄãÓ®ÁË %d %s", total,  MONEY_NAME);
+				prints("ä½ èµ¢äº† %d %s", total,  MONEY_NAME);
 			
 			if(FreeGame > 0) {
 				TempMoney += total;
 				mcEnv->prize777 -= total;
-				mcLog("ÍæMONKEY.FreeGameÓ®ÁË", total, "");
+				mcLog("ç©MONKEY.FreeGameèµ¢äº†", total, "");
 				multi = 0;
 				for(i=0;i<3;i++)
 					if(pattern[i][2]==11)
 						multi = 1;
 				if(multi) {
-					mcLog("MONKEY.FreeGameÌ¨ÃæÓĞ", TempMoney, "");
+					mcLog("MONKEY.FreeGameå°é¢æœ‰", TempMoney, "");
 					mcEnv->prize777 -= TempMoney * (man - 2);
 					TempMoney *= man - 1;
 					monkey--;
 					move(16, 34);
-					prints("³öÏÖÁËºï×Ó£¬ÄãÌ¨ÃæµÄ½±½ğ¡Á%d¡£",
+					prints("å‡ºç°äº†çŒ´å­ï¼Œä½ å°é¢çš„å¥–é‡‘Ã—%dã€‚",
 							man - 1);
-					mcLog("³öÏÖºï×Ó£¬Ì¨ÃæÇ®¡Á", man-1, "");
+					mcLog("å‡ºç°çŒ´å­ï¼Œå°é¢é’±Ã—", man-1, "");
 				}
 				FreeGame--;
 				if(FreeGame == 0) {
 					TempMoney = after_tax(TempMoney);
-					mcLog("MONKEY.FreeGame¹²Ó®µÃ", TempMoney, "");
-					mcLog("MONKEY.FreeGame¹²³öÏÖ", 9 - man - man/4 - monkey,"Ö»ºï×Ó");
+					mcLog("MONKEY.FreeGameå…±èµ¢å¾—", TempMoney, "");
+					mcLog("MONKEY.FreeGameå…±å‡ºç°", 9 - man - man/4 - monkey,"åªçŒ´å­");
 					myInfo->cash += TempMoney;
 					TempMoney = 0;
 				}
@@ -7537,17 +7537,17 @@ monkey_business(void)
 					TempMoney = 0;
 					monkey = 9 - man - man/4;
 					move(16, 34);
-					prints("³öÏÖÁË%d¸öÈË£¬Äã»ñµÃ10´ÎÃâ·ÑÓÎÏ·»ú»á¡£\n",
+					prints("å‡ºç°äº†%dä¸ªäººï¼Œä½ è·å¾—10æ¬¡å…è´¹æ¸¸æˆæœºä¼šã€‚\n",
 							man);
-					mcLog("MONKEYÖĞ³öÏÖ", man, "¸öÈË£¬10´ÎFreeGame");
+					mcLog("MONKEYä¸­å‡ºç°", man, "ä¸ªäººï¼Œ10æ¬¡FreeGame");
 					move(17, 34);
-					prints("Ãâ·ÑÓÎÏ·ÖĞÈç¹û³öÏÖºï×Ó£¬"
-						"ÄãÌ¨ÃæµÄ½±½ğ½«»á¡Á%d£¡", man-1);
+					prints("å…è´¹æ¸¸æˆä¸­å¦‚æœå‡ºç°çŒ´å­ï¼Œ"
+						"ä½ å°é¢çš„å¥–é‡‘å°†ä¼šÃ—%dï¼", man-1);
 				}
 				total = after_tax(total - MONKEY_UNIT);
 				myInfo->cash += total;
 				mcEnv->prize777 -= total;
-				mcLog("ÍæMONKEYÓ®ÁË", total, "");
+				mcLog("ç©MONKEYèµ¢äº†", total, "");
 			}
 			move(18, 36);
 			prints("\033[1;31m~~~~~  \033[32m~-_-~  \033[33m-----  "
@@ -7571,27 +7571,27 @@ policeCheck(void)
 	char passbuf[32];
 	int answer = 1;
 	clear();
-	nomoney_show_stat("¾¯¹ÙÑ²ÊÓ");
+	nomoney_show_stat("è­¦å®˜å·¡è§†");
 	move(5, 8);
-	prints("=============== ¾¯ ¹Ù Ñ² ÊÓ ============");
+	prints("=============== è­¦ å®˜ å·¡ è§† ============");
 	move(8, 0);
 	prints
-		("      ×î½ü¶Ä³¡½Ù°¸Æµ·¢£¬ËùÒÔ¾­³£»áÓĞ¾¯¹Ù½øÀ´Ñ²ÊÓ£¬ÅÌ²é¿ÉÒÉÄ¿±ê¡£"
-		 "\n  °¡Ñ½£¬²»ºÃ£¡¾¯¹ÙÏòÄã×ßÁË¹ıÀ´¡£");
+		("      æœ€è¿‘èµŒåœºåŠ«æ¡ˆé¢‘å‘ï¼Œæ‰€ä»¥ç»å¸¸ä¼šæœ‰è­¦å®˜è¿›æ¥å·¡è§†ï¼Œç›˜æŸ¥å¯ç–‘ç›®æ ‡ã€‚"
+		 "\n  å•Šå‘€ï¼Œä¸å¥½ï¼è­¦å®˜å‘ä½ èµ°äº†è¿‡æ¥ã€‚");
 	pressanykey();
 	move(10, 6);
 	if (random() % 3)
 		prints
-			("»¹ºÃ»¹ºÃ£¬¾¯¹ÙÄ¿²»Ğ±ÊÓµÄ´ÓÄãÉí±ß×ß¹ıÈ¥ÁË¡£");
+			("è¿˜å¥½è¿˜å¥½ï¼Œè­¦å®˜ç›®ä¸æ–œè§†çš„ä»ä½ èº«è¾¹èµ°è¿‡å»äº†ã€‚");
 	else {
 		prints
-			("¾¯¹ÙÉÏÏÂ´òÁ¿ÁËÄãÒ»ÑÛ£¬ÂıÌõË¹ÀíµÄËµ£º¡°ĞèÒªÉí·İÈ·ÈÏ£¡¡±");
-		getdata(11, 6, "ÇëÊäÈëÃÜÂë: ",
+			("è­¦å®˜ä¸Šä¸‹æ‰“é‡äº†ä½ ä¸€çœ¼ï¼Œæ…¢æ¡æ–¯ç†çš„è¯´ï¼šâ€œéœ€è¦èº«ä»½ç¡®è®¤ï¼â€");
+		getdata(11, 6, "è¯·è¾“å…¥å¯†ç : ",
 				passbuf, PASSLEN, NOECHO, YEA);
 		if (passbuf[0] == '\0' || passbuf[0] == '\n'
 				|| !checkpasswd(currentuser->passwd,
 					currentuser->salt, passbuf)) {
-			getdata(13, 6, "ÃÜÂë´íÎó£¡ÇëÔÙ´ÎÊäÈë(×îºóÒ»´Î»ú»á): ",
+			getdata(13, 6, "å¯†ç é”™è¯¯ï¼è¯·å†æ¬¡è¾“å…¥(æœ€åä¸€æ¬¡æœºä¼š): ",
 					passbuf, PASSLEN, NOECHO, YEA);
 			if (passbuf[0] == '\0' || passbuf[0] == '\n'
 				|| !checkpasswd(currentuser->passwd,
@@ -7607,12 +7607,12 @@ policeCheck(void)
 		if (answer) {
 			move(20, 0);
 			prints
-			("\n      ¾¯¹ÙµãµãÍ·£º¡°àÅ£¬Ã»´í£¬¼ÌĞøÍæ°É¡£¡±");
+			("\n      è­¦å®˜ç‚¹ç‚¹å¤´ï¼šâ€œå—¯ï¼Œæ²¡é”™ï¼Œç»§ç»­ç©å§ã€‚â€");
 		} else {
 			prints
-				("\n      ¾¯¹ÙÅ­ºğ£º¡°Éí·İÑéÖ¤Ê§°Ü£¡¸úÎÒ×ßÒ»ÌË£¡¡±"
-				 "\n      555£¬Äã±»Ã»ÊÕËùÓĞÏÖ½ğ£¬²¢ÇÒ±»¸Ï³ö´ó¸»ÎÌÊÀ½ç¡£");
-			mcLog("Íæ777±»¾¯²ì¸Ï×ß£¬ËğÊ§", myInfo->cash, "ÏÖ½ğ");
+				("\n      è­¦å®˜æ€’å¼ï¼šâ€œèº«ä»½éªŒè¯å¤±è´¥ï¼è·Ÿæˆ‘èµ°ä¸€è¶Ÿï¼â€"
+				 "\n      555ï¼Œä½ è¢«æ²¡æ”¶æ‰€æœ‰ç°é‡‘ï¼Œå¹¶ä¸”è¢«èµ¶å‡ºå¤§å¯Œç¿ä¸–ç•Œã€‚");
+			mcLog("ç©777è¢«è­¦å¯Ÿèµ¶èµ°ï¼ŒæŸå¤±", myInfo->cash, "ç°é‡‘");
 			mcEnv->Treasury += myInfo->cash;
 			myInfo->cash = 0;
 			myInfo->mutex = 0;
@@ -7634,38 +7634,38 @@ guess_number()
 	srandom(time(0));
 	while (!quit) {
 		clear();
-		money_show_stat("ºıÍ¿Á¼ÃñÉú²ÆÖ®Â·...");
+		money_show_stat("ç³Šæ¶‚è‰¯æ°‘ç”Ÿè´¢ä¹‹è·¯...");
 		move(4, 4);
-		prints("\033[1;31m¿ª¶¯ÄÔ½î×¬Ç®°¡~~~\033[m");
+		prints("\033[1;31må¼€åŠ¨è„‘ç­‹èµšé’±å•Š~~~\033[m");
 		move(5, 4);
-		prints("×îĞ¡Ñ¹ 100 ºıÍ¿±Ò£¬ÉÏÏŞ999");
+		prints("æœ€å°å‹ 100 ç³Šæ¶‚å¸ï¼Œä¸Šé™999");
 		move(t_lines - 1, 0);
 		prints
-		("\033[1;44m Ñ¡µ¥ \033[1;46m [1]ÏÂ×¢ [Q]Àë¿ª                                                \033[m");
+		("\033[1;44m é€‰å• \033[1;46m [1]ä¸‹æ³¨ [Q]ç¦»å¼€                                                \033[m");
 		ch = igetkey();
 		switch (ch) {
 			case '1':
 				win = 0;
-				getdata(8, 4, "ÄúÑ¹¶àÉÙºıÍ¿±Ò£¿[999]", genbuf, 4,
+				getdata(8, 4, "æ‚¨å‹å¤šå°‘ç³Šæ¶‚å¸ï¼Ÿ[999]", genbuf, 4,
 						DOECHO, YEA);
 				num = atoi(genbuf);
 				if (!genbuf[0])
 					num = 999;
 				if (num < 100) {
 					move(9, 4);
-					prints("ÓĞÃ»ÓĞÇ®°¡£¿ÄÇÃ´µãÇ®ÎÒÃÇ²»´øÍæµÄ");
+					prints("æœ‰æ²¡æœ‰é’±å•Šï¼Ÿé‚£ä¹ˆç‚¹é’±æˆ‘ä»¬ä¸å¸¦ç©çš„");
 					pressanykey();
 					break;
 				}
 				sprintf(genbuf,
-						"ÄúÑ¹ÁËÁË \033[1;31m%d\033[m ºıÍ¿±Ò£¬È·¶¨Ã´£¿",
+						"æ‚¨å‹äº†äº† \033[1;31m%d\033[m ç³Šæ¶‚å¸ï¼Œç¡®å®šä¹ˆï¼Ÿ",
 						num);
 				move(9, 4);
 				if (askyn(genbuf, YEA, NA) == YEA) {
 					money = load_money(currentuser.userid);
 					if (money < num) {
 						move(11, 4);
-						prints("È¥È¥È¥£¬Ã»ÄÇÃ´¶àÇ®µ·Ê²Ã´ÂÒ");
+						prints("å»å»å»ï¼Œæ²¡é‚£ä¹ˆå¤šé’±æ£ä»€ä¹ˆä¹±");
 						pressanykey();
 						break;
 					}
@@ -7682,9 +7682,9 @@ guess_number()
 						do {
 							move(10, 4);
 							prints
-								("ÇëÊäÈëËÄ¸ö²»ÖØ¸´µÄÊı×Ö");
+								("è¯·è¾“å…¥å››ä¸ªä¸é‡å¤çš„æ•°å­—");
 							getdata(11, 4,
-									"Çë²Â[q - ÍË³ö] ¡ú ",
+									"è¯·çŒœ[q - é€€å‡º] â†’ ",
 									genbuf, 5, DOECHO, YEA);
 							if (genbuf[0] == 'q'
 									|| genbuf[0] == 'Q') {
@@ -7717,7 +7717,7 @@ guess_number()
 							if (!genbuf[0]) {
 								move(12, 4);
 								prints
-									("ÊäÈëÊı×ÖÓĞÎÊÌâ!!");
+									("è¾“å…¥æ•°å­—æœ‰é—®é¢˜!!");
 								pressanykey();
 								move(12, 4);
 								prints
@@ -7725,7 +7725,7 @@ guess_number()
 							}
 						} while (!genbuf[0]);
 						move(count + 13, 0);
-						prints("  µÚ %2d ´Î£º %s  ->  %dA %dB ",
+						prints("  ç¬¬ %2d æ¬¡ï¼š %s  ->  %dA %dB ",
 								count, genbuf, an(genbuf, ans),
 								bn(genbuf, ans));
 						if (an(genbuf, ans) == 4)
@@ -7734,10 +7734,10 @@ guess_number()
 					move(12, 4);
 					if (count > 6) {
 						sprintf(genbuf,
-								"ÄãÊäÁËßÏ£¡ÕıÈ·´ğ°¸ÊÇ %s£¬ÏÂ´ÎÔÙ¼ÓÓÍ°É!!",
+								"ä½ è¾“äº†å‘¦ï¼æ­£ç¡®ç­”æ¡ˆæ˜¯ %sï¼Œä¸‹æ¬¡å†åŠ æ²¹å§!!",
 								ans);
 						sprintf(genbuf,
-								"\033[1;31m¿ÉÁ¯Ã»²Âµ½£¬ÊäÁË %d Ôª£¡\033[m",
+								"\033[1;31må¯æ€œæ²¡çŒœåˆ°ï¼Œè¾“äº† %d å…ƒï¼\033[m",
 								num);
 						utmpshm->allprize += num;
 						if (utmpshm->allprize > 1000000000)
@@ -7748,14 +7748,14 @@ guess_number()
 						num *= bet[count];
 						if (num - oldmoney > 0) {
 							sprintf(genbuf,
-									"¹§Ï²£¡×Ü¹²²ÂÁË %d ´Î£¬¾»×¬½±½ğ %d Ôª",
+									"æ­å–œï¼æ€»å…±çŒœäº† %d æ¬¡ï¼Œå‡€èµšå¥–é‡‘ %d å…ƒ",
 									count, num);
 							save_money(currentuser.userid,
 									num);
 							win = 1;
 						} else if (num - oldmoney == 0)
 							sprintf(genbuf,
-									"°¦¡«¡«×Ü¹²²ÂÁË %d ´Î£¬Ã»ÊäÃ»Ó®£¡",
+									"å”‰ï½ï½æ€»å…±çŒœäº† %d æ¬¡ï¼Œæ²¡è¾“æ²¡èµ¢ï¼",
 									count);
 						else {
 							utmpshm->allprize += oldmoney;
@@ -7764,14 +7764,14 @@ guess_number()
 								utmpshm->allprize =
 									1000000000;
 							sprintf(genbuf,
-									"°¡¡«¡«×Ü¹²²ÂÁË %d ´Î£¬ÅâÇ® %d Ôª£¡",
+									"å•Šï½ï½æ€»å…±çŒœäº† %d æ¬¡ï¼Œèµ”é’± %d å…ƒï¼",
 									count,
 									oldmoney - money);
 							save_money(currentuser.userid,
 									-num);
 						}
 					}
-					prints("½á¹û: %s", genbuf);
+					prints("ç»“æœ: %s", genbuf);
 					move(13, 4);
 					pressanykey();
 				}

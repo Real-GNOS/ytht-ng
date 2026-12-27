@@ -22,7 +22,7 @@ diff -u -r -b -B newt-0.50.33/newt.c newt-0.50.33-yuhuan/newt.c
 -	return NEWT_KEY_PGUP;
 +//      case 'v' | 0x80:
 +//      case 'V' | 0x80:
-+//	return NEWT_KEY_PGUP; »áÔì³ÉÄ³Ð©ºº×Ö ±ÈÈç "ÖÃ" ²»ÄÜÊäÈë by ylsdd
++//	return NEWT_KEY_PGUP; ä¼šé€ æˆæŸäº›æ±‰å­— æ¯”å¦‚ "ç½®" ä¸èƒ½è¾“å…¥ by ylsdd
  
        case 22:
  	return NEWT_KEY_PGDN;
@@ -31,7 +31,7 @@ diff -u -r -b -B newt-0.50.33/newt.c newt-0.50.33-yuhuan/newt.c
  
  	*chptr++ = key;
 +	if(chptr-buf>8)
-+		break;  //ºÙºÙ buffer overflow by lepton
++		break;  //å˜¿å˜¿ buffer overflow by lepton
  
  	/* this search should use bsearch(), but when we only look through
  	   a list of 20 (or so) keymappings, it's probably faster just to

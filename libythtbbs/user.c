@@ -57,46 +57,46 @@ cuserexp(int exp)
 	int expbase = 0;
 
 	if (exp == -9999)
-		return "Ã»µÈ¼¶";
+		return "æ²¡ç­‰çº§";
 	if (exp <= 100 + expbase)
-		return "ĞÂÊÖÉÏÂ·";
+		return "æ–°æ‰‹ä¸Šè·¯";
 	if (exp <= 450 + expbase)
-		return "Ò»°ãÕ¾ÓÑ";
+		return "ä¸€èˆ¬ç«™å‹";
 	if (exp <= 850 + expbase)
-		return "ÖĞ¼¶Õ¾ÓÑ";
+		return "ä¸­çº§ç«™å‹";
 	if (exp <= 1500 + expbase)
-		return "¸ß¼¶Õ¾ÓÑ";
+		return "é«˜çº§ç«™å‹";
 	if (exp <= 2500 + expbase)
-		return "ÀÏÕ¾ÓÑ";
+		return "è€ç«™å‹";
 	if (exp <= 3000 + expbase)
-		return "³¤ÀÏ¼¶";
+		return "é•¿è€çº§";
 	if (exp <= 5000 + expbase)
-		return "±¾Õ¾ÔªÀÏ";
-	return "¿ª¹ú´óÀÏ";
+		return "æœ¬ç«™å…ƒè€";
+	return "å¼€å›½å¤§è€";
 }
 
 char *
 cperf(int perf)
 {
 	if (perf == -9999)
-		return "Ã»µÈ¼¶";
+		return "æ²¡ç­‰çº§";
 	if (perf <= 5)
-		return "¸Ï¿ì¼ÓÓÍ";
+		return "èµ¶å¿«åŠ æ²¹";
 	if (perf <= 12)
-		return "Å¬Á¦ÖĞ";
+		return "åŠªåŠ›ä¸­";
 	if (perf <= 35)
-		return "»¹²»´í";
+		return "è¿˜ä¸é”™";
 	if (perf <= 50)
-		return "ºÜºÃ";
+		return "å¾ˆå¥½";
 	if (perf <= 90)
-		return "ÓÅµÈÉú";
+		return "ä¼˜ç­‰ç”Ÿ";
 	if (perf <= 140)
-		return "Ì«ÓÅĞãÁË";
+		return "å¤ªä¼˜ç§€äº†";
 	if (perf <= 200)
-		return "±¾Õ¾Ö§Öù";
+		return "æœ¬ç«™æ”¯æŸ±";
 	if (perf <= 500)
-		return "Éñ¡«¡«";
-	return "»úÆ÷ÈË£¡";
+		return "ç¥ï½ï½";
+	return "æœºå™¨äººï¼";
 }
 
 int
@@ -216,7 +216,7 @@ userbansite(const char *userid, const char *fromhost)
 		return 0;
 	while (fgets(buf, STRLEN, fp) != NULL) {
 		i = mystrtok(buf, ' ', tmp, 3);
-		if (i == 1) {	//µ¥¶À ip
+		if (i == 1) {	//å•ç‹¬ ip
 			banaddr = inet_addr(addr);
 			banmask = inet_addr("255.255.255.255");
 			deny = 1;
@@ -224,11 +224,11 @@ userbansite(const char *userid, const char *fromhost)
 			banaddr = inet_addr(addr);
 			banmask = inet_addr(mask);
 			deny = 1;
-		} else if (i == 3) {	//´ø allow Ïî
+		} else if (i == 3) {	//å¸¦ allow é¡¹
 			banaddr = inet_addr(addr);
 			banmask = inet_addr(mask);
 			deny = !strcmp(allow, "allow");
-		} else		//¿ÕĞĞ£¿
+		} else		//ç©ºè¡Œï¼Ÿ
 			continue;
 		if ((from & banmask) == (banaddr & banmask)) {
 			fclose(fp);
@@ -339,9 +339,9 @@ unlock_passwd(int fd)
 	return 0;
 }
 
-/*·µ»Ø²åÈëµÄpasswdÎ»ÖÃ£¬µÚÒ»¸ö±àºÅÎª 1
-  idÒÑ¾­±»×¢²á£¬·µ»Ø 0
-  ²åÈëÊ§°Ü£¬·µ»Ø -1
+/*è¿”å›æ’å…¥çš„passwdä½ç½®ï¼Œç¬¬ä¸€ä¸ªç¼–å·ä¸º 1
+  idå·²ç»è¢«æ³¨å†Œï¼Œè¿”å› 0
+  æ’å…¥å¤±è´¥ï¼Œè¿”å› -1
 */
 int
 insertuserec(const struct userec *x)
@@ -382,9 +382,9 @@ insertuserec(const struct userec *x)
 	return i;
 }
 
-//¸ù¾İuserid£¬Ìî³äurecÖ¸Õëµ½£¬Ö¸ÏòpasswdptrÖĞÏàÓ¦ÌõÄ¿£¬¸Ã½á¹¹Ö»¶Á
-//·µ»Ø¶ÔÓ¦Æ«ÒÆÁ¿£¬µÚÒ»¸ö±àºÅÎª 1
-//Èç¹ûÓÃ»§ÒÑ¾­kickout£¬ÄÇÒ²ÕÒ²»µ½£¬ÕÒ²»µ½·µ»Ø 0
+//æ ¹æ®useridï¼Œå¡«å……urecæŒ‡é’ˆåˆ°ï¼ŒæŒ‡å‘passwdpträ¸­ç›¸åº”æ¡ç›®ï¼Œè¯¥ç»“æ„åªè¯»
+//è¿”å›å¯¹åº”åç§»é‡ï¼Œç¬¬ä¸€ä¸ªç¼–å·ä¸º 1
+//å¦‚æœç”¨æˆ·å·²ç»kickoutï¼Œé‚£ä¹Ÿæ‰¾ä¸åˆ°ï¼Œæ‰¾ä¸åˆ°è¿”å› 0
 int
 getuser(const char *userid, struct userec **urec)
 {
@@ -406,9 +406,9 @@ getuser(const char *userid, struct userec **urec)
 	return 0;
 }
 
-//¸ù¾İuid£¬Ìî³äurecÖ¸Õëµ½£¬Ö¸ÏòpasswdptrÖĞÏàÓ¦ÌõÄ¿£¬¸Ã½á¹¹Ö»¶Á
-//·µ»Ø¶ÔÓ¦Æ«ÒÆÁ¿£¬µÚÒ»¸ö±àºÅÎª 1
-//Èç¹ûÓÃ»§ÒÑ¾­kickout£¬ÄÇÒ²ÕÒ²»µ½£¬ÕÒ²»µ½·µ»Ø 0
+//æ ¹æ®uidï¼Œå¡«å……urecæŒ‡é’ˆåˆ°ï¼ŒæŒ‡å‘passwdpträ¸­ç›¸åº”æ¡ç›®ï¼Œè¯¥ç»“æ„åªè¯»
+//è¿”å›å¯¹åº”åç§»é‡ï¼Œç¬¬ä¸€ä¸ªç¼–å·ä¸º 1
+//å¦‚æœç”¨æˆ·å·²ç»kickoutï¼Œé‚£ä¹Ÿæ‰¾ä¸åˆ°ï¼Œæ‰¾ä¸åˆ°è¿”å› 0
 int
 getuserbynum(const int uid, struct userec **urec)
 {
@@ -421,10 +421,10 @@ getuserbynum(const int uid, struct userec **urec)
 	return 0;
 }
 
-//ÕÒµ½userid°´ÕÕpasswdµÄÎ»ÖÃ, µÚÒ»¸öÎ»ÖÃ±àºÅÎª 1
-//ÈôkickoutÔò·µ»Ø¸ºÖµ
-//ÓÃÓÚĞÂÓÃ»§×¢²áÊ±Ô¤¼ìÊÇ·ñ¿ÉÒÔ×¢²á
-//ÕÒ²»µ½·µ»Ø 0 
+//æ‰¾åˆ°useridæŒ‰ç…§passwdçš„ä½ç½®, ç¬¬ä¸€ä¸ªä½ç½®ç¼–å·ä¸º 1
+//è‹¥kickoutåˆ™è¿”å›è´Ÿå€¼
+//ç”¨äºæ–°ç”¨æˆ·æ³¨å†Œæ—¶é¢„æ£€æ˜¯å¦å¯ä»¥æ³¨å†Œ
+//æ‰¾ä¸åˆ°è¿”å› 0 
 int
 user_registered(const char *userid)
 {
@@ -443,10 +443,10 @@ user_registered(const char *userid)
 	return 0;
 }
 
-//kickout²»´ÓhashÖĞÉ¾³ıÓÃ»§£¬ÓÃ»§flags[0] KICKOUT_FLAGÎ» ÖÃ1
-//dietimeÖÃÎªµ±Ç°Ê±¼ä
-//²»ĞŞ¸Ähash
-//24Ğ¡Ê±ºó£¬µ÷ÓÃdeluserec´ÓpasswdÖĞÉ¾³ı
+//kickoutä¸ä»hashä¸­åˆ é™¤ç”¨æˆ·ï¼Œç”¨æˆ·flags[0] KICKOUT_FLAGä½ ç½®1
+//dietimeç½®ä¸ºå½“å‰æ—¶é—´
+//ä¸ä¿®æ”¹hash
+//24å°æ—¶åï¼Œè°ƒç”¨deluserecä»passwdä¸­åˆ é™¤
 int
 kickoutuserec(const char *userid)
 {
@@ -456,10 +456,10 @@ kickoutuserec(const char *userid)
 	int fd;
 	char buf[1024];
 	i = finduseridhash(userid);
-	if (i <= 0 || i > MAXUSERS) {	//²éÕÒhashÊ§°Ü
+	if (i <= 0 || i > MAXUSERS) {	//æŸ¥æ‰¾hashå¤±è´¥
 		return -1;
 	}
-	if (passwdptr[i - 1].kickout)	//ÒÑ¾­±»kickÁË
+	if (passwdptr[i - 1].kickout)	//å·²ç»è¢«kickäº†
 		return 0;
 	now_t = time(NULL);
 	memcpy(&tmpuser, &(passwdptr[i - 1]), sizeof (struct userec));
@@ -481,8 +481,8 @@ kickoutuserec(const char *userid)
 	return 0;
 }
 
-//´ÓpasswdºÍhashÖĞÉ¾³ıÌõÄ¿
-//³É¹¦·µ»Ø 0£¬Ê§°Ü·µ»Ø -1
+//ä»passwdå’Œhashä¸­åˆ é™¤æ¡ç›®
+//æˆåŠŸè¿”å› 0ï¼Œå¤±è´¥è¿”å› -1
 int
 deluserec(const char *userid)
 {
@@ -531,11 +531,11 @@ deluserec(const char *userid)
 	return 0;
 }
 
-/* ĞŞ¸Ä x->userid ¶ÔÓ¦ÌõÄ¿Îª x
- * ¼´ĞŞ¸Ä²»ĞŞ¸Ä id
- * Ò²²»ĞŞ¸Ä hash
- * Èç¹û usernum Îª 0£¬´ÓhashÖĞ²éÕÒ£¬·ñÔòÖ±½Ó¼ì²é¶ÔÓ¦Î»ÖÃÊÇ·ñÊÇ¸ÃÓÃ»§
- * usernum´Ó 1 ¿ªÊ¼¼ÆÊı
+/* ä¿®æ”¹ x->userid å¯¹åº”æ¡ç›®ä¸º x
+ * å³ä¿®æ”¹ä¸ä¿®æ”¹ id
+ * ä¹Ÿä¸ä¿®æ”¹ hash
+ * å¦‚æœ usernum ä¸º 0ï¼Œä»hashä¸­æŸ¥æ‰¾ï¼Œå¦åˆ™ç›´æ¥æ£€æŸ¥å¯¹åº”ä½ç½®æ˜¯å¦æ˜¯è¯¥ç”¨æˆ·
+ * usernumä» 1 å¼€å§‹è®¡æ•°
  */
 int
 updateuserec(const struct userec *x, const int usernum)

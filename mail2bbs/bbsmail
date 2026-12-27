@@ -136,10 +136,10 @@ if($fromname ne "") {
 	$fromaddr=$fromaddr." ".$fromname;
 }
 if( not defined $Header{'Received'} or $Header{'Received'} eq ""){
-	$Header{'Received'}="²»Ïê";
+	$Header{'Received'}="ä¸è¯¦";
 }
 if( not defined $Header{'subject'} or $Header{'subject'} eq ""){
-	$Header{'subject'}="ÎŞÌâ";
+	$Header{'subject'}="æ— é¢˜";
 }
 open(BBSGATE,"| $mail2bbs");
 printf BBSGATE "%.254s\n", $id;

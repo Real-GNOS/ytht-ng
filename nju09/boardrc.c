@@ -93,12 +93,12 @@ brc_initial(char *userid, char *boardname)
 	if (boardname && !strncmp(boardname, pbrc->board, sizeof (pbrc->board)))
 		return 0;
 	readuserallbrc(userid, realfromhost);
-	//更换版面时，保存上一个版面的阅读纪录
+	//鏇存崲鐗堥潰鏃讹紝淇濆瓨涓婁竴涓増闈㈢殑闃呰绾綍
 	if (pbrc->changed && u_info) {
 		brc_putboard(&allbrc, pbrc);
 		brc_dosave(userid, realfromhost);
 	}
-	//调入新版面的阅读纪录
+	//璋冨叆鏂扮増闈㈢殑闃呰绾綍
 	if (boardname)
 		brc_getboard(&allbrc, pbrc, boardname);
 	return 0;

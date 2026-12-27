@@ -27,7 +27,7 @@ int main() {
 				nt++;
 			}
 			if (fh->accessed & FH_MARKED) {
-				if (strstr(fh->title, "Ìú¸Ë") && strchr(fh->title, ']')) {
+				if (strstr(fh->title, "é“æ†") && strchr(fh->title, ']')) {
 					if (n1 < NUM2) {
 						memcpy(&(tiegan[n1]), fh, sizeof(struct fileheader));
 						n1++;

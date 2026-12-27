@@ -59,7 +59,7 @@ friendshipTest()
 		pageProfile();
 		move(t_lines - 1, 0);
 		prints
-		    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]ĞÂ½¨ [2]¼ÓÈë [3]TopTen [4]²é¿´ËùÓĞ [5]¹ÜÀí [Q]Àë¿ª\033[0m");
+		    ("\033[1;44m é€‰å• \033[1;46m [1]æ–°å»º [2]åŠ å…¥ [3]TopTen [4]æŸ¥çœ‹æ‰€æœ‰ [5]ç®¡ç† [Q]ç¦»å¼€\033[0m");
 		ch = igetkey();
 		switch (ch) {
 		case '1':
@@ -92,28 +92,28 @@ welcomePage()
 {
 	clear();
 	move(4, 4);
-	prints("¿ìÀ´²âÊÔÄãºÍÅóÓÑµÄÓÑÒê£¡");
+	prints("å¿«æ¥æµ‹è¯•ä½ å’Œæœ‹å‹çš„å‹è°Šï¼");
 	move(6, 4);
 	prints
-	    ("\033[1;31mÄãÁË½âÅóÓÑ¶àÉÙ£¿\033[0m  \033[1;31mË­ÊÇÄã×îºÃµÄÅóÓÑ£¿\033[0m");
+	    ("\033[1;31mä½ äº†è§£æœ‹å‹å¤šå°‘ï¼Ÿ\033[0m  \033[1;31mè°æ˜¯ä½ æœ€å¥½çš„æœ‹å‹ï¼Ÿ\033[0m");
 	move(8, 4);
-	prints("\033[1;33m´ğ°¸¾¡ÔÚÓÑÒê²âÊÔ£¡\033[0m");
+	prints("\033[1;33mç­”æ¡ˆå°½åœ¨å‹è°Šæµ‹è¯•ï¼\033[0m");
 	// print heart-like logo
 	move(12, 40);
 	prints
-	    ("      \033[36m  .\033[1;35m¡ï\033[32m*\033[33m¡ï\033[35m.   \033[m");
+	    ("      \033[36m  .\033[1;35mâ˜…\033[32m*\033[33mâ˜…\033[35m.   \033[m");
 	move(13, 40);
 	prints
-	    (" \033[1;36m.\033[32m*\033[34m¡ï \033[32m*\033[31m.\033[34m* \033[0;37m   \033[1;36m¡ï\033[0;37m   \033[m");
+	    (" \033[1;36m.\033[32m*\033[34mâ˜… \033[32m*\033[31m.\033[34m* \033[0;37m   \033[1;36mâ˜…\033[0;37m   \033[m");
 	move(14, 40);
-	prints("\033[1;31m¡ï\033[0;37m           \033[1;32m*    \033[m");
+	prints("\033[1;31mâ˜…\033[0;37m           \033[1;32m*    \033[m");
 	move(15, 40);
-	prints("\033[1;32m¡ï\033[0;37m          \033[1;33m.¡¯   \033[m");
+	prints("\033[1;32mâ˜…\033[0;37m          \033[1;33m.â€™   \033[m");
 	move(16, 40);
 	prints
-	    ("\033[1;35m¡®\033[34m*\033[32m. \033[0;37m  ¡¡  \033[1;35m.      \033[m");
+	    ("\033[1;35mâ€˜\033[34m*\033[32m. \033[0;37m  ã€€  \033[1;35m.      \033[m");
 	move(17, 40);
-	prints("    \033[1;33m¡®  \033[36m. £®      \033[m");
+	prints("    \033[1;33mâ€˜  \033[36m. ï¼      \033[m");
 	pressanykey();
 }
 
@@ -121,7 +121,7 @@ static void
 pageProfile()
 {
 	move(1, 30);
-	prints("\033[1;32m»¶Ó­¼ÓÈëÓÑÒê²âÊÔ\033[0m");
+	prints("\033[1;32mæ¬¢è¿åŠ å…¥å‹è°Šæµ‹è¯•\033[0m");
 	move(2, 0);
 	prints
 	    ("\033[1;37m--------------------------------------------------------------------------------\033[0m");
@@ -138,7 +138,7 @@ topTenList()
 		pageProfile();
 		move(t_lines - 1, 0);
 		prints
-		    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]×îÇ¿ÈËÆøTopTen [2]ÉÁÁÁµÇ³¡TopTen [Q]Àë¿ª\033[0m");
+		    ("\033[1;44m é€‰å• \033[1;46m [1]æœ€å¼ºäººæ°”TopTen [2]é—ªäº®ç™»åœºTopTen [Q]ç¦»å¼€\033[0m");
 		ch = igetkey();
 		switch (ch) {
 		case '1':
@@ -166,7 +166,7 @@ management()
 		pageProfile();
 		move(t_lines - 1, 0);
 		prints
-		    ("\033[1;44m Ñ¡µ¥ \033[1;46m [1]ĞŞ¸Ä [2]È¡Ïû [3]TopTen [Q]Àë¿ª\033[0m");
+		    ("\033[1;44m é€‰å• \033[1;46m [1]ä¿®æ”¹ [2]å–æ¶ˆ [3]TopTen [Q]ç¦»å¼€\033[0m");
 		ch = igetkey();
 		switch (ch) {
 		case '1':
@@ -201,15 +201,15 @@ createTest()
 
 	sethomefile(home_path, currentuser->userid, "friendshipTest.qest");
 	if (file_exist(home_path)) {
-		prints("ÄúÒÑ¾­½¨Á¢ÁË²âÊÔ¡£Èç¹ûÒªĞÂ½¨£¬ÇëÈ¡Ïûµ±Ç°²âÊÔÏÈ¡£");
+		prints("æ‚¨å·²ç»å»ºç«‹äº†æµ‹è¯•ã€‚å¦‚æœè¦æ–°å»ºï¼Œè¯·å–æ¶ˆå½“å‰æµ‹è¯•å…ˆã€‚");
 		pressanykey();
 		return 0;
 	}
-	if (askyn("Òª½¨Á¢×Ô¼ºµÄÓÑÒê²âÊÔÂğ£¿", NA, NA) == NA) {
+	if (askyn("è¦å»ºç«‹è‡ªå·±çš„å‹è°Šæµ‹è¯•å—ï¼Ÿ", NA, NA) == NA) {
 		return 0;
 	}
 	while (1) {
-		getdata(5, 4, "ÎÊÌâÊı[5-20]£º", buf, 3, DOECHO, YEA);
+		getdata(5, 4, "é—®é¢˜æ•°[5-20]ï¼š", buf, 3, DOECHO, YEA);
 		qNum = atoi(buf);
 		if (qNum >= 5 && qNum <= 20) {
 			break;
@@ -217,25 +217,25 @@ createTest()
 	}
 	move(6, 4);
 	if (askyn
-	    ("½øÈë²âÊÔÊÇ·ñĞèÒªÃÜÂë[\033[1;33mÈôÑ¡Ôñ£¬ÃÜÂë½«¼Ä»ØÓÊÏä\033[0m]£¿",
+	    ("è¿›å…¥æµ‹è¯•æ˜¯å¦éœ€è¦å¯†ç [\033[1;33mè‹¥é€‰æ‹©ï¼Œå¯†ç å°†å¯„å›é‚®ç®±\033[0m]ï¼Ÿ",
 	     NA, NA) == YEA) {
 		srandom(time(0));
 		passwd = 100000 + random() % 900000;
 		sprintf(genbuf,
-			"ÄúµÄÓÑÒê²âÊÔµÄÃÜÂëÊÇ£º%d¡£Äú¿ÉÒÔ½«´ËĞÅ¼ş×ª·¢¸øÄúµÄºÃÓÑ¡£",
+			"æ‚¨çš„å‹è°Šæµ‹è¯•çš„å¯†ç æ˜¯ï¼š%dã€‚æ‚¨å¯ä»¥å°†æ­¤ä¿¡ä»¶è½¬å‘ç»™æ‚¨çš„å¥½å‹ã€‚",
 			passwd);
-		system_mail_buf(genbuf, strlen(genbuf), currentuser->userid, "ÎÒµÄÓÑÒê²âÊÔÃÜÂë", currentuser->userid);
+		system_mail_buf(genbuf, strlen(genbuf), currentuser->userid, "æˆ‘çš„å‹è°Šæµ‹è¯•å¯†ç ", currentuser->userid);
 	}
 	move(7, 4);
-	if (askyn("ÊÇ·ñ¹«¿ª´ğ°¸£¿", NA, NA) == YEA) {
+	if (askyn("æ˜¯å¦å…¬å¼€ç­”æ¡ˆï¼Ÿ", NA, NA) == YEA) {
 		canSeeAnswer = 1;
 	}
 	move(8, 4);
-	if (askyn("ÊÇ·ñ¹«¿ª±¾²âÊÔµÄÅÅĞĞ°ñ£¿", YEA, NA) == YEA) {
+	if (askyn("æ˜¯å¦å…¬å¼€æœ¬æµ‹è¯•çš„æ’è¡Œæ¦œï¼Ÿ", YEA, NA) == YEA) {
 		canSeeTop10 = 1;
 	}
 	move(9, 4);
-	if (askyn("ÎÊ´ğ±ÈÕÕÊÇ·ñ²ÉÓÃ\033[1;32mÈİ´íÄ£Ê½\033[0m£¿", YEA, NA) ==
+	if (askyn("é—®ç­”æ¯”ç…§æ˜¯å¦é‡‡ç”¨\033[1;32må®¹é”™æ¨¡å¼\033[0mï¼Ÿ", YEA, NA) ==
 	    YEA) {
 		allowError = 1;
 	}
@@ -243,13 +243,13 @@ createTest()
 	sethomefile(temp_path, currentuser->userid, "friendshipTest.tmp");
 	fp = fopen(temp_path, "w");
 	if (fp == NULL) {
-		prints("\033[1;31mÒâÍâ´íÎó£¡ÇëÖØÊÔ»ò±¨¸æÎÊÌâ¡£\033[0m");
+		prints("\033[1;31mæ„å¤–é”™è¯¯ï¼è¯·é‡è¯•æˆ–æŠ¥å‘Šé—®é¢˜ã€‚\033[0m");
 		pressanykey();
 		return ERROR_CODE;
 	}
 	fprintf(fp, "%d %d %d %d %d\n", qNum, passwd,
 		canSeeAnswer, canSeeTop10, allowError);
-	prints("\033[1;33m³õÊ¼»¯Íê³É£¬ÏÂÃæ¿ªÊ¼ÊäÈë²âÊÔÎÊÌâ¡£\033[0m");
+	prints("\033[1;33måˆå§‹åŒ–å®Œæˆï¼Œä¸‹é¢å¼€å§‹è¾“å…¥æµ‹è¯•é—®é¢˜ã€‚\033[0m");
 	pressanykey();
 
 	for (i = 0; i < qNum; i++) {
@@ -262,7 +262,7 @@ createTest()
 		if (retv == ABORT_ALL) {
 			move(20, 4);
 			if (askyn
-			    ("\033[1;31mÕæµÄÒª·ÅÆú½¨Á¢²âÊÔÂğ£¿\033[0m", NA,
+			    ("\033[1;31mçœŸçš„è¦æ”¾å¼ƒå»ºç«‹æµ‹è¯•å—ï¼Ÿ\033[0m", NA,
 			     NA) == NA) {
 				i--;
 			} else {
@@ -276,13 +276,13 @@ createTest()
 	clear();
 	pageProfile();
 	move(4, 4);
-	if (askyn("\033[1;32mÖÕÓÚÍê±ÏÁË£¬·¢²¼ÄãµÄ²âÊÔÂğ£¿\033[0m", YEA, NA) ==
+	if (askyn("\033[1;32mç»ˆäºå®Œæ¯•äº†ï¼Œå‘å¸ƒä½ çš„æµ‹è¯•å—ï¼Ÿ\033[0m", YEA, NA) ==
 	    YEA) {
 		rename(temp_path, home_path);
 		addToNewIn();
 		addtofile(ALL_TEST_FILE, currentuser->userid);
 		move(6, 4);
-		prints("\033[1;36mºÃÁË£¬¸Ï¿ìÈ¥ÑûÇëÄãµÄÅóÓÑÀ´²âÊÔ°É£¡\033[0m");
+		prints("\033[1;36må¥½äº†ï¼Œèµ¶å¿«å»é‚€è¯·ä½ çš„æœ‹å‹æ¥æµ‹è¯•å§ï¼\033[0m");
 		pressanykey();
 	} else {
 		unlink(temp_path);
@@ -309,24 +309,24 @@ dealWithQuestionInput(FILE * fp, int qCount, int isModify, int _qType,
 	if (isModify) {
 		int i;
 		move(4, 4);
-		prints("\033[1;36m»Ø¹ËµÚ %d ¸öÎÊÌâ:\033[0m", qCount);
+		prints("\033[1;36må›é¡¾ç¬¬ %d ä¸ªé—®é¢˜:\033[0m", qCount);
 		move(5, 4);
 		if (_qType == 'B')
-			strcpy(buf, "ÊÇ·Ç");
+			strcpy(buf, "æ˜¯é");
 		else if (_qType == 'Q')
-			strcpy(buf, "ÎÊ´ğ");
+			strcpy(buf, "é—®ç­”");
 		else
-			strcpy(buf, "Ñ¡Ôñ");
+			strcpy(buf, "é€‰æ‹©");
 		prints
-		    ("\033[1;32mÎÊÌâÀàĞÍ:\033[0m%4s    \033[1;32m·ÖÖµ:\033[0m%2d",
+		    ("\033[1;32mé—®é¢˜ç±»å‹:\033[0m%4s    \033[1;32måˆ†å€¼:\033[0m%2d",
 		     buf, _value);
 		move(6, 4);
-		prints("\033[1;31mÎÊÌâÃèÊö:\033[0m%s", _question + 5);
+		prints("\033[1;31mé—®é¢˜æè¿°:\033[0m%s", _question + 5);
 		if (_qType == 'B') {
 			move(8, 8);
-			prints("A. ÊÇ");
+			prints("A. æ˜¯");
 			move(9, 8);
-			prints("B. ·ñ");
+			prints("B. å¦");
 		} else if (_qType == 'S') {
 			for (i = 0; i < 4; i++) {
 				move(8 + i, 8);
@@ -334,22 +334,22 @@ dealWithQuestionInput(FILE * fp, int qCount, int isModify, int _qType,
 			}
 		}
 		move(12, 4);
-		prints("\033[1;33mÌá    Ê¾:\033[0m%s", _hint + 1);
+		prints("\033[1;33mæ    ç¤º:\033[0m%s", _hint + 1);
 		move(13, 4);
-		prints("\033[1;35m´ğ    °¸:\033[0m%s", _ans + 1);
+		prints("\033[1;35mç­”    æ¡ˆ:\033[0m%s", _ans + 1);
 		pressanykey();
 		move(20, 4);
-		if (askyn("\033[1;36mÈ·¶¨ÒªĞŞ¸Ä±¾ÌâÂğ?\033[0m", NA, NA) == NA)
+		if (askyn("\033[1;36mç¡®å®šè¦ä¿®æ”¹æœ¬é¢˜å—?\033[0m", NA, NA) == NA)
 			return 2;
 		clear();
 		pageProfile();
 	}
 	move(4, 4);
-	prints("\033[1;36m%sµÚ %d ¸öÎÊÌâ£º\033[0m",
-	       isModify ? "ĞŞ¸Ä" : "ÇëÍê³É", qCount);
+	prints("\033[1;36m%sç¬¬ %d ä¸ªé—®é¢˜ï¼š\033[0m",
+	       isModify ? "ä¿®æ”¹" : "è¯·å®Œæˆ", qCount);
 	while (1) {
 		getdata(5, 4,
-			"\033[1;32mÇëÑ¡ÔñÎÊÌâÀàĞÍ[1. ÊÇ·Ç  2. Ñ¡Ôñ  3. ÎÊ´ğ]£º\033[0m",
+			"\033[1;32mè¯·é€‰æ‹©é—®é¢˜ç±»å‹[1. æ˜¯é  2. é€‰æ‹©  3. é—®ç­”]ï¼š\033[0m",
 			buf, 2, DOECHO, YEA);
 		qType = atoi(buf);
 		if (qType >= 1 && qType <= 3) {
@@ -357,26 +357,26 @@ dealWithQuestionInput(FILE * fp, int qCount, int isModify, int _qType,
 		}
 	}
 	while (1) {
-		getdata(6, 4, "\033[1;32mÎÊÌâÃèÊö£º\033[0m", question, STRLEN,
+		getdata(6, 4, "\033[1;32mé—®é¢˜æè¿°ï¼š\033[0m", question, STRLEN,
 			DOECHO, YEA);
 		if (question[0] != '\0') {
 			break;
 		}
 	}
 	while (1) {
-		getdata(7, 4, "\033[1;32m¼Æ·Ö[5-20]£º\033[0m", buf, 3, DOECHO,
+		getdata(7, 4, "\033[1;32mè®¡åˆ†[5-20]ï¼š\033[0m", buf, 3, DOECHO,
 			YEA);
 		value = atoi(buf);
 		if (value >= 5 && value <= 20) {
 			break;
 		}
 	}
-	getdata(8, 4, "ÎÊÌâÌáÊ¾[°´\033[1;36mENTER\033[0mÂÔ¹ı]£º", hint, STRLEN,
+	getdata(8, 4, "é—®é¢˜æç¤º[æŒ‰\033[1;36mENTER\033[0mç•¥è¿‡]ï¼š", hint, STRLEN,
 		DOECHO, YEA);
 	switch (qType) {
-	case 1:		//ÊÇ·Ç                       
+	case 1:		//æ˜¯é                       
 		while (1) {
-			getdata(9, 4, "\033[1;31m´ğ°¸[A. ÊÇ B. ·ñ]£º\033[0m",
+			getdata(9, 4, "\033[1;31mç­”æ¡ˆ[A. æ˜¯ B. å¦]ï¼š\033[0m",
 				buf, 2, DOECHO, YEA);
 			ans = toupper(buf[0]);
 			if (ans == 'A' || ans == 'B') {
@@ -384,7 +384,7 @@ dealWithQuestionInput(FILE * fp, int qCount, int isModify, int _qType,
 			}
 		}
 		getdata(10, 4,
-			"\033[1;32m[S]±£´æ±¾Ìâ [E]ÖØĞÂ±à¼­±¾Ìâ [A]·ÅÆúËùÓĞ [S]£º\033[0m",
+			"\033[1;32m[S]ä¿å­˜æœ¬é¢˜ [E]é‡æ–°ç¼–è¾‘æœ¬é¢˜ [A]æ”¾å¼ƒæ‰€æœ‰ [S]ï¼š\033[0m",
 			buf, 2, DOECHO, YEA);
 		if (buf[0] == 'e' || buf[0] == 'E') {
 			return NEED_REPEAT;
@@ -395,15 +395,15 @@ dealWithQuestionInput(FILE * fp, int qCount, int isModify, int _qType,
 		fprintf(fp, "%s%c%-2d.%s\n", QUESTION_START_FLAG, 'B', qCount,
 			question);
 		fprintf(fp, "%s%d\n", VALUE_START_FLAG, value);
-		fprintf(fp, "%sA. ÊÇ\n%sB. ·ñ\n", OPTION_START_FLAG,
+		fprintf(fp, "%sA. æ˜¯\n%sB. å¦\n", OPTION_START_FLAG,
 			OPTION_START_FLAG);
 		fprintf(fp, "%s%s\n", HINT_START_FLAG, hint);
 		fprintf(fp, "%s%c\n", ANSWER_START_FLAG, ans);
 		pressanykey();
 		return 0;
-	case 2:		//Ñ¡Ôñ
+	case 2:		//é€‰æ‹©
 		move(9, 4);
-		prints("\033[1;32mÇëÌîĞ´Ñ¡Ïî£º\033[0m");
+		prints("\033[1;32mè¯·å¡«å†™é€‰é¡¹ï¼š\033[0m");
 		{
 			int i;
 			for (i = 0; i < 4; i++) {
@@ -418,7 +418,7 @@ dealWithQuestionInput(FILE * fp, int qCount, int isModify, int _qType,
 			}
 		}
 		while (1) {
-			getdata(14, 4, "\033[1;31m´ğ°¸\033[0m[A B C D]£º", buf,
+			getdata(14, 4, "\033[1;31mç­”æ¡ˆ\033[0m[A B C D]ï¼š", buf,
 				2, DOECHO, YEA);
 			ans = toupper(buf[0]);
 			if (ans == 'A' || ans == 'B' || ans == 'C'
@@ -428,7 +428,7 @@ dealWithQuestionInput(FILE * fp, int qCount, int isModify, int _qType,
 		}
 
 		getdata(15, 4,
-			"\033[1;32m[S]±£´æ±¾Ìâ [E]ÖØĞÂ±à¼­±¾Ìâ [A]·ÅÆúËùÓĞ [S]£º\033[0m",
+			"\033[1;32m[S]ä¿å­˜æœ¬é¢˜ [E]é‡æ–°ç¼–è¾‘æœ¬é¢˜ [A]æ”¾å¼ƒæ‰€æœ‰ [S]ï¼š\033[0m",
 			buf, 2, DOECHO, YEA);
 		if (buf[0] == 'e' || buf[0] == 'E') {
 			return NEED_REPEAT;
@@ -447,16 +447,16 @@ dealWithQuestionInput(FILE * fp, int qCount, int isModify, int _qType,
 		fprintf(fp, "%s%c\n", ANSWER_START_FLAG, ans);
 		pressanykey();
 		return 0;
-	case 3:		//ÎÊ´ğ                       
+	case 3:		//é—®ç­”                       
 		while (1) {
-			getdata(9, 4, "\033[1;31m´ğ°¸£º\033[0m", genbuf, STRLEN,
+			getdata(9, 4, "\033[1;31mç­”æ¡ˆï¼š\033[0m", genbuf, STRLEN,
 				DOECHO, YEA);
 			if (genbuf[0] != '\0') {
 				break;
 			}
 		}
 		getdata(10, 4,
-			"\033[1;32m[S]±£´æ±¾Ìâ [E]ÖØĞÂ±à¼­±¾Ìâ [A]·ÅÆúËùÓĞ [S]£º\033[0m",
+			"\033[1;32m[S]ä¿å­˜æœ¬é¢˜ [E]é‡æ–°ç¼–è¾‘æœ¬é¢˜ [A]æ”¾å¼ƒæ‰€æœ‰ [S]ï¼š\033[0m",
 			buf, 2, DOECHO, YEA);
 		if (buf[0] == 'e' || buf[0] == 'E') {
 			return NEED_REPEAT;
@@ -487,17 +487,17 @@ cancelTest()
 	move(4, 4);
 	sethomefile(home_path, currentuser->userid, "friendshipTest.qest");
 	if (!file_exist(home_path)) {
-		prints("Äú²¢Ã»ÓĞ½¨Á¢ÓÑÒê²âÊÔ¡£");
+		prints("æ‚¨å¹¶æ²¡æœ‰å»ºç«‹å‹è°Šæµ‹è¯•ã€‚");
 		pressanykey();
 		return 0;
 	}
-	if (askyn("\033[5;31m¾¯¸æ£º\033[0mÈ·¶¨ÒªÈ¡Ïûµ±Ç°²âÊÔÂğ£¿", NA, NA) ==
+	if (askyn("\033[5;31mè­¦å‘Šï¼š\033[0mç¡®å®šè¦å–æ¶ˆå½“å‰æµ‹è¯•å—ï¼Ÿ", NA, NA) ==
 	    YEA) {
 		move(5, 4);
-		if (askyn("\033[1;32mÊÇ·ñ¼Ä»Ø²âÊÔºÍÅÅĞĞ°ñ£¿\033[0m", NA, NA) ==
+		if (askyn("\033[1;32mæ˜¯å¦å¯„å›æµ‹è¯•å’Œæ’è¡Œæ¦œï¼Ÿ\033[0m", NA, NA) ==
 		    YEA) {
 			system_mail_file(home_path, currentuser->userid,
-				  "ÎÒµÄÓÑÒê²âÊÔ(ÌâÄ¿)", currentuser->userid);
+				  "æˆ‘çš„å‹è°Šæµ‹è¯•(é¢˜ç›®)", currentuser->userid);
 			mail_top10_file(my_top10_path);
 		}
 		unlink(home_path);
@@ -505,7 +505,7 @@ cancelTest()
 		del_from_file(ALL_TEST_FILE, currentuser->userid);
 		saveuservalue(currentuser->userid, "friendTest", "0");
 		move(7, 4);
-		prints("È¡Ïû²âÊÔÍê³É¡£");
+		prints("å–æ¶ˆæµ‹è¯•å®Œæˆã€‚");
 		pressanykey();
 	}
 	return 0;
@@ -548,24 +548,24 @@ joinTest()
 	pageProfile();
 
 	move(4, 4);
-	usercomplete("¼ÓÈëË­µÄ²âÊÔ£¿", uident);
+	usercomplete("åŠ å…¥è°çš„æµ‹è¯•ï¼Ÿ", uident);
 	if (uident[0] == '\0')
 		return 0;
 	move(6, 4);
 	if (!getuser(uident, &lookupuser)) {
-		prints("´íÎóµÄÊ¹ÓÃÕß´úºÅ...");
+		prints("é”™è¯¯çš„ä½¿ç”¨è€…ä»£å·...");
 		pressanykey();
 		return 0;
 	}
 	sethomefile(home_path, uident, "friendshipTest.qest");
 	if (!file_exist(home_path)) {
-		prints("ÄúµÄÅóÓÑÃ»ÓĞ½¨Á¢ÓÑÒê²âÊÔ¡£");
+		prints("æ‚¨çš„æœ‹å‹æ²¡æœ‰å»ºç«‹å‹è°Šæµ‹è¯•ã€‚");
 		pressanykey();
 		return 0;
 	}
 	fp = fopen(home_path, "r");
 	if (fp == NULL) {
-		prints("ÒâÍâ´íÎó£¬ÇëÖØÊÔ»ò±¨¸æÎÊÌâ¡£");
+		prints("æ„å¤–é”™è¯¯ï¼Œè¯·é‡è¯•æˆ–æŠ¥å‘Šé—®é¢˜ã€‚");
 		pressanykey();
 		return ERROR_CODE;
 	}
@@ -573,11 +573,11 @@ joinTest()
 	       &canSeeTop10, &allowError);
 	if (passwd != 0) {
 		getdata(6, 4,
-			"\033[1;31m±¾²âÊÔĞèÒªÃÜÂë²ÅÄÜ½øÈë¡£ÇëÊäÈëÃÜÂë£º\033[0m",
+			"\033[1;31mæœ¬æµ‹è¯•éœ€è¦å¯†ç æ‰èƒ½è¿›å…¥ã€‚è¯·è¾“å…¥å¯†ç ï¼š\033[0m",
 			buf, 10, NOECHO, YEA);
 		if (passwd != atoi(buf)) {
 			move(7, 4);
-			prints("ÃÜÂë´íÎó!");
+			prints("å¯†ç é”™è¯¯!");
 			pressanykey();
 			fclose(fp);
 			return 0;
@@ -589,12 +589,12 @@ joinTest()
 	}
 	move(t_lines - 3, 15);
 	if (isInTopTen(top10_path, currentuser->userid)) {
-		prints("\033[1;36mÄúÒÑ¾­°ñÉÏÓĞÃûÁË,¹§Ï²Å¶!\033[0m");
+		prints("\033[1;36mæ‚¨å·²ç»æ¦œä¸Šæœ‰åäº†,æ­å–œå“¦!\033[0m");
 		pressanykey();
 		fclose(fp);
 		return 0;
 	}
-	if (askyn("\033[1;36m¿ªÊ¼´ğÌâÂğ?\033[0m", NA, NA) == NA) {
+	if (askyn("\033[1;36må¼€å§‹ç­”é¢˜å—?\033[0m", NA, NA) == NA) {
 		fclose(fp);
 		return 0;
 	}
@@ -608,9 +608,9 @@ joinTest()
 	move(20, 4);
 	if (iCount == qNum) {
 		prints
-		    ("\033[1;31m×Ü·Ö£º\033[0m%d  \033[1;32mÄúµÄµÃ·ÖÊÇ£º\033[0m%d",
+		    ("\033[1;31mæ€»åˆ†ï¼š\033[0m%d  \033[1;32mæ‚¨çš„å¾—åˆ†æ˜¯ï¼š\033[0m%d",
 		     score[0], score[1]);
-		//ÈËÆø¼ÆÊıÆ÷¼Ó1
+		//äººæ°”è®¡æ•°å™¨åŠ 1
 		if (readuservalue(uident, "friendTest", buf, 10) != 0) {
 			sprintf(buf, "%d", 1);
 		} else {
@@ -621,13 +621,13 @@ joinTest()
 		record.value = atoi(buf);
 		record.time = time(0);
 		sortTopTen(TOPTENHOT_FILE, record);
-		//¸öÈË²âÊÔ³É¼¨ÅÅÃû
+		//ä¸ªäººæµ‹è¯•æˆç»©æ’å
 		strcpy(record.name, currentuser->userid);
 		record.value = score[1];
 		record.time = time(0);
 		sortTopTen(top10_path, record);
 	} else {
-		prints("\033[1;31mÄúÃ»ÓĞÍê³ÉËùÓĞµÄ²âÊÔÌâÄ¿¡£\033[0m");
+		prints("\033[1;31mæ‚¨æ²¡æœ‰å®Œæˆæ‰€æœ‰çš„æµ‹è¯•é¢˜ç›®ã€‚\033[0m");
 	}
 	pressanykey();
 	return 0;
@@ -646,32 +646,32 @@ showNextQuestion(FILE * fp, int qCount, int *score, int canSeeAnswer,
 	clear();
 	pageProfile();
 
-	if (fgets(line, MAX_LINE_LENGTH, fp) == NULL) {	//ÎÊÌâÃèÊöĞĞ
+	if (fgets(line, MAX_LINE_LENGTH, fp) == NULL) {	//é—®é¢˜æè¿°è¡Œ
 		return ERROR_CODE;
 	}
 	qType = line[1];
 	move(4, 4);
-	prints("Çë»Ø´ğµÚ %d ¸öÎÊÌâ£º", qCount);
+	prints("è¯·å›ç­”ç¬¬ %d ä¸ªé—®é¢˜ï¼š", qCount);
 	move(5, 4);
 
-	prints("\033[1;32mÎÊÌâÃèÊö£º%s\033[0m", line + 5);	//line+5ÊÇÎÊÌâµÄ¿ªÊ¼×Ö·û 
-	fgets(line, MAX_LINE_LENGTH, fp);	//·ÖÖµĞĞ
-	value = atoi(line + 1);	//line+1ÊÇ·ÖÖµ
+	prints("\033[1;32mé—®é¢˜æè¿°ï¼š%s\033[0m", line + 5);	//line+5æ˜¯é—®é¢˜çš„å¼€å§‹å­—ç¬¦ 
+	fgets(line, MAX_LINE_LENGTH, fp);	//åˆ†å€¼è¡Œ
+	value = atoi(line + 1);	//line+1æ˜¯åˆ†å€¼
 	move(6, 4);
-	prints("¼Æ·Ö£º%d", value);
+	prints("è®¡åˆ†ï¼š%d", value);
 	switch (qType) {
 	case 'B':
 		for (iCount = 0; iCount < 2; iCount++) {
-			fgets(line, MAX_LINE_LENGTH, fp);	//Ñ¡ÏîĞĞ 
+			fgets(line, MAX_LINE_LENGTH, fp);	//é€‰é¡¹è¡Œ 
 			move(7 + iCount, 8);
 			prints("%s", line + 1);
 		}
-		fgets(line, MAX_LINE_LENGTH, fp);	//ÌáÊ¾ĞĞ
+		fgets(line, MAX_LINE_LENGTH, fp);	//æç¤ºè¡Œ
 		move(9, 4);
-		prints("\033[1;35mÌáÊ¾£º%s\033[0m", line + 1);
-		fgets(line, MAX_LINE_LENGTH, fp);	//´ğ°¸ĞĞ
+		prints("\033[1;35mæç¤ºï¼š%s\033[0m", line + 1);
+		fgets(line, MAX_LINE_LENGTH, fp);	//ç­”æ¡ˆè¡Œ
 		while (1) {
-			getdata(9, 4, "\033[1;31m´ğ°¸[A B]£º\033[0m", buf, 2,
+			getdata(9, 4, "\033[1;31mç­”æ¡ˆ[A B]ï¼š\033[0m", buf, 2,
 				DOECHO, YEA);
 			ans = toupper(buf[0]);
 			if (ans == 'A' || ans == 'B') {
@@ -687,16 +687,16 @@ showNextQuestion(FILE * fp, int qCount, int *score, int canSeeAnswer,
 		break;
 	case 'S':
 		for (iCount = 0; iCount < 4; iCount++) {
-			fgets(line, MAX_LINE_LENGTH, fp);	//Ñ¡ÏîĞĞ 
+			fgets(line, MAX_LINE_LENGTH, fp);	//é€‰é¡¹è¡Œ 
 			move(7 + iCount, 8);
 			prints("%s", line + 1);
 		}
-		fgets(line, MAX_LINE_LENGTH, fp);	//ÌáÊ¾ĞĞ
+		fgets(line, MAX_LINE_LENGTH, fp);	//æç¤ºè¡Œ
 		move(11, 4);
-		prints("\033[1;35mÌáÊ¾£º%s\033[0m", line + 1);
-		fgets(line, MAX_LINE_LENGTH, fp);	//´ğ°¸ĞĞ
+		prints("\033[1;35mæç¤ºï¼š%s\033[0m", line + 1);
+		fgets(line, MAX_LINE_LENGTH, fp);	//ç­”æ¡ˆè¡Œ
 		while (1) {
-			getdata(12, 4, "\033[1;31m´ğ°¸[A B C D]£º\033[0m", buf,
+			getdata(12, 4, "\033[1;31mç­”æ¡ˆ[A B C D]ï¼š\033[0m", buf,
 				2, DOECHO, YEA);
 			ans = toupper(buf[0]);
 			if (ans == 'A' || ans == 'B' || ans == 'C'
@@ -712,17 +712,17 @@ showNextQuestion(FILE * fp, int qCount, int *score, int canSeeAnswer,
 		score[0] += value;
 		break;
 	case 'Q':
-		fgets(line, MAX_LINE_LENGTH, fp);	//Ñ¡ÏîĞĞ
-		fgets(line, MAX_LINE_LENGTH, fp);	//ÌáÊ¾ĞĞ
+		fgets(line, MAX_LINE_LENGTH, fp);	//é€‰é¡¹è¡Œ
+		fgets(line, MAX_LINE_LENGTH, fp);	//æç¤ºè¡Œ
 		move(8, 4);
-		prints("\033[1;35mÌáÊ¾£º%s\033[0m", line + 1);
-		fgets(line, MAX_LINE_LENGTH, fp);	//´ğ°¸ĞĞ
+		prints("\033[1;35mæç¤ºï¼š%s\033[0m", line + 1);
+		fgets(line, MAX_LINE_LENGTH, fp);	//ç­”æ¡ˆè¡Œ
 		while (1) {
-			getdata(9, 4, "\033[1;31m´ğ°¸£º\033[0m", buf, STRLEN,
+			getdata(9, 4, "\033[1;31mç­”æ¡ˆï¼š\033[0m", buf, STRLEN,
 				DOECHO, YEA);
 			if (buf[0] != '\0') {
 				move(11, 4);
-				if (askyn("È·¶¨ÊäÈëÂğ£¿", NA, NA) == YEA)
+				if (askyn("ç¡®å®šè¾“å…¥å—ï¼Ÿ", NA, NA) == YEA)
 					break;
 			}
 		}
@@ -732,7 +732,7 @@ showNextQuestion(FILE * fp, int qCount, int *score, int canSeeAnswer,
 				q_score = value;
 				score[1] += value;
 			}
-		} else {	//Èİ´íÄ£Ê½
+		} else {	//å®¹é”™æ¨¡å¼
 			q_score = countValue(line + 1, buf, value);
 			score[1] += q_score;
 		}
@@ -741,15 +741,15 @@ showNextQuestion(FILE * fp, int qCount, int *score, int canSeeAnswer,
 	}
 	if (canSeeAnswer) {
 		move(15, 4);
-		prints("\033[1;32mÕıÈ·´ğ°¸ÊÇ£º\033[1;36m%s\033[0m", line + 1);
+		prints("\033[1;32mæ­£ç¡®ç­”æ¡ˆæ˜¯ï¼š\033[1;36m%s\033[0m", line + 1);
 		if (q_score > 0) {
 			move(16, 4);
 			prints
-			    ("\033[1;33m¹§Ï²£¬±¾ÌâÄúµÃµ½ÁË \033[1;36m%d\033[1;33m ·Ö£¡\033[0m",
+			    ("\033[1;33mæ­å–œï¼Œæœ¬é¢˜æ‚¨å¾—åˆ°äº† \033[1;36m%d\033[1;33m åˆ†ï¼\033[0m",
 			     q_score);
 		} else {
 			move(16, 4);
-			prints("\033[1;36mÎØÎØÎØ£¬Ã»ÓĞ´ğ¶Ô...\033[0m");
+			prints("\033[1;36må‘œå‘œå‘œï¼Œæ²¡æœ‰ç­”å¯¹...\033[0m");
 		}
 	}
 	pressanykey();
@@ -767,13 +767,13 @@ showTopTen(int showType, char *top10File, char *userid)
 	clear();
 	pageProfile();
 	move(4, 28);
-	prints("%sÓÑÒê²âÊÔTOP-TEN", showType == PERSONAL ? userid : "±¾Õ¾");
+	prints("%så‹è°Šæµ‹è¯•TOP-TEN", showType == PERSONAL ? userid : "æœ¬ç«™");
 	move(6, 15);
 	if (showType == PERSONAL) {
-		prints("\033[1;32mÃû´Î  %-12s  ³É¼¨  ²âÊÔÊ±¼ä\033[0m",
+		prints("\033[1;32måæ¬¡  %-12s  æˆç»©  æµ‹è¯•æ—¶é—´\033[0m",
 		       "UserID");
 	} else {
-		prints("\033[1;32mÃû´Î  %-12s  ÈËÆø  ×î½ü·ÃÎÊ\033[0m",
+		prints("\033[1;32måæ¬¡  %-12s  äººæ°”  æœ€è¿‘è®¿é—®\033[0m",
 		       "UserID");
 	}
 	fp = fopen(top10File, "rb");
@@ -818,9 +818,9 @@ sortTopTen(char *top10File, struct TOP_TEN_UNIT recordToAdd)
 			}
 		}
 		if (!find)
-			recordArray[n] = recordToAdd;	//n+1¸öÅÅĞò
+			recordArray[n] = recordToAdd;	//n+1ä¸ªæ’åº
 		else
-			n--;	//n¸öÅÅĞò
+			n--;	//nä¸ªæ’åº
 		qsort(recordArray, n + 1, sizeof (struct TOP_TEN_UNIT),
 		      cmp_record);
 	} else {
@@ -869,9 +869,9 @@ showNewIn()
 	clear();
 	pageProfile();
 	move(4, 32);
-	prints("\033[1;35mÉÁÁÁµÇ³¡TOP-TEN\033[0m");
+	prints("\033[1;35mé—ªäº®ç™»åœºTOP-TEN\033[0m");
 	move(6, 20);
-	prints("\033[1;32m%-12s  ¼ÓÈëÊ±¼ä", "UserID");
+	prints("\033[1;32m%-12s  åŠ å…¥æ—¶é—´", "UserID");
 	fp = fopen(NEW_IN_FILE, "rb");
 	if (fp == NULL) {
 		return ERROR_CODE;
@@ -928,13 +928,13 @@ mail_top10_file(char *my_top10_path)
 	fp = fopen(genbuf, "wb");
 	if (fp == NULL)
 		return ERROR_CODE;
-	fprintf(fp, "Ãû´Î  %-12s  ³É¼¨     ²âÊÔÊ±¼ä\n", "UserID");
+	fprintf(fp, "åæ¬¡  %-12s  æˆç»©     æµ‹è¯•æ—¶é—´\n", "UserID");
 	for (i = 0; i < n; i++)
 		fprintf(fp, "%4d  %-12s  %4d     %s\n", i + 1,
 			recordArray[i].name, recordArray[i].value,
 			ctime(&(recordArray[i].time)));
 	fclose(fp);
-	system_mail_file(genbuf, currentuser->userid, "ÎÒµÄÓÑÒê²âÊÔ(ÅÅÃû°ñ)", currentuser->userid);
+	system_mail_file(genbuf, currentuser->userid, "æˆ‘çš„å‹è°Šæµ‹è¯•(æ’åæ¦œ)", currentuser->userid);
 	return 0;
 }
 
@@ -954,27 +954,27 @@ modify_question()
 	fscanf(fp, "%d %d %d %d %d\n", &qNum, &passwd, &canSeeAnswer,
 	       &canSeeTop10, &allowError);
 	move(4, 4);
-	prints("\033[1;33mµ±Ç°²âÊÔÊôĞÔ:\033[0m");
+	prints("\033[1;33må½“å‰æµ‹è¯•å±æ€§:\033[0m");
 	move(5, 4);
 	prints
-	    ("\033[1;35m(N)Ìâ    Êı:%-3d    (P)ÃÜ    Âë:%-6d    (A)¹«²¼´ğ°¸:%-4s",
+	    ("\033[1;35m(N)é¢˜    æ•°:%-3d    (P)å¯†    ç :%-6d    (A)å…¬å¸ƒç­”æ¡ˆ:%-4s",
 	     qNum, passwd, canSeeAnswer ? "Yes" : "No");
 	move(6, 4);
 	prints
-	    ("\033[1;35m(T)¹«²¼ÅÅĞĞ:%-3s    (M)Èİ´íÄ£Ê½:%-6s    (E)ÍË³ö\033[0m",
+	    ("\033[1;35m(T)å…¬å¸ƒæ’è¡Œ:%-3s    (M)å®¹é”™æ¨¡å¼:%-6s    (E)é€€å‡º\033[0m",
 	     canSeeTop10 ? "Yes" : "No", allowError ? "Yes" : "No");
-	getdata(8, 4, "ÄúÒª¸ü¸ÄÊ²Ã´ÊôĞÔ[\033[1;33mÊäÈë×ÖÄ¸´úºÅ\033[0m]:",
+	getdata(8, 4, "æ‚¨è¦æ›´æ”¹ä»€ä¹ˆå±æ€§[\033[1;33mè¾“å…¥å­—æ¯ä»£å·\033[0m]:",
 		genbuf, 2, DOECHO, YEA);
 	switch (genbuf[0]) {
 	case 'n':
 	case 'N':
-		getdata(9, 4, "ĞŞ¸ÄÌâºÅ[1-20]:", genbuf, 3, DOECHO, YEA);
+		getdata(9, 4, "ä¿®æ”¹é¢˜å·[1-20]:", genbuf, 3, DOECHO, YEA);
 		num_to_change = min(atoi(genbuf), 20);
 		if (num_to_change <= 0)
 			break;
 		if (num_to_change > qNum) {
 			move(10, 4);
-			if (askyn("Õâ½«Ìí¼ÓĞÂµÄÎÊÌâ,¼ÌĞøÂğ?", YEA, NA) == NA)
+			if (askyn("è¿™å°†æ·»åŠ æ–°çš„é—®é¢˜,ç»§ç»­å—?", YEA, NA) == NA)
 				break;
 			qNum++;
 			add_new = 1;
@@ -1038,40 +1038,40 @@ modify_question()
 	case 'M':
 		move(9, 4);
 		if (askyn
-		    ("½øÈë²âÊÔÊÇ·ñĞèÒªÃÜÂë[\033[1;33mÈôÑ¡Ôñ£¬ÃÜÂë½«¼Ä»ØÓÊÏä\033[0m]£¿",
+		    ("è¿›å…¥æµ‹è¯•æ˜¯å¦éœ€è¦å¯†ç [\033[1;33mè‹¥é€‰æ‹©ï¼Œå¯†ç å°†å¯„å›é‚®ç®±\033[0m]ï¼Ÿ",
 		     NA, NA) == YEA) {
 			srandom(time(0));
 			passwd = 100000 + random() % 900000;
 			sprintf(genbuf,
-				"ÄúµÄÓÑÒê²âÊÔµÄÃÜÂëÊÇ£º%d¡£Äú¿ÉÒÔ½«´ËĞÅ¼ş×ª·¢¸øÄúµÄºÃÓÑ¡£",
+				"æ‚¨çš„å‹è°Šæµ‹è¯•çš„å¯†ç æ˜¯ï¼š%dã€‚æ‚¨å¯ä»¥å°†æ­¤ä¿¡ä»¶è½¬å‘ç»™æ‚¨çš„å¥½å‹ã€‚",
 				passwd);
 			system_mail_buf(genbuf, strlen(genbuf), currentuser->userid,
-				 "ÎÒµÄÓÑÒê²âÊÔÃÜÂë", currentuser->userid);
+				 "æˆ‘çš„å‹è°Šæµ‹è¯•å¯†ç ", currentuser->userid);
 		} else {
 			passwd = 0;
 		}
 		move(10, 4);
-		if (askyn("ÊÇ·ñ¹«¿ª´ğ°¸£¿", NA, NA) == YEA) {
+		if (askyn("æ˜¯å¦å…¬å¼€ç­”æ¡ˆï¼Ÿ", NA, NA) == YEA) {
 			canSeeAnswer = 1;
 		} else {
 			canSeeAnswer = 0;
 		}
 		move(11, 4);
-		if (askyn("ÊÇ·ñ¹«¿ª±¾²âÊÔµÄÅÅĞĞ°ñ£¿", YEA, NA) == YEA) {
+		if (askyn("æ˜¯å¦å…¬å¼€æœ¬æµ‹è¯•çš„æ’è¡Œæ¦œï¼Ÿ", YEA, NA) == YEA) {
 			canSeeTop10 = 1;
 		} else {
 			canSeeTop10 = 0;
 		}
 		move(12, 4);
 		if (askyn
-		    ("ÎÊ´ğ±ÈÕÕÊÇ·ñ²ÉÓÃ\033[1;32mÈİ´íÄ£Ê½\033[0m£¿", YEA,
+		    ("é—®ç­”æ¯”ç…§æ˜¯å¦é‡‡ç”¨\033[1;32må®¹é”™æ¨¡å¼\033[0mï¼Ÿ", YEA,
 		     NA) == YEA) {
 			allowError = 1;
 		} else {
 			allowError = 0;
 		}
 		move(15, 4);
-		if (askyn("È·¶¨ĞŞ¸ÄÂğ?", NA, NA) == NA)
+		if (askyn("ç¡®å®šä¿®æ”¹å—?", NA, NA) == NA)
 			break;
 		fp2 = fopen(temp_path, "w");
 		if (fp2 == NULL) {
@@ -1092,10 +1092,10 @@ modify_question()
 	if (retv == 0) {
 		unlink(home_path);
 		rename(temp_path, home_path);
-		prints("ĞŞ¸ÄÍê³É!");
+		prints("ä¿®æ”¹å®Œæˆ!");
 	} else {
 		unlink(temp_path);
-		prints("È¡ÏûĞŞ¸Ä...");
+		prints("å–æ¶ˆä¿®æ”¹...");
 	}
 	pressanykey();
 	return 0;
@@ -1108,12 +1108,12 @@ manage_top10()
 	int isSYSOP = (currentuser->userlevel & PERM_SYSOP);
 
 	move(4, 4);
-	prints("\033[1;36mÇå³ıÏÂÁĞÄÄ¸öTop TenÏÔÊ¾:\033[0m");
+	prints("\033[1;36mæ¸…é™¤ä¸‹åˆ—å“ªä¸ªTop Tenæ˜¾ç¤º:\033[0m");
 	move(6, 8);
-	prints("1. ÎÒµÄ²âÊÔTop Ten        Q. ÍË³ö");
+	prints("1. æˆ‘çš„æµ‹è¯•Top Ten        Q. é€€å‡º");
 	if (isSYSOP) {
 		move(7, 8);
-		prints("2. È«Õ¾ÈËÆøTop Ten        3. ×îĞÂ¼ÓÈëTop Ten");
+		prints("2. å…¨ç«™äººæ°”Top Ten        3. æœ€æ–°åŠ å…¥Top Ten");
 	}
 	ch = igetkey();
 	switch (ch) {
@@ -1133,11 +1133,11 @@ manage_top10()
 		return 0;
 	}
 	move(9, 4);
-	if (askyn("È·¶¨Çå³ıÂğ?", NA, NA) == NA)
+	if (askyn("ç¡®å®šæ¸…é™¤å—?", NA, NA) == NA)
 		return 0;
 	unlink(top10_path);
 	move(10, 4);
-	prints("²Ù×÷Íê³É.");
+	prints("æ“ä½œå®Œæˆ.");
 	pressanykey();
 	return 0;
 }
@@ -1147,21 +1147,21 @@ show_adage()
 {
 	int select;
 	char adages[][100] = {
-		"ÓĞÅó×ÔÔ¶·½À´£¬²»ÒàÀÖºõ¡£\t¡¶ÂÛÓï¡·",
-		"Ò»¸ö¶ÔÅóÓÑºÍÁÚ¾ÓĞéÎ±µÄÈË¾ö²»¿ÉÄÜ¶Ô¹«ÖÚÕæ³Ï¡£\t±´¿ËÀ³Ö÷½Ì",
-		"µĞÈË²»ĞÅÄãµÄ½âÊÍ£¬ÅóÓÑÎŞĞèÄãµÄ½âÊÍ¡£\tÓ¡¶È¸ñÑÔ",
-		"Ò»¸öÈËÈç¹ûÅ×ÆúËûÖÒÊµµÄÅóÓÑ£¬¾ÍµÈÓÚÅ×ÆúËû×îÕä¹óµÄÉúÃü¡£\t£¨¹ÅÏ£À°£©Ë÷¸£¿ËÀÕË¹",
-		"Èç¹ûÄã°Ñ¿ìÀÖ¸æËßÒ»¸öÅóÓÑ£¬½«µÃµ½Á½¸ö¿ìÀÖ¡£\t£¨Ó¢£©¸¥.Åà¸ù",
-		"Èç¹ûÄã°ÑÓÇ³îÏòÒ»¸öÅóÓÑÇãÍÂ£¬½«±»·ÖµôÒ»°ëÓÇ³î¡£\t£¨Ó¢£©¸¥.Åà¸ù",
-		"ÏñéÅÊ÷Ò»°ã³É³¤ÆğÀ´µÄÓÑÇé£¬Òª±ÈÏñ¹ÏÂû°ãÍ»È»´ÚÆğÀ´µÄÓÑÇé¸üÎª¿É¿¿¡£\t£¨Ó¢£©ÏÄÂåµÙ£®²ªÀÊÌØ",
-		"ÓÑÒêºÍ»¨ÏãÒ»Ñù£¬»¹ÊÇµ­Ò»µã±È½ÏºÃ¡£Ô½µ­µÄÏãÆøÔ½Ê¹ÈËÒÀÁµ£¬Ò²Ô½ÄÜ³¤¾Ã¡£\tÏ¯Ä½ÈØ",
-		"ÅóÓÑÒ»ÉúÒ»Æğ×ß/ÄÇĞ©ÈÕ×Ó²»ÔÙÓĞ,Ò»¾ä»°Ò»±²×Ó/Ò»ÉúÇéÒ»±­¾Æ¡£\tÖÜ»ª½¡¡¶ÅóÓÑ¡·",
-		"ÅóÓÑ°¡ÅóÓÑ/Äã¿ÉÔøÏëÆğÁËÎÒ/Èç¹ûÄãÕı³ĞÊÜ²»ĞÒ/ÇëÄã¸æËßÎÒ¡£\tê°ÌìË·¡¶ÅóÓÑ¡·"
+		"æœ‰æœ‹è‡ªè¿œæ–¹æ¥ï¼Œä¸äº¦ä¹ä¹ã€‚\tã€Šè®ºè¯­ã€‹",
+		"ä¸€ä¸ªå¯¹æœ‹å‹å’Œé‚»å±…è™šä¼ªçš„äººå†³ä¸å¯èƒ½å¯¹å…¬ä¼—çœŸè¯šã€‚\tè´å…‹è±ä¸»æ•™",
+		"æ•Œäººä¸ä¿¡ä½ çš„è§£é‡Šï¼Œæœ‹å‹æ— éœ€ä½ çš„è§£é‡Šã€‚\tå°åº¦æ ¼è¨€",
+		"ä¸€ä¸ªäººå¦‚æœæŠ›å¼ƒä»–å¿ å®çš„æœ‹å‹ï¼Œå°±ç­‰äºæŠ›å¼ƒä»–æœ€çè´µçš„ç”Ÿå‘½ã€‚\tï¼ˆå¤å¸Œè…Šï¼‰ç´¢ç¦å…‹å‹’æ–¯",
+		"å¦‚æœä½ æŠŠå¿«ä¹å‘Šè¯‰ä¸€ä¸ªæœ‹å‹ï¼Œå°†å¾—åˆ°ä¸¤ä¸ªå¿«ä¹ã€‚\tï¼ˆè‹±ï¼‰å¼—.åŸ¹æ ¹",
+		"å¦‚æœä½ æŠŠå¿§æ„å‘ä¸€ä¸ªæœ‹å‹å€¾åï¼Œå°†è¢«åˆ†æ‰ä¸€åŠå¿§æ„ã€‚\tï¼ˆè‹±ï¼‰å¼—.åŸ¹æ ¹",
+		"åƒæ¦•æ ‘ä¸€èˆ¬æˆé•¿èµ·æ¥çš„å‹æƒ…ï¼Œè¦æ¯”åƒç“œè”“èˆ¬çªç„¶è¹¿èµ·æ¥çš„å‹æƒ…æ›´ä¸ºå¯é ã€‚\tï¼ˆè‹±ï¼‰å¤æ´›è’‚ï¼å‹ƒæœ—ç‰¹",
+		"å‹è°Šå’ŒèŠ±é¦™ä¸€æ ·ï¼Œè¿˜æ˜¯æ·¡ä¸€ç‚¹æ¯”è¾ƒå¥½ã€‚è¶Šæ·¡çš„é¦™æ°”è¶Šä½¿äººä¾æ‹ï¼Œä¹Ÿè¶Šèƒ½é•¿ä¹…ã€‚\tå¸­æ…•è“‰",
+		"æœ‹å‹ä¸€ç”Ÿä¸€èµ·èµ°/é‚£äº›æ—¥å­ä¸å†æœ‰,ä¸€å¥è¯ä¸€è¾ˆå­/ä¸€ç”Ÿæƒ…ä¸€æ¯é…’ã€‚\tå‘¨åå¥ã€Šæœ‹å‹ã€‹",
+		"æœ‹å‹å•Šæœ‹å‹/ä½ å¯æ›¾æƒ³èµ·äº†æˆ‘/å¦‚æœä½ æ­£æ‰¿å—ä¸å¹¸/è¯·ä½ å‘Šè¯‰æˆ‘ã€‚\tè‡§å¤©æœ”ã€Šæœ‹å‹ã€‹"
 	};
 	clear();
 	pageProfile();
 	move(4, 4);
-	prints("ÅóÓÑ¸ñÑÔ¹²ÉÍÎö:");
+	prints("æœ‹å‹æ ¼è¨€å…±èµæ:");
 	srandom(time(0));
 	select = random() % 10;
 	strtok(adages[select], "\t");

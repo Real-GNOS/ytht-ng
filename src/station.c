@@ -71,10 +71,10 @@
 #define PERM_CHATROOM PERM_CHAT
 
 char *CHATROOM_TOPIC[4] = {
-	"½ñÌìÎÒÃÇÒªÌÖÂÛµÄÊÇ...",
-	"²ÊºçÇÅÉÏºÃÌ¸ĞÄ...",
-	"×î½ü»áÓĞÊ²Ã´»î¶¯ÄØ?",
-	"ÓÖµ½ÈºÁú¾ÛÊ×µÄÈÕ×ÓÁË..."
+	"ä»Šå¤©æˆ‘ä»¬è¦è®¨è®ºçš„æ˜¯...",
+	"å½©è™¹æ¡¥ä¸Šå¥½è°ˆå¿ƒ...",
+	"æœ€è¿‘ä¼šæœ‰ä»€ä¹ˆæ´»åŠ¨å‘¢?",
+	"åˆåˆ°ç¾¤é¾™èšé¦–çš„æ—¥å­äº†..."
 };
 
 struct chatuser {
@@ -116,13 +116,13 @@ char chatname[19];
 /* name of the main room (always exists) */
 
 char mainroom[] = "main";
-char *maintopic = "½ñÌì£¬ÎÒÃÇÒªÌÖÂÛµÄÊÇ.....";
+char *maintopic = "ä»Šå¤©ï¼Œæˆ‘ä»¬è¦è®¨è®ºçš„æ˜¯.....";
 
-char *msg_not_op = "\033[1;37m¡ï\033[32mÄú²»ÊÇÕâÏá·¿µÄÀÏ´ó\033[37m ¡ï\033[m";
+char *msg_not_op = "\033[1;37mâ˜…\033[32mæ‚¨ä¸æ˜¯è¿™å¢æˆ¿çš„è€å¤§\033[37m â˜…\033[m";
 char *msg_no_such_id =
-    "\033[1;37m¡ï\033[32m [\033[36m%s\033[32m] ²»ÔÚÕâ¼äÏá·¿Àï\033[37m ¡ï\033[m";
+    "\033[1;37mâ˜…\033[32m [\033[36m%s\033[32m] ä¸åœ¨è¿™é—´å¢æˆ¿é‡Œ\033[37m â˜…\033[m";
 char *msg_not_here =
-    "\033[1;37m¡ï \033[32m[\033[36m%s\033[32m] ²¢Ã»ÓĞÇ°À´±¾»áÒéÌü\033[37m ¡ï\033[m";
+    "\033[1;37mâ˜… \033[32m[\033[36m%s\033[32m] å¹¶æ²¡æœ‰å‰æ¥æœ¬ä¼šè®®å…\033[37m â˜…\033[m";
 
 #define HAVE_REPORT
 
@@ -380,11 +380,11 @@ int unum;
 			sprintf(chatbuf, "/b+%-12s%4d  %s", rooms[i].name,
 				occupants, rooms[i].topic);
 			if (rooms[i].flags & ROOM_LOCKED)
-				strcat(chatbuf, " [Ëø×¡]");
+				strcat(chatbuf, " [é”ä½]");
 			if (rooms[i].flags & ROOM_SECRET)
-				strcat(chatbuf, " [»úÃÜ]");
+				strcat(chatbuf, " [æœºå¯†]");
 			if (rooms[i].flags & ROOM_NOEMOTE)
-				strcat(chatbuf, " [½ûÖ¹¶¯×÷]");
+				strcat(chatbuf, " [ç¦æ­¢åŠ¨ä½œ]");
 			if (unum == -1)
 				send_www_user(ROOM_ALL, chatbuf);
 			else
@@ -407,7 +407,7 @@ char *msg;
 			switch (disp) {
 			case EXIT_LOGOUT:
 				sprintf(chatbuf,
-					"\033[1;37m¡ï \033[32m[\033[36m%s\033[32m] ÂıÂıÀë¿ªÁË \033[37m¡ï\033[m",
+					"\033[1;37mâ˜… \033[32m[\033[36m%s\033[32m] æ…¢æ…¢ç¦»å¼€äº† \033[37mâ˜…\033[m",
 					users[unum].chatid);
 				if (msg && *msg) {
 					strcat(chatbuf, ": ");
@@ -417,13 +417,13 @@ char *msg;
 
 			case EXIT_LOSTCONN:
 				sprintf(chatbuf,
-					"\033[1;37m¡ï \033[32m[\033[36m%s\033[32m] »º»ºµÄÀë¿ªÁË \033[37m¡ï\033[m",
+					"\033[1;37mâ˜… \033[32m[\033[36m%s\033[32m] ç¼“ç¼“çš„ç¦»å¼€äº† \033[37mâ˜…\033[m",
 					users[unum].chatid);
 				break;
 
 			case EXIT_KICK:
 				sprintf(chatbuf,
-					"\033[1;37m¡ï \033[32m[\033[36m%s\033[32m] ±»ÀÏ´ó¸Ï³öÈ¥ÁË \033[37m¡ï\033[m",
+					"\033[1;37mâ˜… \033[32m[\033[36m%s\033[32m] è¢«è€å¤§èµ¶å‡ºå»äº† \033[37mâ˜…\033[m",
 					users[unum].chatid);
 				break;
 			}
@@ -456,7 +456,7 @@ char *msg;
 	}
 	if (*msg == '\0') {
 		send_to_unum(unum,
-			     "\033[1;31m¡ò \033[37mÇëÖ¸¶¨»°Ìâ \033[31m¡ò\033[m");
+			     "\033[1;31mâ— \033[37mè¯·æŒ‡å®šè¯é¢˜ \033[31mâ—\033[m");
 		return;
 	}
 
@@ -465,7 +465,7 @@ char *msg;
 	sprintf(chatbuf, "/t%.47s", msg);
 	send_to_room(rnum, chatbuf);
 	sprintf(chatbuf,
-		"\033[1;37m¡ï \033[32m[\033[36m%s\033[32m] ½«»°Ìâ¸ÄÎª \033[1;33m%s \033[37m¡ï\033[m",
+		"\033[1;37mâ˜… \033[32m[\033[36m%s\033[32m] å°†è¯é¢˜æ”¹ä¸º \033[1;33m%s \033[37mâ˜…\033[m",
 		users[unum].chatid, msg);
 	send_to_room(rnum, chatbuf);
 }
@@ -485,7 +485,7 @@ char *msg;
 		/* new room */
 /*    if (OUTSIDER(unum))
     {
-      send_to_unum(unum, "\033[1;31m¡ò \033[37m±§Ç¸£¬Äú²»ÄÜ¿ªĞÂ°üÏá \033[31m¡ò\033[m");
+      send_to_unum(unum, "\033[1;31mâ— \033[37mæŠ±æ­‰ï¼Œæ‚¨ä¸èƒ½å¼€æ–°åŒ…å¢ \033[31mâ—\033[m");
       return 0;
     }*/
 		for (i = 1; i < MAXROOM; i++) {
@@ -503,14 +503,14 @@ char *msg;
 		}
 		if (rnum == -1) {
 			send_to_unum(unum,
-				     "\033[1;31m¡ò \033[37mÎÒÃÇµÄ·¿¼äÂúÁËà¸ \033[31m¡ò\033[m");
+				     "\033[1;31mâ— \033[37mæˆ‘ä»¬çš„æˆ¿é—´æ»¡äº†å–” \033[31mâ—\033[m");
 			return 0;
 		}
 	}
 	if (!SYSOP(unum) && !CHATOP(unum))
 		if (LOCKED(rnum) && rooms[rnum].invites[unum] == 0) {
 			send_to_unum(unum,
-				     "\033[1;31m¡ò \033[37m±¾·¿ÉÌÌÖ»úÃÜÖĞ£¬·ÇÇëÎğÈë \033[31m¡ò\033[m");
+				     "\033[1;31mâ— \033[37mæœ¬æˆ¿å•†è®¨æœºå¯†ä¸­ï¼Œéè¯·å‹¿å…¥ \033[31mâ—\033[m");
 			return 0;
 		}
 
@@ -523,7 +523,7 @@ char *msg;
 	rooms[rnum].invites[unum] = 0;
 	if (users[unum].cloak == 0) {
 		sprintf(chatbuf,
-			"\033[1;31m¡õ \033[37m[\033[36;1m%s \033[34;1m(\033[33;1m %s \033[34;1m)\033[37m] ½øÈë \033[35m%s \033[37m°üÏá \033[31m¡õ\033[m",
+			"\033[1;31mâ–¡ \033[37m[\033[36;1m%s \033[34;1m(\033[33;1m %s \033[34;1m)\033[37m] è¿›å…¥ \033[35m%s \033[37måŒ…å¢ \033[31mâ–¡\033[m",
 			users[unum].chatid, users[unum].userid,
 			rooms[rnum].name);
 		send_to_room(rnum, chatbuf);
@@ -581,20 +581,20 @@ int unum;
 		}
 	}
 	sprintf(chatbuf,
-		"\033[1;31m¡õ\033[37m »¶Ó­A¹âÁÙ¡º\033[32m%s\033[37m¡»µÄ¡¾\033[36m%s\033[37m¡¿\033[31m¡õ\033[m",
+		"\033[1;31mâ–¡\033[37m æ¬¢è¿Aå…‰ä¸´ã€\033[32m%s\033[37mã€çš„ã€\033[36m%s\033[37mã€‘\033[31mâ–¡\033[m",
 		MY_BBS_NAME, chatname);
 	send_to_unum(unum, chatbuf);
 	sprintf(chatbuf,
-		"\033[1;31m¡õ\033[37m Ä¿Ç°ÒÑ¾­ÓĞ \033[1;33m%d \033[37m¼ä»áÒéÊÒÓĞ¿ÍÈË \033[31m¡õ\033[m",
+		"\033[1;31mâ–¡\033[37m ç›®å‰å·²ç»æœ‰ \033[1;33m%d \033[37mé—´ä¼šè®®å®¤æœ‰å®¢äºº \033[31mâ–¡\033[m",
 		roomc + 1);
 	send_to_unum(unum, chatbuf);
 	sprintf(chatbuf,
-		"\033[1;31m¡õ \033[37m±¾»áÒéÌüÄÚ¹²ÓĞ \033[36m%d\033[37m ÈË ",
+		"\033[1;31mâ–¡ \033[37mæœ¬ä¼šè®®å…å†…å…±æœ‰ \033[36m%d\033[37m äºº ",
 		userc + 1);
 	if (suserc)
 		sprintf(chatbuf + strlen(chatbuf),
-			"[\033[36m%d\033[37m ÈËÔÚ¸ß»úÃÜÌÖÂÛÊÒ]", suserc);
-	sprintf(chatbuf + strlen(chatbuf), "\033[31m¡õ\033[m");
+			"[\033[36m%d\033[37m äººåœ¨é«˜æœºå¯†è®¨è®ºå®¤]", suserc);
+	sprintf(chatbuf + strlen(chatbuf), "\033[31mâ–¡\033[m");
 	send_to_unum(unum, chatbuf);
 	return 0;
 }
@@ -697,11 +697,11 @@ char *msg;
 	int i, occupants;
 	if (RESTRICTED(unum)) {
 		send_to_unum(unum,
-			     "\033[1;31m¡ò \033[37m±§Ç¸£¡ÀÏ´ó²»ÈÃÄã¿´ÓĞÄÄĞ©·¿¼äÓĞ¿ÍÈË \033[31m¡ò\033[m");
+			     "\033[1;31mâ— \033[37mæŠ±æ­‰ï¼è€å¤§ä¸è®©ä½ çœ‹æœ‰å“ªäº›æˆ¿é—´æœ‰å®¢äºº \033[31mâ—\033[m");
 		return;
 	}
 	send_to_unum(unum,
-		     "\033[1;33;44m Ì¸ÌìÊÒÃû³Æ  ©¦ÈËÊı©¦»°Ìâ        \033[m");
+		     "\033[1;33;44m è°ˆå¤©å®¤åç§°  â”‚äººæ•°â”‚è¯é¢˜        \033[m");
 	for (i = 0; i < MAXROOM; i++) {
 		occupants = rooms[i].occupants;
 		if (occupants > 0) {
@@ -710,14 +710,14 @@ char *msg;
 				    && (users[unum].room != i))
 					continue;
 			sprintf(chatbuf,
-				" \033[1;32m%-12s\033[37m©¦\033[36m%4d\033[37m©¦\033[33m%s\033[m",
+				" \033[1;32m%-12s\033[37mâ”‚\033[36m%4d\033[37mâ”‚\033[33m%s\033[m",
 				rooms[i].name, occupants, rooms[i].topic);
 			if (rooms[i].flags & ROOM_LOCKED)
-				strcat(chatbuf, " [Ëø×¡]");
+				strcat(chatbuf, " [é”ä½]");
 			if (rooms[i].flags & ROOM_SECRET)
-				strcat(chatbuf, " [»úÃÜ]");
+				strcat(chatbuf, " [æœºå¯†]");
 			if (rooms[i].flags & ROOM_NOEMOTE)
-				strcat(chatbuf, " [½ûÖ¹¶¯×÷]");
+				strcat(chatbuf, " [ç¦æ­¢åŠ¨ä½œ]");
 			send_to_unum(unum, chatbuf);
 		}
 	}
@@ -740,7 +740,7 @@ int whichroom;
 		msg++;
 	stop = atoi(msg);
 	send_to_unum(unum,
-		     "\033[1;33;44m ÁÄÌì´úºÅ©¦Ê¹ÓÃÕß´úºÅ  ©¦ÁÄ    Ìì    ÊÒ©§Op©§À´×Ô                          \033[m");
+		     "\033[1;33;44m èŠå¤©ä»£å·â”‚ä½¿ç”¨è€…ä»£å·  â”‚èŠ    å¤©    å®¤â”ƒOpâ”ƒæ¥è‡ª                          \033[m");
 	for (i = 0; i < MAXACTIVE; i++) {
 		rnum = users[i].room;
 		if (users[i].sockfd != -1 && rnum != -1
@@ -760,12 +760,12 @@ int whichroom;
 			else if (stop && (curr > stop))
 				break;
 			sprintf(chatbuf,
-				"\033[1;5m%c\033[0;1;37m%-8s©¦\033[31m%s%-12s\033[37m©¦\033[32m%-14s\033[37m©§\033[34m%-2s\033[37m©§\033[35m%-30s\033[m",
+				"\033[1;5m%c\033[0;1;37m%-8sâ”‚\033[31m%s%-12s\033[37mâ”‚\033[32m%-14s\033[37mâ”ƒ\033[34m%-2s\033[37mâ”ƒ\033[35m%-30s\033[m",
 				(users[i].cloak == 1) ? 'C' : ' ',
 				users[i].chatid,
 				WWW_USER(i) ? "\033[1;35m" : "\033[1;36m",
 				users[i].userid, rooms[rnum].name,
-				ROOMOP(i) ? "ÊÇ" : "·ñ", users[i].host);
+				ROOMOP(i) ? "æ˜¯" : "å¦", users[i].host);
 			send_to_unum(unum, chatbuf);
 		}
 	}
@@ -786,7 +786,7 @@ char *msg;
 	else {
 		if ((whichroom = roomid_to_indx(roomstr)) == -1) {
 			sprintf(chatbuf,
-				"\033[1;31m¡ò \033[37mÃ» %s Õâ¸ö·¿¼äà¸ \033[31m¡ò\033[m",
+				"\033[1;31mâ— \033[37mæ²¡ %s è¿™ä¸ªæˆ¿é—´å–” \033[31mâ—\033[m",
 				roomstr);
 			send_to_unum(unum, chatbuf);
 			return;
@@ -794,7 +794,7 @@ char *msg;
 		if ((rooms[whichroom].flags & ROOM_SECRET) && !SYSOP(unum)
 		    && !CHATOP(unum)) {
 			send_to_unum(unum,
-				     "\033[1;31m¡ò \033[37m±¾»áÒéÌüµÄ·¿¼ä½Ô¹«¿ªµÄ£¬Ã»ÓĞÃØÃÜ \033[31m¡ò\033[m");
+				     "\033[1;31mâ— \033[37mæœ¬ä¼šè®®å…çš„æˆ¿é—´çš†å…¬å¼€çš„ï¼Œæ²¡æœ‰ç§˜å¯† \033[31mâ—\033[m");
 			return;
 		}
 	}
@@ -817,7 +817,7 @@ int whichroom;
 	int i, c, myroom, rnum;
 	myroom = users[unum].room;
 	send_to_unum(unum,
-		     "\033[1;33;44m ÁÄÌì´úºÅ Ê¹ÓÃÕß´úºÅ  ©¦ ÁÄÌì´úºÅ Ê¹ÓÃÕß´úºÅ  ©¦ ÁÄÌì´úºÅ Ê¹ÓÃÕß´úºÅ \033[m");
+		     "\033[1;33;44m èŠå¤©ä»£å· ä½¿ç”¨è€…ä»£å·  â”‚ èŠå¤©ä»£å· ä½¿ç”¨è€…ä»£å·  â”‚ èŠå¤©ä»£å· ä½¿ç”¨è€…ä»£å· \033[m");
 	for (i = 0, c = 0; i < MAXACTIVE; i++) {
 		rnum = users[i].room;
 		if (users[i].sockfd != -1 && rnum != -1
@@ -836,7 +836,7 @@ int whichroom;
 				(users[i].cloak == 1) ? 'C' : ' ',
 				users[i].chatid, (ROOMOP(i)) ? '*' : ' ',
 				OUTSIDER(i) ? "\033[1;35m" : "\033[1;36m",
-				users[i].userid, (c < 2 ? "©¦" : "  "));
+				users[i].userid, (c < 2 ? "â”‚" : "  "));
 			if (++c == 3) {
 				send_to_unum(unum, chatbuf);
 				c = 0;
@@ -879,7 +879,7 @@ char *msg;
 	}
 	if (*modestr == '\0') {
 		send_to_unum(unum,
-			     "\033[1;31m¡Ñ \033[37mÇë¸æËß¹ñÌ¨ÄúÒªµÄ·¿¼äÊÇ: {[\033[32m+\033[37m(Éè¶¨)][\033[32m-\033[37m(È¡Ïû)]}{[\033[32ml\033[37m(Ëø×¡)][\033[32ms\033[37m(ÃØÃÜ)]}\033[m");
+			     "\033[1;31mâŠ™ \033[37mè¯·å‘Šè¯‰æŸœå°æ‚¨è¦çš„æˆ¿é—´æ˜¯: {[\033[32m+\033[37m(è®¾å®š)][\033[32m-\033[37m(å–æ¶ˆ)]}{[\033[32ml\033[37m(é”ä½)][\033[32ms\033[37m(ç§˜å¯†)]}\033[m");
 		return;
 	}
 	while (*modestr) {
@@ -888,21 +888,21 @@ char *msg;
 		case 'l':
 		case 'L':
 			flag = ROOM_LOCKED;
-			fstr = "Ëø×¡";
+			fstr = "é”ä½";
 			break;
 		case 's':
 		case 'S':
 			flag = ROOM_SECRET;
-			fstr = "»úÃÜ";
+			fstr = "æœºå¯†";
 			break;
 		case 'e':
 		case 'E':
 			flag = ROOM_NOEMOTE;
-			fstr = "½ûÖ¹¶¯×÷";
+			fstr = "ç¦æ­¢åŠ¨ä½œ";
 			break;
 		default:
 			sprintf(chatbuf,
-				"\033[1;31m¡ò \033[37m±§Ç¸£¬¿´²»¶®ÄãµÄÒâË¼£º[\033[36m%c\033[37m] \033[31m¡ò\033[m",
+				"\033[1;31mâ— \033[37mæŠ±æ­‰ï¼Œçœ‹ä¸æ‡‚ä½ çš„æ„æ€ï¼š[\033[36m%c\033[37m] \033[31mâ—\033[m",
 				*modestr);
 			send_to_unum(unum, chatbuf);
 			return;
@@ -910,8 +910,8 @@ char *msg;
 		if (flag && ((rooms[rnum].flags & flag) != sign * flag)) {
 			rooms[rnum].flags ^= flag;
 			sprintf(chatbuf,
-				"\033[1;37m¡ï\033[32m Õâ·¿¼ä±» %s %s%sµÄĞÎÊ½ \033[37m¡ï\033[m",
-				users[unum].chatid, sign ? "Éè¶¨Îª" : "È¡Ïû",
+				"\033[1;37mâ˜…\033[32m è¿™æˆ¿é—´è¢« %s %s%sçš„å½¢å¼ \033[37mâ˜…\033[m",
+				users[unum].chatid, sign ? "è®¾å®šä¸º" : "å–æ¶ˆ",
 				fstr);
 			send_to_room(rnum, chatbuf);
 		}
@@ -931,17 +931,17 @@ char *msg;
 	chatid[CHAT_IDLEN - 1] = '\0';
 	if (!is_valid_chatid(chatid)) {
 		send_to_unum(unum,
-			     "\033[1;31m¡ò \033[37mÄúµÄÃû×ÖÊÇ²»ÊÇĞ´´íÁË\033[31m ¡ò\033[m");
+			     "\033[1;31mâ— \033[37mæ‚¨çš„åå­—æ˜¯ä¸æ˜¯å†™é”™äº†\033[31m â—\033[m");
 		return;
 	}
 	othernum = chatid_to_indx(0, chatid);
 	if (othernum != -1 && othernum != unum) {
 		send_to_unum(unum,
-			     "\033[1;31m¡ò \033[37m±§Ç¸£¡ÓĞÈË¸úÄãÍ¬Ãû£¬ËùÒÔÄã²»ÄÜ½øÀ´ \033[31m¡ò\033[m");
+			     "\033[1;31mâ— \033[37mæŠ±æ­‰ï¼æœ‰äººè·Ÿä½ åŒåï¼Œæ‰€ä»¥ä½ ä¸èƒ½è¿›æ¥ \033[31mâ—\033[m");
 		return;
 	}
 	sprintf(chatbuf,
-		"\033[1;31m¡ò \033[36m%s \033[0;37mÒÑ¾­¸ÄÃûÎª \033[1;33m%s \033[31m¡ò\033[m",
+		"\033[1;31mâ— \033[36m%s \033[0;37må·²ç»æ”¹åä¸º \033[1;33m%s \033[31mâ—\033[m",
 		users[unum].chatid, chatid);
 	send_to_room(users[unum].room, chatbuf);
 	strcpy(users[unum].chatid, chatid);
@@ -970,24 +970,24 @@ char *msg;
 			sprintf(chatbuf, msg_no_such_id, recipient);
 		else
 			sprintf(chatbuf,
-				"\033[1;31m ¡ò\033[37m ÄÇÎ»²ÎÓëÕß½ĞÊ²Ã´Ãû×Ö \033[31m¡ò\033[m");
+				"\033[1;31m â—\033[37m é‚£ä½å‚ä¸è€…å«ä»€ä¹ˆåå­— \033[31mâ—\033[m");
 		send_to_unum(unum, chatbuf);
 		return;
 	}
 	if (*msg) {
 		sprintf(chatbuf,
-			"\033[1;32m ¡ù \033[36m%s \033[37m´«Ö½ÌõĞ¡ÃØÊéÀ´µ½\033[m: ",
+			"\033[1;32m â€» \033[36m%s \033[37mä¼ çº¸æ¡å°ç§˜ä¹¦æ¥åˆ°\033[m: ",
 			users[unum].chatid);
 		strncat(chatbuf, msg, 80);
 		send_to_unum(recunum, chatbuf);
 		sprintf(chatbuf,
-			"\033[1;32m ¡ù \033[37mÖ½ÌõÒÑ¾­½»¸øÁË \033[36m%s\033[m: ",
+			"\033[1;32m â€» \033[37mçº¸æ¡å·²ç»äº¤ç»™äº† \033[36m%s\033[m: ",
 			users[recunum].chatid);
 		strncat(chatbuf, msg, 80);
 		send_to_unum(unum, chatbuf);
 	} else {
 		sprintf(chatbuf,
-			"\033[1;31m ¡ò\033[37m ÄãÒª¸ú¶Ô·½ËµĞ©Ê²Ã´Ñ½£¿\033[31m¡ò\033[m");
+			"\033[1;31m â—\033[37m ä½ è¦è·Ÿå¯¹æ–¹è¯´äº›ä»€ä¹ˆå‘€ï¼Ÿ\033[31mâ—\033[m");
 		send_to_unum(unum, chatbuf);
 	}
 }
@@ -1067,7 +1067,7 @@ char *msg;
 	int color;
 	char colorstr[10];
 	if (NOEMOTE(users[unum].room)) {
-		send_to_unum(unum, "±¾ÁÄÌìÊÒ½ûÖ¹¶¯×÷");
+		send_to_unum(unum, "æœ¬èŠå¤©å®¤ç¦æ­¢åŠ¨ä½œ");
 		return;
 	};
 	if (*msg) {
@@ -1122,9 +1122,9 @@ char *msg;
 			users[unum].cloak = 0;
 		else
 			users[unum].cloak = 1;
-		sprintf(chatbuf, "\033[1;36m%s \033[37m%s ÒşÉí×´Ì¬...\033[m",
+		sprintf(chatbuf, "\033[1;36m%s \033[37m%s éšèº«çŠ¶æ€...\033[m",
 			users[unum].chatid,
-			(users[unum].cloak == 1) ? "½øÈë" : "Í£Ö¹");
+			(users[unum].cloak == 1) ? "è¿›å…¥" : "åœæ­¢");
 		send_to_unum(unum, chatbuf);
 	}
 }
@@ -1139,12 +1139,12 @@ char *msg;
 	roomid = nextword(&msg);
 	if (RESTRICTED(unum)) {
 		send_to_unum(unum,
-			     "\033[1;31m¡ò \033[37mÄãÖ»ÄÜÔÚÕâÀïÁÄÌì \033[31m¡ò\033[m");
+			     "\033[1;31mâ— \033[37mä½ åªèƒ½åœ¨è¿™é‡ŒèŠå¤© \033[31mâ—\033[m");
 		return;
 	}
 	if (*roomid == '\0') {
 		send_to_unum(unum,
-			     "\033[1;31m¡ò \033[37mÇëÎÊÄÄ¸ö·¿¼ä \033[31m¡ò\033[m");
+			     "\033[1;31mâ— \033[37mè¯·é—®å“ªä¸ªæˆ¿é—´ \033[31mâ—\033[m");
 		return;
 	}
 	enter_room(unum, roomid, msg);
@@ -1204,7 +1204,7 @@ char *msg;
 	}
 	if (unum == recunum) {
 		sprintf(chatbuf,
-			"\033[1;37m¡ï \033[32mÄãÍüÁËÄã±¾À´¾ÍÊÇÀÏ´óà¸ \033[37m¡ï\033[m");
+			"\033[1;37mâ˜… \033[32mä½ å¿˜äº†ä½ æœ¬æ¥å°±æ˜¯è€å¤§å–” \033[37mâ˜…\033[m");
 		send_to_unum(unum, chatbuf);
 		return;
 	}
@@ -1216,7 +1216,7 @@ char *msg;
 	users[unum].flags &= ~PERM_CHATROOM;
 	users[recunum].flags |= PERM_CHATROOM;
 	sprintf(chatbuf,
-		"\033[1;37m¡ï \033[36m %s\033[32m¾ö¶¨ÈÃ \033[35m%s \033[32mµ±ÀÏ´ó \033[37m¡ï\033[m",
+		"\033[1;37mâ˜… \033[36m %s\033[32må†³å®šè®© \033[35m%s \033[32må½“è€å¤§ \033[37mâ˜…\033[m",
 		users[unum].chatid, users[recunum].chatid);
 	send_to_room(rnum, chatbuf);
 #if 0
@@ -1242,7 +1242,7 @@ chat_clear_ops(int unum)
 			break;
 	}
 	send_to_unum(unum,
-		     "\033[1;37m¡ï \033[33mÈºÁúÎŞÊ×°¡£¡\033[37m ¡ï\033[m");
+		     "\033[1;37mâ˜… \033[33mç¾¤é¾™æ— é¦–å•Šï¼\033[37m â˜…\033[m");
 }
 
 int
@@ -1269,7 +1269,7 @@ chat_get_op(int rnum)
 		urnum = users[i].room;
 		if (users[i].sockfd != -1 && urnum != -1) {
 /*                              && !(users[i].cloak==1 && !CLOAK(unum) ) ) { */
-			/*---   ¶ÔSYSOP²Ù×÷»áÓĞÎÊÌâ£¡£¡£¡     1999-09-04 ---*/
+			/*---   å¯¹SYSOPæ“ä½œä¼šæœ‰é—®é¢˜ï¼ï¼ï¼     1999-09-04 ---*/
 			if (!strcmp(users[i].userid, "SYSOP"))
 				continue;
 			if (rnum == -1 || rnum != urnum)
@@ -1285,34 +1285,34 @@ void
 chat_knock_room(int unum, char *msg)
 {
 	char *roomid;
-	const char *outd = "ÀïÃæ";
-	const char *ind = "ÍâÃæ";
+	const char *outd = "é‡Œé¢";
+	const char *ind = "å¤–é¢";
 	int rnum;
 
 	roomid = nextword(&msg);
 	if (RESTRICTED(unum)) {
 		send_to_unum(unum,
-			     "\033[1;31m¡ò \033[37mÄãÖ»ÄÜÔÚÕâÀïÁÄÌì \033[31m¡ò\033[m");
+			     "\033[1;31mâ— \033[37mä½ åªèƒ½åœ¨è¿™é‡ŒèŠå¤© \033[31mâ—\033[m");
 		return;
 	}
 	if (*roomid == '\0') {
 		send_to_unum(unum,
-			     "\033[1;31m¡ò \033[37mÇëÎÊÄÄ¸ö·¿¼ä \033[31m¡ò\033[m");
+			     "\033[1;31mâ— \033[37mè¯·é—®å“ªä¸ªæˆ¿é—´ \033[31mâ—\033[m");
 		return;
 	}
 	rnum = roomid_to_indx(roomid);
 	if (rnum == -1) {
 		send_to_unum(unum,
-			     "\033[1;31m¡ò \033[37m Ã»ÓĞÕâ¸ö·¿¼ä \033[31m¡ò\033[m");
+			     "\033[1;31mâ— \033[37m æ²¡æœ‰è¿™ä¸ªæˆ¿é—´ \033[31mâ—\033[m");
 		return;
 	}
 	if ((SECRET(rnum) || NOEMOTE(rnum)) && !SYSOP(unum) && !CHATOP(unum)) {
 		send_to_unum(unum,
-			     "\033[1;31m¡ò \033[37m ÇëÎğ´òÈÅ£¬Ğ»Ğ»ºÏ×÷£¡ ¼ÇµÃÒª¹ÔÅ¶~~:PP \033[31m¡ò\033[m");
+			     "\033[1;31mâ— \033[37m è¯·å‹¿æ‰“æ‰°ï¼Œè°¢è°¢åˆä½œï¼ è®°å¾—è¦ä¹–å“¦~~:PP \033[31mâ—\033[m");
 		return;
 	}
 	sprintf(chatbuf,
-		"\033[1;37m¡ò \033[31mµ±µ±µ±...  \033[33m%s [%s] \033[37mÔÚ%sÇÃÃÅ: \033[32m%s \033[37m¡ò\033[m",
+		"\033[1;37mâ— \033[31må½“å½“å½“...  \033[33m%s [%s] \033[37måœ¨%sæ•²é—¨: \033[32m%s \033[37mâ—\033[m",
 		users[unum].chatid, users[unum].userid,
 		(rnum == users[unum].room) ? (outd) : (ind), (msg));
 	send_to_room(rnum, chatbuf);
@@ -1343,7 +1343,7 @@ char *msg;
 	}
 	if (unum == recunum) {
 		sprintf(chatbuf,
-			"\033[1;37m¡ï \033[32mÒª×Ô²Ã£¿ºÎ±ØÄØ£¿£¿ºÎ¿àÄØ£¿£¿ \033[37m¡ï\033[m");
+			"\033[1;37mâ˜… \033[32mè¦è‡ªè£ï¼Ÿä½•å¿…å‘¢ï¼Ÿï¼Ÿä½•è‹¦å‘¢ï¼Ÿï¼Ÿ \033[37mâ˜…\033[m");
 		send_to_unum(unum, chatbuf);
 		return;
 	}
@@ -1354,12 +1354,12 @@ char *msg;
 	}
 	if ((users[recunum].flags & PERM_CHATROOM) != PERM_CHATROOM) {
 		sprintf(chatbuf,
-			"\033[1;37m¡ï \033[32mÆæ¹Ö£¬\033[35m%s \033[32m²»ÊÇÀÏ´óÑ½£¡\033[37m¡ï\033[m",
+			"\033[1;37mâ˜… \033[32må¥‡æ€ªï¼Œ\033[35m%s \033[32mä¸æ˜¯è€å¤§å‘€ï¼\033[37mâ˜…\033[m",
 			users[recunum].chatid);
 	}
 	users[recunum].flags &= ~PERM_CHATROOM;
 	sprintf(chatbuf,
-		"\033[1;37m¡ï \033[36m %s\033[32m¾ö¶¨³·ÁË \033[35m%s \033[32mµÄÖ° \033[37m¡ï\033[m",
+		"\033[1;37mâ˜… \033[36m %s\033[32må†³å®šæ’¤äº† \033[35m%s \033[32mçš„èŒ \033[37mâ˜…\033[m",
 		users[unum].chatid, users[recunum].chatid);
 	send_to_room(rnum, chatbuf);
 }
@@ -1386,18 +1386,18 @@ char *msg;
 	}
 	if (rooms[rnum].invites[recunum] == 1) {
 		sprintf(chatbuf,
-			"\033[1;37m¡ï \033[36m%s \033[32mµÈÒ»ÏÂ¾ÍÀ´ \033[37m¡ï\033[m",
+			"\033[1;37mâ˜… \033[36m%s \033[32mç­‰ä¸€ä¸‹å°±æ¥ \033[37mâ˜…\033[m",
 			users[recunum].chatid);
 		send_to_unum(unum, chatbuf);
 		return;
 	}
 	rooms[rnum].invites[recunum] = 1;
 	sprintf(chatbuf,
-		"\033[1;37m¡ï \033[36m%s \033[32mÑûÇëÄúµ½ [\033[33m%s\033[32m] ·¿¼äÁÄÌì\033[37m ¡ï\033[m",
+		"\033[1;37mâ˜… \033[36m%s \033[32mé‚€è¯·æ‚¨åˆ° [\033[33m%s\033[32m] æˆ¿é—´èŠå¤©\033[37m â˜…\033[m",
 		users[unum].chatid, rooms[rnum].name);
 	send_to_unum(recunum, chatbuf);
 	sprintf(chatbuf,
-		"\033[1;37m¡ï \033[36m%s \033[32mµÈÒ»ÏÂ¾ÍÀ´ \033[37m¡ï\033[m",
+		"\033[1;37mâ˜… \033[36m%s \033[32mç­‰ä¸€ä¸‹å°±æ¥ \033[37mâ˜…\033[m",
 		users[recunum].chatid);
 	send_to_unum(unum, chatbuf);
 }
@@ -1409,19 +1409,19 @@ char *msg;
 {
 	if (!SYSOP(unum)) {
 		send_to_unum(unum,
-			     "\033[1;31m¡ò \033[37mÄã²»¿ÉÒÔÔÚ»áÒéÌüÄÚ´óÉùĞú»© \033[31m¡ò\033[m");
+			     "\033[1;31mâ— \033[37mä½ ä¸å¯ä»¥åœ¨ä¼šè®®å…å†…å¤§å£°å–§å“— \033[31mâ—\033[m");
 		return;
 	}
 	if (*msg == '\0') {
 		send_to_unum(unum,
-			     "\033[1;37m¡ï \033[32m¹ã²¥ÄÚÈİÊÇÊ²Ã´ \033[37m¡ï\033[m");
+			     "\033[1;37mâ˜… \033[32må¹¿æ’­å†…å®¹æ˜¯ä»€ä¹ˆ \033[37mâ˜…\033[m");
 		return;
 	}
 	sprintf(chatbuf,
-		"\033[1m Ding Dong!! ´«´ïÊÒ±¨¸æ£º \033[36m%s\033[37m ÓĞ»°¶Ô´ó¼ÒĞû²¼£º\033[m",
+		"\033[1m Ding Dong!! ä¼ è¾¾å®¤æŠ¥å‘Šï¼š \033[36m%s\033[37m æœ‰è¯å¯¹å¤§å®¶å®£å¸ƒï¼š\033[m",
 		users[unum].chatid);
 	send_to_room(ROOM_ALL, chatbuf);
-	sprintf(chatbuf, "\033[1;34m¡¾\033[33m%s\033[34m¡¿\033[m", msg);
+	sprintf(chatbuf, "\033[1;34mã€\033[33m%s\033[34mã€‘\033[m", msg);
 	send_to_room(ROOM_ALL, chatbuf);
 }
 
@@ -1438,71 +1438,71 @@ char *msg;
 /* -------------------------------------------- */
 
 struct action {
-	char *verb;		/* ¶¯´Ê */
-	char *part1_msg;	/* ½é´Ê */
-	char *part2_msg;	/* ¶¯×÷ */
+	char *verb;		/* åŠ¨è¯ */
+	char *part1_msg;	/* ä»‹è¯ */
+	char *part2_msg;	/* åŠ¨ä½œ */
 };
 
 struct action party_data[] = {
-	{"?", "ºÜÒÉ»óµÄ¿´×Å", ""},
-	{"admire", "¶Ô", "µÄ¾´ÑöÈçÌÏÌÏ½­Ë®£¬Á¬Ãà²»¾ø"},
-	{"agree", "ÍêÈ«Í¬Òâ", "µÄ¿´·¨"},
-	{"bearhug", "ÈÈÇéµÄÓµ±§", ""},
+	{"?", "å¾ˆç–‘æƒ‘çš„çœ‹ç€", ""},
+	{"admire", "å¯¹", "çš„æ•¬ä»°å¦‚æ»”æ»”æ±Ÿæ°´ï¼Œè¿ç»µä¸ç»"},
+	{"agree", "å®Œå…¨åŒæ„", "çš„çœ‹æ³•"},
+	{"bearhug", "çƒ­æƒ…çš„æ‹¥æŠ±", ""},
 
-	{"beg", "±§×¡",
-	 "µÄÁ½ÍÈ£¬Ò»°Ñ±ÇÌéÒ»°ÑÀáµØËµ£º¡°ĞĞĞĞºÃ£¬¾È¾È°³ÕâÃ»Ç®µÄ°É£¡¡±"},
-	{"bless", "×£¸£", "ĞÄÏëÊÂ³É"},
-	{"bow", "±Ï¹ª±Ï¾´µÄÏò", "¾Ï¹ª"},
-	{"caress", "¸§Ãş", ""},
-	{"cat", "ÏñÖ»Ğ¡Ã¨°ãµØÒÀÙËÔÚ", "µÄ»³ÀïÈö½¿¡£"},
-	{"cringe", "Ïò", "±°¹ªÇüÏ¥£¬Ò¡Î²ÆòÁ¯"},
-	{"cry", "Ïò", "º¿ßû´ó¿Ş"},
-	{"comfort", "ÎÂÑÔ°²Î¿", ""},
-	{"clap", "Ïò", "ÈÈÁÒ¹ÄÕÆ"},
-	{"dance", "À­ÁË", "µÄÊÖôæôæÆğÎè"},
-	{"drivel", "¶ÔÖø", "Á÷¿ÚË®"},
-	{"dunno", "µÉ´óÑÛ¾¦£¬ÌìÕæµØÎÊ£º", "£¬ÄãËµÊ²÷áÎÒ²»¶®Ò®... :("},
-	{"farewell", "º¬ÀáÒÀÒÀ²»ÉáµØÏò", "µÀ±ğ"},
-	{"faint", "ÔÎµ¹ÔÚ", "µÄ»³Àï"},
-	{"fear", "¶Ô", "Â¶³öÅÂÅÂµÄ±íÇé"},
-	{"forgive", "´ó¶ÈµÄ¶Ô", "Ëµ£ºËãÁË£¬Ô­ÁÂÄãÁË"},
-	{"giggle", "¶ÔÖø", "ÉµÉµµÄ´ôĞ¦"},
-	{"grin", "¶Ô", "Â¶³öĞ°¶ñµÄĞ¦Èİ"},
-	{"growl", "¶Ô", "ÅØÏø²»ÒÑ"},
-	{"hand", "¸ú", "ÎÕÊÖ"},
+	{"beg", "æŠ±ä½",
+	 "çš„ä¸¤è…¿ï¼Œä¸€æŠŠé¼»æ¶•ä¸€æŠŠæ³ªåœ°è¯´ï¼šâ€œè¡Œè¡Œå¥½ï¼Œæ•‘æ•‘ä¿ºè¿™æ²¡é’±çš„å§ï¼â€"},
+	{"bless", "ç¥ç¦", "å¿ƒæƒ³äº‹æˆ"},
+	{"bow", "æ¯•èº¬æ¯•æ•¬çš„å‘", "é èº¬"},
+	{"caress", "æŠšæ‘¸", ""},
+	{"cat", "åƒåªå°çŒ«èˆ¬åœ°ä¾ååœ¨", "çš„æ€€é‡Œæ’’å¨‡ã€‚"},
+	{"cringe", "å‘", "å‘èº¬å±ˆè†ï¼Œæ‘‡å°¾ä¹æ€œ"},
+	{"cry", "å‘", "åšå••å¤§å“­"},
+	{"comfort", "æ¸©è¨€å®‰æ…°", ""},
+	{"clap", "å‘", "çƒ­çƒˆé¼“æŒ"},
+	{"dance", "æ‹‰äº†", "çš„æ‰‹ç¿©ç¿©èµ·èˆ"},
+	{"drivel", "å¯¹è‘—", "æµå£æ°´"},
+	{"dunno", "çªå¤§çœ¼ç›ï¼Œå¤©çœŸåœ°é—®ï¼š", "ï¼Œä½ è¯´ä»€éº½æˆ‘ä¸æ‡‚è€¶... :("},
+	{"farewell", "å«æ³ªä¾ä¾ä¸èˆåœ°å‘", "é“åˆ«"},
+	{"faint", "æ™•å€’åœ¨", "çš„æ€€é‡Œ"},
+	{"fear", "å¯¹", "éœ²å‡ºæ€•æ€•çš„è¡¨æƒ…"},
+	{"forgive", "å¤§åº¦çš„å¯¹", "è¯´ï¼šç®—äº†ï¼ŒåŸè°…ä½ äº†"},
+	{"giggle", "å¯¹è‘—", "å‚»å‚»çš„å‘†ç¬‘"},
+	{"grin", "å¯¹", "éœ²å‡ºé‚ªæ¶çš„ç¬‘å®¹"},
+	{"growl", "å¯¹", "å’†å“®ä¸å·²"},
+	{"hand", "è·Ÿ", "æ¡æ‰‹"},
 
-	{"heng", "¿´¶¼²»¿´",
-	 "Ò»ÑÛ£¬ ºßÁËÒ»Éù£¬¸ß¸ßµÄ°ÑÍ·ÑïÆğÀ´ÁË,²»Ğ¼Ò»¹ËµÄÑù×Ó..."},
-	{"hug", "ÇáÇáµØÓµ±§", ""},
-	{"idiot", "ÎŞÇéµØ³ÜĞ¦", "µÄ³Õ´ô¡£"},
-	{"kick", "°Ñ", "ÌßµÄËÀÈ¥»îÀ´"},
-	{"kiss", "ÇáÎÇ", "µÄÁ³¼Õ"},
-	{"laugh", "´óÉù³°Ğ¦", ""},
-	{"nod", "Ïò", "µãÍ·³ÆÊÇ"},
-	{"nudge", "ÓÃÊÖÖâ¶¥", "µÄ·Ê¶Ç×Ó"},
-	{"pad", "ÇáÅÄ", "µÄ¼ç°ò"},
-	{"papaya", "ÇÃÁËÇÃ", "µÄÄ¾¹ÏÄÔ´ü"},
-	{"pinch", "ÓÃÁ¦µÄ°Ñ", "Å¡µÄºÚÇà"},
-	{"punch", "ºİºİ×áÁË", "Ò»¶Ù"},
-	{"pure", "¶Ô", "Â¶³ö´¿ÕæµÄĞ¦Èİ"},
-	{"report", "ÍµÍµµØ¶Ô", "Ëµ£º¡°±¨¸æÎÒºÃÂğ£¿¡±"},
-	{"shrug", "ÎŞÄÎµØÏò", "ËÊÁËËÊ¼ç°ò"},
-	{"sigh", "¶Ô", "Ì¾ÁËÒ»¿ÚÆø"},
-	{"slap", "Å¾Å¾µÄ°ÍÁË", "Ò»¶Ù¶ú¹â"},
-	{"smooch", "ÓµÎÇÖø", ""},
-	{"snicker", "ºÙºÙºÙ..µÄ¶Ô", "ÇÔĞ¦"},
-	{"sniff", "¶Ô", "àÍÖ®ÒÔ±Ç"},
-	{"spank", "ÓÃ°ÍÕÆ´ò", "µÄÍÎ²¿"},
-	{"squeeze", "½ô½ôµØÓµ±§Öø", ""},
-	{"thank", "Ïò", "µÀĞ»"},
-	{"tickle", "¹¾ß´!¹¾ß´!É¦", "µÄÑ÷"},
-	{"waiting", "ÉîÇéµØ¶Ô",
-	 "Ëµ£ºÒ»ÄêÈı°ÙÁùÊ®ÎåÌì£¬Ã¿·ÖÃ¿ÃëÎÒ¶¼ÔÚÕâÀïµÈ×ÅÄã"},
-	{"wave", "¶ÔÖø", "Æ´ÃüµÄÒ¡ÊÖ"},
-	{"welcome", "ÈÈÁÒ»¶Ó­", "µÄµ½À´"},
-	{"wink", "¶Ô", "ÉñÃØµÄÕ£Õ£ÑÛ¾¦"},
-	{"xixi", "ÎûÎûµØ¶Ô", "Ğ¦ÁË¼¸Éù"},
-	{"zap", "¶Ô", "·è¿ñµÄ¹¥»÷"},
+	{"heng", "çœ‹éƒ½ä¸çœ‹",
+	 "ä¸€çœ¼ï¼Œ å“¼äº†ä¸€å£°ï¼Œé«˜é«˜çš„æŠŠå¤´æ‰¬èµ·æ¥äº†,ä¸å±‘ä¸€é¡¾çš„æ ·å­..."},
+	{"hug", "è½»è½»åœ°æ‹¥æŠ±", ""},
+	{"idiot", "æ— æƒ…åœ°è€»ç¬‘", "çš„ç—´å‘†ã€‚"},
+	{"kick", "æŠŠ", "è¸¢çš„æ­»å»æ´»æ¥"},
+	{"kiss", "è½»å»", "çš„è„¸é¢Š"},
+	{"laugh", "å¤§å£°å˜²ç¬‘", ""},
+	{"nod", "å‘", "ç‚¹å¤´ç§°æ˜¯"},
+	{"nudge", "ç”¨æ‰‹è‚˜é¡¶", "çš„è‚¥è‚šå­"},
+	{"pad", "è½»æ‹", "çš„è‚©è†€"},
+	{"papaya", "æ•²äº†æ•²", "çš„æœ¨ç“œè„‘è¢‹"},
+	{"pinch", "ç”¨åŠ›çš„æŠŠ", "æ‹§çš„é»‘é’"},
+	{"punch", "ç‹ ç‹ æäº†", "ä¸€é¡¿"},
+	{"pure", "å¯¹", "éœ²å‡ºçº¯çœŸçš„ç¬‘å®¹"},
+	{"report", "å·å·åœ°å¯¹", "è¯´ï¼šâ€œæŠ¥å‘Šæˆ‘å¥½å—ï¼Ÿâ€"},
+	{"shrug", "æ— å¥ˆåœ°å‘", "è€¸äº†è€¸è‚©è†€"},
+	{"sigh", "å¯¹", "å¹äº†ä¸€å£æ°”"},
+	{"slap", "å•ªå•ªçš„å·´äº†", "ä¸€é¡¿è€³å…‰"},
+	{"smooch", "æ‹¥å»è‘—", ""},
+	{"snicker", "å˜¿å˜¿å˜¿..çš„å¯¹", "çªƒç¬‘"},
+	{"sniff", "å¯¹", "å—¤ä¹‹ä»¥é¼»"},
+	{"spank", "ç”¨å·´æŒæ‰“", "çš„è‡€éƒ¨"},
+	{"squeeze", "ç´§ç´§åœ°æ‹¥æŠ±è‘—", ""},
+	{"thank", "å‘", "é“è°¢"},
+	{"tickle", "å’•å½!å’•å½!æ”", "çš„ç—’"},
+	{"waiting", "æ·±æƒ…åœ°å¯¹",
+	 "è¯´ï¼šä¸€å¹´ä¸‰ç™¾å…­åäº”å¤©ï¼Œæ¯åˆ†æ¯ç§’æˆ‘éƒ½åœ¨è¿™é‡Œç­‰ç€ä½ "},
+	{"wave", "å¯¹è‘—", "æ‹¼å‘½çš„æ‘‡æ‰‹"},
+	{"welcome", "çƒ­çƒˆæ¬¢è¿", "çš„åˆ°æ¥"},
+	{"wink", "å¯¹", "ç¥ç§˜çš„çœ¨çœ¨çœ¼ç›"},
+	{"xixi", "å˜»å˜»åœ°å¯¹", "ç¬‘äº†å‡ å£°"},
+	{"zap", "å¯¹", "ç–¯ç‹‚çš„æ”»å‡»"},
 	{NULL, NULL, NULL}
 };
 
@@ -1516,7 +1516,7 @@ char *party;
 	for (i = 0; party_data[i].verb; i++) {
 		if (!strcmp(cmd, party_data[i].verb)) {
 			if (*party == '\0') {
-				party = "´ó¼Ò";
+				party = "å¤§å®¶";
 			} else {
 				int recunum = fuzzy_chatid_to_indx(unum, party);
 				if (recunum < 0) {
@@ -1526,7 +1526,7 @@ char *party;
 							party);
 					else
 						sprintf(chatbuf,
-							"\033[1;31m¡ò \033[37mÇëÎÊÄÄ¼ä·¿¼ä \033[31m¡ò\033[m");
+							"\033[1;31mâ— \033[37mè¯·é—®å“ªé—´æˆ¿é—´ \033[31mâ—\033[m");
 					send_to_unum(unum, chatbuf);
 					return 0;
 				}
@@ -1548,32 +1548,32 @@ char *party;
 /* -------------------------------------------- */
 
 struct action speak_data[] = {
-	{"ask", "Ñ¯ÎÊ", NULL},
-	{"chant", "¸èËÌ", NULL},
-	{"cheer", "ºÈ²É", NULL},
-	{"chuckle", "ÇáĞ¦", NULL},
-	{"curse", "ÖäÂî", NULL},
-	{"demand", "ÒªÇó", NULL},
-	{"frown", "õ¾Ã¼", NULL},
-	{"groan", "ÉëÒ÷", NULL},
-	{"grumble", "·¢ÀÎÉ§", NULL},
-	{"hum", "à«à«×ÔÓï", NULL},
-	{"moan", "±¯Ì¾", NULL},
-	{"notice", "×¢Òâ", NULL},
-	{"order", "ÃüÁî", NULL},
-	{"ponder", "ÉòË¼", NULL},
-	{"pout", "àÙÖø×ìËµ", NULL},
-	{"pray", "Æíµ»", NULL},
-	{"request", "¿ÒÇó", NULL},
-	{"shout", "´ó½Ğ", NULL},
-	{"sing", "³ª¸è", NULL},
-	{"smile", "Î¢Ğ¦", NULL},
-	{"smirk", "¼ÙĞ¦", NULL},
-	{"swear", "·¢ÊÄ", NULL},
-	{"tease", "³°Ğ¦", NULL},
-	{"whimper", "ÎØÑÊµÄËµ", NULL},
-	{"yawn", "¹şÇ·Á¬Ìì", NULL},
-	{"yell", "´óº°", NULL},
+	{"ask", "è¯¢é—®", NULL},
+	{"chant", "æ­Œé¢‚", NULL},
+	{"cheer", "å–é‡‡", NULL},
+	{"chuckle", "è½»ç¬‘", NULL},
+	{"curse", "å’’éª‚", NULL},
+	{"demand", "è¦æ±‚", NULL},
+	{"frown", "è¹™çœ‰", NULL},
+	{"groan", "å‘»åŸ", NULL},
+	{"grumble", "å‘ç‰¢éªš", NULL},
+	{"hum", "å–ƒå–ƒè‡ªè¯­", NULL},
+	{"moan", "æ‚²å¹", NULL},
+	{"notice", "æ³¨æ„", NULL},
+	{"order", "å‘½ä»¤", NULL},
+	{"ponder", "æ²ˆæ€", NULL},
+	{"pout", "å™˜è‘—å˜´è¯´", NULL},
+	{"pray", "ç¥ˆç¥·", NULL},
+	{"request", "æ³æ±‚", NULL},
+	{"shout", "å¤§å«", NULL},
+	{"sing", "å”±æ­Œ", NULL},
+	{"smile", "å¾®ç¬‘", NULL},
+	{"smirk", "å‡ç¬‘", NULL},
+	{"swear", "å‘èª“", NULL},
+	{"tease", "å˜²ç¬‘", NULL},
+	{"whimper", "å‘œå’½çš„è¯´", NULL},
+	{"yawn", "å“ˆæ¬ è¿å¤©", NULL},
+	{"yell", "å¤§å–Š", NULL},
 	{NULL, NULL, NULL}
 };
 
@@ -1588,7 +1588,7 @@ char *msg;
 	for (i = 0; speak_data[i].verb; i++) {
 		if (!strcmp(cmd, speak_data[i].verb)) {
 			sprintf(chatbuf,
-				"\033[1;36m%s \033[32m%s£º\033[33m %s\033[37;0m",
+				"\033[1;36m%s \033[32m%sï¼š\033[33m %s\033[37;0m",
 				users[unum].chatid, speak_data[i].part1_msg,
 				msg);
 			send_to_room(users[unum].room, chatbuf);
@@ -1603,23 +1603,23 @@ char *msg;
 /* -------------------------------------------- */
 
 struct action condition_data[] = {
-	{":D", "ÀÖµÄºÏ²»Â£×ì", NULL},
-	{"applaud", "Å¾Å¾Å¾Å¾Å¾Å¾Å¾....", NULL},
-	{"blush", "Á³¶¼ºìÁË", NULL},
-	{"cough", "¿ÈÁË¼¸Éù", NULL},
-	{"faint", "ßÛµ±Ò»Éù£¬ÔÎµ¹ÔÚµØÉÏ", NULL},
-	{"happy", "r-o-O-m....ÌıÁËÕæË¬£¡", NULL},
-	{"jump", "¸ßĞËµÄ±Ä±ÄÌøÌø", NULL},
-	{"luck", "ÍÛ£¡¸£ÆøÀ²£¡", NULL},
-	{"puke", "Õæ¶ñĞÄ£¬ÎÒÌıÁË¶¼ÏëÍÂ", NULL},
-	{"shake", "Ò¡ÁËÒ¡Í·", NULL},
-	{"sleep", "Zzzzzzzzzz£¬ÕæÎŞÁÄ£¬¶¼¿ìË¯ÖøÁË", NULL},
-	{"slow", "¿ìÒªÂıËÀÁË¡£ÆøµÃ²»×¡Âî×Ô¼ºµÄ¼ÆËã»ú¡£", NULL},
-	{"so", "¾Í½´×Ó!!", NULL},
-	{"strut", "´óÒ¡´ó°ÚµØ×ß", NULL},
-	{"tongue", "ÍÂÁËÍÂÉàÍ·", NULL},
-	{"think", "ÍáÖøÍ·ÏëÁËÒ»ÏÂ", NULL},
-	{"wawl", "¾ªÌì¶¯µØµÄ¿Ş", NULL},
+	{":D", "ä¹çš„åˆä¸æ‹¢å˜´", NULL},
+	{"applaud", "å•ªå•ªå•ªå•ªå•ªå•ªå•ª....", NULL},
+	{"blush", "è„¸éƒ½çº¢äº†", NULL},
+	{"cough", "å’³äº†å‡ å£°", NULL},
+	{"faint", "å’£å½“ä¸€å£°ï¼Œæ™•å€’åœ¨åœ°ä¸Š", NULL},
+	{"happy", "r-o-O-m....å¬äº†çœŸçˆ½ï¼", NULL},
+	{"jump", "é«˜å…´çš„è¹¦è¹¦è·³è·³", NULL},
+	{"luck", "å“‡ï¼ç¦æ°”å•¦ï¼", NULL},
+	{"puke", "çœŸæ¶å¿ƒï¼Œæˆ‘å¬äº†éƒ½æƒ³å", NULL},
+	{"shake", "æ‘‡äº†æ‘‡å¤´", NULL},
+	{"sleep", "Zzzzzzzzzzï¼ŒçœŸæ— èŠï¼Œéƒ½å¿«ç¡è‘—äº†", NULL},
+	{"slow", "å¿«è¦æ…¢æ­»äº†ã€‚æ°”å¾—ä¸ä½éª‚è‡ªå·±çš„è®¡ç®—æœºã€‚", NULL},
+	{"so", "å°±é…±å­!!", NULL},
+	{"strut", "å¤§æ‘‡å¤§æ‘†åœ°èµ°", NULL},
+	{"tongue", "åäº†åèˆŒå¤´", NULL},
+	{"think", "æ­ªè‘—å¤´æƒ³äº†ä¸€ä¸‹", NULL},
+	{"wawl", "æƒŠå¤©åŠ¨åœ°çš„å“­", NULL},
 	{NULL, NULL, NULL}
 };
 
@@ -1647,9 +1647,9 @@ char *cmd;
 /* -------------------------------------------- */
 
 char *dscrb[] = {
-	"\033[1m¡¾ Verb + Nick£º   ¶¯´Ê + ¶Ô·½Ãû×Ö ¡¿\033[36m   Àı£º//kick piggy\033[m",
-	"\033[1m¡¾ Verb + Message£º¶¯´Ê + ÒªËµµÄ»° ¡¿\033[36m   Àı£º//sing ÌìÌìÌìÀ¶\033[m",
-	"\033[1m¡¾ Verb£º¶¯´Ê ¡¿    ¡ü¡ı£º¾É»°ÖØÌá\033[m", NULL
+	"\033[1mã€ Verb + Nickï¼š   åŠ¨è¯ + å¯¹æ–¹åå­— ã€‘\033[36m   ä¾‹ï¼š//kick piggy\033[m",
+	"\033[1mã€ Verb + Messageï¼šåŠ¨è¯ + è¦è¯´çš„è¯ ã€‘\033[36m   ä¾‹ï¼š//sing å¤©å¤©å¤©è“\033[m",
+	"\033[1mã€ Verbï¼šåŠ¨è¯ ã€‘    â†‘â†“ï¼šæ—§è¯é‡æ\033[m", NULL
 };
 struct action *verbs[] = { party_data, speak_data, condition_data, NULL };
 
@@ -1741,7 +1741,7 @@ int unum;
 			view_action_verb(unum);
 			match = 1;
 		} else if (NOEMOTE(users[unum].room)) {
-			send_to_unum(unum, "±¾ÁÄÌìÊÒ½ûÖ¹¶¯×÷");
+			send_to_unum(unum, "æœ¬èŠå¤©å®¤ç¦æ­¢åŠ¨ä½œ");
 			match = 1;
 		} else if (party_action(unum, cmd + 1, msg) == 0)
 			match = 1;
@@ -1764,7 +1764,7 @@ int unum;
 
 	if (!match) {
 		sprintf(chatbuf,
-			"\033[1;31m ¡ò \033[37m±§Ç¸£¬¿´²»¶®ÄãµÄÒâË¼£º\033[36m/%s \033[31m¡ò\033[m",
+			"\033[1;31m â— \033[37mæŠ±æ­‰ï¼Œçœ‹ä¸æ‡‚ä½ çš„æ„æ€ï¼š\033[36m/%s \033[31mâ—\033[m",
 			cmd);
 		send_to_unum(unum, chatbuf);
 	}

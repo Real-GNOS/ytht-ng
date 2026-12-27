@@ -1,11 +1,11 @@
 /*
-    ¹¦ÄÜ     :  ÁĞ³öÕ¾ÄÚÊ¹ÓÃÕß×ÊÁÏ
-    ×¢ÒâÊÂÏî :  ĞëÒªÄ¿Ç°µÄ bbs.h
+    åŠŸèƒ½     :  åˆ—å‡ºç«™å†…ä½¿ç”¨è€…èµ„æ–™
+    æ³¨æ„äº‹é¡¹ :  é¡»è¦ç›®å‰çš„ bbs.h
 
     Compile  :  gcc -o bfinger bfinger.c modetype.c
 
-    Ê¹ÓÃ·½Ê½ :  bfinger ~bbs/.UTMP.bbs i n f M
-                (ÁĞ³öÊ¹ÓÃÕßµÄ ID,  nick, from host, mode )
+    ä½¿ç”¨æ–¹å¼ :  bfinger ~bbs/.UTMP.bbs i n f M
+                (åˆ—å‡ºä½¿ç”¨è€…çš„ ID,  nick, from host, mode )
 
     Note: you may want to ' ln -s bfinger rfinger ', because
           bfinger is used on BBS hosts   --> gather more precise info
@@ -132,7 +132,7 @@ char *tty;
 	int hh, mm;
 
 	if ((stat(tty, &buf) != 0) || (strstr(tty, "tty") == NULL)) {
-		strcpy(hh_mm_ss, "²»Ïê");
+		strcpy(hh_mm_ss, "ä¸è¯¦");
 		return hh_mm_ss;
 	};
 

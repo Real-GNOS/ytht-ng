@@ -16,7 +16,7 @@ bbsdelmail_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("ÄúÉÐÎ´µÇÂ¼");
+		http_fatal("æ‚¨å°šæœªç™»å½•");
 	changemode(RMAIL);
 
 	spam=atoi(getparm("spam"));
@@ -32,13 +32,13 @@ bbsdelmail_main()
 	
 	if(-2==get_mailsize(currentuser)){
 		errlog("strange user %s",currentuser->userid);
-		http_fatal("ÓÊÏäÄÚ²¿´íÎó! ÇëÁªÏµÏµÍ³Î¬»¤!");
+		http_fatal("é‚®ç®±å†…éƒ¨é”™è¯¯! è¯·è”ç³»ç³»ç»Ÿç»´æŠ¤!");
 	}
 
 	setmailfile(path, currentuser->userid, ".DIR");
 	fd = open(path, O_RDWR);
 	if (fd < 0)
-		http_fatal("´íÎóµÄ²ÎÊý2");
+		http_fatal("é”™è¯¯çš„å‚æ•°2");
 	flock(fd, LOCK_EX);
 	fstat(fd, &st);
 	if (st.st_size % sizeof (struct fileheader) != 0) {
@@ -95,7 +95,7 @@ bbsdelmail_main()
 	free(fhmw);
 	flock(fd, LOCK_UN);
 	close(fd);
-	printf("ÐÅ¼þÒÑÉ¾³ý.<br><a href=bbsmail>·µ»ØËùÓÐÐÅ¼þÁÐ±í</a>\n");
+	printf("ä¿¡ä»¶å·²åˆ é™¤.<br><a href=bbsmail>è¿”å›žæ‰€æœ‰ä¿¡ä»¶åˆ—è¡¨</a>\n");
 	printf("<script>top.f4.location.reload();</script>");
 	http_quit();
 	return 0;

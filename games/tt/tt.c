@@ -71,7 +71,7 @@ tt_check_record(int score)
 			tt_scr[n] = score;
 			strncpy(tt_ip[n], from, 16);
 			tt_ip[n][16] = 0;
-			strcpy(prize[n], "Î´");
+			strcpy(prize[n], "æœª");
 			tt_save_record();
 			return 1;
 		}
@@ -80,7 +80,7 @@ tt_check_record(int score)
 		strcpy(tt_id[19], userid);
 		strncpy(tt_ip[19], from, 16);
 		tt_ip[19][16] = 0;
-		strcpy(prize[19], "Î´");
+		strcpy(prize[19], "æœª");
 		tt_save_record();
 		return 1;
 	}
@@ -94,8 +94,8 @@ main(int argn, char **argv)
 		userid = argv[1];
 		from = argv[2];
 	} else {
-		userid = "ÄäÃû";
-		from = "Î´Öª";
+		userid = "åŒ¿å";
+		from = "æœªçŸ¥";
 	}
 	tt_game();
 	return 0;
@@ -105,30 +105,30 @@ int
 tt_game()
 {
 	char c[30], a, genbuf[60];
-	char chars[] = "£Á£Â£Ã£Ä£Å£Æ£Ç£È£É£Ê£Ë£Ì£Í£Î£Ï£Ğ£Ñ£Ò£Ó£Ô£Õ£Ö£×£Ø£Ù£Ú";
+	char chars[] = "ï¼¡ï¼¢ï¼£ï¼¤ï¼¥ï¼¦ï¼§ï¼¨ï¼©ï¼ªï¼«ï¼¬ï¼­ï¼®ï¼¯ï¼°ï¼±ï¼²ï¼³ï¼´ï¼µï¼¶ï¼·ï¼¸ï¼¹ï¼º";
 	int m, n, t, score, retv;
 	srand(getpid() + time(NULL));
 	//randomize();
 	//modify_user_mode(BBSNET);
 	//report("tt game");
 	tt_load_record();
-        printf("\033[2J\033[44;37m                       -" MY_BBS_NAME " BBS ´ò×Ö¸ßÊÖÅÅĞĞ°ñ-                             \r\n\033[m");
-	printf("\033[41m Ãû´Î       Ãû×Ö        ËÙ¶È(WPM)                 À´×Ô                     ³é½±\033[m\r\n");
+        printf("\033[2J\033[44;37m                       -" MY_BBS_NAME " BBS æ‰“å­—é«˜æ‰‹æ’è¡Œæ¦œ-                             \r\n\033[m");
+	printf("\033[41m åæ¬¡       åå­—        é€Ÿåº¦(WPM)                 æ¥è‡ª                     æŠ½å¥–\033[m\r\n");
 	for (n = 0; n <= 19; n++) {
 		printf("\033[1;37m%3d\033[32m%13s\033[0;37m%14.2f\033[m%29s\033[33m%18s\r\n", n + 1,
 				tt_id[n], tt_scr[n]/10., tt_ip[n], prize[n]);
 	}
 	printf("\033[41m                                                                               \033[m\r\n"); 
 //	printf
-//	    ("[2J±¾Õ¾´ò×Ö¸ßÊÖÅÅĞĞ°ñ\r\n\r\n%4s %12.12s %24.24s %5s(WPMs)\r\n",
-//	     "Ãû´Î", "ÕÊºÅ", "À´Ô´", "ËÙ¶È");
+//	    ("[2Jæœ¬ç«™æ‰“å­—é«˜æ‰‹æ’è¡Œæ¦œ\r\n\r\n%4s %12.12s %24.24s %5s(WPMs)\r\n",
+//	     "åæ¬¡", "å¸å·", "æ¥æº", "é€Ÿåº¦");
 //	for (n = 0; n < 20; n++)
 //		printf("%4d %12.12s %24.24s %5.2f\r\n", n + 1, tt_id[n],
 //		       tt_ip[n], tt_scr[n] / 10.);
 	fflush(stdout);
 	read(0, genbuf, 32);
 	printf
-	    ("[2J[1;32m£Â£Â£Ó[m´ò×ÖÁ·Ï°³ÌĞò. (´óĞ¡Ğ´¾ù¿É, ÊäÈëµÚÒ»×Ö·ûÇ°µÄµÈ´ı²»¼ÆÊ±. [1;32m^C[m or [1;32m^D[m ÍË³ö.)\r\n\r\n\r\n");
+	    ("[2J[1;32mï¼¢ï¼¢ï¼³[mæ‰“å­—ç»ƒä¹ ç¨‹åº. (å¤§å°å†™å‡å¯, è¾“å…¥ç¬¬ä¸€å­—ç¬¦å‰çš„ç­‰å¾…ä¸è®¡æ—¶. [1;32m^C[m or [1;32m^D[m é€€å‡º.)\r\n\r\n\r\n");
 
       start:
 	for (n = 0; n < 30; n++) {
@@ -145,7 +145,7 @@ tt_game()
 			return 0;
 		if (m == 0 && abs(times(0) - t) > 300) {
 			printf
-			    ("\r\n³¬Ê±! Äã±ØĞëÔÚ[1;32m3[mÃëÖÓÒÔÄÚ¿ªÊ¼!\r\n");
+			    ("\r\nè¶…æ—¶! ä½ å¿…é¡»åœ¨[1;32m3[mç§’é’Ÿä»¥å†…å¼€å§‹!\r\n");
 			goto start;
 		}
 		a = genbuf[0];
@@ -164,7 +164,7 @@ tt_game()
 	score = 360000 / (times(0) - t);
 	printf("\r\n\r\nSpeed=%5.2f WPMs\r\n\r\n", score / 10.);
 	if (tt_check_record(score))
-		printf("[1;33m×£ºØ£¡ÄúË¢ĞÂÁË×Ô¼ºµÄ¼ÍÂ¼£¡[m\r\n\r\n");
+		printf("[1;33mç¥è´ºï¼æ‚¨åˆ·æ–°äº†è‡ªå·±çš„çºªå½•ï¼[m\r\n\r\n");
 	fflush(stdout);
 	goto start;
 }

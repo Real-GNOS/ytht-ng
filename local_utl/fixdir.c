@@ -97,12 +97,12 @@ main(int argc, char **argv)
 					fh.accessed |= FH_DIGEST;
 				strrtrim(buf2+8);
 				strsncpy(fh.title, buf2 + 8, sizeof (fh.title));
-				if (strncmp(buf1, "∑¢–≈’æ", 6)
-				    && strncmp(buf1, "ºƒ–≈»À: ", 8)
-				    && strncmp(buf1, "∑¢–≈»À: ", 8))
+				if (strncmp(buf1, "Âèë‰ø°Á´ô", 6)
+				    && strncmp(buf1, "ÂØÑ‰ø°‰∫∫: ", 8)
+				    && strncmp(buf1, "Âèë‰ø°‰∫∫: ", 8))
 					continue;
-				if ((strncmp(buf2, "±Í  Ã‚: ", 8))
-				    && (strncmp(buf2, "±Í°°Ã‚: ", 8)))
+				if ((strncmp(buf2, "Ê†á  È¢ò: ", 8))
+				    && (strncmp(buf2, "Ê†á„ÄÄÈ¢ò: ", 8)))
 					continue;
 				insertfile(fh);
 				fclose(art);

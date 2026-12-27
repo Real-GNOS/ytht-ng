@@ -1,13 +1,13 @@
 #!/usr/local/bin/perl
-# ²ÎÊıËµÃ÷:
+# å‚æ•°è¯´æ˜:
 #       in.bntpd /home/bbs
-# Éè¶¨·½·¨:
-# 1. ½« port number ¼ÓÈë /etc/services ÖĞ.
-#    (ÓĞÉè¶¨ yp Çëµ½ yp server Éè¶¨)
+# è®¾å®šæ–¹æ³•:
+# 1. å°† port number åŠ å…¥ /etc/services ä¸­.
+#    (æœ‰è®¾å®š yp è¯·åˆ° yp server è®¾å®š)
 #    bbsinnd    ????/tcp        # For BBS innd. (????: port number)
-# 2. ½« bbsinnd ¼ÓÈë /etc/inetd.conf ÖĞ.
+# 2. å°† bbsinnd åŠ å…¥ /etc/inetd.conf ä¸­.
 #    bbsinnd  stream tcp nowait  bbs   /usr/etc/tcpd
-#    (ĞøÉÏĞĞ ...)  /home/bbs/innd/in.bntpd /home/bbs
+#    (ç»­ä¸Šè¡Œ ...)  /home/bbs/innd/in.bntpd /home/bbs
 
 select(STDOUT);
 $| = 1;

@@ -8,7 +8,7 @@ bbsnewmail_main()
 	int total = 0, total2 = 0;
 	char dir[80];
 	if (!loginok || isguest)
-		http_fatal("ÄúÉĞÎ´µÇÂ¼, ÇëÏÈµÇÂ¼");
+		http_fatal("æ‚¨å°šæœªç™»å½•, è¯·å…ˆç™»å½•");
 	sprintf(dir, "mail/%c/%s/.DIR", mytoupper(currentuser->userid[0]),
 		currentuser->userid);
 
@@ -19,14 +19,14 @@ bbsnewmail_main()
 	changemode(RMAIL);
 	printf("<body><center>\n");
 	printf
-	    ("%s -- ĞÂÓÊ¼şÁĞ±í [Ê¹ÓÃÕß: %s] [ĞÅÏäÈİÁ¿: %dk, ÒÑÓÃ¿Õ¼ä: %dk]<hr>\n",
+	    ("%s -- æ–°é‚®ä»¶åˆ—è¡¨ [ä½¿ç”¨è€…: %s] [ä¿¡ç®±å®¹é‡: %dk, å·²ç”¨ç©ºé—´: %dk]<hr>\n",
 	     BBSNAME, currentuser->userid, max_mailsize(currentuser), get_mailsize(currentuser));
 	fp = fopen(dir, "r");
 	if (fp == 0)
-		http_fatal("Ä¿Ç°ÄúµÄĞÅÏäÃ»ÓĞÈÎºÎĞÅ¼ş");
+		http_fatal("ç›®å‰æ‚¨çš„ä¿¡ç®±æ²¡æœ‰ä»»ä½•ä¿¡ä»¶");
 	printf("<table border=1>\n");
 	printf
-	    ("<tr><td>ĞòºÅ</td><td>×´Ì¬</td><td>·¢ĞÅÈË</td><td>ÈÕÆÚ</td><td>ĞÅ¼ş±êÌâ</td></tr>\n");
+	    ("<tr><td>åºå·</td><td>çŠ¶æ€</td><td>å‘ä¿¡äºº</td><td>æ—¥æœŸ</td><td>ä¿¡ä»¶æ ‡é¢˜</td></tr>\n");
 	while (1) {
 		if (fread(&x, sizeof (x), 1, fp) <= 0)
 			break;
@@ -39,14 +39,14 @@ bbsnewmail_main()
 		printf("<td><a href=bbsmailcon?file=%s&num=%d>", fh2fname(&x),
 		       total);
 		if (strncmp("Re: ", x.title, 4))
-			printf("¡ï ");
+			printf("â˜… ");
 		hprintf("%42.42s", void1(x.title));
 		printf(" </a></td></tr>\n");
 		total2++;
 	}
 	fclose(fp);
 	printf("</table><hr>\n");
-	printf("ÄúµÄĞÅÏä¹²ÓĞ%d·âĞÅ¼ş, ÆäÖĞĞÂĞÅ%d·â.", total, total2);
+	printf("æ‚¨çš„ä¿¡ç®±å…±æœ‰%då°ä¿¡ä»¶, å…¶ä¸­æ–°ä¿¡%då°.", total, total2);
 	printf("</center></body>");
 	http_quit();
 	return 0;

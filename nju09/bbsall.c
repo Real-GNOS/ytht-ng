@@ -37,10 +37,10 @@ bbsall_main()
 		break;
 	}
 	printf("<body><center>\n");
-	printf("%s -- È«²¿ÌÖÂÛÇø [ÌÖÂÛÇøÊı: %d]<hr>", BBSNAME, total);
+	printf("%s -- å…¨éƒ¨è®¨è®ºåŒº [è®¨è®ºåŒºæ•°: %d]<hr>", BBSNAME, total);
 	printf("<table>\n");
 	printf
-	    ("<tr><td>ĞòºÅ</td><td><a href=bbsall?sortmode=1>ÌÖÂÛÇøÃû³Æ</a></td><td>V</td><td><nobr>&nbsp;Àà±ğ&nbsp;</nobr></td><td>ÖĞÎÄÃèÊö</td><td>°æÖ÷</td><td><a href=bbsall?sortmode=2>ÈËÆø</td><td><a href=bbsall?sortmode=3>ÔÚÏß</td></tr>\n");
+	    ("<tr><td>åºå·</td><td><a href=bbsall?sortmode=1>è®¨è®ºåŒºåç§°</a></td><td>V</td><td><nobr>&nbsp;ç±»åˆ«&nbsp;</nobr></td><td>ä¸­æ–‡æè¿°</td><td>ç‰ˆä¸»</td><td><a href=bbsall?sortmode=2>äººæ°”</td><td><a href=bbsall?sortmode=3>åœ¨çº¿</td></tr>\n");
 	for (i = 0; i < total; i++) {
 		printf("<tr><td>%d</td>", i + 1);
 		printf("<td><a href=bbshome?B=%d>%s</a></td>",
@@ -54,7 +54,7 @@ bbsall_main()
 		       getbnumx(data[i]), data[i]->header.title);
 		bm2str(bmbuf, &(data[i]->header));
 		if (strlen(bmbuf) == 0)
-			printf("<td>³ÏÕ÷°æÖ÷ÖĞ</td>");
+			printf("<td>è¯šå¾ç‰ˆä¸»ä¸­</td>");
 		else
 			printf("<td>%s</td>", userid_str(bmbuf));
 		printf("<td>%d</td>", data[i]->score);

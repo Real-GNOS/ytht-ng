@@ -89,10 +89,10 @@ struct BCACHE {
 
 struct UCACHEHASH {
 	int hash_head[UCACHE_HASHSIZE + 1];
-	//next¹² MAXUSERS + 1 ¸öÔªËØ
-	//ÆäÖĞ next[0] ²¢Î´ÓÃÓÚ hash ±íÖĞ
-	//È¡³öÀ´¼ÇÂ¼Ä¿Ç°¿ÕÓÃ»§Êı
-	//MAXUSERS - next[0] ¼´Îªµ±Ç°×¢²áÓÃ»§Êı
+	//nextå…± MAXUSERS + 1 ä¸ªå…ƒç´ 
+	//å…¶ä¸­ next[0] å¹¶æœªç”¨äº hash è¡¨ä¸­
+	//å–å‡ºæ¥è®°å½•ç›®å‰ç©ºç”¨æˆ·æ•°
+	//MAXUSERS - next[0] å³ä¸ºå½“å‰æ³¨å†Œç”¨æˆ·æ•°
 	int next[MAXUSERS + 1];
 	struct ucache_hashtable hashtable;
 	time_t uptime;
@@ -103,7 +103,7 @@ struct UCACHEHASH {
 };
 
 struct UINDEX {
-	unsigned short user[MAXUSERS][6];	//²»Çå³şwwwÅĞ¶Ï¶àµÇÂ¼µÄ»úÖÆÊÇ·ñÊ¹ÉÏÏŞ³¬³ötelnetÖĞµÄ5, Éè³É6
+	unsigned short user[MAXUSERS][6];	//ä¸æ¸…æ¥šwwwåˆ¤æ–­å¤šç™»å½•çš„æœºåˆ¶æ˜¯å¦ä½¿ä¸Šé™è¶…å‡ºtelnetä¸­çš„5, è®¾æˆ6
 	int nouse[10];
 };
 

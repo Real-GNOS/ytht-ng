@@ -51,9 +51,9 @@ searchauthor(char *path)
 	if (retv < 30)
 		return NULL;
 	buf[retv] = 0;
-	if (strncmp(buf, "·¢ÐÅÈË: ", 8))
+	if (strncmp(buf, "å‘ä¿¡äºº: ", 8))
 		return NULL;
-	if (1 != sscanf(buf, "·¢ÐÅÈË: %s", author))
+	if (1 != sscanf(buf, "å‘ä¿¡äºº: %s", author))
 		return NULL;
 	author[20] = 0;
 	if (strchr(author, '.') || strchr(author, '@'))

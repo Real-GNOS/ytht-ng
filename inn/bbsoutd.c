@@ -8,7 +8,7 @@
 #define PORT	10111
 char fromhost[80];
 
-/* ×ª³öµÄ°æÃæ */
+/* è½¬å‡ºçš„ç‰ˆé¢ */
 
 char *oboards[] = {
 	//"BBSDev",
@@ -44,7 +44,7 @@ char *eboards[] = {
 	NULL
 };
 
-/* ÔÊĞí·ÃÎÊµÄµØÖ·, '*' ´ú±íËùÓĞµØÖ· */
+/* å…è®¸è®¿é—®çš„åœ°å€, '*' ä»£è¡¨æ‰€æœ‰åœ°å€ */
 
 char *allow_hosts[] = {
 	"64.55.183.11",		//mitbbs.com 2
@@ -59,7 +59,7 @@ char *allow_extra_hosts[] = {
 	NULL
 };
 
-/* ·â½ûµÄµØÖ·, Ôİ²»Ö§³ÖÍ¨Åä·û, ÇëÓÃÊı×ÖIPµØÖ· */
+/* å°ç¦çš„åœ°å€, æš‚ä¸æ”¯æŒé€šé…ç¬¦, è¯·ç”¨æ•°å­—IPåœ°å€ */
 
 char *deny_hosts[] = {
 	"12.34.56.78",
@@ -205,7 +205,7 @@ do_send(char *rhost)
 		return printf("bad boardname\n");
 
 	if (dt > 86400 * 7)
-		dt = 86400 * 7;	//²»×ª¹ıÆÚÎÄÕÂ¡£
+		dt = 86400 * 7;	//ä¸è½¬è¿‡æœŸæ–‡ç« ã€‚
 	last = time(0) - dt;
 	sprintf(dir, "boards/%s/.DIR", oboard);
 	fp = fopen(dir, "r");
@@ -219,7 +219,7 @@ do_send(char *rhost)
 		if (t <= last || (!(x.accessed & FH_INND) && !showextra))
 			continue;
 		if (strstr(x.owner, "."))
-			continue;	//·ÇÕ¾ÄÚĞÅ¼ş£¬²»×ª¡£
+			continue;	//éç«™å†…ä¿¡ä»¶ï¼Œä¸è½¬ã€‚
 		printf("%s\n", x.title);
 		printf("%s.bbs@%s\n", fh2owner(&x), MY_BBS_DOMAIN);
 		if (showextra) {
@@ -236,8 +236,8 @@ do_send(char *rhost)
 				fclose(fp2);
 				break;
 			}
-			if (lines == 0 && !strncmp(buf, "·¢ĞÅÈË", 6))
-				sprintf(buf, "·¢ĞÅÈË: %s.bbs@%s, Ô­ĞÅÇø: %s\n",
+			if (lines == 0 && !strncmp(buf, "å‘ä¿¡äºº", 6))
+				sprintf(buf, "å‘ä¿¡äºº: %s.bbs@%s, åŸä¿¡åŒº: %s\n",
 					fh2owner(&x), MY_BBS_DOMAIN, oboard);
 			lines++;
 			if (NULL !=

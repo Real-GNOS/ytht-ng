@@ -43,7 +43,7 @@ static const struct sectree sectree_16;
 /*------ sectree -------*/
 const struct sectree sectree = {
 	parent: NULL,
-	title: "ÕæË®ÎŞÏã BBS",
+	title: "ä¸€å¡Œç³Šæ¶‚ BBS",
 	basestr: "",
 	seccodes: "0123456789TYXHLSC",
 	introstr: "69742XYS|5T38HL10",
@@ -72,11 +72,11 @@ const struct sectree sectree = {
 /*------ sectree_0 -------*/
 static const struct sectree sectree_0 = {
 	parent: &sectree,
-	title: "BBS ÏµÍ³",
+	title: "BBS ç³»ç»Ÿ",
 	basestr: "0",
 	seccodes: "QZX",
 	introstr: "Q|BZX",
-	des: "[±¾Õ¾]",
+	des: "[æœ¬ç«™]",
 	nsubsec: 3,
 	subsec: {
 		&sectree_0_0,
@@ -87,7 +87,7 @@ static const struct sectree sectree_0 = {
 /*------ sectree_0_0 -------*/
 static const struct sectree sectree_0_0 = {
 	parent: &sectree_0,
-	title: "ÇøÎñ¹ÜÀí",
+	title: "åŒºåŠ¡ç®¡ç†",
 	basestr: "0Q",
 	seccodes: "",
 	introstr: "",
@@ -99,7 +99,7 @@ static const struct sectree sectree_0_0 = {
 /*------ sectree_0_1 -------*/
 static const struct sectree sectree_0_1 = {
 	parent: &sectree_0,
-	title: "×ªĞÅ×é¹ÜÀí",
+	title: "è½¬ä¿¡ç»„ç®¡ç†",
 	basestr: "0Z",
 	seccodes: "",
 	introstr: "",
@@ -111,7 +111,7 @@ static const struct sectree sectree_0_1 = {
 /*------ sectree_0_2 -------*/
 static const struct sectree sectree_0_2 = {
 	parent: &sectree_0,
-	title: "ÏµÍ³",
+	title: "ç³»ç»Ÿ",
 	basestr: "0X",
 	seccodes: "",
 	introstr: "",
@@ -123,11 +123,11 @@ static const struct sectree sectree_0_2 = {
 /*------ sectree_1 -------*/
 static const struct sectree sectree_1 = {
 	parent: &sectree,
-	title: "±±¾©´óÑ§",
+	title: "åŒ—äº¬å¤§å­¦",
 	basestr: "1",
 	seccodes: "LWYST",
 	introstr: "LW|YST",
-	des: "[Ğ£Ô°]",
+	des: "[æ ¡å›­]",
 	nsubsec: 5,
 	subsec: {
 		&sectree_1_0,
@@ -140,7 +140,7 @@ static const struct sectree sectree_1 = {
 /*------ sectree_1_0 -------*/
 static const struct sectree sectree_1_0 = {
 	parent: &sectree_1,
-	title: "Àí¹¤ºÍ×ÛºÏÔºÏµ",
+	title: "ç†å·¥å’Œç»¼åˆé™¢ç³»",
 	basestr: "1L",
 	seccodes: "",
 	introstr: "",
@@ -152,7 +152,7 @@ static const struct sectree sectree_1_0 = {
 /*------ sectree_1_1 -------*/
 static const struct sectree sectree_1_1 = {
 	parent: &sectree_1,
-	title: "ÈËÎÄÉç»áÔºÏµ",
+	title: "äººæ–‡ç¤¾ä¼šé™¢ç³»",
 	basestr: "1W",
 	seccodes: "",
 	introstr: "",
@@ -164,7 +164,7 @@ static const struct sectree sectree_1_1 = {
 /*------ sectree_1_2 -------*/
 static const struct sectree sectree_1_2 = {
 	parent: &sectree_1,
-	title: "Ò½Ñ§²¿",
+	title: "åŒ»å­¦éƒ¨",
 	basestr: "1Y",
 	seccodes: "",
 	introstr: "",
@@ -176,7 +176,7 @@ static const struct sectree sectree_1_2 = {
 /*------ sectree_1_3 -------*/
 static const struct sectree sectree_1_3 = {
 	parent: &sectree_1,
-	title: "ÉçÍÅºÍÉú»î",
+	title: "ç¤¾å›¢å’Œç”Ÿæ´»",
 	basestr: "1S",
 	seccodes: "",
 	introstr: "",
@@ -188,7 +188,7 @@ static const struct sectree sectree_1_3 = {
 /*------ sectree_1_4 -------*/
 static const struct sectree sectree_1_4 = {
 	parent: &sectree_1,
-	title: "±±´óÍ¬Ñ§Â¼",
+	title: "åŒ—å¤§åŒå­¦å½•",
 	basestr: "1T",
 	seccodes: "",
 	introstr: "",
@@ -200,11 +200,11 @@ static const struct sectree sectree_1_4 = {
 /*------ sectree_2 -------*/
 static const struct sectree sectree_2 = {
 	parent: &sectree,
-	title: "µçÄÔ¼¼Êõ",
+	title: "ç”µè„‘æŠ€æœ¯",
 	basestr: "2",
 	seccodes: "",
 	introstr: "",
-	des: "[µçÄÔ][ÏµÍ³]",
+	des: "[ç”µè„‘][ç³»ç»Ÿ]",
 	nsubsec: 0,
 	subsec: {
 	}
@@ -212,11 +212,11 @@ static const struct sectree sectree_2 = {
 /*------ sectree_3 -------*/
 static const struct sectree sectree_3 = {
 	parent: &sectree,
-	title: "Ñ§Êõ¿ÆÑ§",
+	title: "å­¦æœ¯ç§‘å­¦",
 	basestr: "3",
 	seccodes: "",
 	introstr: "",
-	des: "[Ñ§Êõ]",
+	des: "[å­¦æœ¯]",
 	nsubsec: 0,
 	subsec: {
 	}
@@ -224,11 +224,11 @@ static const struct sectree sectree_3 = {
 /*------ sectree_4 -------*/
 static const struct sectree sectree_4 = {
 	parent: &sectree,
-	title: "ÎÄ»¯ÈËÎÄ",
+	title: "æ–‡åŒ–äººæ–‡",
 	basestr: "4",
 	seccodes: "",
 	introstr: "",
-	des: "[ÒÕÊõ][ÎÄ»¯][ÈËÎÄ]",
+	des: "[è‰ºæœ¯][æ–‡åŒ–][äººæ–‡]",
 	nsubsec: 0,
 	subsec: {
 	}
@@ -236,11 +236,11 @@ static const struct sectree sectree_4 = {
 /*------ sectree_5 -------*/
 static const struct sectree sectree_5 = {
 	parent: &sectree,
-	title: "Èı ½Ç µØ",
+	title: "ä¸‰ è§’ åœ°",
 	basestr: "5",
 	seccodes: "",
 	introstr: "",
-	des: "[ĞÂÎÅ][Éç»á]",
+	des: "[æ–°é—»][ç¤¾ä¼š]",
 	nsubsec: 0,
 	subsec: {
 	}
@@ -248,11 +248,11 @@ static const struct sectree sectree_5 = {
 /*------ sectree_6 -------*/
 static const struct sectree sectree_6 = {
 	parent: &sectree,
-	title: "ĞİÏĞÓéÀÖ",
+	title: "ä¼‘é—²å¨±ä¹",
 	basestr: "6",
 	seccodes: "",
 	introstr: "",
-	des: "[ĞİÏĞ][ÓéÀÖ]",
+	des: "[ä¼‘é—²][å¨±ä¹]",
 	nsubsec: 0,
 	subsec: {
 	}
@@ -260,11 +260,11 @@ static const struct sectree sectree_6 = {
 /*------ sectree_7 -------*/
 static const struct sectree sectree_7 = {
 	parent: &sectree,
-	title: "ÖªĞÔ¸ĞĞÔ",
+	title: "çŸ¥æ€§æ„Ÿæ€§",
 	basestr: "7",
 	seccodes: "",
 	introstr: "",
-	des: "[ÏĞÁÄ][¸ĞĞÔ]",
+	des: "[é—²èŠ][æ„Ÿæ€§]",
 	nsubsec: 0,
 	subsec: {
 	}
@@ -272,11 +272,11 @@ static const struct sectree sectree_7 = {
 /*------ sectree_8 -------*/
 static const struct sectree sectree_8 = {
 	parent: &sectree,
-	title: "ĞÖµÜÔºĞ£",
+	title: "å…„å¼Ÿé™¢æ ¡",
 	basestr: "8",
 	seccodes: "",
 	introstr: "",
-	des: "[ÔºĞ£]",
+	des: "[é™¢æ ¡]",
 	nsubsec: 0,
 	subsec: {
 	}
@@ -284,11 +284,11 @@ static const struct sectree sectree_8 = {
 /*------ sectree_9 -------*/
 static const struct sectree sectree_9 = {
 	parent: &sectree,
-	title: "µÚ¾ÅÒÕÊõ",
+	title: "ç¬¬ä¹è‰ºæœ¯",
 	basestr: "9",
 	seccodes: "DWSZTQ",
 	introstr: "DWST|ZQ",
-	des: "[ÓÎÏ·]",
+	des: "[æ¸¸æˆ]",
 	nsubsec: 6,
 	subsec: {
 		&sectree_9_0,
@@ -302,7 +302,7 @@ static const struct sectree sectree_9 = {
 /*------ sectree_9_0 -------*/
 static const struct sectree sectree_9_0 = {
 	parent: &sectree_9,
-	title: "Diablo×¨Çø",
+	title: "Diabloä¸“åŒº",
 	basestr: "9D",
 	seccodes: "",
 	introstr: "",
@@ -314,7 +314,7 @@ static const struct sectree sectree_9_0 = {
 /*------ sectree_9_1 -------*/
 static const struct sectree sectree_9_1 = {
 	parent: &sectree_9,
-	title: "ÍøÂçÓÎÏ·",
+	title: "ç½‘ç»œæ¸¸æˆ",
 	basestr: "9W",
 	seccodes: "",
 	introstr: "",
@@ -326,7 +326,7 @@ static const struct sectree sectree_9_1 = {
 /*------ sectree_9_2 -------*/
 static const struct sectree sectree_9_2 = {
 	parent: &sectree_9,
-	title: "Éä»÷ÀàÓÎÏ·",
+	title: "å°„å‡»ç±»æ¸¸æˆ",
 	basestr: "9S",
 	seccodes: "",
 	introstr: "",
@@ -338,7 +338,7 @@ static const struct sectree sectree_9_2 = {
 /*------ sectree_9_3 -------*/
 static const struct sectree sectree_9_3 = {
 	parent: &sectree_9,
-	title: "Õ½ÂÔÓÎÏ·",
+	title: "æˆ˜ç•¥æ¸¸æˆ",
 	basestr: "9Z",
 	seccodes: "",
 	introstr: "",
@@ -350,7 +350,7 @@ static const struct sectree sectree_9_3 = {
 /*------ sectree_9_4 -------*/
 static const struct sectree sectree_9_4 = {
 	parent: &sectree_9,
-	title: "ÌåÓı¾º¼¼ÓÎÏ·",
+	title: "ä½“è‚²ç«æŠ€æ¸¸æˆ",
 	basestr: "9T",
 	seccodes: "",
 	introstr: "",
@@ -362,7 +362,7 @@ static const struct sectree sectree_9_4 = {
 /*------ sectree_9_5 -------*/
 static const struct sectree sectree_9_5 = {
 	parent: &sectree_9,
-	title: "ÆäËû",
+	title: "å…¶ä»–",
 	basestr: "9Q",
 	seccodes: "",
 	introstr: "",
@@ -374,11 +374,11 @@ static const struct sectree sectree_9_5 = {
 /*------ sectree_10 -------*/
 static const struct sectree sectree_10 = {
 	parent: &sectree,
-	title: "ºıÍ¿ÌØÇø",
+	title: "ç³Šæ¶‚ç‰¹åŒº",
 	basestr: "T",
 	seccodes: "",
 	introstr: "",
-	des: "[ÌØÇø]",
+	des: "[ç‰¹åŒº]",
 	nsubsec: 0,
 	subsec: {
 	}
@@ -386,11 +386,11 @@ static const struct sectree sectree_10 = {
 /*------ sectree_11 -------*/
 static const struct sectree sectree_11 = {
 	parent: &sectree,
-	title: "Ô­´´Á¬ÔØ",
+	title: "åŸåˆ›è¿è½½",
 	basestr: "Y",
 	seccodes: "WHSGQL",
 	introstr: "HGS|WQL",
-	des: "[Ô­´´]",
+	des: "[åŸåˆ›]",
 	nsubsec: 6,
 	subsec: {
 		&sectree_11_0,
@@ -404,7 +404,7 @@ static const struct sectree sectree_11 = {
 /*------ sectree_11_0 -------*/
 static const struct sectree sectree_11_0 = {
 	parent: &sectree_11,
-	title: "ÎäÏÀ¡¤¾üÊÂ¡¤ÀúÊ·Ğ¡Ëµ",
+	title: "æ­¦ä¾ Â·å†›äº‹Â·å†å²å°è¯´",
 	basestr: "YW",
 	seccodes: "",
 	introstr: "",
@@ -416,7 +416,7 @@ static const struct sectree sectree_11_0 = {
 /*------ sectree_11_1 -------*/
 static const struct sectree sectree_11_1 = {
 	parent: &sectree_11,
-	title: "Ğş»Ã¡¤¿Æ»Ã¡¤¿Ö²ÀĞ¡Ëµ",
+	title: "ç„å¹»Â·ç§‘å¹»Â·ææ€–å°è¯´",
 	basestr: "YH",
 	seccodes: "",
 	introstr: "",
@@ -428,7 +428,7 @@ static const struct sectree sectree_11_1 = {
 /*------ sectree_11_2 -------*/
 static const struct sectree sectree_11_2 = {
 	parent: &sectree_11,
-	title: "Éç»á¡¤¾­¼Ã¡¤Ê±ÕşÏµÁĞ",
+	title: "ç¤¾ä¼šÂ·ç»æµÂ·æ—¶æ”¿ç³»åˆ—",
 	basestr: "YS",
 	seccodes: "",
 	introstr: "",
@@ -440,7 +440,7 @@ static const struct sectree sectree_11_2 = {
 /*------ sectree_11_3 -------*/
 static const struct sectree sectree_11_3 = {
 	parent: &sectree_11,
-	title: "Ê«¸è¡¤ÒôÀÖ¡¤É¢ÎÄ¼¯½õ",
+	title: "è¯—æ­ŒÂ·éŸ³ä¹Â·æ•£æ–‡é›†é”¦",
 	basestr: "YG",
 	seccodes: "",
 	introstr: "",
@@ -452,7 +452,7 @@ static const struct sectree sectree_11_3 = {
 /*------ sectree_11_4 -------*/
 static const struct sectree sectree_11_4 = {
 	parent: &sectree_11,
-	title: "Éú»î¡¤°®Çé¡¤¼ÍÊµ¹ÊÊÂ",
+	title: "ç”Ÿæ´»Â·çˆ±æƒ…Â·çºªå®æ•…äº‹",
 	basestr: "YQ",
 	seccodes: "",
 	introstr: "",
@@ -464,7 +464,7 @@ static const struct sectree sectree_11_4 = {
 /*------ sectree_11_5 -------*/
 static const struct sectree sectree_11_5 = {
 	parent: &sectree_11,
-	title: "Ô­´´×÷Æ·Ó³ÉäÇø",
+	title: "åŸåˆ›ä½œå“æ˜ å°„åŒº",
 	basestr: "YL",
 	seccodes: "",
 	introstr: "",
@@ -476,11 +476,11 @@ static const struct sectree sectree_11_5 = {
 /*------ sectree_12 -------*/
 static const struct sectree sectree_12 = {
 	parent: &sectree,
-	title: "ĞÅÏ¢ÉÌÇé",
+	title: "ä¿¡æ¯å•†æƒ…",
 	basestr: "X",
 	seccodes: "",
 	introstr: "",
-	des: "[ĞÅÏ¢][ÉÌÇé]",
+	des: "[ä¿¡æ¯][å•†æƒ…]",
 	nsubsec: 0,
 	subsec: {
 	}
@@ -488,11 +488,11 @@ static const struct sectree sectree_12 = {
 /*------ sectree_13 -------*/
 static const struct sectree sectree_13 = {
 	parent: &sectree,
-	title: "ÏçÇéÁªÒê",
+	title: "ä¹¡æƒ…è”è°Š",
 	basestr: "H",
 	seccodes: "",
 	introstr: "",
-	des: "[ÉçÍÅ][ÈºÌå]",
+	des: "[ç¤¾å›¢][ç¾¤ä½“]",
 	nsubsec: 0,
 	subsec: {
 	}
@@ -500,11 +500,11 @@ static const struct sectree sectree_13 = {
 /*------ sectree_14 -------*/
 static const struct sectree sectree_14 = {
 	parent: &sectree,
-	title: "Í¬ Ñ§ Â¼",
+	title: "åŒ å­¦ å½•",
 	basestr: "L",
 	seccodes: "",
 	introstr: "",
-	des: "[Í¬Ñ§Â¼]",
+	des: "[åŒå­¦å½•]",
 	nsubsec: 0,
 	subsec: {
 	}
@@ -512,11 +512,11 @@ static const struct sectree sectree_14 = {
 /*------ sectree_15 -------*/
 static const struct sectree sectree_15 = {
 	parent: &sectree,
-	title: "ÌåÓıÔË¶¯",
+	title: "ä½“è‚²è¿åŠ¨",
 	basestr: "S",
 	seccodes: "FZ",
 	introstr: "FZ",
-	des: "[ÌåÓı][ÔË¶¯]",
+	des: "[ä½“è‚²][è¿åŠ¨]",
 	nsubsec: 2,
 	subsec: {
 		&sectree_15_0,
@@ -526,7 +526,7 @@ static const struct sectree sectree_15 = {
 /*------ sectree_15_0 -------*/
 static const struct sectree sectree_15_0 = {
 	parent: &sectree_15,
-	title: "×ãÇò",
+	title: "è¶³çƒ",
 	basestr: "SF",
 	seccodes: "",
 	introstr: "",
@@ -538,7 +538,7 @@ static const struct sectree sectree_15_0 = {
 /*------ sectree_15_1 -------*/
 static const struct sectree sectree_15_1 = {
 	parent: &sectree_15,
-	title: "×ÛºÏÌåÓı",
+	title: "ç»¼åˆä½“è‚²",
 	basestr: "SZ",
 	seccodes: "",
 	introstr: "",
@@ -550,11 +550,11 @@ static const struct sectree sectree_15_1 = {
 /*------ sectree_16 -------*/
 static const struct sectree sectree_16 = {
 	parent: &sectree,
-	title: "¾ã ÀÖ ²¿",
+	title: "ä¿± ä¹ éƒ¨",
 	basestr: "C",
 	seccodes: "",
 	introstr: "",
-	des: "[¾ãÀÖ²¿]",
+	des: "[ä¿±ä¹éƒ¨]",
 	nsubsec: 0,
 	subsec: {
 	}

@@ -314,7 +314,7 @@ char *dest;
 	   rmt_sin->sin_family);
 	   if (hp)
 	   strcat(dest, hp->h_name);
-	   else *///ËÆºõÓĞ°²È«ÎÊÌâ, removed by ylsdd
+	   else *///ä¼¼ä¹æœ‰å®‰å…¨é—®é¢˜, removed by ylsdd
 	strcat(dest, (char *) inet_ntoa(rmt_sin->sin_addr));
 
 }

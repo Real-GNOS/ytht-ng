@@ -15,14 +15,14 @@ bbstcon_main()
 	thread = atoi(getparm("th"));
 	printf("</head><body><div class=swidth>\n");
 	if ((x1 = getboard(board)) == NULL)
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	start = atoi(getparm("start"));
 	brc_initial(currentuser->userid, board);
 	sprintf(dir, "boards/%s/.DIR", board);
 	MMAP_TRY {
 		if (mmapfile(dir, &mf) == -1) {
 			MMAP_UNTRY;
-			http_fatal("Ä¿Â¼´íÎó");
+			http_fatal("ç›®å½•é”™è¯¯");
 		}
 		total = mf.size / sizeof (struct fileheader);
 		if (start <= 0 || start > total) {
@@ -34,9 +34,9 @@ bbstcon_main()
 		} else {
 			start--;
 		}
-		printWhere(x1, "Ö÷ÌâÎÄÕÂÔÄ¶Á");
+		printWhere(x1, "ä¸»é¢˜æ–‡ç« é˜…è¯»");
 		printf("<div class=hright>"
-		       "<a href=tfind?B=%d&th=%d>Í¬Ö÷ÌâË÷Òı</a> <a href=doc?B=%d&S=%d>»ØÎÄÕÂÁĞ±í</a>"
+		       "<a href=tfind?B=%d&th=%d>åŒä¸»é¢˜ç´¢å¼•</a> <a href=doc?B=%d&S=%d>å›æ–‡ç« åˆ—è¡¨</a>"
 		       "</div><br>", getbnumx(x1), thread, getbnumx(x1), start);
 		for (num = start, count = 0; num < total; num++) {
 			x = (struct fileheader *) (mf.ptr +
@@ -47,7 +47,7 @@ bbstcon_main()
 			}
 			if (!found) {
 				printf
-				    ("<div class=title>»°Ìâ£º%s</div><div class=wline3></div>",
+				    ("<div class=title>è¯é¢˜ï¼š%s</div><div class=wline3></div>",
 				     void1(titlestr(x->title)));
 				found = 1;
 				firstnum = num - 1;
@@ -61,10 +61,10 @@ bbstcon_main()
 	}
 	MMAP_END mmapfile(NULL, &mf);
 	if (found == 0)
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	printf("<div class=line></div>");
-	printf("[<a href='javascript:history.go(-1)'>·µ»ØÉÏÒ»Ò³</a>]");
-	printf("[<a href=bbsdoc?B=%d&start=%d>±¾ÌÖÂÛÇø</a>]", getbnumx(x1),
+	printf("[<a href='javascript:history.go(-1)'>è¿”å›ä¸Šä¸€é¡µ</a>]");
+	printf("[<a href=bbsdoc?B=%d&start=%d>æœ¬è®¨è®ºåŒº</a>]", getbnumx(x1),
 	       firstnum - 4);
 	processMath();
 	printf("</center></div></body>\n");
@@ -135,7 +135,7 @@ show_file(struct boardmem *brd, struct fileheader *x, int num, int floor)
 	printmypicbox(fh2owner(x));
 	if (bytenum(x->sizebyte) > 40) {
 		printf
-		    ("<div class=hright>[<a href='pst?B=%d&F=%s&num=%d'>»Ø¸´±¾ÎÄ</a>]</div>",
+		    ("<div class=hright>[<a href='pst?B=%d&F=%s&num=%d'>å›å¤æœ¬æ–‡</a>]</div>",
 		     getbnumx(brd), fh2fname(x), num + 1);
 	}
 	if (stripHeadTail)
@@ -145,19 +145,19 @@ show_file(struct boardmem *brd, struct fileheader *x, int num, int floor)
 	printf("<div class=scontent1>");
 	if (floor > 0) {
 		if (floor == 1)
-			printf("<font color=red>Â¥Ö÷</font> ");
+			printf("<font color=red>æ¥¼ä¸»</font> ");
 		else
-			printf("µÚ<font color=red>%d</font>Â¥ ", floor);
+			printf("ç¬¬<font color=red>%d</font>æ¥¼ ", floor);
 	}
-	printf("<b>%s</b><span> ·¢±íÓÚ ",
+	printf("<b>%s</b><span> å‘è¡¨äº ",
 	       userid_str(fh2owner(x)));
 	printf("<script>pNumDate(%d)</script> ", x->filetime);
-	//printf("[<a href='pstmail?B=%d&F=%s&num=%d'>»ØĞÅ¸ø×÷Õß</a>]",
+	//printf("[<a href='pstmail?B=%d&F=%s&num=%d'>å›ä¿¡ç»™ä½œè€…</a>]",
 	//       getbnumx(brd), fh2fname(x), num);
 #ifdef ENABLE_MYSQL
 	if (bytenum(x->sizebyte) > 40) {
-		printf("[ĞÇ¼¶: %d ", x->staravg50 / 50);
-		printf("ÆÀ¼ÛÈËÊı: %d]", x->hasvoted);
+		printf("[æ˜Ÿçº§: %d ", x->staravg50 / 50);
+		printf("è¯„ä»·äººæ•°: %d]", x->hasvoted);
 	}
 #endif
 	printf("</span></div>");
@@ -165,9 +165,9 @@ show_file(struct boardmem *brd, struct fileheader *x, int num, int floor)
 	//printf("<div class=content0 style='padding-top:5px'>");
 	fshow_file(stdout, brd->header.filename, x);
 	printf("<div class=scontent1 style='text-align:right'>");
-	printf("[<a href=con?B=%d&F=%s&N=%d&T=%d>±¾ÆªÈ«ÎÄ</a>]",
+	printf("[<a href=con?B=%d&F=%s&N=%d&T=%d>æœ¬ç¯‡å…¨æ–‡</a>]",
 	       getbnumx(brd), fh2fname(x), num + 1, feditmark(x));
-	printf("[<a href='pst?B=%d&F=%s&num=%d'>»Ø¸´±¾ÎÄ</a>]",
+	printf("[<a href='pst?B=%d&F=%s&num=%d'>å›å¤æœ¬æ–‡</a>]",
 	       getbnumx(brd), fh2fname(x), num + 1);
 #ifdef ENABLE_MYSQL
 	if (loginok && now_t - x->filetime <= 3 * 86400

@@ -22,12 +22,12 @@ static int
 do1984title()
 {
 
-	showtitle("Éó²éÎÄÕÂ", MY_BBS_NAME);
+	showtitle("å®¡æŸ¥æ–‡ç« ", MY_BBS_NAME);
 	prints
-	    ("Àë¿ª[\033[1;32m¡û\033[m,\033[1;32me\033[m]  Ñ¡Ôñ[\033[1;32m¡ü\033[m,\033[1;32m¡ı\033[m]  ÔÄ¶Á"
-	     "[\033[1;32m¡ú\033[m,\033[1;32mRtn\033[m] ÇóÖú[\033[1;32mh\033[m]\033[m\n");
-	prints("\033[1;44m±àºÅ   %-12s %6s  %-50s\033[m\n", "¿¯µÇÕß", "ÈÕÆÚ",
-	       "±êÌâ");
+	    ("ç¦»å¼€[\033[1;32mâ†\033[m,\033[1;32me\033[m]  é€‰æ‹©[\033[1;32mâ†‘\033[m,\033[1;32mâ†“\033[m]  é˜…è¯»"
+	     "[\033[1;32mâ†’\033[m,\033[1;32mRtn\033[m] æ±‚åŠ©[\033[1;32mh\033[m]\033[m\n");
+	prints("\033[1;44mç¼–å·   %-12s %6s  %-50s\033[m\n", "åˆŠç™»è€…", "æ—¥æœŸ",
+	       "æ ‡é¢˜");
 	clrtobot();
 	return 0;
 }
@@ -69,14 +69,14 @@ char buf[512];
 		sprintf(buf,
 			" %s%3d\033[m %c %-12.12s %6.6s %c%s%.36s%.14s\033[m",
 			same ? c1 : "", num, ' ', "", "", ' ', same ? c1 : "",
-			"-ÒÑ¾­Í¨¹ıÉó²é by ", ent->title + 35);
+			"-å·²ç»é€šè¿‡å®¡æŸ¥ by ", ent->title + 35);
 	} else if (!strncmp("Re:", ent->title, 3)) {
 		sprintf(buf, " %s%3d\033[m %c %-12.12s %6.6s %c%s%.50s\033[m",
 			same ? c1 : "", num, ' ', b2, date, attached,
 			same ? c1 : "", ent->title);
 	} else {
 		sprintf(buf,
-			" %s%3d\033[m %c %-12.12s %6.6s %c%s¡ñ %.47s\033[m",
+			" %s%3d\033[m %c %-12.12s %6.6s %c%sâ— %.47s\033[m",
 			same ? c2 : "", num, ' ', b2, date, attached,
 			same ? c2 : "", ent->title);
 	}
@@ -97,14 +97,14 @@ char *direct;
 	directfile(notgenbuf, direct, fh2fname(fileinfo));
 /*	if (fileinfo->accessed[1] & FILE1_1984) {
 		move(10, 30);
-		prints("±¾ÎÄÒÑ¾­Í¨¹ıÉó²é!");
+		prints("æœ¬æ–‡å·²ç»é€šè¿‡å®¡æŸ¥!");
 		pressanykey();
 		return FULLUPDATE;
 	} else*/
 	ch = ansimore(notgenbuf, NA);
 	move(t_lines - 1, 0);
-	prints("\033[1;44;31m[ÔÄ¶ÁÎÄÕÂ] \033[33m½áÊø Q,¡û©¦ÉÏÒ»·â ¡ü,l©¦"
-	       "ÏÂÒ»·â n, <Space>,<Enter>,¡ı©¦Ö÷ÌâÔÄ¶Á x p \033[m");
+	prints("\033[1;44;31m[é˜…è¯»æ–‡ç« ] \033[33mç»“æŸ Q,â†â”‚ä¸Šä¸€å° â†‘,lâ”‚"
+	       "ä¸‹ä¸€å° n, <Space>,<Enter>,â†“â”‚ä¸»é¢˜é˜…è¯» x p \033[m");
 	//usleep(300000l);
 	if (!
 	    (ch == KEY_RIGHT || ch == KEY_UP || ch == KEY_PGUP
@@ -159,11 +159,11 @@ char *direct;
 }
 
 struct one_key do1984_comms[] = {
-	{'r', do1984_read, "ÔÄ¶ÁĞÅ¼ş"},
-	{'L', show_allmsgs, "²é¿´ÏûÏ¢"},
-//      {'h', do1984help, "²é¿´°ïÖú"},
-	{'c', do1984_done, "Í¨¹ıÎÄÕÂ"},
-	{Ctrl('Y'), zmodem_sendfile, "ZMODEM ÏÂÔØ"},
+	{'r', do1984_read, "é˜…è¯»ä¿¡ä»¶"},
+	{'L', show_allmsgs, "æŸ¥çœ‹æ¶ˆæ¯"},
+//      {'h', do1984help, "æŸ¥çœ‹å¸®åŠ©"},
+	{'c', do1984_done, "é€šè¿‡æ–‡ç« "},
+	{Ctrl('Y'), zmodem_sendfile, "ZMODEM ä¸‹è½½"},
 	{'\0', NULL, ""}
 };
 
@@ -197,22 +197,22 @@ gettarget_board_title(char *board, char *title, char *filename)
 	if (fp == NULL)
 		return -1;
 	fgets(buf, sizeof (buf), fp);
-	ptr = strstr(buf, "ĞÅÇø: ");
+	ptr = strstr(buf, "ä¿¡åŒº: ");
 	if (ptr == NULL) {
 		fclose(fp);
 		return -1;
 	}
-	snprintf(board, 20, "%s", ptr + sizeof ("ĞÅÇø: ") - 1);
+	snprintf(board, 20, "%s", ptr + sizeof ("ä¿¡åŒº: ") - 1);
 	ptr = strrchr(board, '\n');
 	if (ptr != NULL)
 		*ptr = 0;
 	fgets(buf, sizeof (buf), fp);
 	fclose(fp);
-	ptr = strstr(buf, "±ê  Ìâ:");
+	ptr = strstr(buf, "æ ‡  é¢˜:");
 	if (ptr == NULL) {
 		return -3;
 	}
-	snprintf(title, 60, "%s", ptr + sizeof ("±ê  Ìâ: ") - 1);
+	snprintf(title, 60, "%s", ptr + sizeof ("æ ‡  é¢˜: ") - 1);
 	ptr = strrchr(title, '\n');
 	if (ptr != NULL)
 		*ptr = 0;
@@ -346,11 +346,11 @@ do1984menu()
 	move(5, 0);
 	buf[0] = 0;
 	getdata(6, 0,
-		"ÇëÑ¡Ôñ:0)²é¿´´ıÉó²éÎÄÕÂ 1)²é¿´ÒÑÉ¾³ıµÄÎÄÕÂ 2)½âËø°æÃæ 3)Ëø×¡°æÃæ [0]",
+		"è¯·é€‰æ‹©:0)æŸ¥çœ‹å¾…å®¡æŸ¥æ–‡ç«  1)æŸ¥çœ‹å·²åˆ é™¤çš„æ–‡ç«  2)è§£é”ç‰ˆé¢ 3)é”ä½ç‰ˆé¢ [0]",
 		buf, 2, DOECHO, NA);
 	switch (atoi(buf)) {
 	case 0:
-		getdata(7, 0, "Òª¼ì²é¾à½ñ¼¸ÌìµÄÎÄÕÂ£¿(Ä¬ÈÏÎªµ±ÌìÎÄÕÂ) [0]: ",
+		getdata(7, 0, "è¦æ£€æŸ¥è·ä»Šå‡ å¤©çš„æ–‡ç« ï¼Ÿ(é»˜è®¤ä¸ºå½“å¤©æ–‡ç« ) [0]: ",
 			buf, 3, DOECHO, YEA);
 		day = atoi(buf);
 		do1984(now - day * 86400, 0);
@@ -360,69 +360,69 @@ do1984menu()
 		return;
 	case 2:
 		if (!bbsinfo.utmpshm->watchman) {
-			prints("Ä¿Ç°°æÃæ²¢Ã»ÓĞËø×¡!");
+			prints("ç›®å‰ç‰ˆé¢å¹¶æ²¡æœ‰é”ä½!");
 			pressreturn();
 			return;
 		}
-		getdata(7, 0, "ÇëÊäÈëÄãµÄÓÃ»§µÇÂ¼ÃÜÂë: ", buf, PASSLEN, NOECHO,
+		getdata(7, 0, "è¯·è¾“å…¥ä½ çš„ç”¨æˆ·ç™»å½•å¯†ç : ", buf, PASSLEN, NOECHO,
 			YEA);
 		if (*buf == '\0'
 		    || !checkpasswd(currentuser->passwd, currentuser->salt,
 				    buf)) {
-			prints("\n\nºÜ±§Ç¸, ÄúÊäÈëµÄÃÜÂë²»ÕıÈ·¡£\n");
+			prints("\n\nå¾ˆæŠ±æ­‰, æ‚¨è¾“å…¥çš„å¯†ç ä¸æ­£ç¡®ã€‚\n");
 			pressreturn();
 			return;
 		}
 		sprintf(tmpid, "%u", bbsinfo.utmpshm->unlock % 10000);
-		getdata(8, 0, "ÇëÊäÈë½âËøÂë:", buf, 5, DOECHO, YEA);
+		getdata(8, 0, "è¯·è¾“å…¥è§£é”ç :", buf, 5, DOECHO, YEA);
 
 		if (strcmp(tmpid, buf)) {
-			prints("½âËøÂë²»¶Ô!\n");
+			prints("è§£é”ç ä¸å¯¹!\n");
 			pressreturn();
 			return;
 		}
 		if (!bbsinfo.utmpshm->watchman) {
-			prints("Ä¿Ç°°æÃæ²¢Ã»ÓĞËø×¡,¿´À´ÓĞÈË±ÈÄãÏÈ½âËøÁË!");
+			prints("ç›®å‰ç‰ˆé¢å¹¶æ²¡æœ‰é”ä½,çœ‹æ¥æœ‰äººæ¯”ä½ å…ˆè§£é”äº†!");
 			pressreturn();
 			return;
 		}
 		if (time(NULL) < bbsinfo.utmpshm->watchman)
-			strcpy(buf, "¼°Ê±");
+			strcpy(buf, "åŠæ—¶");
 		else
 			buf[0] = 0;
 		bbsinfo.utmpshm->watchman = 0;
-		sprintf(tmpid, "ÓÃ»§ %s %s½øĞĞÁËÕşÖÎÀà°æÃæ½âËø²Ù×÷",
+		sprintf(tmpid, "ç”¨æˆ· %s %sè¿›è¡Œäº†æ”¿æ²»ç±»ç‰ˆé¢è§£é”æ“ä½œ",
 			currentuser->userid, buf);
 		postfile("help/watchmanhelp", "deleterequest", tmpid, 1);
-		prints("³É¹¦½âËø!\n");
+		prints("æˆåŠŸè§£é”!\n");
 		pressreturn();
 		return;
 	case 3:
 		if (bbsinfo.utmpshm->watchman) {
-			prints("Ä¿Ç°°æÃæÒÑ¾­±»Ëø×¡ÁË!");
+			prints("ç›®å‰ç‰ˆé¢å·²ç»è¢«é”ä½äº†!");
 			pressreturn();
 			return;
 		}
-		getdata(7, 0, "ÇëÊäÈëÄãµÄÓÃ»§µÇÂ¼ÃÜÂë: ", buf, PASSLEN, NOECHO,
+		getdata(7, 0, "è¯·è¾“å…¥ä½ çš„ç”¨æˆ·ç™»å½•å¯†ç : ", buf, PASSLEN, NOECHO,
 			YEA);
 		if (*buf == '\0'
 		    || !checkpasswd(currentuser->passwd, currentuser->salt,
 				    buf)) {
-			prints("\n\nºÜ±§Ç¸, ÄúÊäÈëµÄÃÜÂë²»ÕıÈ·¡£\n");
+			prints("\n\nå¾ˆæŠ±æ­‰, æ‚¨è¾“å…¥çš„å¯†ç ä¸æ­£ç¡®ã€‚\n");
 			pressreturn();
 			return;
 		}
 		if (bbsinfo.utmpshm->watchman) {
 			prints
-			    ("Ä¿Ç°°æÃæÒÑ¾­±»Ëø×¡ÁË,¿´À´ÓĞÈË±ÈÄãÏÈËø×¡°æÃæÁË!");
+			    ("ç›®å‰ç‰ˆé¢å·²ç»è¢«é”ä½äº†,çœ‹æ¥æœ‰äººæ¯”ä½ å…ˆé”ä½ç‰ˆé¢äº†!");
 			pressreturn();
 			return;
 		}
 		bbsinfo.utmpshm->watchman = time(NULL) + 600;
-		sprintf(tmpid, "ÓÃ»§ %s Ëø°æ!½âËøÂë: %u",
+		sprintf(tmpid, "ç”¨æˆ· %s é”ç‰ˆ!è§£é”ç : %u",
 			currentuser->userid, bbsinfo.utmpshm->unlock % 10000);
 		postfile("help/watchmanhelp", "deleterequest", tmpid, 1);
-		prints("³É¹¦Ëø×¡!");
+		prints("æˆåŠŸé”ä½!");
 		pressreturn();
 		return;
 	default:

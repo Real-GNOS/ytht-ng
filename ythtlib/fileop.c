@@ -198,7 +198,7 @@ mmapfilew(char *filename, struct mmapfile *pmf)
 	return _mmapfile(filename, pmf, PROT_READ | PROT_WRITE);
 }
 
-/* 注意，path在调用完毕后，从路径变为了文件名*/
+/* 娉ㄦ剰锛宲ath鍦ㄨ皟鐢ㄥ畬姣曞悗锛屼粠璺緞鍙樹负浜嗘枃浠跺悕*/
 int
 trycreatefile(char *path, char *fnformat, int startnum, int maxtry)
 {

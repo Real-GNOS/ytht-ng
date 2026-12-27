@@ -9,10 +9,10 @@ bbsinfo_main()
 	check_msg();
 	printf("<body>");
 	if (!loginok || isguest)
-		http_fatal("ÄúÉĞÎ´µÇÂ¼");
+		http_fatal("æ‚¨å°šæœªç™»å½•");
 	changemode(EDITUFILE);
 	type = atoi(getparm("type"));
-	printf("%s -- ÓÃ»§¸öÈË×ÊÁÏ<hr>\n", BBSNAME);
+	printf("%s -- ç”¨æˆ·ä¸ªäººèµ„æ–™<hr>\n", BBSNAME);
 	if (type != 0) {
 		check_info();
 		http_quit();
@@ -21,50 +21,50 @@ bbsinfo_main()
 	if (currentuser->mypic) {
 		printf("<table align=right><tr><td><center>");
 		printmypic(currentuser->userid);
-		printf("<br>µ±Ç°Í·Ïñ</center></td></tr></table>");
+		printf("<br>å½“å‰å¤´åƒ</center></td></tr></table>");
 	}
 	printf
 	    ("<form action=bbsinfo?type=1 method=post enctype='multipart/form-data'>");
-	printf("ÄúµÄÕÊºÅ: %s<br>\n", currentuser->userid);
+	printf("æ‚¨çš„å¸å·: %s<br>\n", currentuser->userid);
 	printf
-	    ("ÄúµÄêÇ³Æ: <input type=text name=nick value='%s' size=24 maxlength=%d>%d¸öºº×Ö»ò%d¸öÓ¢ÎÄ×ÖÄ¸ÒÔÄÚ<br>",
+	    ("æ‚¨çš„æ˜µç§°: <input type=text name=nick value='%s' size=24 maxlength=%d>%dä¸ªæ±‰å­—æˆ–%dä¸ªè‹±æ–‡å­—æ¯ä»¥å†…<br>",
 	     void1(nohtml(currentuser->username)), NAMELEN, NAMELEN / 2,
 	     NAMELEN);
-	printf("·¢±í´ó×÷: %d Æª<br>\n", currentuser->numposts);
-//      printf("ĞÅ¼şÊıÁ¿: %d ·â<br>\n", currentuser.nummails);
-	printf("ÉÏÕ¾´ÎÊı: %d ´Î<br>\n", currentuser->numlogins);
-	printf("ÉÏÕ¾Ê±¼ä: %ld ·ÖÖÓ<br>\n", currentuser->stay / 60);
+	printf("å‘è¡¨å¤§ä½œ: %d ç¯‡<br>\n", currentuser->numposts);
+//      printf("ä¿¡ä»¶æ•°é‡: %d å°<br>\n", currentuser.nummails);
+	printf("ä¸Šç«™æ¬¡æ•°: %d æ¬¡<br>\n", currentuser->numlogins);
+	printf("ä¸Šç«™æ—¶é—´: %ld åˆ†é’Ÿ<br>\n", currentuser->stay / 60);
 	printf
-	    ("ÕæÊµĞÕÃû: <input type=text name=realname value='%s' size=16 maxlength=%d>%d¸öºº×Ö»ò%d¸öÓ¢ÎÄ×ÖÄ¸ÒÔÄÚ<br>\n",
+	    ("çœŸå®å§“å: <input type=text name=realname value='%s' size=16 maxlength=%d>%dä¸ªæ±‰å­—æˆ–%dä¸ªè‹±æ–‡å­—æ¯ä»¥å†…<br>\n",
 	     void1(nohtml(currentdata.realname)), NAMELEN, NAMELEN / 2,
 	     NAMELEN);
 	printf
-	    ("¾Ó×¡µØÖ·: <input type=text name=address value='%s' size=40 maxlength=%d>%d¸öºº×Ö»ò%d¸öÓ¢ÎÄ×ÖÄ¸ÒÔÄÚ<br>\n",
+	    ("å±…ä½åœ°å€: <input type=text name=address value='%s' size=40 maxlength=%d>%dä¸ªæ±‰å­—æˆ–%dä¸ªè‹±æ–‡å­—æ¯ä»¥å†…<br>\n",
 	     void1(nohtml(currentdata.address)), STRLEN, STRLEN / 2, STRLEN);
-	printf("ÕÊºÅ½¨Á¢: %s<br>", Ctime(currentuser->firstlogin));
-	printf("×î½ü¹âÁÙ: %s<br>", Ctime(currentuser->lastlogin));
-	printf("À´Ô´µØÖ·: %s<br>", inet_ntoa(from_addr));
+	printf("å¸å·å»ºç«‹: %s<br>", Ctime(currentuser->firstlogin));
+	printf("æœ€è¿‘å…‰ä¸´: %s<br>", Ctime(currentuser->lastlogin));
+	printf("æ¥æºåœ°å€: %s<br>", inet_ntoa(from_addr));
 	printf
-	    ("µç×ÓÓÊ¼ş: <input type=text name=email value='%s' size=32 maxlength=%d>%d ¸öÓ¢ÎÄ×ÖÄ¸ÒÔÄÚ<br>\n",
+	    ("ç”µå­é‚®ä»¶: <input type=text name=email value='%s' size=32 maxlength=%d>%d ä¸ªè‹±æ–‡å­—æ¯ä»¥å†…<br>\n",
 	     void1(nohtml(currentdata.email)), sizeof (currentdata.email) - 1,
 	     sizeof (currentdata.email) - 1);
-	printf("ÉÏÔØÍ·Ïñ: <input type=file name=mypic> 12K ×Ö½ÚÒÔÄÚ<br>");
+	printf("ä¸Šè½½å¤´åƒ: <input type=file name=mypic> 12K å­—èŠ‚ä»¥å†…<br>");
 #if 0
 	printf
-	    ("³öÉúÈÕÆÚ: <input type=text name=year value=%d size=4 maxlength=4>Äê",
+	    ("å‡ºç”Ÿæ—¥æœŸ: <input type=text name=year value=%d size=4 maxlength=4>å¹´",
 	     currentuser.birthyear + 1900);
-	printf("<input type=text name=month value=%d size=2 maxlength=2>ÔÂ",
+	printf("<input type=text name=month value=%d size=2 maxlength=2>æœˆ",
 	       currentuser.birthmonth);
-	printf("<input type=text name=day value=%d size=2 maxlength=2>ÈÕ<br>\n",
+	printf("<input type=text name=day value=%d size=2 maxlength=2>æ—¥<br>\n",
 	       currentuser.birthday);
-	printf("ÓÃ»§ĞÔ±ğ: ");
-	printf("ÄĞ<input type=radio value=M name=gender %s>",
+	printf("ç”¨æˆ·æ€§åˆ«: ");
+	printf("ç”·<input type=radio value=M name=gender %s>",
 	       currentuser.gender == 'M' ? "checked" : "");
-	printf("Å®<input type=radio value=F name=gender %s><br>",
+	printf("å¥³<input type=radio value=F name=gender %s><br>",
 	       currentuser.gender == 'F' ? "checked" : "");
 #endif
 	printf
-	    ("<input type=submit value=È·¶¨> <input type=reset value=¸´Ô­>\n");
+	    ("<input type=submit value=ç¡®å®š> <input type=reset value=å¤åŸ>\n");
 	printf("</form>");
 	printf("<hr>");
 	printf("</body></html>");
@@ -89,29 +89,29 @@ check_info()
 	if (strlen(buf) > 1) {
 		strcpy(tmp.username, buf);
 	} else {
-		printf("¾¯¸æ: êÇ³ÆÌ«¶Ì!<br>\n");
+		printf("è­¦å‘Š: æ˜µç§°å¤ªçŸ­!<br>\n");
 	}
 	strsncpy(buf, getparm("realname"), 9);
 	if (strlen(buf) > 1) {
 		strcpy(currentdata.realname, buf);
 	} else {
-		printf("¾¯¸æ: ÕæÊµĞÕÃûÌ«¶Ì!<br>\n");
+		printf("è­¦å‘Š: çœŸå®å§“åå¤ªçŸ­!<br>\n");
 	}
 	strsncpy(buf, getparm("address"), 40);
 	if (strlen(buf) > 8) {
 		strcpy(currentdata.address, buf);
 	} else {
-		printf("¾¯¸æ: ¾Ó×¡µØÖ·Ì«¶Ì!<br>\n");
+		printf("è­¦å‘Š: å±…ä½åœ°å€å¤ªçŸ­!<br>\n");
 	}
 	strsncpy(buf, getparm("email"), 32);
 	if (strlen(buf) > 8 && strchr(buf, '@')) {
 		strcpy(currentdata.email, buf);
 	} else {
-		printf("¾¯¸æ: emailµØÖ·²»ºÏ·¨!<br>\n");
+		printf("è­¦å‘Š: emailåœ°å€ä¸åˆæ³•!<br>\n");
 	}
 	if ((parmFile = getparmfile("mypic"))) {
 		if (parmFile->len > 12 * 1024) {
-			printf("¾¯¸æ: Í¼Æ¬³ß´ç×î´ó 12K ×Ö½Ú£¬ÇëÑ¹ËõÍ¼Æ¬ºóÖØĞÂÉÏÔØ¡£<br>");
+			printf("è­¦å‘Š: å›¾ç‰‡å°ºå¯¸æœ€å¤§ 12K å­—èŠ‚ï¼Œè¯·å‹ç¼©å›¾ç‰‡åé‡æ–°ä¸Šè½½ã€‚<br>");
 		} else {
 			char picfile[256];
 			int fd;
@@ -126,6 +126,6 @@ check_info()
 	}
 	updateuserec(&tmp, 0);
 	saveuserdata(currentuser->userid, &currentdata);
-	printf("[%s] ¸öÈË×ÊÁÏĞŞ¸Ä³É¹¦.", currentuser->userid);
+	printf("[%s] ä¸ªäººèµ„æ–™ä¿®æ”¹æˆåŠŸ.", currentuser->userid);
 	return 0;
 }

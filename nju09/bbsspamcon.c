@@ -11,7 +11,7 @@ bbsspamcon_main()
 	int feedham;
 	struct yspam_ctx *yctx;
 	if ((!loginok || isguest) && (!tempuser))
-		http_fatal("ÇëÏÈµÇÂ¼%d", tempuser);
+		http_fatal("è¯·å…ˆç™»å½•%d", tempuser);
 	changemode(RMAIL);
 	id = strtoull(getparm("id"), NULL, 10);
 	magic = atoi(getparm("magic"));
@@ -24,10 +24,10 @@ bbsspamcon_main()
 		ret =yspam_feed_ham(yctx, currentuser->userid, id, magic);
 		yspam_fini(yctx);
 		if (ret == 0)
-			printf("³É¹¦");
+			printf("æˆåŠŸ");
 		else
-			printf("ÕæÊ§°Ü %d",ret);
-		printf("<br><a href=bbsspam>·µ»ØÀ¬»øÓÊ¼şÁĞ±í</a>");
+			printf("çœŸå¤±è´¥ %d",ret);
+		printf("<br><a href=bbsspam>è¿”å›åƒåœ¾é‚®ä»¶åˆ—è¡¨</a>");
 		printf("</center></body>\n");
 		http_quit();
 	}
@@ -43,20 +43,20 @@ bbsspamcon_main()
 	if (ret < 0) {
 		printf("%d", ret);
 		http_quit();
-		http_fatal("ÄÚ²¿´íÎó");	
+		http_fatal("å†…éƒ¨é”™è¯¯");	
 	}
 	printf("<body><center>\n");
-	printf("%s -- À¬»øĞÅ¼ş [Ê¹ÓÃÕß: %s]<hr>\n", BBSNAME, currentuser->userid);
+	printf("%s -- åƒåœ¾ä¿¡ä»¶ [ä½¿ç”¨è€…: %s]<hr>\n", BBSNAME, currentuser->userid);
 	if (title[0] == 0)
-		printf("</center>±êÌâ: ÎŞÌâ<br>");
+		printf("</center>æ ‡é¢˜: æ— é¢˜<br>");
 	else
-		printf("</center>±êÌâ: %s<br>", void1(titlestr(title)));
-	printf("·¢ĞÅÈË: %s<br>", void1(titlestr(sender)));
+		printf("</center>æ ‡é¢˜: %s<br>", void1(titlestr(title)));
+	printf("å‘ä¿¡äºº: %s<br>", void1(titlestr(sender)));
 	printf("<center>");
 	showcon(path);
 	sprintf(idbuf, "%llu", id);
-	printf("Õâ²»ÊÇÒ»·âÀ¬»øÓÊ¼ş£¬<a onclick='return confirm(\"Õâ·âĞÅÕæµÄ²»ÊÇÀ¬»øÓÊ¼şÂğ£¿ÄúµÄ×¼È·ÅĞ¶Ï½«ÓĞÖúÓÚÎÒÃÇ¸ÄÉÆÏµÍ³\")' href=bbsspamcon?id=%s&magic=%d&feed=1>Çë»¹¸øÎÒ</a><br>", idbuf, magic);
-	printf("<a href=bbsspam>·µ»ØÀ¬»øÓÊ¼şÁĞ±í</a>");
+	printf("è¿™ä¸æ˜¯ä¸€å°åƒåœ¾é‚®ä»¶ï¼Œ<a onclick='return confirm(\"è¿™å°ä¿¡çœŸçš„ä¸æ˜¯åƒåœ¾é‚®ä»¶å—ï¼Ÿæ‚¨çš„å‡†ç¡®åˆ¤æ–­å°†æœ‰åŠ©äºæˆ‘ä»¬æ”¹å–„ç³»ç»Ÿ\")' href=bbsspamcon?id=%s&magic=%d&feed=1>è¯·è¿˜ç»™æˆ‘</a><br>", idbuf, magic);
+	printf("<a href=bbsspam>è¿”å›åƒåœ¾é‚®ä»¶åˆ—è¡¨</a>");
 	printf("</center></body>\n");
 	http_quit();
 	return 0;

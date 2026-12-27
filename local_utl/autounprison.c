@@ -1,4 +1,4 @@
-/*    ×Ô¶¯½â·âÏµÍ³    KCN 1999.7.26 		  */
+/*    è‡ªåŠ¨è§£å°ç³»ç»Ÿ    KCN 1999.7.26 		  */
 
 #include "bbs.h"
 #include "sysrecord.h"
@@ -43,8 +43,8 @@ char *linebuf;
 			uident[i] = 0;
 			break;
 		}
-	sprintf(repbuf, "%s ³öÓü", uident);
-	sprintf(msgbuf, "³öÓüÔ­Òò£ºĞÌÂúÊÍ·Å!");
+	sprintf(repbuf, "%s å‡ºç‹±", uident);
+	sprintf(msgbuf, "å‡ºç‹±åŸå› ï¼šåˆ‘æ»¡é‡Šæ”¾!");
 	securityreport("deliver", msgbuf, repbuf);
 	system_mail_buf(msgbuf, strlen(msgbuf), uident, repbuf, "deliver");
 }

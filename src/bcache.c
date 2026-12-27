@@ -406,9 +406,9 @@ int bnum;
 	struct stat st1, st2;
 	if (bnum == 0)
 		return 0;
-	if (bbsinfo.bcache[bnum - 1].header.clubnum == 0)	//½ö¿¼ÂÇÍêÈ«µÄcloseclub
+	if (bbsinfo.bcache[bnum - 1].header.clubnum == 0)	//ä»…è€ƒè™‘å®Œå…¨çš„closeclub
 		return 1;
-	if (USERPERM(currentuser, PERM_SYSOP))	//Õ¾Îñ×ÜÄÜ°Ñ³ÖÕâÑùµÄclub
+	if (USERPERM(currentuser, PERM_SYSOP))	//ç«™åŠ¡æ€»èƒ½æŠŠæŒè¿™æ ·çš„club
 		return 1;
 	if (bbsinfo.bcache[bnum - 1].header.clubnum >
 	    CLUB_SIZE * sizeof (int) * 8) {
@@ -538,7 +538,7 @@ int show;
 			else {
 				j++;
 				prints
-				    ("(%d) Ä¿Ç°ÔÚ¸ÉÂï: %s, À´×Ô: %s \n",
+				    ("(%d) ç›®å‰åœ¨å¹²å˜›: %s, æ¥è‡ª: %s \n",
 				     j, ModeType(uentp->mode), uentp->from);
 			}
 		}
@@ -556,7 +556,7 @@ t_search_ulist(int uid)
 	int uent;
 
 	if (uid == getuser("guest", NULL)) {
-		prints("Ä¿Ç°¿ÉÄÜÔÚÕ¾ÉÏ£¬×´Ì¬ÈçÏÂ£º\nÄÑµÃºıÍ¿\n");
+		prints("ç›®å‰å¯èƒ½åœ¨ç«™ä¸Šï¼ŒçŠ¶æ€å¦‚ä¸‹ï¼š\néš¾å¾—ç³Šæ¶‚\n");
 		return 0;
 	}
 	for (i = 0; i < 6; i++) {
@@ -568,14 +568,14 @@ t_search_ulist(int uid)
 			continue;
 		if (uentp->invisible == 1) {
 			if (USERPERM(currentuser, (PERM_SYSOP | PERM_SEECLOAK))) {
-				prints("\033[1;32mÒşÉíÖĞ   \033[m");
+				prints("\033[1;32méšèº«ä¸­   \033[m");
 				continue;
 			} else
 				continue;
 		}
 		num++;
 		if (num == 1)
-			prints("Ä¿Ç°ÔÚÕ¾ÉÏ£¬×´Ì¬ÈçÏÂ£º\n");
+			prints("ç›®å‰åœ¨ç«™ä¸Šï¼ŒçŠ¶æ€å¦‚ä¸‹ï¼š\n");
 		prints("%s%-16s\033[m ",
 		       uentp->pid == 1 ? "\033[35m" : "\033[1m",
 		       ModeType(uentp->mode));
@@ -749,10 +749,10 @@ show_small_bm(char *board)
 	move(0, 0);
 	prints("\033[m");
 	prints("\033[1;44;33m");
-	for (i = 4; i < 10; i++) {	//½ö¶Ô12¸öĞ¡°æÎñµÄÏÔÊ¾
+	for (i = 4; i < 10; i++) {	//ä»…å¯¹12ä¸ªå°ç‰ˆåŠ¡çš„æ˜¾ç¤º
 		if (bptr->header.bm[i][0] == 0) {
 			if (i == 4) {
-				prints("±¾°æÎŞĞ¡°æÖ÷ ");
+				prints("æœ¬ç‰ˆæ— å°ç‰ˆä¸» ");
 				continue;
 			} else {
 				prints("             ");
@@ -815,10 +815,10 @@ bmonlinesync()
 		for (k = 0; k < BMNUM; k++) {
 			if (bbsinfo.bcache[j].header.bm[k][0] == 0) {
 				if (k < 4) {
-					k = 3;	//¼ÌĞø¼ì²éĞ¡°æÖ÷
+					k = 3;	//ç»§ç»­æ£€æŸ¥å°ç‰ˆä¸»
 					continue;
 				}
-				break;	//Ğ¡°æÖ÷Ò²¼ì²éÍêÁË
+				break;	//å°ç‰ˆä¸»ä¹Ÿæ£€æŸ¥å®Œäº†
 			}
 			uentp =
 			    query_uindex(getuser

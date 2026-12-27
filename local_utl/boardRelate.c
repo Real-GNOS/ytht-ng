@@ -174,7 +174,7 @@ main()
 		fp = fopen(buf, "w");
 		if (!fp)
 			continue;
-		fprintf(fp, "ÆäËü°æÃæ");
+		fprintf(fp, "å…¶å®ƒç‰ˆé¢");
 
 		for (j = 0; j < num && j < 6; j++) {
 			int n;

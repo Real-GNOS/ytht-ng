@@ -20,7 +20,7 @@
 </td>
 <td valign=top width=50%>
 <table width=100%>
-#showstarline ½¹µã¡¤ÈÈµã
+#showstarline ç„¦ç‚¹Â·çƒ­ç‚¹
 <tr><td>
 #showfile 0Announce/focus
 </td></tr>
@@ -28,12 +28,12 @@
 </td></table>
 
 <hr><br>
-<FONT class=f3><b>--== ÌÖÂÛÇøµ¼¶Á ==--</b></FONT>
+<FONT class=f3><b>--== è®¨è®ºåŒºå¯¼è¯» ==--</b></FONT>
 #showhotboard 20
 #showsecintro
 
 <table width=100%>
-#showstarline ÍÆ¼öÁ´½Ó
+#showstarline æ¨èé“¾æ¥
 <tr><td>
 #showfile 0Announce/links2
 </td></tr></table>

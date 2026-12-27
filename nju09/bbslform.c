@@ -8,28 +8,28 @@ bbslform_main()
       static struct mmapfile mf = { ptr:NULL };
 	html_header(1);
 	if (loginok && !isguest)
-		http_fatal("ÄãÒÑ¾­µÇÂ¼ÁË°¡...");
+		http_fatal("ä½ å·²ç»ç™»å½•äº†å•Š...");
 	if (mmapfile(LOGTMP, &mf) < 0)
-		http_fatal("ÎŞ·¨´ò¿ªÄ£°åÎÄ¼ş");
+		http_fatal("æ— æ³•æ‰“å¼€æ¨¡æ¿æ–‡ä»¶");
 	fwrite(mf.ptr, 1, mf.size, stdout);
 #endif
 	html_header(2);
 	printf("<script src=" BBSLEFTJS "></script>\n"
-	       "<title>µÇÂ¼±¾Õ¾</title>"
+	       "<title>ç™»å½•æœ¬ç«™</title>"
 	       "<body leftmargin=0 topmargin=0 marginwidth=0 marginheight=0>\n");
 #ifdef HTTPS_DOMAIN
-	printf("<br>ÇëÔÚ×ó±ß²Ëµ¥ÊäÈëÃÜÂëÒÔµÇÂ¼¡£<br>");
-	printf("<center>[<a href='javascript:window.close()'>¹Ø±Õ</a>]</center>");
+	printf("<br>è¯·åœ¨å·¦è¾¹èœå•è¾“å…¥å¯†ç ä»¥ç™»å½•ã€‚<br>");
+	printf("<center>[<a href='javascript:window.close()'>å…³é—­</a>]</center>");
 #else
 	printf("<nobr><table width=124>\n");
 	printf("<form name=l action=bbslogin?url=1 method=post target=_top>");
 	printf("<tr><td>"
 	       "<input type=hidden name=lastip1 value=''>"
 	       "<input type=hidden name=lastip2 value=''>"
-	       "ÕÊºÅ<input type=text name=id maxlength=%d size=11><br>"
-	       "ÃÜÂë<input type=password name=pw maxlength=%d size=11><br>"
-	       "·¶Î§<select name=ipmask>\n"
-	       "<option value=0 selected>µ¥IP</option>\n"
+	       "å¸å·<input type=text name=id maxlength=%d size=11><br>"
+	       "å¯†ç <input type=password name=pw maxlength=%d size=11><br>"
+	       "èŒƒå›´<select name=ipmask>\n"
+	       "<option value=0 selected>å•IP</option>\n"
 	       "<option value=1>2 IP</option>\n"
 	       "<option value=2>4 IP</option>\n"
 	       "<option value=3>8 IP</option>\n"
@@ -40,8 +40,8 @@ bbslform_main()
 	       "<option value=8>256 IP</option>\n"
 	       "<option value=15>32768 IP</option></select>"
 	       "<a href=/ipmask.html target=_blank class=red>?</a>\n<br>&nbsp;"
-	       "<input type=submit value=µÇÂ¼>&nbsp;"
-	       "<input type=submit value=×¢²á onclick=\"{top.location.href='/"
+	       "<input type=submit value=ç™»å½•>&nbsp;"
+	       "<input type=submit value=æ³¨å†Œ onclick=\"{top.location.href='/"
 	       SMAGIC "/bbsreg';return false}\">\n"
 	       "</td></tr></form></table>\n", IDLEN, PASSLEN - 1);
 #endif

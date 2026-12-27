@@ -1,18 +1,18 @@
 #!/bin/sh
-echo "²éÑ¯Ê±¼äÎª:" > /home/bbs/bbstmpfs/tmp/sysinfo.$1
+echo "æŸ¥è¯¢æ—¶é—´ä¸º:" > /home/bbs/bbstmpfs/tmp/sysinfo.$1
 date >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 /usr/bin/uptime >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 echo "" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
-echo "*****  ¼ÇÒäÌåÊ¹ÓÃ×´¿ö (ÒÔ KB Îªµ¥Î») *****" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
+echo "*****  è®°å¿†ä½“ä½¿ç”¨çŠ¶å†µ (ä»¥ KB ä¸ºå•ä½) *****" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 free -t >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 /usr/bin/ipcs -mu >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 /usr/bin/ipcs >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 echo "" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
-echo "*****  Ó²µúÊ¹ÓÃ×´¿ö (ÒÔ KB Îªµ¥Î»)  *****" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
+echo "*****  ç¡¬ç¢Ÿä½¿ç”¨çŠ¶å†µ (ä»¥ KB ä¸ºå•ä½)  *****" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 df   >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 echo "" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 echo "" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
-echo "*****  ÐÅ¼þ´«Êä×´¿ö  *****" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
+echo "*****  ä¿¡ä»¶ä¼ è¾“çŠ¶å†µ  *****" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 /usr/sbin/mailstats >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 echo "" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 echo "" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
@@ -20,6 +20,6 @@ echo "*****  Kernel Interface Statistics  *****" >> /home/bbs/bbstmpfs/tmp/sysin
 netstat -i >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 echo "" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 echo "" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
-echo "*****  Process ×ÊÑ¶Ò»ÀÀ  *****" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
+echo "*****  Process èµ„è®¯ä¸€è§ˆ  *****" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 ps -aux >> /home/bbs/bbstmpfs/tmp/sysinfo.$1
 echo "" >> /home/bbs/bbstmpfs/tmp/sysinfo.$1

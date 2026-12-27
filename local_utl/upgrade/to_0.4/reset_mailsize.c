@@ -11,7 +11,7 @@ struct userec {			/* Structure used to hold information in */
 	char nouse[3];
 	unsigned long int lasthost;
 	char username[40];
-	unsigned short numdays;	//Ôø¾­µÇÂ¼µÄÌìÊı
+	unsigned short numdays;	//æ›¾ç»ç™»å½•çš„å¤©æ•°
 	short mailsize;         //in kilobytes
 	unsigned int numlogins;
 	unsigned int numposts;

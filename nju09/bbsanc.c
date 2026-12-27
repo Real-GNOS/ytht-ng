@@ -73,24 +73,24 @@ bbsanc_main()
 	strsncpy(item, getparm("item"), PATHLEN - 1);
 	board = getbfroma(path);
 	if (board[0] && !has_read_perm(currentuser, board))
-		http_fatal("Ä¿Â¼²»´æÔÚ");
+		http_fatal("ç›®å½•ä¸å­˜åœ¨");
 	buf[0] = 0;
 	if (board[0])
-		sprintf(buf, "%s°æ", board);
+		sprintf(buf, "%sç‰ˆ", board);
 	if (strstr(path, ".Search") || strstr(path, ".Names")
 	    || strstr(path, "./") || strstr(path, "//") || strstr(path, ".."))
-		http_fatal("´íÎóµÄÎÄ¼şÃû");
+		http_fatal("é”™è¯¯çš„æ–‡ä»¶å");
 	snprintf(names, PATHLEN, "0Announce%s/.Names", path);
 	fp = fopen(names, "r");
 	if (fp == 0)
-		http_fatal("Ä¿Â¼²»´æÔÚ");
+		http_fatal("ç›®å½•ä¸å­˜åœ¨");
 	if (anc_readtitle(fp, title, sizeof (title))) {
 		fclose(fp);
-		http_fatal("´íÎóµÄÄ¿Â¼");
+		http_fatal("é”™è¯¯çš„ç›®å½•");
 	}
 	if (anc_hidetitle(title)) {
 		fclose(fp);
-		http_fatal("Ä¿Â¼²»´æÔÚ");
+		http_fatal("ç›®å½•ä¸å­˜åœ¨");
 	}
 	while (!anc_readitem(fp, file, sizeof (file), title, sizeof (title))) {
 		if (anc_hidetitle(title))
@@ -110,7 +110,7 @@ bbsanc_main()
 	}
 	if (!found) {
 		fclose(fp);
-		http_fatal("ÎÄ¼ş²»´æÔÚ");
+		http_fatal("æ–‡ä»¶ä¸å­˜åœ¨");
 	}
 	snprintf(fn, PATHLEN, "0Announce%s%s", path, item);
 	if (*getparm("attachname") == '/') {
@@ -120,7 +120,7 @@ bbsanc_main()
 	}
 	html_header(1);
 	check_msg();
-	printf("<body><div class=swidth><center>%s -- %s¾«»ªÇøÎÄÕÂÔÄ¶Á\n", BBSNAME, board);
+	printf("<body><div class=swidth><center>%s -- %sç²¾ååŒºæ–‡ç« é˜…è¯»\n", BBSNAME, board);
 	if (strlen(title) > 0)
 		printf("<br><font class=f3>%s</font>", void1(title));
 	printf("<hr>");
@@ -134,16 +134,16 @@ bbsanc_main()
 		if (file_exist(fn)) {
 			if (file_isdir(fn)) {
 				printf
-				    ("[<a href=bbs0an?path=%s%s>ÉÏÒ»Ïî</a>] ",
+				    ("[<a href=bbs0an?path=%s%s>ä¸Šä¸€é¡¹</a>] ",
 				     path, lastfile);
 			} else {
 				printf
-				    ("[<a href=bbsanc?path=%s&item=%s>ÉÏÒ»Ïî</a>] ",
+				    ("[<a href=bbsanc?path=%s&item=%s>ä¸Šä¸€é¡¹</a>] ",
 				     path, lastfile);
 			}
 		}
 	}
-	printf("[<a href=bbs0an?path=%s>»Øµ½Ä¿Â¼</a>] ", path);
+	printf("[<a href=bbs0an?path=%s>å›åˆ°ç›®å½•</a>] ", path);
 	while (1) {
 		if (anc_readitem
 		    (fp, file, sizeof (file), title, sizeof (title)))
@@ -159,11 +159,11 @@ bbsanc_main()
 		if (file_exist(fn)) {
 			if (file_isdir(fn)) {
 				printf
-				    ("[<a href=bbs0an?path=%s%s>ÏÂÒ»Ïî</a>] ",
+				    ("[<a href=bbs0an?path=%s%s>ä¸‹ä¸€é¡¹</a>] ",
 				     path, file);
 			} else {
 				printf
-				    ("[<a href=bbsanc?path=%s&item=%s>ÏÂÒ»Ïî</a>] ",
+				    ("[<a href=bbsanc?path=%s&item=%s>ä¸‹ä¸€é¡¹</a>] ",
 				     path, file);
 			}
 		}
@@ -171,7 +171,7 @@ bbsanc_main()
 	}
 	fclose(fp);
 	if (board[0])
-		printf("[<a href=bbsdoc?B=%d>±¾ÌÖÂÛÇø</a>]", getbnum(board));
+		printf("[<a href=bbsdoc?B=%d>æœ¬è®¨è®ºåŒº</a>]", getbnum(board));
 	printf("</center></div></body>\n");
 	http_quit();
 	return 0;

@@ -12,11 +12,11 @@
 #define MAXLINE 1024
 #define MAXSYM  256
 #define MAXMEMBER1 4096
-#define MAXPATFILE 2600		/*patternÎÄ¼şµÄ×î´ó³¤¶È */
-#define BLOCKSIZE  8192		/*ÓÃÓÚÔ¤¶ÁµÄÊı¾İ´óĞ¡ */
-#define MAXHASH    512		/*patternÊ¹ÓÃµÄhash±í´óĞ¡ */
-#define mm 	   511		/*ÓÃÓÚhashÖµµÄÈ¡Ä£ÔËËã */
-#define max_num    200		/*×î´óµÄpattern¸öÊı */
+#define MAXPATFILE 2600		/*patternæ–‡ä»¶çš„æœ€å¤§é•¿åº¦ */
+#define BLOCKSIZE  8192		/*ç”¨äºé¢„è¯»çš„æ•°æ®å¤§å° */
+#define MAXHASH    512		/*patternä½¿ç”¨çš„hashè¡¨å¤§å° */
+#define mm 	   511		/*ç”¨äºhashå€¼çš„å–æ¨¡è¿ç®— */
+#define max_num    200		/*æœ€å¤§çš„patternä¸ªæ•° */
 #define W_DELIM	   128
 #define L_DELIM    10
 
@@ -35,12 +35,12 @@ struct pattern_image {
 	unsigned char SHIFT1[MAXMEMBER1];
 	unsigned char tr[MAXSYM];
 	unsigned char tr1[MAXSYM];
-	unsigned int HASH[MAXHASH];  /* pattern hashÈë¿Ú£¬Ö¸ÏòhashtableµÄÎ»ÖÃ */
-	unsigned char buf[MAXPATFILE + BLOCKSIZE]; /*Ô­Ê¼µÄfile */
-	unsigned char pat_spool[MAXPATFILE + 2 * max_num + MAXPAT]; /*±£´æ×ª»¯ºóµÄpattern */
-	unsigned long patt[max_num];	/*ÓÃÓÚÖ¸Ïòpat_spoolµÄÆ«ÒÆ */
-	unsigned char pat_len[max_num]; /*Ã¿¸öpattern³¤¶È*/
-	struct pat_list hashtable[max_num + 1]; /*ËùÓĞpattern hashÊı¾İ£¬0½ÚµãºãÎªindex==0 */
+	unsigned int HASH[MAXHASH];  /* pattern hashå…¥å£ï¼ŒæŒ‡å‘hashtableçš„ä½ç½® */
+	unsigned char buf[MAXPATFILE + BLOCKSIZE]; /*åŸå§‹çš„file */
+	unsigned char pat_spool[MAXPATFILE + 2 * max_num + MAXPAT]; /*ä¿å­˜è½¬åŒ–åçš„pattern */
+	unsigned long patt[max_num];	/*ç”¨äºæŒ‡å‘pat_spoolçš„åç§» */
+	unsigned char pat_len[max_num]; /*æ¯ä¸ªpatterné•¿åº¦*/
+	struct pat_list hashtable[max_num + 1]; /*æ‰€æœ‰pattern hashæ•°æ®ï¼Œ0èŠ‚ç‚¹æ’ä¸ºindex==0 */
 };
 
 int releasepf(struct pattern_image *patt_img);

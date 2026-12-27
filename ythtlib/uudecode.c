@@ -63,7 +63,7 @@ char *outname;
 	char buf[2 * BUFSIZ], wbuf[1024 * 16 + 2];
 
 	if (strstr(outname, "..") != NULL) {
-		errlog("uudecode: ·Ç·¨ÎÄ¼şÃû!%s", outname);
+		errlog("uudecode: éæ³•æ–‡ä»¶å!%s", outname);
 		return -999;
 	}
 

@@ -8,14 +8,14 @@ int
 main()
 {
 	char buf0[100], buf1[500] = "", buf2[500] =
-	    "\033[1;44m[±±¾©]", *ptr, *ptr2;
+	    "\033[1;44m[åŒ—äº¬]", *ptr, *ptr2;
 	int i = 0, len = 6;
 	FILE *fp0, *fp1;
 
 	while (fgets(buf0, sizeof (buf0), stdin) != NULL)
-		if (strstr(buf0, "¡æ") != NULL)
+		if (strstr(buf0, "â„ƒ") != NULL)
 			strcat(buf1, buf0);
-	while ((ptr = strstr(buf1, "½ñÌì")) != NULL) {
+	while ((ptr = strstr(buf1, "ä»Šå¤©")) != NULL) {
 		ptr[0] = ' ';
 		ptr[1] = ' ';
 		ptr[2] = ' ';
@@ -23,7 +23,7 @@ main()
 	}
 	ptr = strtok(buf1, " \r\n\t");
 	while (ptr != NULL) {
-		if ((ptr2 = strstr(ptr, "·ç")) == NULL) {
+		if ((ptr2 = strstr(ptr, "é£Ž")) == NULL) {
 			sprintf(buf0, "\033[%sm%s", i ? "32" : "33", ptr);
 			len += strlen(ptr);
 		} else {
@@ -56,7 +56,7 @@ main()
 	i = 0;
 	while (fgets(buf1, sizeof (buf1), fp0) != NULL) {
 		if (strncmp
-		    (buf1, "\033[1;44m[±±¾©]", strlen("\033[1;44m[±±¾©]")) == 0) {
+		    (buf1, "\033[1;44m[åŒ—äº¬]", strlen("\033[1;44m[åŒ—äº¬]")) == 0) {
 			fprintf(fp1, "%s\n", buf2);
 			i = 1;
 		} else

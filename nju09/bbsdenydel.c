@@ -11,30 +11,30 @@ bbsdenydel_main()
 	html_header(1);
 	check_msg();
 	if (!loginok)
-		http_fatal("ÄúÉĞÎ´µÇÂ¼, ÇëÏÈµÇÂ¼");
+		http_fatal("æ‚¨å°šæœªç™»å½•, è¯·å…ˆç™»å½•");
 	changemode(READING);
 	getparmboard(board, sizeof(board));
 	if (!(x = getboard(board)))
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	if (!has_BM_perm(currentuser, x))
-		http_fatal("ÄãÎŞÈ¨½øĞĞ±¾²Ù×÷");
+		http_fatal("ä½ æ— æƒè¿›è¡Œæœ¬æ“ä½œ");
 	loaddenyuser(board);
 	userid = getparm("userid");
 	if (!USERPERM(currentuser, PERM_SYSOP)
 	    && !strcasecmp(userid, currentuser->userid))
-		http_fatal("²»ÄÜ¸ø×Ô¼º½â·â!");
+		http_fatal("ä¸èƒ½ç»™è‡ªå·±è§£å°!");
 	for (i = 0; i < denynum; i++) {
 		if (!strcasecmp(denyuser[i].id, userid)) {
 			denyuser[i].id[0] = 0;
 			savedenyuser(board);
-			printf("ÒÑ¾­¸ø %s ½â·â. <br>\n", userid);
+			printf("å·²ç»ç»™ %s è§£å°. <br>\n", userid);
 			inform(board, userid);
-			printf("[<a href=bbsdenyall?B=%d>·µ»Ø±»·âÃûµ¥</a>]",
+			printf("[<a href=bbsdenyall?B=%d>è¿”å›è¢«å°åå•</a>]",
 			       getbnumx(x));
 			http_quit();
 		}
 	}
-	http_fatal("Õâ¸öÓÃ»§²»ÔÚ±»·âÃûµ¥ÖĞ");
+	http_fatal("è¿™ä¸ªç”¨æˆ·ä¸åœ¨è¢«å°åå•ä¸­");
 	http_quit();
 	return 0;
 }
@@ -44,20 +44,20 @@ inform(char *board, char *user)
 {
 	FILE *fp;
 	char path[80], title[80], buf[256];
-	sprintf(title,  "%s »Ö¸´ %s µÄPOSTÈ¨", currentuser->userid, user);
+	sprintf(title,  "%s æ¢å¤ %s çš„POSTæƒ", currentuser->userid, user);
 	sprintf(path, "bbstmpfs/tmp/%d.tmp", thispid);
 	fp = fopen(path, "w");
-	fprintf(fp, "¡¾´ËÆªÎÄÕÂÊÇÓÉ×Ô¶¯·¢ĞÅÏµÍ³ËùÕÅÌù¡¿\n\n");
-	snprintf(buf, sizeof (buf), "%s »Ö¸´ %s ÔÚ %s µÄPOSTÈ¨\n"
-		 "ÇëÀí½â%sÕ¾µÄ¹ÜÀí¹¤×÷,Ğ»Ğ»!\n\n\n", currentuser->userid, 
+	fprintf(fp, "ã€æ­¤ç¯‡æ–‡ç« æ˜¯ç”±è‡ªåŠ¨å‘ä¿¡ç³»ç»Ÿæ‰€å¼ è´´ã€‘\n\n");
+	snprintf(buf, sizeof (buf), "%s æ¢å¤ %s åœ¨ %s çš„POSTæƒ\n"
+		 "è¯·ç†è§£%sç«™çš„ç®¡ç†å·¥ä½œ,è°¢è°¢!\n\n\n", currentuser->userid, 
 		user, board, MY_BBS_NAME);
 	fputs(buf, fp);
 	fclose(fp);
 	securityreport(title, buf);
-	post_article(board, title, path, "deliver", "×Ô¶¯·¢ĞÅÏµÍ³",
-		     "×Ô¶¯·¢ĞÅÏµÍ³", -1, 0, 0, "deliver", -1);
+	post_article(board, title, path, "deliver", "è‡ªåŠ¨å‘ä¿¡ç³»ç»Ÿ",
+		     "è‡ªåŠ¨å‘ä¿¡ç³»ç»Ÿ", -1, 0, 0, "deliver", -1);
 	mail_file(path, user, title, "deliver");
 	unlink(path);
-	printf("ÏµÍ³ÒÑ¾­·¢ĞÅÍ¨ÖªÁË%s.<br>\n", user);
+	printf("ç³»ç»Ÿå·²ç»å‘ä¿¡é€šçŸ¥äº†%s.<br>\n", user);
 	return 0;
 }

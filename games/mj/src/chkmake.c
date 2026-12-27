@@ -18,9 +18,9 @@ struct nodetype {
   char info[5];
   int end;
   int type;
-  struct nodetype *three;       /* ¿Ì×Ó */
-  struct nodetype *straight;    /* Ë³×Ó */
-  struct nodetype *pair;        /* ¶Ô×Ó */
+  struct nodetype *three;       /* åˆ»å­ */
+  struct nodetype *straight;    /* é¡ºå­ */
+  struct nodetype *pair;        /* å¯¹å­ */
   struct nodetype *father;
 };
 typedef struct nodetype *NODEPTR;
@@ -322,7 +322,7 @@ char sit;
 char card;
 char method;  /* 0 for general check, 1 for complete check */
 {
-  NODEPTR p[6];  /* p[0]=Íò p[1]=Í² p[2]=Ë÷ p[3]=·çÅÆ p[4]=ÈıÔªÅÆ */
+  NODEPTR p[6];  /* p[0]=ä¸‡ p[1]=ç­’ p[2]=ç´¢ p[3]=é£ç‰Œ p[4]=ä¸‰å…ƒç‰Œ */
   int i,j,k,l,len,pair,make,tmp;
   char msg_buf[80];
 
@@ -636,7 +636,7 @@ char make_card;
   check_tai52(sit,comb);
 }
 
-/* ×¯¼Ò */
+/* åº„å®¶ */
 check_tai0(sit,comb)
 char sit;
 char comb;
@@ -645,7 +645,7 @@ char comb;
     card_comb[comb].tai_score[0]=tai[0].score;
 }
 
-/* ÃÅÇå */
+/* é—¨æ¸… */
 check_tai1(sit,comb)
 char sit;
 char comb;
@@ -654,7 +654,7 @@ char comb;
     card_comb[comb].tai_score[1]=tai[1].score;
 }
 
-/* ×ÔÃş */
+/* è‡ªæ‘¸ */
 check_tai2(sit,comb)
 char sit;
 char comb;
@@ -664,7 +664,7 @@ char comb;
   
 }
 
-/* ¶ÏÃ´¾Å */
+/* æ–­ä¹ˆä¹ */
 check_tai3(sit,comb)
 char sit;
 char comb;
@@ -677,7 +677,7 @@ char comb;
     card_comb[comb].tai_score[3]=tai[3].score;
 }
 
-/* Ë«Áú±§ */
+/* åŒé¾™æŠ± */
 check_tai4(sit,comb)
 char sit;
 int comb;
@@ -685,7 +685,7 @@ int comb;
   int i;
   int straight[30],double_straight_num=0;
 
-  if(pool[sit].num!=16)   /* ±ØĞëÃÅÇå */
+  if(pool[sit].num!=16)   /* å¿…é¡»é—¨æ¸… */
     return;
   for(i=0;i<30;i++)
     straight[i]=0;
@@ -714,7 +714,7 @@ int comb;
     card_comb[comb].tai_score[28]=tai[28].score;
 }
 
-/* ¸ÜÉÏ¿ª»¨ */
+/* æ ä¸Šå¼€èŠ± */
 check_tai5(sit,comb)
 char sit;
 char comb;
@@ -723,7 +723,7 @@ char comb;
     card_comb[comb].tai_score[5]=tai[5].score;
 }
 
-/* º£µ×ÃşÔÂ */
+/* æµ·åº•æ‘¸æœˆ */
 check_tai6(sit,comb)
 char sit;
 char comb;
@@ -732,7 +732,7 @@ char comb;
     card_comb[comb].tai_score[6]=tai[6].score;
 }
 
-/* ºÓµ×ÀÌÓã */
+/* æ²³åº•æé±¼ */
 check_tai7(sit,comb)
 char sit;
 char comb;
@@ -741,14 +741,14 @@ char comb;
     card_comb[comb].tai_score[7]=tai[7].score;
 }
 
-/* ÇÀ¸Ü */
+/* æŠ¢æ  */
 check_tai8(sit,comb)
 char sit;
 char comb;
 {
 }
 
-/* ¶«·ç */
+/* ä¸œé£ */
 check_tai9(sit,comb)
 char sit;
 char comb;
@@ -767,7 +767,7 @@ char comb;
   }
 }
 
-/* ÄÏ·ç */
+/* å—é£ */
 check_tai10(sit,comb)
 char sit;
 char comb;
@@ -786,7 +786,7 @@ char comb;
   }
 }
 
-/* Î÷·ç */
+/* è¥¿é£ */
 check_tai11(sit,comb)
 char sit;
 char comb;
@@ -805,7 +805,7 @@ char comb;
   }
 }
 
-/* ±±·ç */
+/* åŒ—é£ */
 check_tai12(sit,comb)
 char sit;
 char comb;
@@ -824,7 +824,7 @@ char comb;
   }
 }
 
-/* ºìÖĞ */
+/* çº¢ä¸­ */
 check_tai13(sit,comb)
 char sit;
 char comb;
@@ -833,7 +833,7 @@ char comb;
     card_comb[comb].tai_score[13]=tai[13].score;
 }
 
-/* °×°å */
+/* ç™½æ¿ */
 check_tai14(sit,comb)
 char sit;
 char comb;
@@ -842,7 +842,7 @@ char comb;
     card_comb[comb].tai_score[14]=tai[14].score;
 }
 
-/* Çà·¢ */
+/* é’å‘ */
 check_tai15(sit,comb)
 char sit;
 char comb;
@@ -851,7 +851,7 @@ char comb;
     card_comb[comb].tai_score[15]=tai[15].score;
 }
 
-/* »¨ÅÆ */
+/* èŠ±ç‰Œ */
 check_tai16(sit,comb)
 char sit;
 char comb;
@@ -862,35 +862,35 @@ char comb;
     card_comb[comb].tai_score[16]+=tai[16].score;
 }
 
-/* ¶«·ç¶« */
+/* ä¸œé£ä¸œ */
 check_tai17(sit,comb)
 char sit;
 char comb;
 {
 }
 
-/* Î÷·çÎ÷ */
+/* è¥¿é£è¥¿ */
 check_tai18(sit,comb)
 char sit;
 char comb;
 {
 }
 
-/* ÄÏ·çÄÏ */
+/* å—é£å— */
 check_tai19(sit,comb)
 char sit;
 char comb;
 {
 }
 
-/* ±±·ç±± */
+/* åŒ—é£åŒ— */
 check_tai20(sit,comb)
 char sit;
 char comb;
 {
 }
 
-/* ´ºÏÄÇï¶¬ */
+/* æ˜¥å¤ç§‹å†¬ */
 check_tai21(sit,comb)
 char sit;
 char comb;
@@ -903,7 +903,7 @@ char comb;
   }
 }
 
-/* Ã·À¼¾ÕÖñ */
+/* æ¢…å…°èŠç«¹ */
 check_tai22(sit,comb)
 char sit;
 char comb;
@@ -916,7 +916,7 @@ char comb;
   }
 }
 
-/* È«ÇóÈË */
+/* å…¨æ±‚äºº */
 check_tai23(sit,comb)
 char sit;
 char comb;
@@ -925,7 +925,7 @@ char comb;
     card_comb[comb].tai_score[23]=tai[23].score;
 }
 
-/* Æ½ºú */
+/* å¹³èƒ¡ */
 check_tai24(sit,comb,make_card)
 char sit;
 char comb;
@@ -933,11 +933,11 @@ char make_card;
 {
   int i,j;
 
-  /* »¨ÅÆ */
+  /* èŠ±ç‰Œ */
   for(i=0;i<8;i++)
     if(pool[sit].flower[i])
       goto fail24;
-  /* Ë³×Ó */
+  /* é¡ºå­ */
   for(i=0;i<card_comb[comb].set_count;i++)
   {
     if(card_comb[comb].info[i][0]==2)
@@ -950,21 +950,21 @@ char make_card;
         goto fail24;
     }
   }
-  /* ÃÅÇå */
+  /* é—¨æ¸… */
 /*
   if(pool[sit].out_card_index==0)
     goto fail24;
 */
-  /* ×ÔÃş */
+  /* è‡ªæ‘¸ */
   if(turn==card_owner)
     goto fail24;
-  /* Ë³×Ó */
+  /* é¡ºå­ */
   for(i=0;i<pool[sit].out_card_index;i++)
   {
     if(pool[sit].out_card[i][1]==pool[sit].out_card[i][2])
       goto fail24;
   }
-  /* Á½ÃæÌıÅÆ */
+  /* ä¸¤é¢å¬ç‰Œ */
   if(make_card%10<=6)
     if(check_make(sit,make_card+3,0))
       goto finish24;
@@ -978,7 +978,7 @@ char make_card;
   fail24:;
 }
 
-/* »ì´øÃ´ */
+/* æ··å¸¦ä¹ˆ */
 check_tai25(sit,comb)
 char sit;
 char comb;
@@ -1019,7 +1019,7 @@ char comb;
   fail25:;
 }
 
-/* ÈıÉ«Í¬Ë³ */
+/* ä¸‰è‰²åŒé¡º */
 check_tai26(sit,comb)
 char sit;
 char comb;
@@ -1061,7 +1061,7 @@ char comb;
     card_comb[comb].tai_score[26]-=1;
 }
 
-/* Ò»ÌõÁú */
+/* ä¸€æ¡é¾™ */
 check_tai27(sit,comb)
 char sit;
 char comb;
@@ -1081,28 +1081,28 @@ char comb;
     card_comb[comb].tai_score[27]-=1;
 }
 
-/* Ë«Ë«Áú±§ */
+/* åŒåŒé¾™æŠ± */
 check_tai28(sit,comb)
 char sit;
 char comb;
 {
 }
 
-/* Èı°µ¿Ì */
+/* ä¸‰æš—åˆ» */
 check_tai29(sit,comb)
 char sit;
 char comb;
 {
 }
 
-/* Èı¸Ü×Ó */
+/* ä¸‰æ å­ */
 check_tai30(sit,comb)
 char sit;
 char comb;
 {
 }
 
-/* ÈıÉ«Í¬¿Ì */
+/* ä¸‰è‰²åŒåˆ» */
 check_tai31(sit,comb)
 char sit,comb;
 {
@@ -1138,7 +1138,7 @@ char sit,comb;
   finish31:;
 }
 
-/* ÃÅÇå×ÔÃş */
+/* é—¨æ¸…è‡ªæ‘¸ */
 check_tai32(sit,comb)
 char sit;
 char comb;
@@ -1151,7 +1151,7 @@ char comb;
   }
 }
 
-/* ÅöÅöºú */
+/* ç¢°ç¢°èƒ¡ */
 check_tai33(sit,comb)
 char sit;
 char comb;
@@ -1174,7 +1174,7 @@ char comb;
   fail33:;
 }
 
-/* »ìÒ»É« */
+/* æ··ä¸€è‰² */
 check_tai34(sit,comb)
 char sit;
 char comb;
@@ -1214,7 +1214,7 @@ char comb;
   fail34:;
 }
 
-/* ´¿´øÃ´ */
+/* çº¯å¸¦ä¹ˆ */
 check_tai35(sit,comb)
 char sit;
 char comb;
@@ -1248,7 +1248,7 @@ char comb;
   fail35:;
 }
 
-/* »ìÀÏÍ· */
+/* æ··è€å¤´ */
 check_tai36(sit,comb)
 char sit;
 char comb;
@@ -1268,7 +1268,7 @@ char comb;
   }
   for(i=0;i<pool[sit].out_card_index;i++)
   {
-    if(pool[sit].out_card[i][1]/10<30)   /* if ×ÖÅÆ --> ¼ì²éÏÂÒ»×é */
+    if(pool[sit].out_card[i][1]/10<30)   /* if å­—ç‰Œ --> æ£€æŸ¥ä¸‹ä¸€ç»„ */
     {
       exist19=1;
       if(pool[sit].out_card[i][1]%10!=1 && pool[sit].out_card[i][1]%10!=9)
@@ -1288,7 +1288,7 @@ char comb;
   fail36:;
 }
 
-/* Ğ¡ÈıÔª */
+/* å°ä¸‰å…ƒ */
 check_tai37(sit,comb)
 char sit;
 char comb;
@@ -1302,14 +1302,14 @@ char comb;
   }
 }
 
-/* ËÄ°µ¿Ì */
+/* å››æš—åˆ» */
 check_tai38(sit,comb)
 char sit;
 char comb;
 {
 }
 
-/* ËÄ¸Ü×Ó */
+/* å››æ å­ */
 check_tai39(sit,comb)
 char sit;
 char comb;
@@ -1328,7 +1328,7 @@ char comb;
     card_comb[comb].tai_score[39]=tai[39].score;
 }
 
-/* ´óÈıÔª */
+/* å¤§ä¸‰å…ƒ */
 check_tai40(sit,comb)
 char sit;
 char comb;
@@ -1343,7 +1343,7 @@ char comb;
   }
 }
 
-/* Ğ¡ËÄÏ² */
+/* å°å››å–œ */
 check_tai41(sit,comb)
 char sit;
 char comb;
@@ -1363,7 +1363,7 @@ char comb;
   }
 }
 
-/* ÇåÒ»É« */
+/* æ¸…ä¸€è‰² */
 check_tai42(sit,comb)
 char sit;
 char comb;
@@ -1395,7 +1395,7 @@ char comb;
   fail42:;
 }
 
-/* ×ÖÒ»É« */
+/* å­—ä¸€è‰² */
 check_tai43(sit,comb)
 char sit;
 char comb;
@@ -1427,14 +1427,14 @@ char comb;
   fail43:;
 }
 
-/* ÆßÇÀÒ» */
+/* ä¸ƒæŠ¢ä¸€ */
 check_tai44(sit,comb)
 char sit;
 char comb;
 {
 }
 
-/* Îå°µ¿Ì */
+/* äº”æš—åˆ» */
 check_tai45(sit,comb,make_card)
 char sit;
 char comb;
@@ -1447,7 +1447,7 @@ char msg_buf[80];
   {
     if(card_comb[comb].info[i][0]==2)
       if(card_comb[comb].info[i][1]!=make_card || sit==card_owner)
-        three_card++;       /* ×ÔÃş¿ÉËã°µ¿Ì */
+        three_card++;       /* è‡ªæ‘¸å¯ç®—æš—åˆ» */
   }
   for(i=0;i<pool[sit].out_card_index;i++)
     if(pool[sit].out_card[i][0]==11)
@@ -1463,7 +1463,7 @@ char msg_buf[80];
   }
 }
 
-/* ÇåÀÏÍ· */
+/* æ¸…è€å¤´ */
 check_tai46(sit,comb)
 char sit;
 char comb;
@@ -1495,7 +1495,7 @@ char comb;
   fail46:;
 }
 
-/* ´óËÄÏ² */
+/* å¤§å››å–œ */
 check_tai47(sit,comb)
 char sit;
 char comb;
@@ -1516,14 +1516,14 @@ char comb;
   }
 }
 
-/* °ËÏÉ¹ıº£ */
+/* å…«ä»™è¿‡æµ· */
 check_tai48(sit,comb)
 char sit;
 char comb;
 {
 }
 
-/* Ììºú */
+/* å¤©èƒ¡ */
 check_tai49(sit,comb)
 char sit;
 char comb;
@@ -1533,7 +1533,7 @@ char comb;
     card_comb[comb].tai_score[49]=tai[49].score;
 }
 
-/* µØºú */
+/* åœ°èƒ¡ */
 check_tai50(sit,comb)
 char sit;
 char comb;
@@ -1542,7 +1542,7 @@ char comb;
     card_comb[comb].tai_score[50]=tai[50].score;
 }
 
-/* ÈËºú */
+/* äººèƒ¡ */
 check_tai51(sit,comb)
 char sit;
 char comb;
@@ -1551,7 +1551,7 @@ char comb;
     card_comb[comb].tai_score[51]=tai[51].score;
 }
 
-/* Á¬×¯ */
+/* è¿åº„ */
 check_tai52(sit,comb)
 char sit;
 char comb;

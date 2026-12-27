@@ -10,7 +10,7 @@ bbsdefcss_main()
 	check_msg();
 	printf("<body>");
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜ¶¨ÖÆ½çÃæ");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½å®šåˆ¶ç•Œé¢");
 	changemode(GMENU);
 	type = atoi(getparm("type"));
 	if (type > 0){
@@ -20,29 +20,29 @@ bbsdefcss_main()
 		sethomefile(buf, currentuser->userid, "uleft.css");
 		ptr=getparm("uleftcss");
 		f_write(buf,ptr);
-		//¸öÈËÎÄ¼¯µÄcss,µÈ°ÑÄÇ±ßÅªºÃºóÔÙ´ò¿ª¡£
+		//ä¸ªäººæ–‡é›†çš„css,ç­‰æŠŠé‚£è¾¹å¼„å¥½åå†æ‰“å¼€ã€‚
 #if 0
 		sethomefile(buf, currentuser->userid, "upercor.css");
 		ptr=getparm("upercorcss");
 		f_write(buf,ptr);
 #endif
-		printf("WWWÓÃ»§¶¨ÖÆÑùÊ½Éè¶¨³É¹¦.<br>\n");
-		printf("[<a href='javascript:history.go(-2)'>·µ»Ø</a>]");
+		printf("WWWç”¨æˆ·å®šåˆ¶æ ·å¼è®¾å®šæˆåŠŸ.<br>\n");
+		printf("[<a href='javascript:history.go(-2)'>è¿”å›</a>]");
 		return 0;
 	}
 	printf("<table align=center><form action=bbsdefcss method=post>\n");
 	printf("<tr><td>\n");
 	printf("<input type=hidden name=type value=1>");
-	printf("<font color=red> ¸öÈËCSSÄ£Ê½ÔÊĞíÓÃ»§×Ô¶¨ÒåWWWµÄ¸÷ÖÖÏÔÊ¾Ğ§¹û¡£ ×¢Òâ£¬ÏÂÃæÊÇ×ÔÓÚµ±Ç°µÄ½çÃæ[%s]Ëù¶¨ÒåµÄcss¡£È·¶¨ºó½«¸²¸ÇÔ­ÓĞµÄËùÓĞ×Ô¶¨Òåcss¡£</font><br><br>\n",currstyle->name);
+	printf("<font color=red> ä¸ªäººCSSæ¨¡å¼å…è®¸ç”¨æˆ·è‡ªå®šä¹‰WWWçš„å„ç§æ˜¾ç¤ºæ•ˆæœã€‚ æ³¨æ„ï¼Œä¸‹é¢æ˜¯è‡ªäºå½“å‰çš„ç•Œé¢[%s]æ‰€å®šä¹‰çš„cssã€‚ç¡®å®šåå°†è¦†ç›–åŸæœ‰çš„æ‰€æœ‰è‡ªå®šä¹‰cssã€‚</font><br><br>\n",currstyle->name);
 	printf
-	     ("µ±Ç°µÄÖ÷´°¿ÚµÄCSSÉèÖÃÈçÏÂ£º<br><textarea name=ucss rows=10 cols=76>");
+	     ("å½“å‰çš„ä¸»çª—å£çš„CSSè®¾ç½®å¦‚ä¸‹ï¼š<br><textarea name=ucss rows=10 cols=76>");
 	if(strstr(currstyle->cssfile,"ubbs.css"))
 		sethomefile(buf, currentuser->userid, "ubbs.css");
 	else
 		sprintf(buf,HTMPATH "%s",currstyle->cssfile);
 	showfile(buf);
 	printf
-	     ("</textarea><br><br>µ±Ç°µÄ×ó²àÑ¡µ¥µÄCSSÉèÖÃÈçÏÂ(body.footÊÇµ×ĞĞµÄcss)£º<br><textarea name=uleftcss rows=5 cols=76>");
+	     ("</textarea><br><br>å½“å‰çš„å·¦ä¾§é€‰å•çš„CSSè®¾ç½®å¦‚ä¸‹(body.footæ˜¯åº•è¡Œçš„css)ï¼š<br><textarea name=uleftcss rows=5 cols=76>");
 	if(strstr(currstyle->leftcssfile,"uleft.css"))
 		sethomefile(buf, currentuser->userid, "uleft.css");
 	else
@@ -50,14 +50,14 @@ bbsdefcss_main()
 	showfile(buf);
 	printf("</textarea><br><br>");
 #if 0
-	printf("µ±Ç°µÄ¸öÈËÎÄ¼¯µÄCSSÉèÖÃÈçÏÂ£º<br><textarea name=upercorcss rows=5 cols=76>");
+	printf("å½“å‰çš„ä¸ªäººæ–‡é›†çš„CSSè®¾ç½®å¦‚ä¸‹ï¼š<br><textarea name=upercorcss rows=5 cols=76>");
 	sethomefile(buf, currentuser->userid, "upercor.css");
 	if(!file_exist(buf))
 		sprintf(buf,HTMPATH "%s",currstyle->cssfile);
 	showfile(buf);
 #endif
 	printf
-	    ("</textarea></td></tr><tr><td align=center><input type=submit value=È·¶¨> <input type=reset value=¸´Ô­>\n");
+	    ("</textarea></td></tr><tr><td align=center><input type=submit value=ç¡®å®š> <input type=reset value=å¤åŸ>\n");
 	printf("</td></tr></form></table></body></html>\n");
 	return 0;
 }

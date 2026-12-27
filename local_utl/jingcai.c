@@ -7,13 +7,13 @@
 #include "bbs.h"
 #include "usesql.h"
 
-// fix me ÆÀ¼ÛÎÄÕÂµÄÈËÊý
+// fix me è¯„ä»·æ–‡ç« çš„äººæ•°
 #define pingjiarenshu 2
-// fix me ½üÆÚÊ±¼ä ÃëÎªµ¥Î» ±ÈÈç½üÆÚÎª7ÌìÔòÈçÏÂ
+// fix me è¿‘æœŸæ—¶é—´ ç§’ä¸ºå•ä½ æ¯”å¦‚è¿‘æœŸä¸º7å¤©åˆ™å¦‚ä¸‹
 #define jinrishijian 7*24*3600
-// fix me www ·½Ê½µÄ¾«²ÊÎÄ¼þµÄÎÄ
+// fix me www æ–¹å¼çš„ç²¾å½©æ–‡ä»¶çš„æ–‡
 #define fnamewww MY_BBS_HOME "/wwwtmp/navpart.txt"
-// fix me telnet ·½Ê½10´ó¾«²Ê»°ÌâÎÄ
+// fix me telnet æ–¹å¼10å¤§ç²¾å½©è¯é¢˜æ–‡
 #define fnametelnet MY_BBS_HOME "/etc/posts/good10"
 
 int main(void)
@@ -23,8 +23,8 @@ int main(void)
   MYSQL_RES *res;
   FILE *fp1,*fpwww,*fptelnet;
   char sqlbuf[512],fname[200];
-  char *start[5]={"¡ï¡î¡î¡î¡î","¡ï¡ï¡î¡î¡î","¡ï¡ï¡ï¡î¡î",
-		  "¡ï¡ï¡ï¡ï¡î","¡ï¡ï¡ï¡ï¡ï"};
+  char *start[5]={"â˜…â˜†â˜†â˜†â˜†","â˜…â˜…â˜†â˜†â˜†","â˜…â˜…â˜…â˜†â˜†",
+		  "â˜…â˜…â˜…â˜…â˜†","â˜…â˜…â˜…â˜…â˜…"};
   int qryflag,i=1;
   time_t curtime;
   struct fileheader *fh;
@@ -50,7 +50,7 @@ int main(void)
         printf("Cannot create file " fnametelnet "\n");
 	exit(0);
   }
-  fprintf(fptelnet,"                \033[1;34m-----\033[37m=====\033[41;37m½üÈÕÊ®´ó¾«²Ê»°Ìâ»Ø¹Ë \033[40m=====\033[34m-----\033[0;37m           \033[m\n\n");
+  fprintf(fptelnet,"                \033[1;34m-----\033[37m=====\033[41;37mè¿‘æ—¥åå¤§ç²¾å½©è¯é¢˜å›žé¡¾ \033[40m=====\033[34m-----\033[0;37m           \033[m\n\n");
   while((row = mysql_fetch_row(res))){
           int ff=0;
 	  sprintf(fname,MY_BBS_HOME "/boards/%s/.DIR",row[2]);
@@ -67,7 +67,7 @@ int main(void)
 	 }		
         fprintf(fpwww,"%s %s %s %s %d %s\n",row[0],row[1],row[2],fh->owner,fh->thread,fh->title);
 	if(i<=10)
-		fprintf(fptelnet,"\033[1mµÚ\033[31m%2d \033[37mÃû  ÐÅÇø : \033[33m%-20s\033[37m¡¾\033[32m%s\033[37m¡¿\033[36m %3s \033[37mÈË\033[35m%14s \033[0;37m \033[0m\n\033[1;35m      \033\[37m±ê Ìâ: \033[44;37m%-58s\033[m\n",
+		fprintf(fptelnet,"\033[1mç¬¬\033[31m%2d \033[37må  ä¿¡åŒº : \033[33m%-20s\033[37mã€\033[32m%s\033[37mã€‘\033[36m %3s \033[37mäºº\033[35m%14s \033[0;37m \033[0m\n\033[1;35m      \033\[37mæ ‡ é¢˜: \033[44;37m%-58s\033[m\n",
 i,row[2],start[atoi(row[0])-1],row[1], fh->owner,fh->title);
 	i++;
 	fclose(fp1);

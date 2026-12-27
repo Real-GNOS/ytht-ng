@@ -3,18 +3,18 @@
 
 #define NADDRESSITEM 6
 static const char addressitems[NADDRESSITEM][16] = {
-	"oicqºÅÂë",
-	"³£ÓÃEmail",
-	"¹Ì¶¨µç»°",
-	"ºô»ú/ÊÖ»ú",
-	"Í¨Ñ¶µØÖ·",
-	"µ¥Î»/Ñ§Ğ£"
+	"oicqå·ç ",
+	"å¸¸ç”¨Email",
+	"å›ºå®šç”µè¯",
+	"å‘¼æœº/æ‰‹æœº",
+	"é€šè®¯åœ°å€",
+	"å•ä½/å­¦æ ¡"
 };
 static const char openlevel[4][16] = {
-	"ËùÓĞÈË",
-	"ÒÔÎÒÎªÓÑÕß",
-	"ÎÒµÄºÃÓÑ",
-	"²»¹«¿ª"
+	"æ‰€æœ‰äºº",
+	"ä»¥æˆ‘ä¸ºå‹è€…",
+	"æˆ‘çš„å¥½å‹",
+	"ä¸å…¬å¼€"
 };
 static int addressbookmode(char *me, char *him);
 static void showaddressitem(char *item, int i, int mode);
@@ -32,23 +32,23 @@ addressbook()
 	while (1) {
 		move(0, 0);
 		clrtobot();
-		getdata(0, 0, "(A)²éÑ¯Í¨Ñ¶Â¼ (B)ÉèÖÃÍ¨Ñ¶Â¼ (Q)Àë¿ª [Q]: ",
+		getdata(0, 0, "(A)æŸ¥è¯¢é€šè®¯å½• (B)è®¾ç½®é€šè®¯å½• (Q)ç¦»å¼€ [Q]: ",
 			buf, 3, DOECHO, YEA);
 		switch (buf[0]) {
 		case 'A':
 		case 'a':
-			usercomplete("ÇëÊäÈëÊ¹ÓÃÕß´úºÅ: ", buf);
+			usercomplete("è¯·è¾“å…¥ä½¿ç”¨è€…ä»£å·: ", buf);
 			if (!buf[0])
 				continue;
-			prints("%sµÄÍ¨Ñ¶Â¼ÄÚÈİÈçÏÂ\n", buf);
+			prints("%sçš„é€šè®¯å½•å†…å®¹å¦‚ä¸‹\n", buf);
 			prints("=================================\n");
 			sethomefile(filename, buf, "addressbook");
 			if (!file_isfile(filename)) {
-				prints("¸ÃÓÃ»§ÉĞÎ´ÉèÖÃÍ¨Ñ¶Â¼");
+				prints("è¯¥ç”¨æˆ·å°šæœªè®¾ç½®é€šè®¯å½•");
 				pressanykey();
 				continue;
 			}
-			prints("ÏîÄ¿       ÄÚÈİ\n");
+			prints("é¡¹ç›®       å†…å®¹\n");
 			readaddressbook(filename, items);
 			move(5, 0);
 			clrtobot();
@@ -62,9 +62,9 @@ addressbook()
 			sethomefile(filename, currentuser->userid,
 				    "addressbook");
 			readaddressbook(filename, items);
-			prints("±à¼­Í¨Ñ¶Â¼(\033[1;31mĞ¡ĞÄ±»ÀÄÓÃ\033[m)\n");
+			prints("ç¼–è¾‘é€šè®¯å½•(\033[1;31må°å¿ƒè¢«æ»¥ç”¨\033[m)\n");
 			prints("=================================\n");
-			prints("ÏîÄ¿       ¹«¿ª¼¶±ğ   ÄÚÈİ\n");
+			prints("é¡¹ç›®       å…¬å¼€çº§åˆ«   å†…å®¹\n");
 			for (i = 0; i < NADDRESSITEM; i++) {
 				move(4, 0);
 				clrtobot();
@@ -78,7 +78,7 @@ addressbook()
 				if (items[i][0] < '0' || items[i][0] > '3')
 					items[i][0] = '3';
 				sprintf(buf,
-					"¹«¿ª¼¶±ğ (0)ËùÓĞÈË (1)ÓëÎÒÎªÓÑÕß (2)ÎÒµÄºÃÓÑ (3)²»¹«¿ª [%c]",
+					"å…¬å¼€çº§åˆ« (0)æ‰€æœ‰äºº (1)ä¸æˆ‘ä¸ºå‹è€… (2)æˆ‘çš„å¥½å‹ (3)ä¸å…¬å¼€ [%c]",
 					items[i][0]);
 				if (items[i][1])
 					getdata(NADDRESSITEM + 6, 0, buf, str,
@@ -92,7 +92,7 @@ addressbook()
 			showaddressbook(items, 1);
 			prints("=================================\n");
 			getdata(NADDRESSITEM + 5, 0,
-				"ÒÔÉÏ×ÊÁÏÊÇ·ñÕıÈ·, °´ Q ·ÅÆú (Y/Quit)? [Y]:",
+				"ä»¥ä¸Šèµ„æ–™æ˜¯å¦æ­£ç¡®, æŒ‰ Q æ”¾å¼ƒ (Y/Quit)? [Y]:",
 				str, 3, DOECHO, YEA);
 			if (str[0] != 'Q' || str[0] == 'q')
 				saveaddressbook(filename, items);
@@ -119,13 +119,13 @@ static void
 showaddressitem(char *item, int i, int mode)
 {
 	if (item[0] == 0) {
-		prints("%-10s ÉĞÎ´Éè¶¨\n", addressitems[i]);
+		prints("%-10s å°šæœªè®¾å®š\n", addressitems[i]);
 	} else if (mode == -1) {
 		prints("%-10s %-10s %s\n", addressitems[i],
 		       openlevel[item[0] - '0'], item + 1);
 	} else {
 		prints("%-10s %s\n", addressitems[i],
-		       (mode >= item[0] - '0') ? (item + 1) : "±£ÃÜ");
+		       (mode >= item[0] - '0') ? (item + 1) : "ä¿å¯†");
 	}
 }
 

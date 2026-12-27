@@ -13,11 +13,11 @@ doConfirm(struct userec *urec, char *email, int invited)
 	rename(fnRegister, buf);
 	sethomefile(fnMailCheck, urec->userid, "mailcheck");
 	rename(fnMailCheck, fnRegister);
-	mail_file("etc/s_fill", urec->userid, "¹§ìûÄúÍ¨¹ıÉí·İÑéÖ¤", "SYSOP");
-	mail_file("etc/s_fill2", urec->userid, "»¶Ó­¼ÓÈë" MY_BBS_NAME "´ó¼ÒÍ¥",
+	mail_file("etc/s_fill", urec->userid, "æ­ç¦§æ‚¨é€šè¿‡èº«ä»½éªŒè¯", "SYSOP");
+	mail_file("etc/s_fill2", urec->userid, "æ¬¢è¿åŠ å…¥" MY_BBS_NAME "å¤§å®¶åº­",
 		  "SYSOP");
-	sprintf(buf, "%s Í¨¹ıÉí·ÖÈ·ÈÏ(%s).", urec->userid,
-		invited ? "ÑûÇë" : "email");
+	sprintf(buf, "%s é€šè¿‡èº«åˆ†ç¡®è®¤(%s).", urec->userid,
+		invited ? "é‚€è¯·" : "email");
 	securityreport(buf, buf);
 	fp = fopen(USEDEMAIL, "a");
 	if (fp) {
@@ -37,46 +37,46 @@ bbsemailconfirm_main()
 	char *ub;
 	html_header(1);
 	printf("<body>");
-	printf("<nobr><center>%s -- ĞÂÓÃ»§×¢²áÈ·ÈÏ<hr>\n", BBSNAME);
+	printf("<nobr><center>%s -- æ–°ç”¨æˆ·æ³¨å†Œç¡®è®¤<hr>\n", BBSNAME);
 	strsncpy(userid, getparm("userid"), sizeof (userid));
 	strsncpy(randStr, getparm("randstr"), sizeof (randStr));
 	strsncpy(passwd, getparm("pass"), sizeof (passwd));
 	strsncpy(iregpass, getparm("regpass"), sizeof (iregpass));
 	if (getuser(userid, &urec) <= 0) {
-		printf("ÓÃ»§ <b>%s</b> ²¢²»´æÔÚ£¬Èç¹ûÊÇ½ÏÔçÒÔÇ°×¢²áµÄ£¬"
-		       "Çë<a href=bbsemailreg>ÖØĞÂ×¢²á</a>¡£", userid);
+		printf("ç”¨æˆ· <b>%s</b> å¹¶ä¸å­˜åœ¨ï¼Œå¦‚æœæ˜¯è¾ƒæ—©ä»¥å‰æ³¨å†Œçš„ï¼Œ"
+		       "è¯·<a href=bbsemailreg>é‡æ–°æ³¨å†Œ</a>ã€‚", userid);
 		return 0;
 	}
 	strcpy(userid, urec->userid);
 	if ((urec->userlevel & PERM_DEFAULT) == PERM_DEFAULT) {
-		printf("ÓÃ»§ <b>%s</b> ÒÑ¾­Í¨¹ıÑéÖ¤£¬"
-		       "Çëµ½<a href=/>Ê×Ò³</a>µÇÂ¼½øÕ¾¡£", userid);
+		printf("ç”¨æˆ· <b>%s</b> å·²ç»é€šè¿‡éªŒè¯ï¼Œ"
+		       "è¯·åˆ°<a href=/>é¦–é¡µ</a>ç™»å½•è¿›ç«™ã€‚", userid);
 		return 0;
 	}
 	sethomefile(emailCheckFile, userid, "mailcheck");
 	if (readstrvalue(emailCheckFile, "email", email, sizeof (email)) < 0) {
-		printf("ÓÃ»§ <b>%s</b> ²¢Ã»ÓĞÊ¹ÓÃ email ×¢²á£¬"
-		       "»òÕßÊ¹ÓÃ email ×¢²áÖ®ºóÌîĞ´ÁË×¢²áµ¥£¬Ê¹ÓÃÊÖ¹¤×¢²á",
+		printf("ç”¨æˆ· <b>%s</b> å¹¶æ²¡æœ‰ä½¿ç”¨ email æ³¨å†Œï¼Œ"
+		       "æˆ–è€…ä½¿ç”¨ email æ³¨å†Œä¹‹åå¡«å†™äº†æ³¨å†Œå•ï¼Œä½¿ç”¨æ‰‹å·¥æ³¨å†Œ",
 		       userid);
 		return 0;
 	}
 	if (!trustEmail(email)) {
-		printf("ÓÃ»§ <b>%s</b> ËùÌá¹©µÄ email ¿ÉÄÜÒÑ¾­±»±ğµÄ"
-		       "ÓÃ»§ËùÊ¹ÓÃ¹ı£¬²»ÄÜÔÙ´ÎÓÃÓÚ email ÑéÖ¤¡£"
-		       "Çë<a href=/>µÇÂ¼</a>±¾Õ¾²¢ÌîĞ´×¢²áµ¥£¬"
-		       "ÒÔÊÖ¹¤Íê³ÉÑéÖ¤", userid);
+		printf("ç”¨æˆ· <b>%s</b> æ‰€æä¾›çš„ email å¯èƒ½å·²ç»è¢«åˆ«çš„"
+		       "ç”¨æˆ·æ‰€ä½¿ç”¨è¿‡ï¼Œä¸èƒ½å†æ¬¡ç”¨äº email éªŒè¯ã€‚"
+		       "è¯·<a href=/>ç™»å½•</a>æœ¬ç«™å¹¶å¡«å†™æ³¨å†Œå•ï¼Œ"
+		       "ä»¥æ‰‹å·¥å®ŒæˆéªŒè¯", userid);
 		return 0;
 	}
 	if (readstrvalue
 	    (emailCheckFile, "randstr", savedRandStr,
 	     sizeof (savedRandStr)) < 0) {
-		printf("ÏµÍ³²¢Ã»ÓĞ´æ´¢ÏàÓ¦ÑéÖ¤Âë¡£");
+		printf("ç³»ç»Ÿå¹¶æ²¡æœ‰å­˜å‚¨ç›¸åº”éªŒè¯ç ã€‚");
 		return 0;
 	}
 #if 0
 	if (checkbansite(realfromhost)) {
 		http_fatal
-		    ("¶Ô²»Æğ, ±¾Õ¾²»»¶Ó­À´×Ô [%s] µÄµÇÂ¼. <br>ÈôÓĞÒÉÎÊ, ÇëÓëSYSOPÁªÏµ.",
+		    ("å¯¹ä¸èµ·, æœ¬ç«™ä¸æ¬¢è¿æ¥è‡ª [%s] çš„ç™»å½•. <br>è‹¥æœ‰ç–‘é—®, è¯·ä¸SYSOPè”ç³».",
 		     realfromhost);
 	}
 #endif
@@ -84,30 +84,30 @@ bbsemailconfirm_main()
 	if (!checkpasswd(urec->passwd, urec->salt, passwd)) {
 		//logattempt(urec->userid, realfromhost, "WWW", now_t);
 		if (passwd[0])
-			printf("<font color=red>ÓÃ»§ÃÜÂë²»ÕıÈ·</font>");
+			printf("<font color=red>ç”¨æˆ·å¯†ç ä¸æ­£ç¡®</font>");
 		goto PRINTFORM;
 	}
 	//check regpass
 	switch (checkRegPass(iregpass, urec->userid)) {
 	case -1:
-		http_fatal("ÑéÖ¤Âë´íÎó");
+		http_fatal("éªŒè¯ç é”™è¯¯");
 	case -2:
-		http_fatal("ÑéÖ¤Âë¹ıÆÚ£¬·¢´ôÌ«¾ÃÁË°É");
+		http_fatal("éªŒè¯ç è¿‡æœŸï¼Œå‘å‘†å¤ªä¹…äº†å§");
 	default:
 		break;
 	}
 
 	if (strcmp(randStr, savedRandStr)) {
 		printf
-		    ("ËùÌá¹©µÄ email ÑéÖ¤Âë²»ÕıÈ·£¬ÇëÊ¹ÓÃ×îºóÒ»·âÈ·ÈÏĞÅÖĞµÄÁ¬½Ó¡£");
+		    ("æ‰€æä¾›çš„ email éªŒè¯ç ä¸æ­£ç¡®ï¼Œè¯·ä½¿ç”¨æœ€åä¸€å°ç¡®è®¤ä¿¡ä¸­çš„è¿æ¥ã€‚");
 		return 0;
 	}
-	//ÊÚÓèÈ¨ÏŞ
+	//æˆäºˆæƒé™
 	doConfirm(urec, email, 0);
-	//µÇÂ¼
+	//ç™»å½•
 	ub = wwwlogin(urec, 0);
 	//print....
-	printf("¹§Ï²ÄúÍ¨¹ıÁËÉí·İÑéÖ¤£¡ÏÖÔÚ<a href=%s?t=%d>½øÈë%s</a>", ub,
+	printf("æ­å–œæ‚¨é€šè¿‡äº†èº«ä»½éªŒè¯ï¼ç°åœ¨<a href=%s?t=%d>è¿›å…¥%s</a>", ub,
 	       now_t, MY_BBS_NAME);
 	printf("</body></html>");
 	return 0;
@@ -117,20 +117,20 @@ bbsemailconfirm_main()
 	printf("<table border=1>\n");
 	printf("<input type=hidden name=userid value='%s'>", userid);
 	printf("<input type=hidden name=randStr value='%s'>", randStr);
-	printf("<tr><td align=right>ÓÃ»§£º</td><td align=left>%s</td></tr>",
+	printf("<tr><td align=right>ç”¨æˆ·ï¼š</td><td align=left>%s</td></tr>",
 	       userid);
 	printf
-	    ("<tr><td align=right>Email ÑéÖ¤Âë£º</td><td align=left>%s</td></tr>",
+	    ("<tr><td align=right>Email éªŒè¯ç ï¼š</td><td align=left>%s</td></tr>",
 	     randStr);
-	printf("<tr><td align=right>ÃÜÂë£º</td><td align=left>"
+	printf("<tr><td align=right>å¯†ç ï¼š</td><td align=left>"
 	       "<input type=password name=pass size=%d maxlength=%d>\n",
 	       PASSLEN - 1, PASSLEN - 1);
 	printf("<tr><td>&nbsp;</td><td align=left>"
 	       "<img src=\"/cgi-bin/regimage?userid=%s\">", userid);
-	printf("<tr><td align=right>ÇëÊäÈëÉÏÃæµÄÊı×Ö£º</td><td align=left>"
+	printf("<tr><td align=right>è¯·è¾“å…¥ä¸Šé¢çš„æ•°å­—ï¼š</td><td align=left>"
 	       "<input name=regpass size=10 maxlength=10>\n");
 	printf("</table><br><hr>\n");
-	printf("<input type=submit value='È·ÈÏ'>");
+	printf("<input type=submit value='ç¡®è®¤'>");
 	printf("</form></center>");
 	http_quit();
 	return 0;

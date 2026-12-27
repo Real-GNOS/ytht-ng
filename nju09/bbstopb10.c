@@ -11,9 +11,9 @@ bbstopb10_main()
 	fp = fopen("0Announce/bbslist/board2", "r");
 	if (fp == 0)
 		http_fatal("error 1");
-	printf("<body><center>%s -- ÈÈÃÅÌÖÂÛÇø<hr>", BBSNAME);
+	printf("<body><center>%s -- çƒ­é—¨è®¨è®ºåŒº<hr>", BBSNAME);
 	printf("<table border=1>\n");
-	printf("<tr><td>Ãû´Î<td>°æÃû<td>ÖĞÎÄ°æÃû<td>ÈËÆø\n");
+	printf("<tr><td>åæ¬¡<td>ç‰ˆå<td>ä¸­æ–‡ç‰ˆå<td>äººæ°”\n");
 	for (i = 0; i <= 15; i++) {
 		if (fgets(buf, 150, fp) == 0)
 			break;

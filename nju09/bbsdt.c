@@ -9,7 +9,7 @@ bbsdt_main()
 	int index;
 	html_header(1);
 	changemode(SELECT);
-	/*if(localtime(&now_t)->tm_hour>=14) */ http_fatal("ÒÑ¾­½ØÖÁÁË!");
+	/*if(localtime(&now_t)->tm_hour>=14) */ http_fatal("å·²ç»æˆªè‡³äº†!");
 	index = atoi(getparm("index")) - 1;
 	t.style = atoi(getparm("style")) - 1;
 	t.fm = atoi(getparm("fm")) - 1;
@@ -20,45 +20,45 @@ bbsdt_main()
 	t.dtime = now_t;
 	strsncpy(t.address, getparm("address"), 200);
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜ½øĞĞ±¾Ïî²Ù×÷");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½è¿›è¡Œæœ¬é¡¹æ“ä½œ");
 	if (0 == t.num)
 		bzero(&t, sizeof (struct tshirt));
 	if (t.style < 0 || t.fm < 0 || t.size < 0 || t.price < 0
 	    || t.color < 0 || t.num < 0 || t.style > 2 || t.fm > 2
 	    || t.size > 4 || t.price > 1 || t.color > 6 || (0 == t.num
 							    && index < 0))
-		http_fatal("´íÎóµÄ²ÎÊı1");
+		http_fatal("é”™è¯¯çš„å‚æ•°1");
 
 	if (0 == t.price && 0 != t.num
 	    && (0 != t.color || t.fm != 0 || t.size == 0 || t.size == 4))
-		http_fatal("µÍµµÉÀÖ»ÓĞ°×É«µÄ,ÄĞ¿îµÄ,¶øÇÒÃ»ÓĞS XXLºÅ");
+		http_fatal("ä½æ¡£è¡«åªæœ‰ç™½è‰²çš„,ç”·æ¬¾çš„,è€Œä¸”æ²¡æœ‰S XXLå·");
 	else if (1 == t.price && 0 == t.fm
 		 && ((t.color < 6 && t.color > 3) || t.size == 0
 		     || t.size ==
-		     4)) http_fatal("¸ßµµÄĞ¿îÃ»ÓĞË®À¶ºÍ½Ûºì,¶øÇÒÃ»ÓĞS XXLºÅ");
+		     4)) http_fatal("é«˜æ¡£ç”·æ¬¾æ²¡æœ‰æ°´è“å’Œæ¡”çº¢,è€Œä¸”æ²¡æœ‰S XXLå·");
 	else if (1 == t.price && 1 == t.fm
 		 && ((t.color != 2 && t.color != 4 && t.color != 6)
 		     || t.size != 1))
-		http_fatal("Å®Ò»×ÖÁìÖ»ÓĞË®À¶ºÍ´óºìÉ«ºÍºÚÉ«,Ö»ÓĞMÒ»¸öºÅ");
+		http_fatal("å¥³ä¸€å­—é¢†åªæœ‰æ°´è“å’Œå¤§çº¢è‰²å’Œé»‘è‰²,åªæœ‰Mä¸€ä¸ªå·");
 	else if (1 == t.price && 2 == t.fm
 		 &&
 		 ((t.color != 3 && t.color != 5 && t.color != 0 && t.color != 6)
 		  || (t.size != 1 && t.size != 2)))
 		http_fatal
-		    ("Å®Ô²Áì¾ÍMºÍLÁ½¸öºÅ,¶øÇÒÖ»ÓĞ°× »ÒÂÌ ½Ûºì ºÚ ËÄÖÖÑÕÉ«");
+		    ("å¥³åœ†é¢†å°±Må’ŒLä¸¤ä¸ªå·,è€Œä¸”åªæœ‰ç™½ ç°ç»¿ æ¡”çº¢ é»‘ å››ç§é¢œè‰²");
 	if (t.num >= 100)
-		http_fatal("Òª×ö·ş×°ÉúÒâ?ÄÇ¸ö,ÁíÍâÕÒÕ¾Îñµ¥¶ÀÉÌÁ¿ºÃÂğ?");
-	printf("<center>%s -- ¶©¹º T Shirt [Ê¹ÓÃÕß: %s]<hr>\n", BBSNAME,
+		http_fatal("è¦åšæœè£…ç”Ÿæ„?é‚£ä¸ª,å¦å¤–æ‰¾ç«™åŠ¡å•ç‹¬å•†é‡å¥½å—?");
+	printf("<center>%s -- è®¢è´­ T Shirt [ä½¿ç”¨è€…: %s]<hr>\n", BBSNAME,
 	       currentuser->userid);
 	printf("<table><td>");
 	strncpy(t.id, currentuser->userid, IDLEN + 1);
 	do_ts(&t, index);
 	printf
-	    ("ÄúÒªÁË %s %s %s %s %s µÄÕ¾ÉÀ %d ¼ş£¬ÄúÁôµÄÁªÏµ·½Ê½ÊÇ:%s",
+	    ("æ‚¨è¦äº† %s %s %s %s %s çš„ç«™è¡« %d ä»¶ï¼Œæ‚¨ç•™çš„è”ç³»æ–¹å¼æ˜¯:%s",
 	     stylestr[t.style], fmstr[t.fm], colorstr[t.color],
 	     sizestr[t.size], pricestr[t.price], t.num, t.address);
 	printf("</td></table>");
-	printf("<br>[<a href='bbst'>²é¿´¶©¹ºÇéĞÎ</a>]");
+	printf("<br>[<a href='bbst'>æŸ¥çœ‹è®¢è´­æƒ…å½¢</a>]");
 	http_quit();
 	return 0;
 }
@@ -71,7 +71,7 @@ do_ts(struct tshirt *t, int index)
 	int ret;
 	fp = fopen("tshirt", "r+");
 	if (fp == 0)
-		http_fatal("´íÎóµÄ²ÎÊı2");
+		http_fatal("é”™è¯¯çš„å‚æ•°2");
 	flock(fileno(fp), LOCK_EX);
 	if (index < 0)
 		ret = fseek(fp, 0, SEEK_END);
@@ -79,18 +79,18 @@ do_ts(struct tshirt *t, int index)
 		ret = fseek(fp, sizeof (struct tshirt) * index, SEEK_SET);
 		if (ret) {
 			fclose(fp);
-			http_fatal("ÄÚ²¿´íÎó1");
+			http_fatal("å†…éƒ¨é”™è¯¯1");
 		}
 		fread(&tmp, sizeof (struct tshirt), 1, fp);
 		if (strcmp(tmp.id, currentuser->userid)) {
 			fclose(fp);
-			http_fatal("ÄÚ²¿´íÎó2");
+			http_fatal("å†…éƒ¨é”™è¯¯2");
 		}
 		ret = fseek(fp, sizeof (struct tshirt) * index, SEEK_SET);
 	}
 	if (ret) {
 		fclose(fp);
-		http_fatal("ÄÚ²¿´íÎó!");
+		http_fatal("å†…éƒ¨é”™è¯¯!");
 	}
 	fwrite(t, sizeof (struct tshirt), 1, fp);
 	fclose(fp);

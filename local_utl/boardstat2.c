@@ -63,8 +63,8 @@ bu_exit()
 	}
 	fp = fp1;
 	for (i = 0; i < 2; i++) {
-		fprintf(fp, "\033[1;37mÃû´Î %-15.15s%-28.28s %5s  \033[m\n",
-			"ÌÖÂÛÇøÃû³Æ", "ÖÐÎÄÐðÊö", "·ÃÎÊIDÊý");
+		fprintf(fp, "\033[1;37måæ¬¡ %-15.15s%-28.28s %5s  \033[m\n",
+			"è®¨è®ºåŒºåç§°", "ä¸­æ–‡å™è¿°", "è®¿é—®IDæ•°");
 		fp = fp2;
 	}
 	buc = getdic(bustat, sizeof (struct buser), (void *) &data);
@@ -87,7 +87,7 @@ bu_exit()
 	fp = fp1;
 	for (i = 0; i < 2; i++) {
 		fprintf(fp, "\033[1m%4d\033[m %-15.15s%-28.28s %5d \n", buc,
-			"Average", "Æ½¾ù", count / buc);
+			"Average", "å¹³å‡", count / buc);
 		fp = fp2;
 	}
 	fclose(fp1);

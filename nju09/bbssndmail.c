@@ -12,7 +12,7 @@ bbssndmail_main()
 	html_header(1);
 	strsncpy(userid, getparm("userid"), 40);
 	if (!loginok || (isguest && strcmp(userid, "SYSOP")))
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜĞ´ĞÅ£¬ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½å†™ä¿¡ï¼Œè¯·å…ˆç™»å½•");
 	sprintf(mymaildir, "mail/%c/%s/.DIR", mytoupper(currentuser->userid[0]),
 		currentuser->userid);
 	if ((ptr=check_mailperm(currentuser)))
@@ -26,20 +26,20 @@ bbssndmail_main()
 	use_ubb = strlen(getparm("useubb"));
 	if (!strstr(userid, "@") && !allfriend) {
 		if (getuser(userid, &u) <= 0)
-			http_fatal("´íÎóµÄÊÕĞÅÈËÕÊºÅ %s", userid);
+			http_fatal("é”™è¯¯çš„æ”¶ä¿¡äººå¸å· %s", userid);
 		strcpy(userid, u->userid);
 		if (inoverride(currentuser->userid, userid, "rejects"))
-			http_fatal("ÎŞ·¨·¢ĞÅ¸øÕâ¸öÈË");
+			http_fatal("æ— æ³•å‘ä¿¡ç»™è¿™ä¸ªäºº");
 	}
 	if (!USERPERM(currentuser, PERM_LOGINOK) && strcmp(userid, "SYSOP"))
-		http_fatal("Î´Í¨¹ı×¢²áÓÃ»§Ö»ÄÜ¸øSYSOPĞ´ĞÅ!");
+		http_fatal("æœªé€šè¿‡æ³¨å†Œç”¨æˆ·åªèƒ½ç»™SYSOPå†™ä¿¡!");
 	for (i = 0; i < strlen(title); i++)
 		if (title[i] <= 27 && title[i] >= -1)
 			title[i] = ' ';
 	sig = atoi(getparm("signature"));
 	content = getparm("text");
 	if (title[0] == 0)
-		strcpy(title, "Ã»Ö÷Ìâ");
+		strcpy(title, "æ²¡ä¸»é¢˜");
 	sprintf(filename, "bbstmpfs/tmp/%d.tmp", thispid);
 	sprintf(filename2, "bbstmpfs/tmp/%d.tmp2", thispid);
 	if (use_ubb)
@@ -55,7 +55,7 @@ bbssndmail_main()
 			  currentuser->username, fromhost, sig - 1, mark);
 	} else {
 		loadfriend(currentuser->userid);
-		snprintf(title2, sizeof (title2), "[ÈºÌåĞÅ¼ş] %.60s", title);
+		snprintf(title2, sizeof (title2), "[ç¾¤ä½“ä¿¡ä»¶] %.60s", title);
 		for (i = 0; i < friendnum; i++) {
 			if (getuser(fff[i].id, &u) <= 0) {
 				u = NULL;
@@ -77,10 +77,10 @@ bbssndmail_main()
 	if (reply > 0) {
 		change_dir(mymaildir, &fh, (void *) DIR_do_replied, num + 1, 0, 0, NULL);
 	}
-	printf("ĞÅ¼şÒÑ¼Ä¸ø%s.<br>\n", allfriend ? "ËùÓĞºÃÓÑ" : userid);
+	printf("ä¿¡ä»¶å·²å¯„ç»™%s.<br>\n", allfriend ? "æ‰€æœ‰å¥½å‹" : userid);
 	if (backup)
-		printf("ĞÅ¼şÒÑ¾­±¸·İ.<br>\n");
-	printf("<a href='javascript:history.go(-2)'>·µ»Ø</a>");
+		printf("ä¿¡ä»¶å·²ç»å¤‡ä»½.<br>\n");
+	printf("<a href='javascript:history.go(-2)'>è¿”å›</a>");
 	http_quit();
 	return 0;
 }

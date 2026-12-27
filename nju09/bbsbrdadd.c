@@ -9,15 +9,15 @@ bbsbrdadd_main()
 	html_header(1);
 	changemode(ZAP);
 	if (!loginok)
-		http_fatal("³¬Ê±»òÎ´µÇÂ¼£¬ÇëÖØĞÂlogin");
+		http_fatal("è¶…æ—¶æˆ–æœªç™»å½•ï¼Œè¯·é‡æ–°login");
 	getparmboard(board, sizeof(board));
 	if (!getboard2(board))
-		http_fatal("´ËÌÖÂÛÇø²»´æÔÚ");
+		http_fatal("æ­¤è®¨è®ºåŒºä¸å­˜åœ¨");
 	readmybrd(currentuser->userid);
 	if (mybrdnum >= GOOD_BRC_NUM)
-		http_fatal("ÄúÔ¤¶¨ÌÖÂÛÇøÊıÄ¿ÒÑ´ïÉÏÏŞ£¬²»ÄÜÔö¼ÓÔ¤¶¨");
+		http_fatal("æ‚¨é¢„å®šè®¨è®ºåŒºæ•°ç›®å·²è¾¾ä¸Šé™ï¼Œä¸èƒ½å¢åŠ é¢„å®š");
 	if (ismybrd(board))
-		http_fatal("ÄãÒÑ¾­Ô¤¶¨ÁËÕâ¸öÌÖÂÛÇø");
+		http_fatal("ä½ å·²ç»é¢„å®šäº†è¿™ä¸ªè®¨è®ºåŒº");
 	strcpy(mybrd[mybrdnum], board);
 	mybrdnum++;
 	sethomefile(file, currentuser->userid, ".goodbrd");
@@ -31,7 +31,7 @@ bbsbrdadd_main()
 	//printf("<script>top.f2.location='bbsleft?t=%d'</script>\n", now_t);
 	printf("<script>top.f2.location.reload();</script>\n");
 	printf
-	    ("Ô¤¶¨ÌÖÂÛÇø³É¹¦<br><a href='javascript:history.go(-1)'>¿ìËÙ·µ»Ø</a>");
+	    ("é¢„å®šè®¨è®ºåŒºæˆåŠŸ<br><a href='javascript:history.go(-1)'>å¿«é€Ÿè¿”å›</a>");
 	http_quit();
 	return 0;
 }

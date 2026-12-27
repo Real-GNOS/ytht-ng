@@ -14,36 +14,36 @@ bbsedit_main()
 	html_header(1);
 	check_msg();
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜĞŞ¸ÄÎÄÕÂ£¬ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½ä¿®æ”¹æ–‡ç« ï¼Œè¯·å…ˆç™»å½•");
 	changemode(EDIT);
 	getparmboard(board, sizeof(board));
 	strsncpy(title, getparm("title"), 60);
 	type = atoi(getparm("type"));
 	brd = getboard(board);
 	if (brd == 0)
-		http_fatal("´íÎóµÄÌÖÂÛÇø");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒº");
 	strsncpy(file, getparm("F"), 30);
 	if (!file[0])
 		strsncpy(file, getparm("file"), 30);
 	filetime = atoi(file + 2);
 	if (strstr(file, "..") || strstr(file, "/"))
-		http_fatal("´íÎóµÄ²ÎÊı");
+		http_fatal("é”™è¯¯çš„å‚æ•°");
 	if (!has_post_perm(currentuser, brd))
-		http_fatal("´íÎóµÄÌÖÂÛÇø»òÕßÄúÎŞÈ¨ÔÚ´ËÌÖÂÛÇø·¢±íÎÄÕÂ");
+		http_fatal("é”™è¯¯çš„è®¨è®ºåŒºæˆ–è€…æ‚¨æ— æƒåœ¨æ­¤è®¨è®ºåŒºå‘è¡¨æ–‡ç« ");
 	if (noadm4political(board))
-		http_fatal("¶Ô²»Æğ,ÒòÎªÃ»ÓĞ°æÃæ¹ÜÀíÈËÔ±ÔÚÏß,±¾°æÔİÊ±·â±Õ.");
+		http_fatal("å¯¹ä¸èµ·,å› ä¸ºæ²¡æœ‰ç‰ˆé¢ç®¡ç†äººå‘˜åœ¨çº¿,æœ¬ç‰ˆæš‚æ—¶å°é—­.");
 	sprintf(path, "boards/%s/.DIR", board);
 	ret = get_fileheader_records(path, filetime, NA_INDEX, 1, &x, &ent, 1);
 	if (ret == -1)
-		http_fatal("´íÎóµÄ²ÎÊı");
+		http_fatal("é”™è¯¯çš„å‚æ•°");
 	if (strcmp(x.owner, currentuser->userid)
 	    && (!has_BM_perm(currentuser, brd)))
-		http_fatal("ÄãÎŞÈ¨ĞŞ¸Ä´ËÎÄÕÂ");
+		http_fatal("ä½ æ— æƒä¿®æ”¹æ­¤æ–‡ç« ");
 	if (!strcmp(board, "syssecurity"))
-		http_fatal("ÄãÎŞÈ¨ĞŞ¸ÄÏµÍ³¼ÇÂ¼");
+		http_fatal("ä½ æ— æƒä¿®æ”¹ç³»ç»Ÿè®°å½•");
 	if (brd->header.flag & IS1984_FLAG)
-		http_fatal("±¾ÌÖÂÛÇøÎÄÕÂ½ûÖ¹ĞŞ¸Ä");
-	printf("<center>%s -- ĞŞ¸ÄÎÄÕÂ [Ê¹ÓÃÕß: %s]<hr>\n", BBSNAME,
+		http_fatal("æœ¬è®¨è®ºåŒºæ–‡ç« ç¦æ­¢ä¿®æ”¹");
+	printf("<center>%s -- ä¿®æ”¹æ–‡ç«  [ä½¿ç”¨è€…: %s]<hr>\n", BBSNAME,
 	       currentuser->userid);
 	if (type != 0)
 		return update_form(board, file, title);
@@ -51,9 +51,9 @@ bbsedit_main()
 	printf("<tr><td>");
 	printf("<tr><td><form name=form1 method=post action=bbsedit>\n");
 	printf
-	    ("Ê¹ÓÃ±êÌâ: <input type=text name=title size=40 maxlength=100 value='%s'> ÌÖÂÛÇø: %s<br>\n",
+	    ("ä½¿ç”¨æ ‡é¢˜: <input type=text name=title size=40 maxlength=100 value='%s'> è®¨è®ºåŒº: %s<br>\n",
 	     void1(nohtml(x.title)), board);
-	printf("±¾ÎÄ×÷Õß£º%s<br>\n", fh2owner(&x));
+	printf("æœ¬æ–‡ä½œè€…ï¼š%s<br>\n", fh2owner(&x));
 	printusemath(x.accessed & FH_MATH);
 	printuploadattach();
 	printf("&nbsp;&nbsp;");
@@ -61,7 +61,7 @@ bbsedit_main()
 	sprintf(path, "boards/%s/%s", board, file);
 	fp = fopen(path, "r");
 	if (fp == 0)
-		http_fatal("ÎÄ¼ş¶ªÊ§");
+		http_fatal("æ–‡ä»¶ä¸¢å¤±");
 	snprintf(path, sizeof (path), PATHUSERATTACH "/%s",
 		 currentuser->userid);
 	clearpath(path);
@@ -75,7 +75,7 @@ bbsedit_main()
 	while (1) {
 		if (fgets(buf, 500, fp) == 0)
 			break;
-		if (isa && (!strcmp(buf, "\r\n") || !strcmp(buf, "\n")))	//¸½¼şÖ®ºóÍÌÒ»¸ö¿ÕĞĞ
+		if (isa && (!strcmp(buf, "\r\n") || !strcmp(buf, "\n")))	//é™„ä»¶ä¹‹ååä¸€ä¸ªç©ºè¡Œ
 			continue;
 		base64 = isa = 0;
 		if (!strncmp(buf, "begin 644", 10)) {
@@ -102,8 +102,8 @@ bbsedit_main()
 	printf("<input type=hidden name=type value=1>\n");
 	printf("<input type=hidden name=board value=%s>\n", board);
 	printf("<input type=hidden name=file value=%s>\n", file);
-	printf("<input type=submit value=´æÅÌ> \n");
-	printf("<input type=reset value=ÖØÖÃ></form>\n");
+	printf("<input type=submit value=å­˜ç›˜> \n");
+	printf("<input type=reset value=é‡ç½®></form>\n");
 	printf("</table>");
 	http_quit();
 	return 0;
@@ -115,10 +115,10 @@ char text[256];
 {
 	char tmp[STRLEN];
 
-	sprintf(tmp, ":£®%s %s£®[FROM:", BBSNAME, BBSHOST);
+	sprintf(tmp, ":ï¼%s %sï¼[FROM:", BBSNAME, BBSHOST);
 	if (strstr(text, tmp))
 		return 1;
-	sprintf(tmp, ":£®%s %s [FROM:", BBSNAME, "http://" MY_BBS_DOMAIN);
+	sprintf(tmp, ":ï¼%s %s [FROM:", BBSNAME, "http://" MY_BBS_DOMAIN);
 	if (strstr(text, tmp))
 		return 1;
 	else
@@ -153,7 +153,7 @@ update_form(char *board, char *file, char *title)
 		i--;
 	}
 	if (title[0] == 0)
-		http_fatal("±êÌâ²»ÄÜÎª¿Õ");
+		http_fatal("æ ‡é¢˜ä¸èƒ½ä¸ºç©º");
 	if (!hideboard(board)) {
 		dangerous = dofilter_edit(title, buf, political_board(board));
 		if (dangerous == 1) {
@@ -162,7 +162,7 @@ update_form(char *board, char *file, char *title)
 		} else if (dangerous == 2) {
 		#ifdef POST_WARNING
 			char mtitle[256];
-			sprintf(mtitle, "[ĞŞ¸Ä±¨¾¯] %s %.60s", board, title);
+			sprintf(mtitle, "[ä¿®æ”¹æŠ¥è­¦] %s %.60s", board, title);
 			mail_buf(buf, strlen(buf), "delete", mtitle, currentuser->userid);
 			updatelastpost("deleterequest");
 		#endif
@@ -181,7 +181,7 @@ update_form(char *board, char *file, char *title)
 	sprintf(path, "boards/%s/%s", board, file);
 	fp = fopen(path, "r+");
 	if (fp == 0)
-		http_fatal("ÎŞ·¨´æÅÌ");
+		http_fatal("æ— æ³•å­˜ç›˜");
 	keepoldheader(FCGI_ToFILE(fp), SKIPHEADER);
 	/*
 	   i = 0;
@@ -204,7 +204,7 @@ update_form(char *board, char *file, char *title)
 	sprintf(dir, "boards/%s/.DIR", board);
 	fp = fopen(dir, "r");
 	if (fp == 0)
-		http_fatal("´íÎóµÄ²ÎÊı");
+		http_fatal("é”™è¯¯çš„å‚æ•°");
 	ret = get_fileheader_records(dir, filetime, NA_INDEX, 1, &x, &num, 1);
 	if (ret == 0) {
 		x.edittime = now_t;
@@ -226,7 +226,7 @@ update_form(char *board, char *file, char *title)
 	if (innd_board(board))
 		outgo_post(&x, board, currentuser->userid,
 			   currentuser->username);
-	printf("ĞŞ¸ÄÎÄÕÂ³É¹¦.<br><a href=bbsdoc?B=%d>·µ»Ø±¾ÌÖÂÛÇø</a>",
+	printf("ä¿®æ”¹æ–‡ç« æˆåŠŸ.<br><a href=bbsdoc?B=%d>è¿”å›æœ¬è®¨è®ºåŒº</a>",
 	       getbnum(board));
 	return 0;
 }

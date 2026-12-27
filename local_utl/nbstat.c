@@ -246,7 +246,7 @@ main(int argc, char *argv[])
 		n->tm_mday);
 	now += 86400 * (days - 1);
 	n = localtime(&now);
-	sprintf(timeperiod + 10, " µ½ %d-%02d-%02d", 1900 + n->tm_year,
+	sprintf(timeperiod + 10, " åˆ° %d-%02d-%02d", 1900 + n->tm_year,
 		1 + n->tm_mon, n->tm_mday);
 
 	while (exit_fl != NULL) {

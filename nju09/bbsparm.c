@@ -1,38 +1,38 @@
 #include "bbslib.h"
 
 char *defines[] = {
-	"�������ر�ʱ���ú��Ѻ���",	/* DEF_FRIENDCALL */
-	"���������˵�ѶϢ",	/* DEF_ALLMSG */
-	"���ܺ��ѵ�ѶϢ",	/* DEF_FRIENDMSG */
-	"�յ�ѶϢ��������",	/* DEF_SOUNDMSG */
-	"ʹ�ò�ɫ",		/* DEF_COLOR */
-	"��ʾ�����",		/* DEF_ACBOARD */
-	"��ʾѡ����ѶϢ��",	/* DEF_ENDLINE */
-	"�༭ʱ��ʾ״̬��",	/* DEF_EDITMSG */
-	"ѶϢ������һ��/����ģʽ",	/* DEF_NOTMSGFRIEND */
-	"ѡ������һ��/����ģʽ",	/* DEF_NORMALSCR */
-	"������������ New ��ʾ",	/* DEF_NEWPOST */
-	"�Ķ������Ƿ�ʹ���ƾ�ѡ��",	/* DEF_CIRCLE */
-	"�Ķ������α�ͣ�ڵ�һƪδ��",	/* DEF_FIRSTNEW */
-	"��վʱ��ʾ��������",	/* DEF_LOGFRIEND */
-	"��վʱ��ʾ����¼",	/* DEF_INNOTE */
-	"��վʱ��ʾ����¼",	/* DEF_OUTNOTE */
-	"��վʱѯ�ʼĻ�����ѶϢ",	/* DEF_MAILMSG */
-	"ʹ���Լ�����վ����",	/* DEF_LOGOUT */
-	"���������֯�ĳ�Ա",	/* DEF_SEEWELC1 */
-	"������վ֪ͨ",		/* DEF_LOGINFROM */
-	"�ۿ����԰�",		/* DEF_NOTEPAD */
-	"��Ҫ�ͳ���վ֪ͨ������",	/* DEF_NOLOGINSEND */
-	"����ʽ����",		/* DEF_THESIS */
-	"�յ�ѶϢ�Ⱥ��Ӧ�����",	/* DEF_MSGGETKEY */
-	"��������ɾ��",		/* DEF_DELDBLCHAR */
-	"ʹ��GB���Ķ�",		/* DEF_USEGB KCN 99.09.03 */
-	"ʹ�ö�̬����",		/* DEF_ANIENDLINE */
-	"���η��ʰ�����ʾ���뾫����",	/* DEF_INTOANN */
-	"��������ʱ��ʱ����MSG",	/* DEF_POSTNOMSG */
-	"��վʱ�ۿ�ͳ����Ϣ",	/* DEF_SEESTATINLOG */
-	"���˿������˷�����Ϣ",	/* DEF_FILTERXXX */
-	"��ȡվ���ż�",		/* DEF_INTERNETMAIL */
+	"呼叫器关闭时可让好友呼叫",	/* DEF_FRIENDCALL */
+	"接受所有人的讯息",	/* DEF_ALLMSG */
+	"接受好友的讯息",	/* DEF_FRIENDMSG */
+	"收到讯息发出声音",	/* DEF_SOUNDMSG */
+	"使用彩色",		/* DEF_COLOR */
+	"显示活动看版",		/* DEF_ACBOARD */
+	"显示选单的讯息栏",	/* DEF_ENDLINE */
+	"编辑时显示状态栏",	/* DEF_EDITMSG */
+	"讯息栏采用一般/精简模式",	/* DEF_NOTMSGFRIEND */
+	"选单采用一般/精简模式",	/* DEF_NORMALSCR */
+	"分类讨论区以 New 显示",	/* DEF_NEWPOST */
+	"阅读文章是否使用绕卷选择",	/* DEF_CIRCLE */
+	"阅读文章游标停于第一篇未读",	/* DEF_FIRSTNEW */
+	"进站时显示好友名单",	/* DEF_LOGFRIEND */
+	"进站时显示备忘录",	/* DEF_INNOTE */
+	"离站时显示备忘录",	/* DEF_OUTNOTE */
+	"离站时询问寄回所有讯息",	/* DEF_MAILMSG */
+	"使用自己的离站画面",	/* DEF_LOGOUT */
+	"我是这个组织的成员",	/* DEF_SEEWELC1 */
+	"好友上站通知",		/* DEF_LOGINFROM */
+	"观看留言板",		/* DEF_NOTEPAD */
+	"不要送出上站通知给好友",	/* DEF_NOLOGINSEND */
+	"主题式看版",		/* DEF_THESIS */
+	"收到讯息等候回应或清除",	/* DEF_MSGGETKEY */
+	"汉字整字删除",		/* DEF_DELDBLCHAR */
+	"使用GB码阅读",		/* DEF_USEGB KCN 99.09.03 */
+	"使用动态底线",		/* DEF_ANIENDLINE */
+	"初次访问版面提示进入精华区",	/* DEF_INTOANN */
+	"发表文章时暂时屏蔽MSG",	/* DEF_POSTNOMSG */
+	"进站时观看统计信息",	/* DEF_SEESTATINLOG */
+	"过滤可能令人反感信息",	/* DEF_FILTERXXX */
+	"收取站外信件",		/* DEF_INTERNETMAIL */
 	NULL
 };
 
@@ -43,10 +43,10 @@ bbsparm_main()
 	html_header(1);
 	check_msg();
 	type = atoi(getparm("type"));
-	printf("<body><center>%s -- �޸ĸ��˲��� [ʹ����: %s]<hr>\n", BBSNAME,
+	printf("<body><center>%s -- 修改个人参数 [使用者: %s]<hr>\n", BBSNAME,
 	       currentuser->userid);
 	if (!loginok || isguest)
-		http_fatal("�Ҵҹ��Ͳ����趨����");
+		http_fatal("匆匆过客不能设定参数");
 	changemode(USERDEF);
 	if (type)
 		return read_form();
@@ -65,7 +65,7 @@ bbsparm_main()
 	}
 	printf("</table>");
 	printf
-	    ("<input type=submit value=ȷ���޸�></form><br>���ϲ���������telnet��ʽ�²�������\n");
+	    ("<input type=submit value=确定修改></form><br>以上参数大多仅在telnet方式下才有作用\n");
 	printf("</body>");
 	http_quit();
 	return 0;
@@ -86,6 +86,6 @@ read_form()
 	memcpy(&tmp, currentuser, sizeof (tmp));
 	tmp.userdefine = def;
 	updateuserec(&tmp, 0);
-	printf("���˲������óɹ�.<br><a href=bbsparm>���ظ��˲�������ѡ��</a>");
+	printf("个人参数设置成功.<br><a href=bbsparm>返回个人参数设置选单</a>");
 	return 0;
 }

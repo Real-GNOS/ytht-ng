@@ -1,6 +1,6 @@
 #!/bin/sh
 echo
-echo "Õì²âµ½Ó¢ÎÄ×Ö, ·­²éÓ¢ºº×Öµä..."
+echo "ä¾¦æµ‹åˆ°è‹±æ–‡å­—, ç¿»æŸ¥è‹±æ±‰å­—å…¸..."
 echo
-echo "ÇëÉÔºò...."
+echo "è¯·ç¨å€™...."
 exec /usr/local/bin/cdict $1 > /home/bbs/bbstmpfs/tmp/dict.$2.$4

@@ -124,7 +124,7 @@ PERM_MAILALL   =  PERM_SYSOP,PERM_SPECIAL4
 #include "etc/menu.ini"
 EOF
 
-#bbshome Ä¿Â¼ÏÂµÄ uhashgen.dat ÒÑ¾­¿½±´µ½ BBS_HOMEÁË
+#bbshome ç›®å½•ä¸‹çš„ uhashgen.dat å·²ç»æ‹·è´åˆ° BBS_HOMEäº†
 #cat > ${BBS_HOME}/uhashgen.dat << EOF
 #0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
 #EOF

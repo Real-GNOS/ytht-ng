@@ -26,10 +26,10 @@
 #define CHATPORT2 7202
 #define CHATPORT3 7203
 #define CHATPORT4 7204
-#define CHATNAME1 "¹ú¼Ê»áÒéÌü"
-#define CHATNAME2 "¿§·Èºì²è¹İ"
-#define CHATNAME3 "°æÖ÷»áÒéÊÒ"
-#define CHATNAME4 "¹ÜÀíÕß»áÒéÊÒ"
+#define CHATNAME1 "å›½é™…ä¼šè®®å…"
+#define CHATNAME2 "å’–å•¡çº¢èŒ¶é¦†"
+#define CHATNAME3 "ç‰ˆä¸»ä¼šè®®å®¤"
+#define CHATNAME4 "ç®¡ç†è€…ä¼šè®®å®¤"
 
 #define MAXDEFINEALIAS  60         /* MAX User Define Alias  */
 #define MAXROOM         32         /* MAX number of Chat-Room */

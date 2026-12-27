@@ -20,13 +20,13 @@ Functions for returning the canonical host name of the remote site.
  * ssh no warning
  *
  * Revision 1.2  2002/10/01 14:32:16  lepton
- * 1.加入sshbbsd配置文件
- * 2.现在密码验证工作正常
- * 3.可能退出的一些环境清理有问题 以及执行外部程序比如穿梭
+ * 1.鍔犲叆sshbbsd閰嶇疆鏂囦欢
+ * 2.鐜板湪瀵嗙爜楠岃瘉宸ヤ綔姝ｅ父
+ * 3.鍙兘閫�鍑虹殑涓�浜涚幆澧冩竻鐞嗘湁闂 浠ュ強鎵ц澶栭儴绋嬪簭姣斿绌挎
  *
  * Revision 1.1.1.1  2002/10/01 09:42:06  ylsdd
- * 水木底sshbbsd导入
- * 然后慢慢改吧
+ * 姘存湪搴晄shbbsd瀵煎叆
+ * 鐒跺悗鎱㈡參鏀瑰惂
  *
  * Revision 1.3  2002/08/04 11:39:41  kcn
  * format c

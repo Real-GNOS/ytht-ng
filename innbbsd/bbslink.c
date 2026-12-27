@@ -312,7 +312,7 @@ char *board, *filename, *userid, *nickname, *subject;
 	if (!*userid) {
 		return;
 	} else if (!subject || !*subject) {
-		subject = "ÎŞÌâ";
+		subject = "æ— é¢˜";
 	}
 	filepath = fileglue("%s/boards/%s/%s", BBSHOME, board, filename);
 	if (isfile(filepath)) {
@@ -599,7 +599,7 @@ soverview_t *sover;
 					0) {
 					strncpy(NEWSAPPROVED, buffer + 10, sizeof NEWSAPPROVED);
 					NEWSAPPROVED[sizeof(NEWSAPPROVED) - 1] = 0;
-				} else if (strncmp(buffer, "³ö  ´¦: ", 8) == 0) {
+				} else if (strncmp(buffer, "å‡º  å¤„: ", 8) == 0) {
 					strncpy(NNTPHOST_BUF, buffer + 8, sizeof NNTPHOST_BUF);
 					NNTPHOST_BUF[sizeof(NNTPHOST_BUF) - 1] = 0;
 					NNTPHOST = NNTPHOST_BUF;
@@ -787,7 +787,7 @@ char *textline;
 			}
 			if (end) {
 				fprintf(NNTPwfp,
-					"ÕâÀï±¾À´ÓĞÒ»¸ö¸½¼ş %s\nµ«ÊÇÄ¿Ç°CN BBS×ªĞÅÏµÍ³²»×ª´øÓĞ½Ï´ó¸½¼şµÄĞÅ¼ş,ËùÒÔ %s BBSÈ¥µôÁË.\n",
+					"è¿™é‡Œæœ¬æ¥æœ‰ä¸€ä¸ªé™„ä»¶ %s\nä½†æ˜¯ç›®å‰CN BBSè½¬ä¿¡ç³»ç»Ÿä¸è½¬å¸¦æœ‰è¾ƒå¤§é™„ä»¶çš„ä¿¡ä»¶,æ‰€ä»¥ %s BBSå»æ‰äº†.\n",
 					body + 10, MYBBSID);
 				attached = 1;
 				body = end + endc + 1;
@@ -797,7 +797,7 @@ char *textline;
 				continue;
 			} else {
 				fprintf(NNTPwfp,
-					"ÕâÀï±¾À´ÓĞÒ»¸ö¸½¼ş %s\nµ«ÊÇ¿ÉÄÜ %s BBSÏµÍ³Ô­Ê¼ÎÄ¼şËğ»µ,ÎŞ·¨±àÂë×ª³ö.\n",
+					"è¿™é‡Œæœ¬æ¥æœ‰ä¸€ä¸ªé™„ä»¶ %s\nä½†æ˜¯å¯èƒ½ %s BBSç³»ç»ŸåŸå§‹æ–‡ä»¶æŸå,æ— æ³•ç¼–ç è½¬å‡º.\n",
 					body + 10, MYBBSID);
 				break;
 			}
@@ -823,11 +823,11 @@ char *textline;
 						fclose(fr);
 					} else
 						fprintf(NNTPwfp,
-							"ÕâÀï±¾À´ÓĞÒ»¸ö¸½¼ş %s\nµ«ÊÇ %s BBSÏµÍ³ÄÚ²¿´íÎó,ÎŞ·¨±àÂë×ª³ö.\n",
+							"è¿™é‡Œæœ¬æ¥æœ‰ä¸€ä¸ªé™„ä»¶ %s\nä½†æ˜¯ %s BBSç³»ç»Ÿå†…éƒ¨é”™è¯¯,æ— æ³•ç¼–ç è½¬å‡º.\n",
 							body + 18, MYBBSID);
 #else
 					fprintf(NNTPwfp,
-						"ÕâÀï±¾À´ÓĞÒ»¸ö¸½¼ş %s\nµ«ÊÇÄ¿Ç°CN BBS×ªĞÅÏµÍ³²»×ª´øÓĞ½Ï´ó¸½¼şµÄĞÅ¼ş,ËùÒÔ %s BBS È¥µôÁË.\n",
+						"è¿™é‡Œæœ¬æ¥æœ‰ä¸€ä¸ªé™„ä»¶ %s\nä½†æ˜¯ç›®å‰CN BBSè½¬ä¿¡ç³»ç»Ÿä¸è½¬å¸¦æœ‰è¾ƒå¤§é™„ä»¶çš„ä¿¡ä»¶,æ‰€ä»¥ %s BBS å»æ‰äº†.\n",
 						body + 18, MYBBSID);
 #endif
 					*bodyp = '\n';
@@ -837,7 +837,7 @@ char *textline;
 					continue;
 				} else {
 					fprintf(NNTPwfp,
-						"ÕâÀï±¾À´ÓĞÒ»¸ö¸½¼ş %s\nµ«ÊÇ %s BBSÏµÍ³Ô­Ê¼ÎÄ¼şËğ»µ,ÎŞ·¨±àÂë×ª³ö.\n",
+						"è¿™é‡Œæœ¬æ¥æœ‰ä¸€ä¸ªé™„ä»¶ %s\nä½†æ˜¯ %s BBSç³»ç»ŸåŸå§‹æ–‡ä»¶æŸå,æ— æ³•ç¼–ç è½¬å‡º.\n",
 						body + 18, MYBBSID);
 					break;
 				}
@@ -859,7 +859,7 @@ char *textline;
 	}
 	if (attached) {
 		fprintf(NNTPwfp,
-			"¸½¼ş·ÃÎÊµØÖ·£ºhttp://" MY_BBS_DOMAIN "/" SMAGIC
+			"é™„ä»¶è®¿é—®åœ°å€ï¼šhttp://" MY_BBS_DOMAIN "/" SMAGIC
 			"/con?B=%s&F=%s\r\n", board, filename);
 	}
 	/* print "send out @BODY\n"; */
@@ -1217,10 +1217,10 @@ char *board, *filename, *from, *subject;
 	}
 	fprintf(FN, "%s\n", from);
 	fprintf(FN, "%s\n", subject);
-/*  fprintf(FN, "·¢ĞÅÈË: %s, ĞÅÇø: %s\n", from, board);
-  fprintf(FN, "±ê  Ìâ: %s\n", subject);
-  fprintf(FN, "·¢ĞÅÕ¾: %s (%s)\n", MYSITE, DATE);
-  fprintf(FN, "×ªĞÅÕ¾: %s\n", MYBBSID);*/
+/*  fprintf(FN, "å‘ä¿¡äºº: %s, ä¿¡åŒº: %s\n", from, board);
+  fprintf(FN, "æ ‡  é¢˜: %s\n", subject);
+  fprintf(FN, "å‘ä¿¡ç«™: %s (%s)\n", MYSITE, DATE);
+  fprintf(FN, "è½¬ä¿¡ç«™: %s\n", MYBBSID);*/
 	fprintf(FN, "%s%s, %s%s\n", FromTxt, from, BoardTxt, board);
 	fprintf(FN, "%s%s\n", SubjectTxt, subject);
 	fprintf(FN, "%s%s (%s)\n", OrganizationTxt, SITE_PTR, DATE);
@@ -1239,10 +1239,10 @@ char *board, *filename, *from, *subject;
 		}
 		FN = fopen(filepath, "w");
 
-/*    fprintf(FN, "·¢ĞÅÈË: %s, ĞÅÇø: %s\n", from, board);
-    fprintf(FN, "±ê  Ìâ: <article cancelled and mailed to the moderator\n");
-    fprintf(FN, "·¢ĞÅÕ¾: %s (%s)\n", MYSITE, DATE);
-    fprintf(FN, "×ªĞÅÕ¾: %s\n", MYBBSID);*/
+/*    fprintf(FN, "å‘ä¿¡äºº: %s, ä¿¡åŒº: %s\n", from, board);
+    fprintf(FN, "æ ‡  é¢˜: <article cancelled and mailed to the moderator\n");
+    fprintf(FN, "å‘ä¿¡ç«™: %s (%s)\n", MYSITE, DATE);
+    fprintf(FN, "è½¬ä¿¡ç«™: %s\n", MYBBSID);*/
 		fprintf(FN, "%s%s, %s%s\n", FromTxt, from, BoardTxt, board);
 		fprintf(FN,
 			"%s<article cancelled and mailed to the moderator\n",
@@ -1251,7 +1251,7 @@ char *board, *filename, *from, *subject;
 		fprintf(FN, "%s%s\n", PathTxt, MYBBSID);
 		fprintf(FN, "\n");
 		fputs("\n", FN);
-//    fprintf(FN, "ÄãµÄÎÄÕÂ \"%s\" ÒÑ¾­ËÍÍùÉóºËÖĞ. ÇëµÈ´ı»Ø¸².\n", subject);
+//    fprintf(FN, "ä½ çš„æ–‡ç«  \"%s\" å·²ç»é€å¾€å®¡æ ¸ä¸­. è¯·ç­‰å¾…å›è¦†.\n", subject);
 		fprintf(FN, ModerationTxt, subject);
 
 		fputs("\n", FN);
@@ -1642,10 +1642,10 @@ char *argv;
 	fprintf(stderr, "       -N (no visit, and only process batch queue)\n");
 	fprintf(stderr,
 		"       -k (kill the former bbslink process before started)\n\n");
-	/*fprintf(stderr, "±¾³ÌÊ½ÒªÕı³£Ö´ĞĞ±ØĞë½«ÒÔÏÂµµ°¸ÖÃÓÚ %s/innd ÏÂ:\n", BBSHOME);
-	   fprintf(stderr, "bbsname.bbs   Éè¶¨¹óÕ¾µÄ BBS ID (Çë¾¡Á¿¼ò¶Ì)\n");
-	   fprintf(stderr, "nodelist.bbs  Éè¶¨ÍøÂ·¸÷ BBS Õ¾µÄ ID, Address ºÍ fullname\n");
-	   fprintf(stderr, "newsfeeds.bbs Éè¶¨ÍøÂ·ĞÅ¼şµÄ newsgroup board nodelist ...\n"); */
+	/*fprintf(stderr, "æœ¬ç¨‹å¼è¦æ­£å¸¸æ‰§è¡Œå¿…é¡»å°†ä»¥ä¸‹æ¡£æ¡ˆç½®äº %s/innd ä¸‹:\n", BBSHOME);
+	   fprintf(stderr, "bbsname.bbs   è®¾å®šè´µç«™çš„ BBS ID (è¯·å°½é‡ç®€çŸ­)\n");
+	   fprintf(stderr, "nodelist.bbs  è®¾å®šç½‘è·¯å„ BBS ç«™çš„ ID, Address å’Œ fullname\n");
+	   fprintf(stderr, "newsfeeds.bbs è®¾å®šç½‘è·¯ä¿¡ä»¶çš„ newsgroup board nodelist ...\n"); */
 	fprintf(stderr, bbslinkUsage1, BBSHOME);
 	fputs(bbslinkUsage2, stderr);
 	fputs(bbslinkUsage3, stderr);

@@ -32,14 +32,14 @@ Index: bbsleft.c
 --- bbsleft.c	(revision 7790)
 +++ bbsleft.c	(working copy)
 @@ -110,7 +110,7 @@
- 	    ("&nbsp; <a target=f3 href=bbsshownav?a1=class&a2=all>½üÈÕ¾«²Ê»°Ìâ</a><br>\n");
- 	printf("&nbsp; <a target=f3 href=bbstop10>Ê®´óÈÈÃÅ»°Ìâ</a><br>\n");
- 	printf("&nbsp; <a target=f3 href=bbs0an>¾«»ª¹«²¼À¸</a><br>\n");
+ 	    ("&nbsp; <a target=f3 href=bbsshownav?a1=class&a2=all>è¿‘æ—¥ç²¾å½©è¯é¢˜</a><br>\n");
+ 	printf("&nbsp; <a target=f3 href=bbstop10>åå¤§çƒ­é—¨è¯é¢˜</a><br>\n");
+ 	printf("&nbsp; <a target=f3 href=bbs0an>ç²¾åå…¬å¸ƒæ </a><br>\n");
 -	if (!strcmp(MY_BBS_ID, "TTTAN")) {
 +	if (!strcmp(MY_BBS_ID, "ZSWX")) {
  		if (user_perm(currentuser, PERM_POST))
  			printf
- 			    ("&nbsp; <a target=f3 href=blog?U=%s>ÎÒµÄBlog(²âÊÔ)</a><br>\n",
+ 			    ("&nbsp; <a target=f3 href=blog?U=%s>æˆ‘çš„Blog(æµ‹è¯•)</a><br>\n",
 Index: Makefile.am
 ===================================================================
 --- Makefile.am	(revision 7790)

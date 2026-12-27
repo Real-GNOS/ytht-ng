@@ -6,8 +6,8 @@ int
 shouldSkip(char *str, int len)
 {
 	if (!strncmp(str, ": : ", min(len, 4)) ||
-	    !strncmp(str, ": ¡¾ ÔÚ ", min(len, 4)) ||
-	    !strncmp(str, "·¢ĞÅÕ¾: ", min(len, 8))) {
+	    !strncmp(str, ": ã€ åœ¨ ", min(len, 4)) ||
+	    !strncmp(str, "å‘ä¿¡ç«™: ", min(len, 8))) {
 		return 1;
 	}
 	return 0;

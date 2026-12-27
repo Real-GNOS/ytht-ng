@@ -1,67 +1,67 @@
 #
-# Title=±¾Õ¾Ê¹ÓÃÕßÊÖ²á
+# Title=æœ¬ç«™ä½¿ç”¨è€…æ‰‹å†Œ
 #
-Name=ÀÏÄñµÄÖÒ¸æ£®£®£®                       SYSOP 
+Name=è€é¸Ÿçš„å¿ å‘Šï¼ï¼ï¼                       SYSOP 
 Path=~/advice
 Numb=1
 #
-Name=ÈçºÎÍê³É±¾Õ¾µÄµç×ÓĞÅÏäÑéÖ¤ÊÖĞø         SYSOP 
+Name=å¦‚ä½•å®Œæˆæœ¬ç«™çš„ç”µå­ä¿¡ç®±éªŒè¯æ‰‹ç»­         SYSOP 
 Path=~/register
 Numb=2
 #
-Name=±¾Õ¾Èı¸öÊı×ÖµÄÒâÒå                     SYSOP 
+Name=æœ¬ç«™ä¸‰ä¸ªæ•°å­—çš„æ„ä¹‰                     SYSOP 
 Path=~/value
 Numb=3
 #
-Name=[MODEM] Telix ÉÏ BBS ³£¼ûÎÊÌâ½â´ğ      SYSOP 
+Name=[MODEM] Telix ä¸Š BBS å¸¸è§é—®é¢˜è§£ç­”      SYSOP 
 Path=~/telix
 Numb=4
 #
-Name=²½Èë The Hibiscus Realm µÄÊÀ½ç         SYSOP 
+Name=æ­¥å…¥ The Hibiscus Realm çš„ä¸–ç•Œ         SYSOP 
 Path=~/enterbbs
 Numb=5
 #
-Name=0Digest - ±¾Õ¾¾«»ªËùÔÚ                 SYSOP 
+Name=0Digest - æœ¬ç«™ç²¾åæ‰€åœ¨                 SYSOP 
 Path=~/Digest
 Numb=6
 #
-Name=1BoardMenu - ´«Í³µÄÌÖÂÛÇøÑ¡µ¥          SYSOP 
+Name=1BoardMenu - ä¼ ç»Ÿçš„è®¨è®ºåŒºé€‰å•          SYSOP 
 Path=~/boardmenu
 Numb=7
 #
-Name=EGroup - ·ÖÀàÌÖÂÛÇø                    SYSOP 
+Name=EGroup - åˆ†ç±»è®¨è®ºåŒº                    SYSOP 
 Path=~/EGroup
 Numb=8
 #
-Name=Boards - ÔÄÀÀÌÖÂÛÇø                    SYSOP 
+Name=Boards - é˜…è§ˆè®¨è®ºåŒº                    SYSOP 
 Path=~/Boards
 Numb=9
 #
-Name=Mail - Äú´¦ÀíË½ÈËĞÅ¼şµÄµØ·½            SYSOP 
+Name=Mail - æ‚¨å¤„ç†ç§äººä¿¡ä»¶çš„åœ°æ–¹            SYSOP 
 Path=~/Mail
 Numb=10
 #
-Name=Talk - Ì¸ÌìËµµØ.....                   SYSOP 
+Name=Talk - è°ˆå¤©è¯´åœ°.....                   SYSOP 
 Path=~/Talk
 Numb=11
 #
-Name=Service - ÌØ±ğ·şÎñ                     SYSOP 
+Name=Service - ç‰¹åˆ«æœåŠ¡                     SYSOP 
 Path=~/Service
 Numb=12
 #
-Name=InfoEdit - ÄúµÄ¸öÈË¹¤¾ßÏä              SYSOP 
+Name=InfoEdit - æ‚¨çš„ä¸ªäººå·¥å…·ç®±              SYSOP 
 Path=~/InfoEdit
 Numb=13
 #
-Name=Config - ÓĞ¹Ø±¾Õ¾µÄ×ÊÑ¶                SYSOP 
+Name=Config - æœ‰å…³æœ¬ç«™çš„èµ„è®¯                SYSOP 
 Path=~/Config
 Numb=14
 #
-Name=Help - ¸¨Öú»­ÃæÉè¶¨                    SYSOP 
+Name=Help - è¾…åŠ©ç”»é¢è®¾å®š                    SYSOP 
 Path=~/Help
 Numb=15
 #
-Name=Goodbye - Àë¿ª±¾Õ¾                     SYSOP 
+Name=Goodbye - ç¦»å¼€æœ¬ç«™                     SYSOP 
 Path=~/Goodbye
 Numb=16
 #

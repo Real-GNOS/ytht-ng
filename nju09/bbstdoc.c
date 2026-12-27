@@ -41,8 +41,8 @@ bbstdoc_main()
 	if (direction == 0)
 		direction = -1;
 	/**
-	 * Èç¹ûstart²ÎÊı´æÔÚ£¬ÄÇÃ´´Ó filetime µÄÎÄÕÂ·Ö½ç£¬direction·½ÏòÀïÌô³ö×ã¹»¶àÖ÷ÌâÏÔÊ¾
-	 * ·ñÔò ´ÓstartÎª×îºóÒ»ÆªÎÄÕÂ 
+	 * å¦‚æœstartå‚æ•°å­˜åœ¨ï¼Œé‚£ä¹ˆä» filetime çš„æ–‡ç« åˆ†ç•Œï¼Œdirectionæ–¹å‘é‡ŒæŒ‘å‡ºè¶³å¤Ÿå¤šä¸»é¢˜æ˜¾ç¤º
+	 * å¦åˆ™ ä»startä¸ºæœ€åä¸€ç¯‡æ–‡ç«  
 	 */
 	updateinboard(x1);
 	strcpy(board, x1->header.filename);
@@ -56,17 +56,17 @@ bbstdoc_main()
 	MMAP_TRY {
 		if (mmapfile(buf, &mf) < 0) {
 			MMAP_UNTRY;
-			http_fatal("ÎŞ·¨¶ÁÈ¡ÎÄÕÂÁĞ±í");
+			http_fatal("æ— æ³•è¯»å–æ–‡ç« åˆ—è¡¨");
 		}
 		data = (void *) mf.ptr;
 		total = mf.size / sizeof (struct fileheader);
 		printf("<nobr><center>\n");
-		sprintf(buf, "ÎÄÕÂ%dÆª", total);
+		sprintf(buf, "æ–‡ç« %dç¯‡", total);
 		printboardtop(x1, 3, buf);
 		if (total <= 0) {
 			mmapfile(NULL, &mf);
 			MMAP_UNTRY;
-			http_fatal("±¾ÌÖÂÛÇøÄ¿Ç°Ã»ÓĞÎÄÕÂ");
+			http_fatal("æœ¬è®¨è®ºåŒºç›®å‰æ²¡æœ‰æ–‡ç« ");
 		}
 		if (start == 0) {
 			num = total - 1;
@@ -102,23 +102,23 @@ bbstdoc_main()
 		if (i < 0 || i >= total)
 			nothingmore = 1;
 		docinfostr(x1, 1, has_BM_perm(currentuser, x1));
-		printf(" <a href=bbspst?B=%d>·¢±íÎÄÕÂ</a> ", getbnumx(x1));
+		printf(" <a href=bbspst?B=%d>å‘è¡¨æ–‡ç« </a> ", getbnumx(x1));
 		if (!(nothingmore && direction == -1))
-			printf("<a href=tdoc?B=%d&S=%d&D=-1>ÉÏÒ»Ò³</a> ",
+			printf("<a href=tdoc?B=%d&S=%d&D=-1>ä¸Šä¸€é¡µ</a> ",
 			       getbnumx(x1), (direction == 1) ? first : last);
 		if (!(nothingmore && direction == 1))
-			printf("<a href=tdoc?B=%d&S=%d&D=1>ÏÂÒ»Ò³</a> ",
+			printf("<a href=tdoc?B=%d&S=%d&D=1>ä¸‹ä¸€é¡µ</a> ",
 			       getbnumx(x1), (direction == 1) ? last : first);
-		printf("<a href=tdoc?B=%d&S=1&D=1>µÚÒ»Ò³</a> ", getbnumx(x1));
-		printf("<a href=tdoc?B=%d>×îºóÒ»Ò³</a> ", getbnumx(x1));
+		printf("<a href=tdoc?B=%d&S=1&D=1>ç¬¬ä¸€é¡µ</a> ", getbnumx(x1));
+		printf("<a href=tdoc?B=%d>æœ€åä¸€é¡µ</a> ", getbnumx(x1));
 		printf
-		    ("<a href=# onclick='javascript:{location=location;return false;}' class=blu>Ë¢ĞÂ</a> ");
+		    ("<a href=# onclick='javascript:{location=location;return false;}' class=blu>åˆ·æ–°</a> ");
 		printhr();
 		printf("<table cellSpacing=0 cellPadding=2>\n");
 		printf
-		    ("<tr class=docbgcolor><td>Ô­ĞòºÅ<td>×´Ì¬<td>×÷Õß<td>ÈÕÆÚ<td>±êÌâ<td>»ØÌû/ÍÆ¼ö¶È\n");
+		    ("<tr class=docbgcolor><td>åŸåºå·<td>çŠ¶æ€<td>ä½œè€…<td>æ—¥æœŸ<td>æ ‡é¢˜<td>å›å¸–/æ¨èåº¦\n");
 		if (sum == 0)
-			printf("<tr><td>°¡£¬Ò»Æª¶¼Ã»ÓĞ</td></tr>");
+			printf("<tr><td>å•Šï¼Œä¸€ç¯‡éƒ½æ²¡æœ‰</td></tr>");
 		for (i = 0; i < sum; i++) {
 			if (direction == -1)
 				j = sum - i - 1;
@@ -129,7 +129,7 @@ bbstdoc_main()
 			       userid_str(fh2owner(&tdocdata[j])));
 			printf("<td>%6.6s", Ctime(tdocdata[j].filetime) + 4);
 			printf
-			    ("<td><a href=bbsnt?B=%d&start=%d&th=%d>¡ğ %s </a><td> %s\n",
+			    ("<td><a href=bbsnt?B=%d&start=%d&th=%d>â—‹ %s </a><td> %s\n",
 			     getbnumx(x1), tdocfrom[j], tdocdata[j].thread,
 			     void1(titlestr(tdocdata[j].title)),
 			     stat1(data, tdocfrom[j], total, &hasmore));
@@ -152,7 +152,7 @@ bbstdoc_main()
 				picNew = "<img src=/new.gif>";
 
 			printf
-			    ("<tr><td colspan=2><b>[ÌáÊ¾]</b></td><td>%s</td><td>%s</td>",
+			    ("<tr><td colspan=2><b>[æç¤º]</b></td><td>%s</td><td>%s</td>",
 			     userid_str(fh2owner(tfh)),
 			     short_Ctime(tfh->filetime));
 			strncpy(title, tfh->title, 60);
@@ -160,7 +160,7 @@ bbstdoc_main()
 			printf
 			    ("<td colspan=2><a href=bbstopcon?B=%d&F=%s>%s%s</a>%s%s</td></tr>",
 			     getbnumx(x1), fh2fname(tfh),
-			     strncmp(title, "Re: ", 4) ? "¡ğ " : "",
+			     strncmp(title, "Re: ", 4) ? "â—‹ " : "",
 			     void1(titlestr(title)),
 			     size_str(bytenum(tfh->sizebyte)), picNew);
 		}
@@ -169,20 +169,20 @@ bbstdoc_main()
 	printf("</table>");
 	printhr();
 	docinfostr(x1, 1, has_BM_perm(currentuser, x1));
-	printf("<a href=bbspst?B=%d>·¢±íÎÄÕÂ</a> ", getbnumx(x1));
+	printf("<a href=bbspst?B=%d>å‘è¡¨æ–‡ç« </a> ", getbnumx(x1));
 	if (!(nothingmore && direction == -1))
-		printf("<a href=tdoc?B=%d&S=%d&D=-1>ÉÏÒ»Ò³</a> ", getbnumx(x1),
+		printf("<a href=tdoc?B=%d&S=%d&D=-1>ä¸Šä¸€é¡µ</a> ", getbnumx(x1),
 		       (direction == 1) ? first : last);
 	if (!(nothingmore && direction == 1))
-		printf("<a href=tdoc?B=%d&S=%d&D=1>ÏÂÒ»Ò³</a> ", getbnumx(x1),
+		printf("<a href=tdoc?B=%d&S=%d&D=1>ä¸‹ä¸€é¡µ</a> ", getbnumx(x1),
 		       (direction == 1) ? last : first);
-	printf("<a href=tdoc?B=%d&S=1&D=1>µÚÒ»Ò³</a> ", getbnumx(x1));
-	printf("<a href=tdoc?B=%d>×îºóÒ»Ò³</a> ", getbnumx(x1));
+	printf("<a href=tdoc?B=%d&S=1&D=1>ç¬¬ä¸€é¡µ</a> ", getbnumx(x1));
+	printf("<a href=tdoc?B=%d>æœ€åä¸€é¡µ</a> ", getbnumx(x1));
 	printf
-	    ("<a href=# onclick='javascript:{location=location;return false;}' class=blu>Ë¢ĞÂ</a>");
+	    ("<a href=# onclick='javascript:{location=location;return false;}' class=blu>åˆ·æ–°</a>");
 	printf("<table border=0 cellspacing=0 cellpading=0><tr><td>"
-	       "<form name=docform2 action=\"tdoc\"><input type=submit value=×ªµ½>"
-	       "<input type=text name=B size=7>ÌÖÂÛÇø</form></td></tr></table>");
+	       "<form name=docform2 action=\"tdoc\"><input type=submit value=è½¬åˆ°>"
+	       "<input type=text name=B size=7>è®¨è®ºåŒº</form></td></tr></table>");
 	printrelatedboard(board);
 	http_quit();
 	return 0;

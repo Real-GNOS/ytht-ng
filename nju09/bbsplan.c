@@ -9,12 +9,12 @@ bbsplan_main()
 	check_msg();
 	printf("<body><center>\n");
 	if (!loginok || isguest)
-		http_fatal("´Ò´Ò¹ı¿Í²»ÄÜÉèÖÃËµÃ÷µµ£¬ÇëÏÈµÇÂ¼");
+		http_fatal("åŒ†åŒ†è¿‡å®¢ä¸èƒ½è®¾ç½®è¯´æ˜æ¡£ï¼Œè¯·å…ˆç™»å½•");
 	changemode(EDITUFILE);
 	sethomefile(plan, currentuser->userid, "plans");
 	if (!strcasecmp(getparm("type"), "update"))
 		save_plan(plan);
-	printf("%s -- ÉèÖÃ¸öÈËËµÃ÷µµ [%s]<hr>\n", BBSNAME, currentuser->userid);
+	printf("%s -- è®¾ç½®ä¸ªäººè¯´æ˜æ¡£ [%s]<hr>\n", BBSNAME, currentuser->userid);
 	printf("<form name=form1 method=post action=bbsplan?type=update>\n");
 	printf("<table border=1><tr><td>");
 	printubb("form1", "text");
@@ -28,8 +28,8 @@ bbsplan_main()
 	}
 	MMAP_END mmapfile(NULL, &mf);
 	printf("</textarea></table>\n");
-	printf("<input type=submit value=´æÅÌ> ");
-	printf("<input type=reset value=¸´Ô­>\n");
+	printf("<input type=submit value=å­˜ç›˜> ");
+	printf("<input type=reset value=å¤åŸ>\n");
 	printf("<hr></body></html>\n");
 	http_quit();
 	return 0;
@@ -44,7 +44,7 @@ save_plan(char *plan)
 		ubb2ansi(text, plan);
 	else
 		f_write(plan, text);
-	printf("¸öÈËËµÃ÷µµĞŞ¸Ä³É¹¦¡£");
+	printf("ä¸ªäººè¯´æ˜æ¡£ä¿®æ”¹æˆåŠŸã€‚");
 	http_quit();
 	return 0;
 }

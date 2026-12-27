@@ -105,7 +105,7 @@ int offset;
 	    queryNick[NAMELEN + 2];
 	char ans[STRLEN + 1], pmt[STRLEN];
 	strcpy(ans, method);
-	sprintf(pmt, "²éÕÒ·½Ê½:(A)ID (B)ÄØ³Æ (C)IP [%s]:", ans);
+	sprintf(pmt, "æŸ¥æ‰¾æ–¹å¼:(A)ID (B)å‘¢ç§° (C)IP [%s]:", ans);
 	move(t_lines - 1, 0);
 	clrtoeol();
 	getdata(t_lines - 1, 0, pmt, ans, 2, DOECHO, YEA);
@@ -117,8 +117,8 @@ int offset;
 	switch (method[0]) {
 	case 'A':
 		strcpy(ans, queryID);
-		sprintf(pmt, "ËÑÑ°%sµÄID [%s]: ",
-			offset > 0 ? "ÍùºóÀ´" : "ÍùÏÈÇ°", ans);
+		sprintf(pmt, "æœå¯»%sçš„ID [%s]: ",
+			offset > 0 ? "å¾€åŽæ¥" : "å¾€å…ˆå‰", ans);
 		move(t_lines - 1, 0);
 		clrtoeol();
 		getdata(t_lines - 1, 0, pmt, ans, IDLEN + 1, DOECHO, YEA);
@@ -127,8 +127,8 @@ int offset;
 		return IDSearch(queryID, curr_num, offset);
 	case 'B':
 		strcpy(ans, queryNick);
-		sprintf(pmt, "ËÑÑ°%sµÄÄØ³Æ[%s]: ", offset > 0 ? "ÍùºóÀ´"
-			: "ÍùÏÈÇ°", ans);
+		sprintf(pmt, "æœå¯»%sçš„å‘¢ç§°[%s]: ", offset > 0 ? "å¾€åŽæ¥"
+			: "å¾€å…ˆå‰", ans);
 		move(t_lines - 1, 0);
 		clrtoeol();
 		getdata(t_lines - 1, 0, pmt, ans, NAMELEN + 1, DOECHO, YEA);
@@ -137,8 +137,8 @@ int offset;
 		return NickSearch(queryNick, curr_num, offset);
 	case 'C':
 		strcpy(ans, queryIP);
-		sprintf(pmt, "%sËÑÑ°À´×Ô[%s]µÄID: ", offset > 0 ? "ÍùºóÀ´"
-			: "ÍùÏÈÇ°", ans);
+		sprintf(pmt, "%sæœå¯»æ¥è‡ª[%s]çš„ID: ", offset > 0 ? "å¾€åŽæ¥"
+			: "å¾€å…ˆå‰", ans);
 		move(t_lines - 1, 0);
 		clrtoeol();
 		getdata(t_lines - 1, 0, pmt, ans, 17, DOECHO, YEA);
@@ -246,27 +246,27 @@ print_title()
 	switch (sortmode) {
 	case 0:
 		sprintf(buf, "%s %s",
-			(friendmode) ? "[ºÃÅóÓÑÁÐ±í]" : "[Ê¹ÓÃÕßÁÐ±í]",
-			"[ÆÕÍ¨]");
+			(friendmode) ? "[å¥½æœ‹å‹åˆ—è¡¨]" : "[ä½¿ç”¨è€…åˆ—è¡¨]",
+			"[æ™®é€š]");
 		break;
 	case 1:
 		sprintf(buf, "%s %s",
-			(friendmode) ? "[ºÃÅóÓÑÁÐ±í]" : "[Ê¹ÓÃÕßÁÐ±í]",
-			"[×ÖÄ¸]");
+			(friendmode) ? "[å¥½æœ‹å‹åˆ—è¡¨]" : "[ä½¿ç”¨è€…åˆ—è¡¨]",
+			"[å­—æ¯]");
 		break;
 	case 2:
 		sprintf(buf, "%s %s",
-			(friendmode) ? "[ºÃÅóÓÑÁÐ±í]" : "[Ê¹ÓÃÕßÁÐ±í]",
-			"[ÍøÖ·]");
+			(friendmode) ? "[å¥½æœ‹å‹åˆ—è¡¨]" : "[ä½¿ç”¨è€…åˆ—è¡¨]",
+			"[ç½‘å€]");
 		break;
 	case 3:
 		sprintf(buf, "%s %s",
-			(friendmode) ? "[ºÃÅóÓÑÁÐ±í]" : "[Ê¹ÓÃÕßÁÐ±í]",
-			"[¶¯Ì¬]");
+			(friendmode) ? "[å¥½æœ‹å‹åˆ—è¡¨]" : "[ä½¿ç”¨è€…åˆ—è¡¨]",
+			"[åŠ¨æ€]");
 		break;
 	}
 	docmdtitle(buf,
-		   " ÁÄÌì[\033[1;32mt\033[m] ¼ÄÐÅ[\033[1;32mm\033[m] ËÍÑ¶Ï¢[\033[1;32ms\033[m] ¼Ó,¼õÅóÓÑ[\033[1;32mo\033[m,\033[1;32md\033[m] ¿´ËµÃ÷µµ[\033[1;32m¡ú\033[m,\033[1;32mRtn\033[m] ÇÐ»»Ä£Ê½ [\033[1;32mc\033[m] Çó¾È[\033[1;32mh\033[m]");
+		   " èŠå¤©[\033[1;32mt\033[m] å¯„ä¿¡[\033[1;32mm\033[m] é€è®¯æ¯[\033[1;32ms\033[m] åŠ ,å‡æœ‹å‹[\033[1;32mo\033[m,\033[1;32md\033[m] çœ‹è¯´æ˜Žæ¡£[\033[1;32mâ†’\033[m,\033[1;32mRtn\033[m] åˆ‡æ¢æ¨¡å¼ [\033[1;32mc\033[m] æ±‚æ•‘[\033[1;32mh\033[m]");
 }
 
 static void
@@ -290,12 +290,12 @@ print_user_info_title()
 
 	move(2, 0);
 	clrtoeol();
-	field_2 = "Ê¹ÓÃÕßêÇ³Æ";
+	field_2 = "ä½¿ç”¨è€…æ˜µç§°";
 	sprintf(title_str,
 		"\033[1;44m%s%-12.12s %-22.22s %-16.16s%c %c %-10.10s %5s\033[m\n",
-		" ±àºÅ  ", "Ê¹ÓÃÕß´úºÅ", field_2, "À´×Ô", 'P',
+		" ç¼–å·  ", "ä½¿ç”¨è€…ä»£å·", field_2, "æ¥è‡ª", 'P',
 		/*((USERPERM(currentuser, PERM_SYSOP|PERM_SEECLOAK)) ? 'C' : ' ') */
-		'M', "¶¯Ì¬", "Ê±:·Ö");
+		'M', "åŠ¨æ€", "æ—¶:åˆ†");
 	prints("%s", title_str);
 	return 0;
 }
@@ -311,7 +311,7 @@ int mode;
 			sortmode = 0;
 	} else {
 		getdata(t_lines - 1, 0,
-			"ÓÃ»§ÅÅÐò·½Ê½(A)ÆÕÍ¨ (B)×ÖÄ¸ (C)ÍøÖ· (D)¶¯Ì¬ [A]: ",
+			"ç”¨æˆ·æŽ’åºæ–¹å¼(A)æ™®é€š (B)å­—æ¯ (C)ç½‘å€ (D)åŠ¨æ€ [A]: ",
 			genbuf, 2, DOECHO, 1);
 		if (genbuf[0] == 'B' || genbuf[0] == 'b')
 			sortmode = 1;
@@ -452,7 +452,7 @@ do_userlist()
 				      (void *) cfriendname, &t2);
 			sprintf(user_info_str,
 				" %4d%2s%s%-12.12s%s %-22.22s %s%-16.16s%s%c %c %s%-10.10s\033[m %5.5s\n",
-				i + 1 + page, (override) ? "¡õ" : "",
+				i + 1 + page, (override) ? "â–¡" : "",
 				(override) ? "\033[1;32m" : "",
 				uentp->userid, (override) ? "\033[m" : "",
 				(t1.exp[0] ==
@@ -472,7 +472,7 @@ do_userlist()
 		} else
 			sprintf(user_info_str,
 				" %4d%2s%s%-12.12s%s %-22.22s %s%-16.16s%s%c %c %s%-10.10s\033[m %5.5s\n",
-				i + 1 + page, (override) ? "¡õ" : "",
+				i + 1 + page, (override) ? "â–¡" : "",
 				(override) ? "\033[1;32m" : "",
 				uentp->userid, (override) ? "\033[m" : "",
 				uentp->username,
@@ -505,11 +505,11 @@ show_userlist()
 	}
 	if (range == 0) {
 		move(2, 0);
-		prints("Ã»ÓÐÊ¹ÓÃÕß£¨ÅóÓÑ£©ÔÚÁÐ±íÖÐ...\n");
+		prints("æ²¡æœ‰ä½¿ç”¨è€…ï¼ˆæœ‹å‹ï¼‰åœ¨åˆ—è¡¨ä¸­...\n");
 		clrtobot();
 		if (friendmode) {
 			move(BBS_PAGESIZE + 3, 0);
-			if (askyn("ÊÇ·ñ×ª»»³ÉÊ¹ÓÃÕßÄ£Ê½", YEA, NA) == YEA) {
+			if (askyn("æ˜¯å¦è½¬æ¢æˆä½¿ç”¨è€…æ¨¡å¼", YEA, NA) == YEA) {
 				page = -1;
 				friendmode = NA;
 				modify_user_mode(LUSERS);
@@ -553,7 +553,7 @@ int allnum, pagenum;
 /*                        if(strcmp(currentuser->userid,user_record[allnum]->userid))
                                 return 0;*/
 		buf[0] = 0;	//add by ylsdd
-		getdata(BBS_PAGESIZE + 3, 0, "±ä»»êÇ³Æ: ", buf, NAMELEN, DOECHO,
+		getdata(BBS_PAGESIZE + 3, 0, "å˜æ¢æ˜µç§°: ", buf, NAMELEN, DOECHO,
 			NA);
 		if (buf[0] != '\0') {
 			strcpy(uinfo.username, buf);
@@ -564,7 +564,7 @@ int allnum, pagenum;
 		if (!USERPERM(currentuser, PERM_SYSOP)
 		    && strcmp(currentuser->userid, user_record[allnum]->userid))
 			return 1;
-		sprintf(buf, "ÄãÒª°Ñ %s Ìß³öÕ¾ÍâÂð",
+		sprintf(buf, "ä½ è¦æŠŠ %s è¸¢å‡ºç«™å¤–å—",
 			user_record[allnum]->userid);
 		strcpy(tempuser, user_record[allnum]->userid);
 		move(BBS_PAGESIZE + 3, 0);
@@ -572,10 +572,10 @@ int allnum, pagenum;
 			break;
 		if (!strcmp(user_record[allnum]->userid, tempuser)
 		    && kick_user(user_record[allnum]) == 1) {
-			sprintf(buf, "%s ÒÑ±»Ìß³öÕ¾Íâ",
+			sprintf(buf, "%s å·²è¢«è¸¢å‡ºç«™å¤–",
 				user_record[allnum]->userid);
 		} else {
-			sprintf(buf, "%s ÎÞ·¨Ìß³öÕ¾Íâ",
+			sprintf(buf, "%s æ— æ³•è¸¢å‡ºç«™å¤–",
 				user_record[allnum]->userid);
 		}
 		msgflag = YEA;
@@ -612,7 +612,7 @@ int allnum, pagenum;
 		if (!USERPERM(currentuser, PERM_PAGE))
 			return 1;
 		if (!canmsg(user_record[allnum])) {
-			sprintf(buf, "%s ÒÑ¾­¹Ø±ÕÑ¶Ï¢ºô½ÐÆ÷",
+			sprintf(buf, "%s å·²ç»å…³é—­è®¯æ¯å‘¼å«å™¨",
 				user_record[allnum]->userid);
 			msgflag = YEA;
 			break;
@@ -626,41 +626,41 @@ int allnum, pagenum;
 	case 'R':
 		if (ch == 'o' || ch == 'O') {
 			friendflag = YEA;
-			strcpy(desc, "ºÃÓÑ");
+			strcpy(desc, "å¥½å‹");
 		} else {
 			friendflag = NA;
-			strcpy(desc, "»µÈË");
+			strcpy(desc, "åäºº");
 		}
 		if (!strcmp("guest", currentuser->userid))
 			return 0;
-		sprintf(buf, "È·¶¨Òª°Ñ %s ¼ÓÈë%sÃûµ¥Âð",
+		sprintf(buf, "ç¡®å®šè¦æŠŠ %s åŠ å…¥%såå•å—",
 			user_record[allnum]->userid, desc);
 		move(BBS_PAGESIZE + 3, 0);
 		if (askyn(buf, NA, NA) == NA)
 			break;
 		if (addtooverride(user_record[allnum]->userid)
 		    == -1) {
-			sprintf(buf, "%s ÒÑÔÚ%sÃûµ¥",
+			sprintf(buf, "%s å·²åœ¨%såå•",
 				user_record[allnum]->userid, desc);
 		} else {
-			sprintf(buf, "%s ÁÐÈë%sÃûµ¥",
+			sprintf(buf, "%s åˆ—å…¥%såå•",
 				user_record[allnum]->userid, desc);
 		}
 		msgflag = YEA;
 		break;
 	case 'd':
 	case 'D':
-		sprintf(buf, "È·¶¨Òª°Ñ %s ´ÓºÃÓÑÃûµ¥É¾³ýÂð",
+		sprintf(buf, "ç¡®å®šè¦æŠŠ %s ä»Žå¥½å‹åå•åˆ é™¤å—",
 			user_record[allnum]->userid);
 		move(BBS_PAGESIZE + 3, 0);
 		if (askyn(buf, NA, NA) == NA)
 			break;
 		if (deleteoverride(user_record[allnum]->userid, "friends")
 		    == -1) {
-			sprintf(buf, "%s ±¾À´¾Í²»ÔÚÅóÓÑÃûµ¥ÖÐ",
+			sprintf(buf, "%s æœ¬æ¥å°±ä¸åœ¨æœ‹å‹åå•ä¸­",
 				user_record[allnum]->userid);
 		} else {
-			sprintf(buf, "%s ÒÑ´ÓÅóÓÑÃûµ¥ÒÆ³ý",
+			sprintf(buf, "%s å·²ä»Žæœ‹å‹åå•ç§»é™¤",
 				user_record[allnum]->userid);
 		}
 		msgflag = YEA;
@@ -720,7 +720,7 @@ int star, curr;
 		t_query(user_record[curr]->userid);
 		move(t_lines - 1, 0);
 		prints
-		    ("\033[0;1;37;44mÁÄÌì[\033[1;32mt\033[37m] ¼ÄÐÅ[\033[1;32mm\033[37m] ËÍÑ¶Ï¢[\033[1;32ms\033[37m] ¼Ó,¼õÅóÓÑ[\033[1;32mo\033[37m,\033[1;32md\033[37m] Ñ¡ÔñÊ¹ÓÃÕß[\033[1;32m¡ü\033[37m,\033[1;32m¡ý\033[37m] ÇÐ»»Ä£Ê½ [\033[1;32mc\033[37m] Çó¾È[\033[1;32mh\033[37m]\033[m");
+		    ("\033[0;1;37;44mèŠå¤©[\033[1;32mt\033[37m] å¯„ä¿¡[\033[1;32mm\033[37m] é€è®¯æ¯[\033[1;32ms\033[37m] åŠ ,å‡æœ‹å‹[\033[1;32mo\033[37m,\033[1;32md\033[37m] é€‰æ‹©ä½¿ç”¨è€…[\033[1;32mâ†‘\033[37m,\033[1;32mâ†“\033[37m] åˆ‡æ¢æ¨¡å¼ [\033[1;32mc\033[37m] æ±‚æ•‘[\033[1;32mh\033[37m]\033[m");
 	}
 	return 0;
 }
@@ -740,7 +740,7 @@ t_friends()
 	if (!file_isfile(buf)) {
 		move(1, 0);
 		clrtobot();
-		prints("ÄãÉÐÎ´ÀûÓÃ Info -> Override Éè¶¨ºÃÓÑÃûµ¥£¬ËùÒÔ...\n");
+		prints("ä½ å°šæœªåˆ©ç”¨ Info -> Override è®¾å®šå¥½å‹åå•ï¼Œæ‰€ä»¥...\n");
 		range = 0;
 	} else {
 		num_alcounter();
@@ -749,9 +749,9 @@ t_friends()
 	if (range == 0) {
 		move(2, 0);
 		clrtobot();
-		prints("Ä¿Ç°ÎÞºÃÓÑÉÏÏß\n");
+		prints("ç›®å‰æ— å¥½å‹ä¸Šçº¿\n");
 		move(BBS_PAGESIZE + 3, 0);
-		if (askyn("ÊÇ·ñ×ª»»³ÉÊ¹ÓÃÕßÄ£Ê½", YEA, NA) == YEA) {
+		if (askyn("æ˜¯å¦è½¬æ¢æˆä½¿ç”¨è€…æ¨¡å¼", YEA, NA) == YEA) {
 			range = num_active_users();
 			page = -1;
 			friendmode = NA;
@@ -785,7 +785,7 @@ t_users()
 	if (range == 0) {
 		move(3, 0);
 		clrtobot();
-		prints("Ä¿Ç°ÎÞÊ¹ÓÃÕßÉÏÏß\n");
+		prints("ç›®å‰æ— ä½¿ç”¨è€…ä¸Šçº¿\n");
 	}
 	update_time = 0;
 	choose(YEA, 0, print_title, deal_key, show_userlist, do_query);
@@ -985,11 +985,11 @@ struct user_info *uent;
 	int limit, hh, mm, temppid;
 
 	if (uent == NULL) {
-		strcpy(hh_mm_ss, "²»Ïê");
+		strcpy(hh_mm_ss, "ä¸è¯¦");
 		return hh_mm_ss;
 	}
 	if ((temppid = uent->pid) <= 0) {
-		strcpy(hh_mm_ss, "²»Ïê");
+		strcpy(hh_mm_ss, "ä¸è¯¦");
 		return hh_mm_ss;
 	}
 
