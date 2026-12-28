@@ -522,11 +522,42 @@ rel_changemodecolor(int mode, int color)
 
 #define ndiff(i,j) (bp[i].changed[j]==0)
 
+static int inline_saved_color = 7;
+static int inline_saved_mode = 0;
+
+static void
+screen_emit_sgr_restore(int mode, int color)
+{
+	char buf[96];
+	int n;
+	n = snprintf(buf, sizeof (buf), "\033[39;49;22;24;25;27");
+	if (mode & SCREEN_BRIGHT)
+		n += snprintf(buf + n, sizeof (buf) - n, ";1");
+	if (mode & SCREEN_LINE)
+		n += snprintf(buf + n, sizeof (buf) - n, ";4");
+	if (mode & SCREEN_BLINK)
+		n += snprintf(buf + n, sizeof (buf) - n, ";5");
+	if (mode & SCREEN_BACK)
+		n += snprintf(buf + n, sizeof (buf) - n, ";7");
+	n += snprintf(buf + n, sizeof (buf) - n, ";%d",
+		      30 + (color & 0x0f));
+	if ((color & 0xf0) == 0x80)
+		n += snprintf(buf + n, sizeof (buf) - n, ";40");
+	else
+		n += snprintf(buf + n, sizeof (buf) - n, ";%d",
+		      40 + ((color >> 4) & 0x0f));
+	if (n < (int) sizeof (buf))
+		buf[n++] = 'm';
+	output(buf, n < (int) sizeof (buf) ? n : (int) sizeof (buf));
+}
+
 void
 screen_begin_raw_inline(void)
 {
 	refresh();
 	oflush();
+	inline_saved_color = tc_color;
+	inline_saved_mode = tc_mode;
 }
 
 void
@@ -549,8 +580,9 @@ screen_end_raw_inline(int rows)
 	cur_col = 0;
 	tc_line = cur_ln;
 	tc_col = 0;
-	tc_color = 7;
-	tc_mode = 0;
+	screen_emit_sgr_restore(inline_saved_mode, inline_saved_color);
+	tc_color = inline_saved_color;
+	tc_mode = inline_saved_mode;
 }
 
 void

@@ -1,14 +1,15 @@
 /*
- * ICU based encoding conversion for ytht-ng.
+ * ICU based Simplified/Traditional conversion for ytht-ng.
  *
- * Internal strings and on-disk data are UTF-8.  Legacy Big5 terminals are
- * still supported: "gb2big" converts internal UTF-8 to Big5 for output and
- * "big2gb" converts Big5 input back to UTF-8.  The old GB2312<->Big5 tables
- * are no longer used.
+ * Internal strings and on-disk data are UTF-8 (Simplified Chinese).  The
+ * historic Big5 terminal mode is now a UTF-8 Traditional Chinese mode:
+ * "gb2big" converts internal UTF-8 to Traditional Chinese UTF-8 for output,
+ * and "big2gb" converts Traditional Chinese UTF-8 input back to Simplified
+ * UTF-8 for storage.  No Big5 byte encoding or GB<->Big5 tables are used.
  */
 #include <stdlib.h>
 #include <string.h>
-#include <unicode/ucnv.h>
+#include <unicode/utrans.h>
 #include <unicode/ustring.h>
 #include <unicode/utf8.h>
 
@@ -19,52 +20,28 @@
 #define PEND_MAX 8
 
 typedef struct {
-	UConverter *to_u;	/* Big5 bytes -> UChar */
-	UConverter *from_u;	/* UChar -> Big5 bytes */
+	UTransliterator *tr;
+	const char *name;
 	unsigned char pend[PEND_MAX];
 	int pendlen;
 	char *out;
 	size_t outcap;
 } ConvCtx;
 
-static ConvCtx ctxs[MAX_INST];
+typedef struct {
+	ConvCtx s2t;
+	ConvCtx t2s;
+} ConvPair;
+
+static ConvPair ctxs[MAX_INST];
 
 static void
-ctx_free(ConvCtx *c)
+ctx_close(ConvCtx *c)
 {
-	if (c->to_u)
-		ucnv_close(c->to_u);
-	if (c->from_u)
-		ucnv_close(c->from_u);
+	if (c->tr)
+		utrans_close(c->tr);
 	free(c->out);
 	memset(c, 0, sizeof(*c));
-}
-
-static int
-ctx_open(ConvCtx *c)
-{
-	UErrorCode err = U_ZERO_ERROR;
-	if (c->to_u && c->from_u)
-		return 0;
-	ctx_free(c);
-	c->to_u = ucnv_open("Big5", &err);
-	if (U_FAILURE(err)) {
-		ctx_free(c);
-		return -1;
-	}
-	err = U_ZERO_ERROR;
-	c->from_u = ucnv_open("Big5", &err);
-	if (U_FAILURE(err)) {
-		ctx_free(c);
-		return -1;
-	}
-	err = U_ZERO_ERROR;
-	ucnv_setToUCallBack(c->to_u, UCNV_TO_U_CALLBACK_SUBSTITUTE, NULL,
-			    NULL, NULL, &err);
-	err = U_ZERO_ERROR;
-	ucnv_setFromUCallBack(c->from_u, UCNV_FROM_U_CALLBACK_SUBSTITUTE, NULL,
-			      NULL, NULL, &err);
-	return 0;
 }
 
 static char *
@@ -81,12 +58,29 @@ ctx_reserve(ConvCtx *c, size_t need)
 	return c->out;
 }
 
+static int
+ctx_open(ConvCtx *c, const char *name)
+{
+	UChar id[64];
+	UErrorCode err = U_ZERO_ERROR;
+	if (c->tr)
+		return 0;
+	c->name = name;
+	u_uastrcpy(id, name);
+	c->tr = utrans_openU(id, -1, UTRANS_FORWARD, NULL, 0, NULL, &err);
+	if (U_FAILURE(err) || !c->tr)
+		return -1;
+	return 0;
+}
+
 void
 conv_init(void)
 {
 	int i;
-	for (i = 0; i < MAX_INST; i++)
-		ctx_free(&ctxs[i]);
+	for (i = 0; i < MAX_INST; i++) {
+		ctx_close(&ctxs[i].s2t);
+		ctx_close(&ctxs[i].t2s);
+	}
 }
 
 int
@@ -126,26 +120,18 @@ sbig2gb(char *str0, int len)
 	return 0;
 }
 
-/*
- * UTF-8 -> Big5 (kept the historic function name).
- * Handles a trailing partial UTF-8 sequence across calls and returns a
- * pointer to an internal buffer; *plen is set to the output byte count.
- */
-char *
-gb2big(char *s, int *plen, int inst)
+static char *
+ctx_convert(ConvCtx *c, const char *name, char *s, int *plen)
 {
-	ConvCtx *c;
-	int inlen, cut, i, need, u16len, blen;
+	int inlen, cut, i, need, u16len, ulen;
 	UErrorCode err;
 	unsigned char *work;
 	int wlen;
-	UChar *u16 = NULL;
+	UChar *src16 = NULL, *buf = NULL;
+	int32_t u16cap;
 	static const char *empty = "";
 
-	if (inst < 0 || inst >= MAX_INST)
-		inst = 0;
-	c = &ctxs[inst];
-	if (ctx_open(c) != 0) {
+	if (ctx_open(c, name) != 0) {
 		if (plen)
 			*plen = 0;
 		return (char *)empty;
@@ -200,158 +186,105 @@ gb2big(char *s, int *plen, int inst)
 			*plen = 0;
 		return (char *)empty;
 	}
-	u16 = malloc((u16len + 1) * sizeof(UChar));
-	if (!u16) {
+	src16 = malloc((u16len + 1) * sizeof(UChar));
+	if (!src16) {
 		free(work);
 		if (plen)
 			*plen = 0;
 		return (char *)empty;
 	}
 	err = U_ZERO_ERROR;
-	u_strFromUTF8WithSub(u16, u16len + 1, NULL, (const char *)work, cut,
+	u_strFromUTF8WithSub(src16, u16len + 1, NULL, (const char *)work, cut,
 			     0xFFFD, NULL, &err);
 	free(work);
 	if (U_FAILURE(err)) {
-		free(u16);
+		free(src16);
 		if (plen)
 			*plen = 0;
 		return (char *)empty;
 	}
-
-	err = U_ZERO_ERROR;
-	blen = ucnv_fromUChars(c->from_u, NULL, 0, u16, u16len, &err);
-	if (err != U_BUFFER_OVERFLOW_ERROR && U_FAILURE(err)) {
-		free(u16);
+	u16cap = u16len * 4 + 64;
+	buf = malloc((u16cap + 1) * sizeof(UChar));
+	if (!buf) {
+		free(src16);
 		if (plen)
 			*plen = 0;
 		return (char *)empty;
 	}
-	if (!ctx_reserve(c, (size_t)blen + 1)) {
-		free(u16);
+	for (;;) {
+		int32_t tlen = u16len, limit = u16len;
+		memcpy(buf, src16, (u16len + 1) * sizeof(UChar));
+		err = U_ZERO_ERROR;
+		utrans_transUChars(c->tr, buf, &tlen, u16cap, 0, &limit, &err);
+		if (err == U_BUFFER_OVERFLOW_ERROR) {
+			int32_t ncap = (tlen > u16cap) ? tlen : u16cap * 2;
+			UChar *nb = realloc(buf, (ncap + 64) * sizeof(UChar));
+			if (!nb)
+				break;
+			buf = nb;
+			u16cap = ncap + 64;
+			continue;
+		}
+		if (U_FAILURE(err))
+			break;
+		free(src16);
+		err = U_ZERO_ERROR;
+		ulen = 0;
+		u_strToUTF8WithSub(NULL, 0, &ulen, buf, tlen, 0xFFFD, NULL,
+				   &err);
+		if (err != U_BUFFER_OVERFLOW_ERROR && U_FAILURE(err)) {
+			free(buf);
+			if (plen)
+				*plen = 0;
+			return (char *)empty;
+		}
+		if (!ctx_reserve(c, (size_t)ulen + 1)) {
+			free(buf);
+			if (plen)
+				*plen = 0;
+			return (char *)empty;
+		}
+		err = U_ZERO_ERROR;
+		u_strToUTF8WithSub(c->out, (int)c->outcap, NULL, buf, tlen,
+				   0xFFFD, NULL, &err);
+		free(buf);
+		if (U_FAILURE(err)) {
+			if (plen)
+				*plen = 0;
+			return (char *)empty;
+		}
+		c->out[ulen] = '\0';
 		if (plen)
-			*plen = 0;
-		return (char *)empty;
+			*plen = ulen;
+		return c->out;
 	}
-	err = U_ZERO_ERROR;
-	blen = ucnv_fromUChars(c->from_u, c->out, (int)c->outcap, u16, u16len,
-			       &err);
-	free(u16);
-	if (U_FAILURE(err)) {
-		if (plen)
-			*plen = 0;
-		return (char *)empty;
-	}
-	c->out[blen] = '\0';
+	free(src16);
+	free(buf);
 	if (plen)
-		*plen = blen;
-	return c->out;
+		*plen = 0;
+	return (char *)empty;
 }
 
 /*
- * Big5 -> UTF-8 (kept the historic function name).
- * Handles a trailing Big5 lead byte across calls.
+ * Internal UTF-8 (Simplified) -> display UTF-8 (Traditional).
+ * Kept the historic function name used by io.c.
+ */
+char *
+gb2big(char *s, int *plen, int inst)
+{
+	if (inst < 0 || inst >= MAX_INST)
+		inst = 0;
+	return ctx_convert(&ctxs[inst].s2t, "Simplified-Traditional", s, plen);
+}
+
+/*
+ * Display UTF-8 (Traditional) -> internal UTF-8 (Simplified).
+ * Kept the historic function name used by io.c.
  */
 char *
 big2gb(char *s, int *plen, int inst)
 {
-	ConvCtx *c;
-	int inlen, wlen, cut, u16len, ulen;
-	UErrorCode err;
-	unsigned char *work;
-	UChar *u16 = NULL;
-	static const char *empty = "";
-
 	if (inst < 0 || inst >= MAX_INST)
 		inst = 0;
-	c = &ctxs[inst];
-	if (ctx_open(c) != 0) {
-		if (plen)
-			*plen = 0;
-		return (char *)empty;
-	}
-	inlen = plen ? *plen : 0;
-	if (inlen <= 0 && c->pendlen == 0) {
-		if (plen)
-			*plen = 0;
-		return s;
-	}
-	wlen = c->pendlen + inlen;
-	work = malloc(wlen + 1);
-	if (!work) {
-		if (plen)
-			*plen = 0;
-		return (char *)empty;
-	}
-	if (c->pendlen)
-		memcpy(work, c->pend, c->pendlen);
-	if (inlen > 0)
-		memcpy(work + c->pendlen, s, inlen);
-	c->pendlen = 0;
-
-	cut = wlen;
-	if (wlen > 0) {
-		unsigned char last = work[wlen - 1];
-		/* Big5 leads are 0x81..0xFE; trail is 0x40..0x7E or 0xA1..0xFE */
-		if (last >= 0x81 && last <= 0xFE) {
-			c->pend[0] = last;
-			c->pendlen = 1;
-			cut = wlen - 1;
-		}
-	}
-
-	err = U_ZERO_ERROR;
-	u16len = ucnv_toUChars(c->to_u, NULL, 0, (const char *)work, cut,
-			       &err);
-	if (err != U_BUFFER_OVERFLOW_ERROR && U_FAILURE(err)) {
-		free(work);
-		if (plen)
-			*plen = 0;
-		return (char *)empty;
-	}
-	u16 = malloc((u16len + 1) * sizeof(UChar));
-	if (!u16) {
-		free(work);
-		if (plen)
-			*plen = 0;
-		return (char *)empty;
-	}
-	err = U_ZERO_ERROR;
-	u16len = ucnv_toUChars(c->to_u, u16, u16len + 1, (const char *)work,
-			       cut, &err);
-	free(work);
-	if (U_FAILURE(err)) {
-		free(u16);
-		if (plen)
-			*plen = 0;
-		return (char *)empty;
-	}
-
-	err = U_ZERO_ERROR;
-	ulen = 0;
-	u_strToUTF8WithSub(NULL, 0, &ulen, u16, u16len, 0xFFFD, NULL, &err);
-	if (err != U_BUFFER_OVERFLOW_ERROR && U_FAILURE(err)) {
-		free(u16);
-		if (plen)
-			*plen = 0;
-		return (char *)empty;
-	}
-	if (!ctx_reserve(c, (size_t)ulen + 1)) {
-		free(u16);
-		if (plen)
-			*plen = 0;
-		return (char *)empty;
-	}
-	err = U_ZERO_ERROR;
-	u_strToUTF8WithSub(c->out, (int)c->outcap, NULL, u16, u16len,
-			   0xFFFD, NULL, &err);
-	free(u16);
-	if (U_FAILURE(err)) {
-		if (plen)
-			*plen = 0;
-		return (char *)empty;
-	}
-	c->out[ulen] = '\0';
-	if (plen)
-		*plen = ulen;
-	return c->out;
+	return ctx_convert(&ctxs[inst].t2s, "Traditional-Simplified", s, plen);
 }

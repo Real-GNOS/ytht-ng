@@ -59,7 +59,7 @@ const char *const user_definestr[NUMDEFINES] = {
 	"主题式看版",		/* DEF_THESIS */
 	"收到讯息等候回应或清除",	/* DEF_MSGGETKEY */
 	"汉字整字处理",		/* DEF_DELDBLCHAR */
-	"使用GB码阅读",		/* DEF_USEGB KCN 99.09.03 */
+	"使用UTF-8繁體閱讀",		/* DEF_USEGB KCN 99.09.03 */
 	"使用动态底线",		/* DEF_ANIENDLINE */
 	"初次访问版面提示进入精华区",	/* DEF_INTOANN */
 	"发表文章时暂时屏蔽MSG",	/* DEF_POSTNOMSG */

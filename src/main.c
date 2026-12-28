@@ -508,7 +508,7 @@ else sprintf(str1,"现在是 %s, 新世纪已经开始了%d秒\n",str,-dis);
 	       bbsinfo.utmpshm->maxtoday);
 	prints("\033[m试用请输入 '\033[1;36mguest\033[m', "
 	       "注册请输入 '\033[1;31mnew\033[m', "
-	       "add '.' after YourID to login for BIG5\n");
+	       "帐号后加 '.' 以 UTF-8 繁體模式登录\n");
 #ifndef SSHBBS
 	attempts = 0;
 	while (1) {

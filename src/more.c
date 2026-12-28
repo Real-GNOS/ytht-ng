@@ -960,6 +960,7 @@ mem_more(char *ptr, int size, int quit, char *keystr, char *fn, char *title)
 			return 0;
 		}
 		change = 0;
+		int redraw_full = 0;
 		while (change == 0) {
 			mem_printbotline(curr_line + 1, last_line + 1, l.total,
 					 l.line[last_line % 100] - ptr +
@@ -1082,6 +1083,18 @@ mem_more(char *ptr, int size, int quit, char *keystr, char *fn, char *title)
 					return KEY_UP;
 				change = 0;
 			}
+			if (image_mode && change != 0) {
+				int target = curr_line + change;
+				if (target < 0)
+					target = 0;
+				if (seek_MemMoreLines(&l, target) < 0) {
+					if (change > 0)
+						return 0;
+					seek_MemMoreLines(&l, curr_line);
+				}
+				redraw_full = 1;
+				break;
+			}
 			if (change == 1 && !image_mode) {
 				if (seek_MemMoreLines
 				    (&l, curr_line + t_lines - 1) >= 0) {
@@ -1119,7 +1132,8 @@ mem_more(char *ptr, int size, int quit, char *keystr, char *fn, char *title)
 				change = 0;
 			}
 		}
-		seek_MemMoreLines(&l, curr_line + change);
+		if (!redraw_full)
+			seek_MemMoreLines(&l, curr_line + change);
 	}
 }
 

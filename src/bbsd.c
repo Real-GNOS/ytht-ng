@@ -21,8 +21,8 @@
 
 #define LOAD_LIMIT
 static int myports[] = { BBS_PORT, 3456, 8001 /*, 3001, 3002, 3003 */  };
-static int big5ports[] = { BBS_BIG5_PORT /* , 3456, 3001, 3002, 3003 */  };
-int big5 = 0;
+static int tradports[] = { BBS_BIG5_PORT /* UTF-8 Traditional mode port */ };
+int tradmode = 0;
 int runtest = 0;
 
 static int mport;
@@ -81,11 +81,11 @@ int port;
 	int n;
 	struct rlimit rl;
 	char buf[80], data[80];
-	int portcount, big5portcount;
+	int portcount, tradportcount;
 	time_t now;
 
 	portcount = sizeof (myports) / sizeof (int);
-	big5portcount = sizeof (big5ports) / sizeof (int);
+	tradportcount = sizeof (tradports) / sizeof (int);
 
 	umask(007);
 
@@ -106,7 +106,7 @@ int port;
 		setuid(BBSUID);
 		mport = port;
 
-		big5 = port;
+		tradmode = (port != 0);
 		sprintf(data, "%d\tinetd -i\n", getpid());
 		cat(PID_FILE, data);
 
@@ -133,7 +133,7 @@ int port;
 	}
 
 	if (port <= 0) {
-		n = portcount + big5portcount - 1;
+		n = portcount + tradportcount - 1;
 		while (n) {
 			if (fork() == 0)
 				break;
@@ -143,8 +143,8 @@ int port;
 		if (n < portcount)
 			port = myports[n];
 		else {
-			big5 = 1;
-			port = big5ports[n - portcount];
+			tradmode = 1;
+			port = tradports[n - portcount];
 		}
 	}
 
@@ -274,20 +274,12 @@ char *hid;
 
 	get_load(cpu_load);
 	load = cpu_load[0];
-	if (big5)
-		prints
-		    ("\033[1;36mBBS 程 \033[33m(1,5,15)\033[36m だ牧キА璽颤だ\033[33m %.2f, %.2f, %.2f \033[36m(ヘ玡 = %d).\033[0m\n\r\n\r",
-		     cpu_load[0], cpu_load[1], cpu_load[2], max_load);
-	else
-		prints
-		    ("\033[1;36mBBS 最近 \033[33m(1,5,15)\033[36m 分钟的平均负荷分别为\033[33m %.2f, %.2f, %.2f \033[36m(目前上限 = %d).\033[0m\n\r",
-		     cpu_load[0], cpu_load[1], cpu_load[2], max_load);
+	prints
+	    ("\033[1;36mBBS 最近 \033[33m(1,5,15)\033[36m 分钟的平均负荷分别为\033[33m %.2f, %.2f, %.2f \033[36m(目前上限 = %d).\033[0m\n\r",
+	     cpu_load[0], cpu_load[1], cpu_load[2], max_load);
 
 	if (load < 0 || load > max_load) {
-		if (big5)
-			prints("╆簆,ヘ玡╰参璽颤筁, 叫祔ㄓ\n\r");
-		else
-			prints("很抱歉,目前系统负荷过重, 请稍后再来\n\r");
+		prints("很抱歉,目前系统负荷过重, 请稍后再来\n\r");
 		close(csock);
 		exit(-1);
 	}
@@ -306,10 +298,7 @@ char *hid;
 	sprintf(bbstest_prog_path, "%s/bin/bbstest", MY_BBS_HOME);
 
 	if (checkbansite(hid)) {
-		if (big5)
-			prints("セヘ玡ぃ舧ㄓ %s 砐拜!\r\n", hid);
-		else
-			prints("本站目前不欢迎来自 %s 访问!\r\n", hid);
+		prints("本站目前不欢迎来自 %s 访问!\r\n", hid);
 		shutdown(csock, 2);
 		close(csock);
 		exit(-1);
@@ -317,7 +306,7 @@ char *hid;
 
 	hid[16] = '\0';
 
-	if (big5) {
+	if (tradmode) {
 		if (!runtest)
 			execl(bbs_prog_path, "bbs", "e", hid, NULL);	/*调用BBS */
 		else

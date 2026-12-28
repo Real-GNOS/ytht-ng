@@ -1382,7 +1382,8 @@ kitty_print_inline_image(const char *name, const char *path, int maxcols)
 		}
 		line[o++] = 0x1b;
 		line[o++] = '[';
-		line[o++] = '0';
+		line[o++] = '3';
+		line[o++] = '9';
 		line[o++] = 'm';
 		line[o++] = '\r';
 		line[o++] = '\n';
@@ -1527,7 +1528,7 @@ igetch2()
 			ibufsize2 = 0;
 			goto igetagain2;
 		}
-		/* add by KCN for GB/BIG5 encode */
+		/* UTF-8 简体/繁體 mode conversion */
 		if (convcode) {
 			inbuf = big2gb(inbuffer2 + 1, &ibufsize2, 0);
 			if (ibufsize2 == 0) {
@@ -1648,7 +1649,7 @@ igetch()
 			ibufsize = 0;
 			goto igetagain;
 		}
-		/* add by KCN for GB/BIG5 encode */
+		/* UTF-8 简体/繁體 mode conversion */
 		if (!convcode) {
 			inbuf = inbuffer + 1;
 		} else {
