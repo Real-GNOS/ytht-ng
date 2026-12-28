@@ -1174,6 +1174,224 @@ b64_encode_chunk(const unsigned char *in, int n, char *out)
 	return o;
 }
 
+/* Unicode placeholders for inline images (Kitty graphics protocol):
+ * U+10EEEE + row/column diacritics, virtual placement U=1. */
+int kitty_inline_avail_rows = 24;
+
+static const unsigned short kitty_rowcol_diacritics[] = {
+	0x0305, 0x030D, 0x030E, 0x0310, 0x0312, 0x033D, 0x033E, 0x033F,
+	0x0346, 0x034A, 0x034B, 0x034C, 0x0350, 0x0351, 0x0352, 0x0357,
+	0x035B, 0x0363, 0x0364, 0x0365, 0x0366, 0x0367, 0x0368, 0x0369,
+	0x036A, 0x036B, 0x036C, 0x036D, 0x036E, 0x036F, 0x0483, 0x0484,
+	0x0485, 0x0486, 0x0487, 0x0592, 0x0593, 0x0594, 0x0595, 0x0597,
+	0x0598, 0x0599, 0x059C, 0x059D, 0x059E, 0x059F, 0x05A0, 0x05A1,
+	0x05A8, 0x05A9, 0x05AB, 0x05AC, 0x05AF, 0x05C4, 0x0610, 0x0611,
+	0x0612, 0x0613, 0x0614, 0x0615, 0x0616, 0x0617, 0x0657, 0x0658,
+	0x0659, 0x065A, 0x065B, 0x065D, 0x065E, 0x06D6, 0x06D7, 0x06D8,
+	0x06D9, 0x06DA, 0x06DB, 0x06DC, 0x06DF, 0x06E0, 0x06E1, 0x06E2,
+	0x06E4, 0x06E7, 0x06E8, 0x06EB, 0x06EC, 0x0730, 0x0732, 0x0733,
+	0x0735, 0x0736, 0x073A, 0x073D, 0x073F, 0x0740, 0x0741, 0x0743,
+	0x0745, 0x0747, 0x0749, 0x074A, 0x07EB, 0x07EC, 0x07ED, 0x07EE,
+	0x07EF, 0x07F0, 0x07F1, 0x07F3, 0x0816, 0x0817, 0x0818, 0x0819,
+	0x081B, 0x081C, 0x081D, 0x081E, 0x081F, 0x0820, 0x0821, 0x0822,
+	0x0823, 0x0825, 0x0826, 0x0827, 0x0829, 0x082A, 0x082B, 0x082C,
+};
+
+static void
+kitty_utf8_put(char *out, int *o, unsigned int cp)
+{
+	if (cp < 0x80) {
+		out[(*o)++] = (char) cp;
+	} else if (cp < 0x800) {
+		out[(*o)++] = (char) (0xC0 | (cp >> 6));
+		out[(*o)++] = (char) (0x80 | (cp & 0x3F));
+	} else if (cp < 0x10000) {
+		out[(*o)++] = (char) (0xE0 | (cp >> 12));
+		out[(*o)++] = (char) (0x80 | ((cp >> 6) & 0x3F));
+		out[(*o)++] = (char) (0x80 | (cp & 0x3F));
+	} else {
+		out[(*o)++] = (char) (0xF0 | (cp >> 18));
+		out[(*o)++] = (char) (0x80 | ((cp >> 12) & 0x3F));
+		out[(*o)++] = (char) (0x80 | ((cp >> 6) & 0x3F));
+		out[(*o)++] = (char) (0x80 | (cp & 0x3F));
+	}
+}
+
+static unsigned int
+kitty_inline_image_id(const char *name)
+{
+	unsigned int h = 2166136261u;
+	const unsigned char *p = (const unsigned char *) name;
+	while (*p) {
+		h ^= *p++;
+		h *= 16777619u;
+	}
+	h &= 0xFFFFFFu;
+	if (h == 0)
+		h = 1;
+	return h;
+}
+
+/* Returns 1 and sets cols/rows for a PNG; fallback dimensions otherwise. */
+static int
+kitty_inline_metrics(const char *name, const char *path, int maxcols,
+		     int *cols, int *rows, unsigned int *id)
+{
+	FILE *fp;
+	unsigned char hdr[26];
+	int iw = 0, ih = 0;
+	int c, r;
+	if (!terminal_is_kitty || maxcols < 8)
+		return 0;
+	if (maxcols > 80)
+		maxcols = 80;
+	fp = fopen(path, "rb");
+	if (fp) {
+		if (fread(hdr, 1, sizeof (hdr), fp) == sizeof (hdr) &&
+		    hdr[0] == 0x89 && hdr[1] == 'P' && hdr[2] == 'N' &&
+		    hdr[3] == 'G') {
+			iw = (hdr[16] << 24) | (hdr[17] << 16) |
+			    (hdr[18] << 8) | hdr[19];
+			ih = (hdr[20] << 24) | (hdr[21] << 16) |
+			    (hdr[22] << 8) | hdr[23];
+		}
+		fclose(fp);
+	}
+	if (iw <= 0 || ih <= 0) {
+		iw = 760;
+		ih = 440;
+	}
+	c = maxcols;
+	/* Cell is roughly twice as tall as wide. */
+	r = (c * ih + 2 * iw - 1) / (2 * iw);
+	if (r < 4)
+		r = 4;
+	if (r > 24)
+		r = 24;
+	if (kitty_inline_avail_rows < 4)
+		return 0;
+	if (r > kitty_inline_avail_rows) {
+		r = kitty_inline_avail_rows;
+		c = (int)(((long) r * 2 * iw) / ih);
+		if (c > maxcols)
+			c = maxcols;
+		if (c < 8)
+			return 0;
+		r = (c * ih + 2 * iw - 1) / (2 * iw);
+		if (r > kitty_inline_avail_rows)
+			r = kitty_inline_avail_rows;
+		if (r < 1)
+			return 0;
+	}
+	*cols = c;
+	*rows = r;
+	*id = kitty_inline_image_id(name);
+	return 1;
+}
+
+int
+kitty_inline_image_rows(const char *name, const char *path, int maxcols)
+{
+	int cols, rows;
+	unsigned int id;
+	if (!kitty_inline_metrics(name, path, maxcols, &cols, &rows, &id))
+		return 1;
+	return rows;
+}
+
+/* Transmit the image as a virtual placement (U=1, C=1, q=2) and then print
+ * rows x cols Unicode placeholder cells.  Returns number of rows printed. */
+int
+kitty_print_inline_image(const char *name, const char *path, int maxcols)
+{
+	FILE *fp;
+	long size, off = 0;
+	int cols, rows, r, c, first = 1, o;
+	unsigned int id;
+	unsigned char in[3072];
+	char b64[4200], hdr[192], frame[4500];
+	char *line;
+	int cap;
+	if (!kitty_inline_metrics(name, path, maxcols, &cols, &rows, &id))
+		return 0;
+	fp = fopen(path, "rb");
+	if (!fp)
+		return 0;
+	fseek(fp, 0, SEEK_END);
+	size = ftell(fp);
+	fseek(fp, 0, SEEK_SET);
+	if (size <= 0) {
+		fclose(fp);
+		return 0;
+	}
+	for (off = 0; off < size; ) {
+		int n = fread(in, 1, sizeof (in), fp);
+		int last, bl, hl, fl;
+		if (n <= 0)
+			break;
+		off += n;
+		last = (off >= size);
+		bl = b64_encode_chunk(in, n, b64);
+		if (first) {
+			hl = snprintf(hdr, sizeof (hdr),
+				      "a=T,f=100,t=d,q=2,U=1,C=1,c=%d,r=%d,i=%u,m=%d;",
+				      cols, rows, id, last ? 0 : 1);
+			first = 0;
+		} else {
+			hl = snprintf(hdr, sizeof (hdr), "m=%d;", last ? 0 : 1);
+		}
+		if (hl < 0)
+			hl = 0;
+		if (hl > (int) sizeof (hdr))
+			hl = sizeof (hdr);
+		fl = 0;
+		frame[fl++] = 0x1b;
+		frame[fl++] = '_';
+		frame[fl++] = 'G';
+		if (fl + hl + bl + 2 > (int) sizeof (frame))
+			hl = (int) sizeof (frame) - bl - 2 - fl;
+		if (hl < 0)
+			hl = 0;
+		memcpy(frame + fl, hdr, hl);
+		fl += hl;
+		memcpy(frame + fl, b64, bl);
+		fl += bl;
+		frame[fl++] = 0x1b;
+		frame[fl++] = '\\';
+		kitty_direct_write(frame, fl);
+	}
+	fclose(fp);
+	cap = cols * 16 + 64;
+	line = (char *) malloc(cap);
+	if (!line)
+		return 0;
+	for (r = 0; r < rows; r++) {
+		o = 0;
+		o += snprintf(line + o, cap - o, "\033[38;2;%u;%u;%um",
+			      (id >> 16) & 0xFF, (id >> 8) & 0xFF, id & 0xFF);
+		for (c = 0; c < cols; c++) {
+			/* U+10EEEE placeholder */
+			line[o++] = (char) 0xF4;
+			line[o++] = (char) 0x8E;
+			line[o++] = (char) 0xBB;
+			line[o++] = (char) 0xAE;
+			kitty_utf8_put(line, &o,
+				       kitty_rowcol_diacritics[r & 127]);
+			kitty_utf8_put(line, &o,
+				       kitty_rowcol_diacritics[c & 127]);
+		}
+		line[o++] = 0x1b;
+		line[o++] = '[';
+		line[o++] = '0';
+		line[o++] = 'm';
+		line[o++] = '\r';
+		line[o++] = '\n';
+		kitty_direct_write(line, o);
+	}
+	free(line);
+	return rows;
+}
+
 /* Send a PNG/JPEG/GIF file directly with the Kitty Graphics protocol
  * (f=100, t=d, base64 chunks <= 4096 bytes, a=T transmit-and-display). */
 void

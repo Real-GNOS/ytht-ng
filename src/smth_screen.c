@@ -523,6 +523,37 @@ rel_changemodecolor(int mode, int color)
 #define ndiff(i,j) (bp[i].changed[j]==0)
 
 void
+screen_begin_raw_inline(void)
+{
+	refresh();
+	oflush();
+}
+
+void
+screen_end_raw_inline(int rows)
+{
+	int i, y, old = cur_ln;
+	if (rows < 0)
+		rows = 0;
+	for (i = 0; i < rows; i++) {
+		y = old + i;
+		if (y >= 0 && y < scr_lns) {
+			struct screenline *slp = &big_picture[(y + roll) % scr_lns];
+			memset(slp->changed, 0, scr_cols);
+			slp->lchanged = 0;
+		}
+	}
+	cur_ln = old + rows;
+	if (cur_ln >= scr_lns)
+		cur_ln = scr_lns - 1;
+	cur_col = 0;
+	tc_line = cur_ln;
+	tc_col = 0;
+	tc_color = 7;
+	tc_mode = 0;
+}
+
+void
 refresh()
 {
 	int i, j, k, ii, p, tailcolor, tailmode;

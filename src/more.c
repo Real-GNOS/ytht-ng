@@ -28,7 +28,8 @@
 #include "edit.h"
 
 static int stuffmode = 0;
-static void show_kitty_images(char *ptr, int size);
+static int mem_last_print_rows = 1;
+static int has_img_marker(char *ptr, int size);
 static int img_marker_name(const char *ptr, int len, char *name, int namesz);
 time_t calltime = 0;
 extern int isattached;
@@ -651,7 +652,6 @@ mmap_more(char *fn, int quit, char *keystr, char *title)
 		if (mmapfile(fn, &mf) < 0)
 			MMAP_RETURN(-1);
 		retv = mem_more(mf.ptr, mf.size, quit, keystr, fn, title);
-		show_kitty_images(mf.ptr, mf.size);
 	}
 	MMAP_CATCH {
 	}
@@ -699,51 +699,10 @@ has_img_marker(char *ptr, int size)
 }
 
 static void
-show_kitty_images(char *ptr, int size)
-{
-	extern int t_lines;
-	int i = 0;
-	char iname[80], path[512];
-	if (!terminal_is_kitty || !has_img_marker(ptr, size))
-		return;
-	/* Flush the pager screen (short articles return without waiting for a
-	 * key), then give the reader a chance to finish the text before the
-	 * full-screen image viewer takes over. */
-	move(t_lines - 1, 0);
-	prints("\033[1;33m按任意键查看图片...\033[m");
-	refresh();
-	oflush();
-	igetkey();
-	while (i < size) {
-		int j = i, len;
-		while (j < size && ptr[j] != '\n')
-			j++;
-		len = j - i;
-		if (img_marker_name(ptr + i, len, iname, sizeof (iname))) {
-			snprintf(path, sizeof (path), MY_BBS_HOME "/images/%s",
-				 iname);
-			clear();
-			move(0, 0);
-			prints("\033[m图片: %s\r\n", iname);
-			kitty_clear_images();
-			refresh();
-			oflush();
-			kitty_show_image_file(path, 60);
-			oflush();
-			igetkey();
-			kitty_clear_images();
-			oflush();
-		}
-		i = (j < size) ? j + 1 : j;
-	}
-	clear();
-	refresh();
-}
-
-static void
 mem_printline(char *ptr, int len, char *fn, char ty, char *begin)
 {
 	char iname[80];
+	mem_last_print_rows = 1;
 	if (stuffmode) {
 		char buf[256];
 		memcpy(buf, ptr, (len >= 256) ? 255 : len);
@@ -753,6 +712,21 @@ mem_printline(char *ptr, int len, char *fn, char ty, char *begin)
 		return;
 	}
 	if (img_marker_name(ptr, len, iname, sizeof (iname))) {
+		if (terminal_is_kitty) {
+			extern int scr_cols;
+			char path[512];
+			int rows, maxcols;
+			maxcols = (scr_cols > 64) ? 60 : scr_cols - 2;
+			snprintf(path, sizeof (path),
+				 MY_BBS_HOME "/images/%s", iname);
+			screen_begin_raw_inline();
+			rows = kitty_print_inline_image(iname, path, maxcols);
+			if (rows > 0) {
+				screen_end_raw_inline(rows);
+				mem_last_print_rows = rows;
+				return;
+			}
+		}
 		prints("\033[36m[图片：%s]\033[m\n", iname);
 		return;
 	}
@@ -961,13 +935,17 @@ mem_more(char *ptr, int size, int quit, char *keystr, char *fn, char *title)
 
 	prints("\033[m");
 	while (1) {
+		int image_mode = terminal_is_kitty && has_img_marker(ptr, size);
+		int used_rows = 0;
 		move(0, 0);
 		clear();
 		curr_line = l.curr_line;
 		for (i = 0;;) {
+			kitty_inline_avail_rows = t_lines - 1 - used_rows;
 			mem_printline(l.curr, l.currlen, fn, l.currty, ptr);
+			used_rows += mem_last_print_rows;
 			i++;
-			if (i >= t_lines - 1)
+			if (used_rows >= t_lines - 1)
 				break;
 			if (next_MemMoreLines(&l) < 0)
 				break;
@@ -1104,7 +1082,7 @@ mem_more(char *ptr, int size, int quit, char *keystr, char *fn, char *title)
 					return KEY_UP;
 				change = 0;
 			}
-			if (change == 1) {
+			if (change == 1 && !image_mode) {
 				if (seek_MemMoreLines
 				    (&l, curr_line + t_lines - 1) >= 0) {
 					curr_line++;
@@ -1129,7 +1107,7 @@ mem_more(char *ptr, int size, int quit, char *keystr, char *fn, char *title)
 					return 0;
 				change = 0;
 			}
-			if (change == -1) {
+			if (change == -1 && !image_mode) {
 				if (seek_MemMoreLines(&l, curr_line - 1) >= 0) {
 					curr_line--;
 					last_line--;

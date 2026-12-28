@@ -61,3 +61,8 @@ int kitty_has_dropped_image(void);
 int kitty_take_dropped_image(char *out, int outsize);
 void kitty_show_image_file(const char *path, int cols);
 void kitty_clear_images(void);
+extern int kitty_inline_avail_rows;
+int kitty_inline_image_rows(const char *name, const char *path, int maxcols);
+int kitty_print_inline_image(const char *name, const char *path, int maxcols);
+void screen_begin_raw_inline(void);
+void screen_end_raw_inline(int rows);
