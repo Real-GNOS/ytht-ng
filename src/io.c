@@ -175,11 +175,22 @@ time_t now_t, last_utmp_update;
 
 int canProcessSIGALRM = 0;
 int occurredSIGALRM = 0;
+int terminal_menu_refresh_secs = 0;
 int canProcessSIGUSR2 = 0;
 int occurredSIGUSR2 = 0;
 void (*handlerSIGALRM) (int) = NULL;
 
-static void hit_alarm_clock(int sig);
+/* Terminal input modes: DECSET 1004 focus, 1000 mouse, 1006/1016 SGR encodings. */
+int terminal_focus_tracked = 0;	/* 1004 confirmed (DECRQM or CSI I/O seen) */
+int terminal_focused = 1;	/* keyboard focus state reported through 1004 */
+time_t terminal_focus_lost_at = 0;
+int terminal_sgr_pixels = 0;	/* 1016 on: pixel coords; 0: 1006 cell fallback */
+int terminal_mouse_enabled = 0;
+int terminal_mouse_x = 0, terminal_mouse_y = 0;
+static int terminal_input_modes_sent = 0;
+static int idle_timeout_override = 0;
+
+void hit_alarm_clock(int sig);
 static int telnet_machine(int ch);
 static int filter_telnet(unsigned char *s, int *len);
 static int igetch2(void);
@@ -209,7 +220,44 @@ oflush()
 	obufsize = 0;
 }
 
-static void
+static int
+idle_limit_secs(void)
+{
+	int limit = uinfo.ext_idle ? (IDLE_TIMEOUT * 3) : IDLE_TIMEOUT;
+	if (idle_timeout_override > 0)
+		limit = idle_timeout_override;
+	return limit;
+}
+
+int
+terminal_idle_next_secs(void)
+{
+	int limit = idle_limit_secs();
+	if (!currentuser || USERPERM(currentuser, PERM_NOTIMEOUT))
+		return 0x7fffffff;
+	if (started && terminal_focus_tracked) {
+		if (terminal_focused || terminal_focus_lost_at == 0)
+			return limit;
+		time_t now = time(0);
+		int left = limit - (int) (now - terminal_focus_lost_at);
+		return left > 0 ? left : 1;
+	}
+	return limit;
+}
+
+void
+bbs_schedule_idle_alarm(void)
+{
+	int next = terminal_idle_next_secs();
+	if (terminal_menu_refresh_secs > 0
+	    && terminal_menu_refresh_secs < next)
+		next = terminal_menu_refresh_secs;
+	if (next < 1)
+		next = 1;
+	alarm(next);
+}
+
+void
 hit_alarm_clock(int sig)
 {
 	if (!canProcessSIGALRM && sig) {
@@ -218,6 +266,30 @@ hit_alarm_clock(int sig)
 	}
 	if (currentuser && USERPERM(currentuser, PERM_NOTIMEOUT))
 		return;
+	if (started && terminal_focus_tracked) {
+		time_t now = time(0);
+		int limit = idle_limit_secs();
+		int elapsed;
+		/* Focused terminals are being read, not abandoned. */
+		if (terminal_focused) {
+			alarm(limit);
+			return;
+		}
+		if (terminal_focus_lost_at == 0)
+			terminal_focus_lost_at = now;
+		elapsed = (int) (now - terminal_focus_lost_at);
+		/* Dual test: 1004 says focus lost AND the dwell has lasted the limit. */
+		if (elapsed < limit) {
+			int left = limit - elapsed;
+			alarm(left > 0 ? left : 1);
+			return;
+		}
+		clear();
+		prints("Idle timeout exceeded! Booting...\n");
+		oflush();
+		kill(getpid(), SIGHUP);
+		return;
+	}
 	if (i_mode == INPUT_IDLE) {
 		clear();
 		prints("Idle timeout exceeded! Booting...\n");
@@ -225,16 +297,45 @@ hit_alarm_clock(int sig)
 		kill(getpid(), SIGHUP);
 	}
 	i_mode = INPUT_IDLE;
-	alarm(IDLE_TIMEOUT);
+	alarm(idle_limit_secs());
+}
+
+void
+bbs_idle_check_now(void)
+{
+	hit_alarm_clock(0);
+}
+
+void
+bbs_restore_idle_alarm(void)
+{
+	terminal_menu_refresh_secs = 0;
+	signal(SIGALRM, (void *) hit_alarm_clock);
+	handlerSIGALRM = hit_alarm_clock;
+	if (started && currentuser)
+		bbs_schedule_idle_alarm();
 }
 
 void
 init_alarm()
 {
+	const char *env = getenv("YTHTNG_IDLE_TIMEOUT");
+	if (env) {
+		int v = atoi(env);
+		if (v > 0)
+			idle_timeout_override = v;
+	}
 	i_mode = INPUT_IDLE;
 	signal(SIGALRM, (void *) hit_alarm_clock);
 	handlerSIGALRM = hit_alarm_clock;
-	alarm(IDLE_TIMEOUT);
+	alarm(idle_limit_secs());
+}
+
+void
+bbs_reset_idle_alarm(void)
+{
+	if (started && currentuser && !USERPERM(currentuser, PERM_NOTIMEOUT))
+		bbs_schedule_idle_alarm();
 }
 
 void
@@ -409,6 +510,45 @@ kitty_enable_after_ttype(void)
 	}
 }
 
+static int
+terminal_type_wants_input_modes(const char *t)
+{
+	if (!t || !*t)
+		return 0;
+	if (!strcasecmp(t, "dumb") || !strcasecmp(t, "unknown"))
+		return 0;
+	return !strncasecmp(t, "xterm", 5) || !strncasecmp(t, "kitty", 5)
+	    || !strncasecmp(t, "alacritty", 5) || !strncasecmp(t, "wezterm", 7)
+	    || !strncasecmp(t, "foot", 4) || !strncasecmp(t, "ghostty", 7)
+	    || !strncasecmp(t, "contour", 7) || !strncasecmp(t, "rxvt", 4)
+	    || !strncasecmp(t, "tmux", 4) || !strncasecmp(t, "screen", 6);
+}
+
+/* Enable DECSET 1004 focus tracking, mouse button/wheel reporting and SGR
+ * encoding.  1016 (SGR-Pixels) overlays 1006 (SGR cell coordinates); a terminal
+ * that does not know 1016 ignores it and stays on 1006.  DECRQM then tells us
+ * which encoding is really active, and confirms 1004 support. */
+static void
+terminal_input_modes_enable(void)
+{
+	if (terminal_input_modes_sent)
+		return;
+	terminal_input_modes_sent = 1;
+	terminal_mouse_enabled = 1;
+	kitty_send_str("\033[?1004h\033[?1000h\033[?1006h\033[?1016h");
+	kitty_send_str("\033[?1016$p\033[?1004$p");
+}
+
+void
+terminal_input_modes_disable(void)
+{
+	if (!terminal_input_modes_sent)
+		return;
+	kitty_send_str("\033[?1016l\033[?1006l\033[?1000l\033[?1004l");
+	terminal_input_modes_sent = 0;
+	terminal_mouse_enabled = 0;
+}
+
 static void
 kitty_on_terminal_type(const unsigned char *p, int len)
 {
@@ -434,6 +574,8 @@ kitty_on_terminal_type(const unsigned char *p, int len)
 		terminal_kitty_graphics = 0;
 		strsncpy(terminal_type, tmp, sizeof (terminal_type));
 	}
+	if (terminal_type_wants_input_modes(tmp))
+		terminal_input_modes_enable();
 }
 
 static void
@@ -1083,6 +1225,136 @@ osc_dispatch(void)
 	osc_len = 0;
 }
 
+static void
+terminal_sync_focus_state(void)
+{
+	uinfo.idle.focus.tracked = terminal_focus_tracked ? YEA : NA;
+	uinfo.idle.focus.focused = terminal_focused ? YEA : NA;
+	uinfo.idle.focus.lost_at = terminal_focus_lost_at;
+	if (utmpent > 0)
+		update_utmp();
+}
+
+static void
+terminal_focus_event(int focused)
+{
+	time_t now = time(0);
+	terminal_focus_tracked = 1;
+	if (focused) {
+		terminal_focused = 1;
+		terminal_focus_lost_at = 0;
+	} else {
+		if (terminal_focused || terminal_focus_lost_at == 0)
+			terminal_focus_lost_at = now;
+		terminal_focused = 0;
+	}
+	uinfo.lasttime = now;
+	now_t = now;
+	i_mode = INPUT_ACTIVE;
+	terminal_sync_focus_state();
+	if (started && currentuser &&
+	    !USERPERM(currentuser, PERM_NOTIMEOUT))
+		bbs_schedule_idle_alarm();
+}
+
+static void
+terminal_mouse_event(unsigned int cb, int x, int y)
+{
+	time_t now = time(0);
+	terminal_mouse_x = x;
+	terminal_mouse_y = y;
+	uinfo.lasttime = now;
+	now_t = now;
+	i_mode = INPUT_ACTIVE;
+	if (terminal_focus_tracked) {
+		/* Focused again implies user action; keep shared state fresh. */
+		if (utmpent > 0)
+			update_utmp();
+	}
+	(void) cb;
+}
+
+static void
+terminal_decrqm_response(int mode, int status)
+{
+	int supported = (status >= 1 && status <= 4);
+	if (mode == 1016) {
+		terminal_sgr_pixels = supported ? 1 : 0;
+		if (!supported)	/* pixel mode unsupported: stay on 1006 */
+			kitty_send_str("\033[?1006h");
+	} else if (mode == 1004) {
+		terminal_focus_tracked = supported ? 1 : 0;
+		if (!supported) {
+			terminal_focused = 1;
+			terminal_focus_lost_at = 0;
+		}
+		terminal_sync_focus_state();
+	}
+}
+
+/* Returns 0: pass through unchanged; 1: consumed; 2: wheel-up key; 3: wheel-down key. */
+static int
+terminal_csi_dispatch(const unsigned char *buf, int len)
+{
+	int i, vi, vals[3];
+	unsigned int v;
+	if (len == 3 && (buf[2] == 'I' || buf[2] == 'O')) {
+		terminal_focus_event(buf[2] == 'I');
+		return 1;
+	}
+	if (len >= 6 && buf[2] == '<' && (buf[len - 1] == 'M' || buf[len - 1] == 'm')) {
+		memset(vals, 0, sizeof (vals));
+		vi = 0;
+		v = 0;
+		for (i = 3; i < len - 1; i++) {
+			if (buf[i] >= '0' && buf[i] <= '9') {
+				v = v * 10 + (buf[i] - '0');
+				if (v > 1000000)
+					v = 1000000;
+			} else if (buf[i] == ';') {
+				if (vi < 3)
+					vals[vi++] = (int) v;
+				v = 0;
+			} else {
+				return 1;	/* malformed mouse report: eat it */
+			}
+		}
+		if (vi < 3)
+			vals[vi++] = (int) v;
+		if (vi == 3) {
+			terminal_mouse_event((unsigned int) vals[0], vals[1], vals[2]);
+			if (buf[len - 1] == 'M' && (vals[0] & 64)
+			    && !(vals[0] & 32)) {
+				int b = vals[0] & 3;
+				if (b == 0)
+					return 2;	/* wheel up -> KEY_UP */
+				if (b == 1)
+					return 3;	/* wheel down -> KEY_DOWN */
+			}
+		}
+		return 1;
+	}
+	if (len >= 5 && buf[2] == '?' && buf[len - 2] == '$' && buf[len - 1] == 'y') {
+		int mode = 0, status = 0;
+		i = 3;
+		while (i < len - 2 && buf[i] >= '0' && buf[i] <= '9')
+			mode = mode * 10 + (buf[i++] - '0');
+		if (i < len - 2 && buf[i] == ';') {
+			i++;
+			while (i < len - 2 && buf[i] >= '0' && buf[i] <= '9')
+				status = status * 10 + (buf[i++] - '0');
+		}
+		if (mode > 0)
+			terminal_decrqm_response(mode, status);
+		return 1;
+	}
+	return 0;
+}
+
+static unsigned char term_csi[128];
+static int term_csi_len = 0;
+static int term_csi_active = 0;
+
 static int
 filter_telnet(unsigned char *s, int *len)
 {
@@ -1094,6 +1366,27 @@ filter_telnet(unsigned char *s, int *len)
 			if (ch == IAC) {
 				*p2++ = IAC;
 				newlen++;
+			}
+			continue;
+		}
+		if (term_csi_active) {
+			if (term_csi_len < (int) sizeof (term_csi))
+				term_csi[term_csi_len++] = *p1;
+			if (*p1 >= 0x40 && *p1 <= 0x7e) {
+				int act = terminal_csi_dispatch(term_csi,
+							       term_csi_len);
+				if (act == 0) {
+					memcpy(p2, term_csi, term_csi_len);
+					p2 += term_csi_len;
+					newlen += term_csi_len;
+				} else if (act >= 2) {
+					*p2++ = 0x1b;
+					*p2++ = '[';
+					*p2++ = (act == 2) ? 'A' : 'B';
+					newlen += 3;
+				}
+				term_csi_active = 0;
+				term_csi_len = 0;
 			}
 			continue;
 		}
@@ -1128,6 +1421,14 @@ filter_telnet(unsigned char *s, int *len)
 		if (*p1 == 0x1b && p1 + 1 < pend && p1[1] == ']') {
 			osc_state = 1;
 			osc_len = 0;
+			p1++;
+			continue;
+		}
+		if (*p1 == 0x1b && p1 + 1 < pend && p1[1] == '[') {
+			term_csi[0] = 0x1b;
+			term_csi[1] = '[';
+			term_csi_len = 2;
+			term_csi_active = 1;
 			p1++;
 			continue;
 		}
@@ -2461,7 +2762,7 @@ switchSIGALRM(int on)
 		sigprocmask(SIG_BLOCK, &set, &oldset);
 		sigaction(SIGALRM, NULL, &oldact);
 		if (handlerSIGALRM && handlerSIGALRM == oldact.sa_handler)
-			handlerSIGALRM(0);
+			handlerSIGALRM(1);
 		sigprocmask(SIG_SETMASK, &oldset, NULL);
 		occurredSIGALRM = 0;
 	}

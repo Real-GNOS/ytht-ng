@@ -272,27 +272,37 @@ check_calltime()
 void
 R_monitor(int sig)
 {
-
-	if (!USERDEFINE(currentuser, DEF_ACBOARD)
-	    && !USERDEFINE(currentuser, DEF_ENDLINE))
-		return;
-
-	if (uinfo.mode != MMENU)
-		return;
+	int from_alarm = (sig != 0);
 
 	if (!canProcessSIGALRM && sig) {
 		occurredSIGALRM = 1;
 		handlerSIGALRM = R_monitor;
 		return;
 	}
+
+	if (!USERDEFINE(currentuser, DEF_ACBOARD)
+	    && !USERDEFINE(currentuser, DEF_ENDLINE))
+		return;
+
+	/* The active-board refresh shares SIGALRM with the idle timeout.
+	 * If we are no longer in a menu, hand the timer back to idle logic. */
+	if (uinfo.mode != MMENU || !currentuser) {
+		if (from_alarm)
+			bbs_idle_check_now();
+		bbs_restore_idle_alarm();
+		return;
+	}
+
 	alarm(0);
 	signal(SIGALRM, R_monitor);
+	handlerSIGALRM = R_monitor;
+	terminal_menu_refresh_secs =
+	    USERDEFINE(currentuser, DEF_ACBOARD) ? 10 : 60;
 	netty_more();
 	printacbar();
-	if (!USERDEFINE(currentuser, DEF_ACBOARD))
-		alarm(60);
-	else
-		alarm(10);
+	if (from_alarm)
+		bbs_idle_check_now();
+	bbs_schedule_idle_alarm();
 }
 
 static int

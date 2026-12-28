@@ -1004,7 +1004,8 @@ struct user_info *uent;
 	else
 		limit = IDLE_TIMEOUT;
 
-	if ((diff > limit) && (diff < 86400 * 5))
+	if ((diff > limit) && (diff < 86400 * 5)
+	    && user_idle_expired(uent, now_t))
 		/* kill( uent->pid, SIGHUP ); */
 		kill(temppid, SIGHUP);	/*by ylsdd, so do to avoid kill(0 or -1, SIGXXX), */
 #endif

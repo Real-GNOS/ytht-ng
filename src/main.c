@@ -277,6 +277,7 @@ void
 do_abort_bbs()
 {
 	time_t stay;
+	terminal_input_modes_disable();
 	if (!started)
 		return;
 
@@ -735,6 +736,7 @@ user_login()
 	tracelog("%s enter %s", currentuser->userid, realfromhost);
 	u_enter();
 	started = 1;
+	bbs_reset_idle_alarm();
 	if (!currentuser->dieday && USERDEFINE(currentuser, DEF_SEESTATINLOG)) {
 #ifdef USE_NOTEPAD
 		notepad_init();

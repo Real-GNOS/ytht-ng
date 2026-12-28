@@ -45,7 +45,15 @@ struct user_info {		/* Structure used in UTMP file */
 	int clubrights[CLUB_SIZE];
 	unsigned long fromIP; 	//The IP address from where the user connected
 	time_t nouse4;	//Added by ylsdd for www use
-	char nouse2[12];
+	/* Reuses the original 12-byte reserved tail (same struct layout/ABI). */
+	union {
+		char nouse2[12];
+		struct {
+			time_t lost_at;	/* when keyboard focus was lost (DECSET 1004) */
+			short tracked;	/* terminal confirmed 1004 focus tracking */
+			short focused;	/* YEA while the terminal has keyboard focus */
+		} focus;
+	} idle;
 	unsigned friend[MAXFRIENDS];
 	unsigned reject[MAXREJECTS];
 	struct wwwsession wwwinfo;
@@ -53,4 +61,5 @@ struct user_info {		/* Structure used in UTMP file */
 };
 int isreject(struct user_info *uentp, struct user_info *reader);
 unsigned int utmp_iphash(char *fromhost);
+int user_idle_expired(const struct user_info *u, time_t now);
 #endif

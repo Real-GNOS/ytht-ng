@@ -458,6 +458,37 @@ remove_uindex(int uid, int utmpent)
 	}
 }
 
+int
+user_idle_expired(const struct user_info *u, time_t now)
+{
+	time_t limit;
+	const char *env;
+
+	limit = u->ext_idle ? (time_t) IDLE_TIMEOUT * 3 : (time_t) IDLE_TIMEOUT;
+	env = getenv("YTHTNG_IDLE_TIMEOUT");
+	if (env) {
+		int v = atoi(env);
+		if (v > 0)
+			limit = v;
+	}
+	/* Original rule: no action for longer than the idle limit. */
+	if (now - u->lasttime <= limit)
+		return 0;
+	/*
+	 * With DECSET 1004 focus tracking confirmed for this terminal, kicking
+	 * out needs both: the terminal lost keyboard focus, and that unfocused
+	 * dwell itself lasted past the limit. A focused reader is not idle.
+	 */
+	if (u->idle.focus.tracked) {
+		if (u->idle.focus.focused != 0)
+			return 0;
+		if (u->idle.focus.lost_at == 0 ||
+		    now - u->idle.focus.lost_at <= limit)
+			return 0;
+	}
+	return 1;
+}
+
 static void
 utmp_kickidle()
 {
@@ -484,14 +515,11 @@ utmp_kickidle()
 			continue;
 		if (pid > 1 && kill(pid, 0) == 0) {	//如果进程存在
 #ifdef DOTIMEOUT
-			if (now - uentp->lasttime >
-			    ((uentp->ext_idle) ? IDLE_TIMEOUT *
-			     3 : IDLE_TIMEOUT)) {
+			if (user_idle_expired(uentp, now))
 				kill(pid, SIGHUP);
-			}
 			continue;
-		}
 #endif
+		}
 		if (!strcasecmp(uentp->userid, "guest")
 		    && uentp->pid == 1) {
 			u = &(binfo->utmpshm->uinfo[n]);
