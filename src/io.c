@@ -1237,6 +1237,14 @@ kitty_show_image_file(const char *path, int cols)
 	fclose(fp);
 }
 
+void
+kitty_clear_images(void)
+{
+	static const char seq[] = "\033_Ga=d,d=A\033\\";
+	if (terminal_is_kitty)
+		kitty_direct_write((char *) seq, sizeof (seq) - 1);
+}
+
 static int
 igetch2()
 {

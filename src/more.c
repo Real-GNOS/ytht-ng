@@ -725,11 +725,14 @@ show_kitty_images(char *ptr, int size)
 			clear();
 			move(0, 0);
 			prints("\033[m图片: %s\r\n", iname);
+			kitty_clear_images();
 			refresh();
 			oflush();
 			kitty_show_image_file(path, 60);
 			oflush();
 			igetkey();
+			kitty_clear_images();
+			oflush();
 		}
 		i = (j < size) ? j + 1 : j;
 	}

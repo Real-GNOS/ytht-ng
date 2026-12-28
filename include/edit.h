@@ -60,3 +60,4 @@ void telnet_probe_ttype(void);
 int kitty_has_dropped_image(void);
 int kitty_take_dropped_image(char *out, int outsize);
 void kitty_show_image_file(const char *path, int cols);
+void kitty_clear_images(void);
