@@ -1,7 +1,7 @@
 ytht-ng
 =======
 
-`ytht-ng` 是 [lytsing/ytht](https://github.com/lytsing/ytht) 的现代化分叉，目标是在现代 Linux 工具链上直接编译并运行原版一塌糊涂 BBS，同时把源码与数据统一到 UTF-8。
+`ytht-ng` 是 [lytsing/ytht](https://github.com/lytsing/ytht) 的现代化分叉，负责在现代 Linux 工具链上编译并运行原版一塌糊涂 BBS，同时把源码与数据统一到 UTF-8。原上游已不再保证在现代 Linux 发行版上的编译，这部分维护由本分叉承担。
 
 主要改动：
 
@@ -9,7 +9,8 @@ ytht-ng
 - 仓库内文本文件与 BBS 数据文件由 GBK/GB18030 转为 UTF-8；二进制结构 `struct boardheader` 中的中文 `title/type` 字段改为 UTF-8 并在保持 512 字节记录大小的前提下扩宽。
 - 终端输出 UTF-8 化：`smth_screen` 单元格改为 Unicode codepoint（含宽字符双列显示），`more` 的行宽计算改为按 UTF-8 显示宽度。
 - 交互式编辑器（`src/edit.c`、`src/io.c` 的 `getdata`）使用 libicu (`unicode/utf8.h`、`unicode/uchar.h`) 处理 UTF-8 输入、光标/退格按码点移动、显示宽度与折行；`namecomplete.c` 也会完整消费非 ASCII 输入序列，避免截断半个字符。
-- `ythtlib/newconvcode.c` 改用 libicu（`libicuuc` + `libicudata`）实现 UTF-8 ↔ Big5 流式转换，替代原 GB2312/Big5 码表实现。
+- `ythtlib/newconvcode.c` 改用 libicu（`libicui18n` + `libicuuc` + `libicudata`）的转写器实现 UTF-8 简体 ↔ UTF-8 繁体模式转换，已移除原 GB2312/Big5 码表实现；繁体模式不再使用 Big5 编码。
+- Kitty 终端协议支持：TTYPE 主动探测、Kitty Keyboard、Kitty Graphics（含文章正文 Unicode placeholder 内联图片）、OSC 72 拖拽与 OSC 5113 文件传输。
 - 修复 `show_brdlist` 中 `title` 缓冲区过小导致 glibc fortify 检测到栈溢出崩溃的问题。
 
 构建（以 Debian/Ubuntu 为例，需要 `build-essential autoconf automake libtool libicu-dev`）：
@@ -22,7 +23,7 @@ make -C libythtbbs -j4
 make -C src -j4
 ```
 
-产物 `src/bbs` 为 x86-64 ELF，`ldd src/bbs` 应可见 `libicuuc.so` 与 `libicudata.so`。安装与初始化按原版流程：`sh Installbbs.sh`，然后在 BBS_HOME 下运行 `local_utl/shminit`。
+产物 `src/bbs` 为 x86-64 ELF，`ldd src/bbs` 应可见 `libicui18n.so`、`libicuuc.so` 与 `libicudata.so`。安装与初始化按原版流程：`sh Installbbs.sh`，然后在 BBS_HOME 下运行 `local_utl/shminit`。
 
 ---
 
@@ -31,7 +32,7 @@ ytht
 
 YTHT code source, a Bulletin Board System which supports SSH/telnet, http(s) to access to, fork from http://bbsdev.ytht.net 2008-08-23 version.
 
-本项目功能不做增加，仅仅维护能在新的 Linux 发行版本(CentOS、Ubuntu 等)编译通过，希望对 YTHT 代码和 BBS 感兴趣的朋友，以及希望用这个项目提高 C/C++ 开发能力的在校学生提供一些帮助。安装使用指南，请参看[wiki页面](https://github.com/lytsing/ytht/wiki)
+原上游 README 曾声称“本项目功能不做增加，仅仅维护能在新的 Linux 发行版本(CentOS、Ubuntu 等)编译通过”，但上游目前已经不再保证现代工具链下的编译。现代构建、UTF-8 中文化及后续功能维护改由 `ytht-ng` 分叉承担。安装使用指南，请参看[wiki页面](https://github.com/lytsing/ytht/wiki)
 
 原来的开发组已经停止维护，有一些分支还在继续着，生活也是一样继续着。
 
