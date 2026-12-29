@@ -285,14 +285,14 @@ hit_alarm_clock(int sig)
 			return;
 		}
 		clear();
-		prints("您长时间未操作，系统将断开连接\n");
+		prints(convcode ? "您長時間未操作，系統將斷開連接\n" : "您长时间未操作，系统将断开连接\n");
 		oflush();
 		kill(getpid(), SIGHUP);
 		return;
 	}
 	if (i_mode == INPUT_IDLE) {
 		clear();
-		prints("您长时间未操作，系统将断开连接\n");
+		prints(convcode ? "您長時間未操作，系統將斷開連接\n" : "您长时间未操作，系统将断开连接\n");
 		oflush();
 		kill(getpid(), SIGHUP);
 	}
