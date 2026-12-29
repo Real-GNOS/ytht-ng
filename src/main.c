@@ -346,8 +346,8 @@ multi_user_check()
 			scroll();
 			move(t_lines - 2, 0);
 			prints
-			    ("\033[1;33m很抱歉, 您已 Telnet Login 相同帐号%d次, "
-			     "为确保他人上站权益,\n 此连线将被取消。\033[m\n",
+			    ("\033[1;33m很抱歉, 您已 Telnet Login 相同账号%d次, "
+			     "为确保他人登录权益,\n 此连接将被取消。\033[m\n",
 			     logins);
 			refresh();
 			exit(1);
@@ -498,7 +498,7 @@ else sprintf(str1,"现在是 %s, 新世纪已经开始了%d秒\n",str,-dis);
 	n = getuptime();
 	prints("\033[1;32m欢迎光临\033[1;33m %s\033[32m ", MY_BBS_NAME);
 	prints
-	    ("目前上站人数 [\033[36m%d/%d\033[32m] WWW匿名[\033[36m%d\033[32m] ",
+	    ("目前登录人数 [\033[36m%d/%d\033[32m] WWW匿名[\033[36m%d\033[32m] ",
 	     bbsinfo.utmpshm->activeuser, MAXACTIVERUN,
 	     bbsinfo.utmpshm->wwwguestnum);
 	prints("总用户[\033[36m%d\033[32m]\n", usersum());
@@ -509,7 +509,7 @@ else sprintf(str1,"现在是 %s, 新世纪已经开始了%d秒\n",str,-dis);
 	       bbsinfo.utmpshm->maxtoday);
 	prints("\033[m试用请输入 '\033[1;36mguest\033[m', "
 	       "注册请输入 '\033[1;31mnew\033[m', "
-	       "帐号后加 '.' 以 UTF-8 繁體模式登录\n");
+	       "账号后加 '.' 以 UTF-8 繁體模式登录\n");
 #ifndef SSHBBS
 	attempts = 0;
 	while (1) {
@@ -520,7 +520,7 @@ else sprintf(str1,"现在是 %s, 新世纪已经开始了%d秒\n",str,-dis);
 		}
 		move(t_lines - 1, 0);
 		clrtoeol();
-		getdata(t_lines - 1, 0, "请输入帐号: ",
+		getdata(t_lines - 1, 0, "请输入账号: ",
 			uid, IDLEN + 1, DOECHO, YEA);
 		scroll();
 		{
@@ -556,7 +556,7 @@ else sprintf(str1,"现在是 %s, 新世纪已经开始了%d秒\n",str,-dis);
 			move(t_lines - 1, 0);
 			clrtoeol();
 			prints
-			    ("\033[1;31m错误的使用者帐号...注册新帐号输入 new\033[0m\n");
+			    ("\033[1;31m错误的用户账号...注册新账号输入 new\033[0m\n");
 			scroll();
 		} else if (strcasecmp(uid, "guest") == 0) {
 			//currentuser->userlevel = 0;
@@ -599,11 +599,11 @@ else sprintf(str1,"现在是 %s, 新世纪已经开始了%d秒\n",str,-dis);
 					move(t_lines - 2, 0);
 					clrtoeol();
 					prints
-					    ("\033[1;32m由于本帐号名称不符合帐号管理办法，已经被管理员禁止继续上站。\033[m\n");
+					    ("\033[1;32m由于本账号名称不符合账号管理办法，已经被管理员禁止继续登录。\033[m\n");
 					move(t_lines - 1, 0);
 					clrtoeol();
 					prints
-					    ("\033[1;32m请用其他帐号登录在 \033[1;36m"
+					    ("\033[1;32m请用其他账号登录在 \033[1;36m"
 					     DEFAULTBOARD
 					     "\033[1;32m 版面查询原因 \033[0m\n");
 					refresh();
@@ -759,7 +759,7 @@ user_login()
 		prints
 		    ("\033[1;36m☆ 这是您第 \033[33m%d\033[36m 次拜访本站。\n",
 		     currentuser->numlogins + 1);
-		prints("☆ 上次连线时间为 \033[33m%s\033[m",
+		prints("☆ 上次连接时间为 \033[33m%s\033[m",
 		       Ctime(currentuser->lastlogin));
 		igetkey();
 	}
@@ -916,12 +916,12 @@ chk_friend_book()
 		if (idnum != usernum || idnum <= 0)
 			continue;
 		uin = t_search(uid, NA, 1);
-		sprintf(msg, "%s 已经上站。", currentuser->userid);
+		sprintf(msg, "%s 已经登录。", currentuser->userid);
 		if (!uinfo.invisible && uin != NULL
 		    && !USERDEFINE(currentuser, DEF_NOLOGINSEND)
 		    && do_sendmsg(uin->userid, uin, msg, 2, uin->pid) == 1) {
 			prints
-			    ("\033[1m%s\033[m 找你，系统已经告诉他你上站的消息。\n",
+			    ("\033[1m%s\033[m 找你，系统已经告诉他你登录的消息。\n",
 			     uid);
 		} else
 			prints
@@ -1039,7 +1039,7 @@ char *argv[];
 		if (USERPERM(currentuser, PERM_ACCOUNTS)
 		    && file_isfile("new_register")) {
 			prints
-			    ("\033[1;33m有新使用者正在等您通过注册资料。\033[m");
+			    ("\033[1;33m有新用户正在等您通过注册资料。\033[m");
 			pressanykey();
 			clear();
 		}
@@ -1173,7 +1173,7 @@ update_endline()
 	sprintf(buf, "[\033[36m%.12s\033[33m]", currentuser->userid);
 	num_alcounter();
 	prints
-	    ("\033[1;44;33m时间:[\033[36m%16s\033[33m] 在线/朋友:[\033[36m%4d\033[33m/\033[1;36m%3d\033[33m] 状态:[\033[36m%c%c%c%c%c%c\033[33m] 使用者:%-s\033[m",
+	    ("\033[1;44;33m时间:[\033[36m%16s\033[33m] 在线/朋友:[\033[36m%4d\033[33m/\033[1;36m%3d\033[33m] 状态:[\033[36m%c%c%c%c%c%c\033[33m] 用户:%-s\033[m",
 	     ctime(&now_t), count_users, count_friends,
 	     (uinfo.pager & ALL_PAGER) ? 'P' : 'p',
 	     (uinfo.pager & FRIEND_PAGER) ? 'O' : 'o',
@@ -1335,7 +1335,7 @@ Q_Goodbye()
 			setbmstatus(0);
 	}
 	memcpy(&tmpu, currentuser, sizeof (tmpu));
-	//多窗口不重复计算上站时间. 检查now_t防止时钟变化导致负的stay
+	//多窗口不重复计算登录时间. 检查now_t防止时钟变化导致负的stay
 	if (count_uindex(usernum) == 1 && now_t > tmpu.lastlogin)
 		stay = now_t - tmpu.lastlogin;
 	else

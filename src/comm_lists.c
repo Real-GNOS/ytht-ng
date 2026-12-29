@@ -633,7 +633,7 @@ char *menu_name;
 	extern int refscreen;
 	struct smenuitem *pm;
 	struct menupos *pos;
-	char *cmdprompt = "目前选择：";
+	char *cmdprompt = "当前选择：";
 	int size, now;
 	int cmdplen, cmd, i;
 
@@ -673,6 +673,25 @@ char *menu_name;
 		prints("[%-12s]", sysconf_ptr(pm[now].name_off));
 		clrtoeol();
 		cmd = egetch();
+		if (cmd == KEY_MOUSE) {
+			int hit = -1, hitcol = -1;
+			for (i = 0; i < size; i++) {
+				if (pos[i].line == terminal_click_row
+				    && pm[i].level >= 0
+				    && USERPERM(currentuser, pm[i].level)
+				    && pos[i].col <= terminal_click_col
+				    && pos[i].col > hitcol) {
+					hit = i;
+					hitcol = pos[i].col;
+				}
+			}
+			if (hit >= 0) {
+				now = hit;
+				cmd = '\r';
+			} else {
+				cmd = 0;
+			}
+		}
 		move(pos[now].line, pos[now].col);
 		prints("  ");
 		switch (cmd) {

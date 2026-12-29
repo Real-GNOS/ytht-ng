@@ -187,7 +187,12 @@ time_t terminal_focus_lost_at = 0;
 int terminal_sgr_pixels = 0;	/* 1016 on: pixel coords; 0: 1006 cell fallback */
 int terminal_mouse_enabled = 0;
 int terminal_mouse_x = 0, terminal_mouse_y = 0;
+int terminal_click_row = 0, terminal_click_col = 0;	/* 0-based cell coordinates */
+static int terminal_cell_px_w = 0, terminal_cell_px_h = 0;
+static int terminal_window_px_w = 0, terminal_window_px_h = 0;
+static int terminal_text_cols = 0, terminal_text_rows = 0;
 static int terminal_input_modes_sent = 0;
+static void terminal_request_pixel_metrics(void);
 static int idle_timeout_override = 0;
 
 void hit_alarm_clock(int sig);
@@ -537,6 +542,14 @@ terminal_input_modes_enable(void)
 	terminal_mouse_enabled = 1;
 	kitty_send_str("\033[?1004h\033[?1000h\033[?1006h\033[?1016h");
 	kitty_send_str("\033[?1016$p\033[?1004$p");
+	terminal_request_pixel_metrics();
+}
+
+static void
+terminal_request_pixel_metrics(void)
+{
+	/* Text cell size, window pixels and text-grid size (xterm reports 4/6/8). */
+	kitty_send_str("\033[16t\033[14t\033[18t");
 }
 
 void
@@ -1331,6 +1344,72 @@ terminal_csi_dispatch(const unsigned char *buf, int len)
 				if (b == 1)
 					return 3;	/* wheel down -> KEY_DOWN */
 			}
+			/* Left button press: turn the report into a click in cell coordinates. */
+			if (buf[len - 1] == 'M' && !(vals[0] & 64)
+			    && !(vals[0] & 132) && (vals[0] & 3) == 0) {
+				int row = 0, col = 0, cw = 0, chh = 0;
+				if (terminal_sgr_pixels) {
+					cw = terminal_cell_px_w;
+					chh = terminal_cell_px_h;
+					if (cw <= 0 && terminal_window_px_w > 0
+					    && terminal_text_cols > 0)
+						cw = terminal_window_px_w / terminal_text_cols;
+					if (chh <= 0 && terminal_window_px_h > 0
+					    && terminal_text_rows > 0)
+						chh = terminal_window_px_h / terminal_text_rows;
+					if (cw <= 0 || chh <= 0) {
+						terminal_request_pixel_metrics();
+						return 1;
+					}
+					col = (vals[1] > 0 ? vals[1] - 1 : 0) / cw;
+					row = (vals[2] > 0 ? vals[2] - 1 : 0) / chh;
+				} else {
+					col = vals[1] - 1;
+					row = vals[2] - 1;
+				}
+				if (row < 0)
+					row = 0;
+				if (col < 0)
+					col = 0;
+				if (t_lines > 0 && row >= t_lines)
+					row = t_lines - 1;
+				if (t_columns > 0 && col >= t_columns)
+					col = t_columns - 1;
+				terminal_click_row = row;
+				terminal_click_col = col;
+				return 4;
+			}
+		}
+		return 1;
+	}
+	if (len >= 5 && buf[len - 1] == 't'
+	    && buf[2] >= '0' && buf[2] <= '9') {
+		int code = 0, a = 0, b = 0, vi2 = 0;
+		v = 0;
+		for (i = 2; i < len - 1; i++) {
+			if (buf[i] >= '0' && buf[i] <= '9') {
+				v = v * 10 + (buf[i] - '0');
+			} else if (buf[i] == ';') {
+				if (vi2 == 0)
+					code = (int) v;
+				else if (vi2 == 1)
+					a = (int) v;
+				v = 0;
+				vi2++;
+			} else {
+				break;
+			}
+		}
+		b = (int) v;
+		if (code == 4) {
+			terminal_window_px_h = a;
+			terminal_window_px_w = b;
+		} else if (code == 6) {
+			terminal_cell_px_h = a;
+			terminal_cell_px_w = b;
+		} else if (code == 8) {
+			terminal_text_rows = a;
+			terminal_text_cols = b;
 		}
 		return 1;
 	}
@@ -1379,6 +1458,15 @@ filter_telnet(unsigned char *s, int *len)
 					memcpy(p2, term_csi, term_csi_len);
 					p2 += term_csi_len;
 					newlen += term_csi_len;
+				} else if (act == 4) {
+					char kb[32];
+					int kn = snprintf(kb, sizeof (kb), "\033[9;%d;%d~",
+						terminal_click_row, terminal_click_col);
+					if (kn > 0 && p2 + kn <= p1 + 1) {
+						memcpy(p2, kb, kn);
+						p2 += kn;
+						newlen += kn;
+					}
 				} else if (act >= 2) {
 					*p2++ = 0x1b;
 					*p2++ = '[';
@@ -2132,6 +2220,15 @@ igetkey()
 					return KEY_UP + (ch - 'A');
 				if (ch == '~') {
 					int n = csi_first_num(csi);
+					if (n == 9) {
+						char *q1 = strchr(csi, ';');
+						char *q2 = q1 ? strchr(q1 + 1, ';') : NULL;
+						if (q1 && q2) {
+							terminal_click_row = atoi(q1 + 1);
+							terminal_click_col = atoi(q2 + 1);
+							return KEY_MOUSE;
+						}
+					}
 					if (n >= 1 && n <= 6)
 						return KEY_HOME + (n - 1);
 				}

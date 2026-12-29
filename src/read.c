@@ -420,6 +420,27 @@ i_read(int cmdmode, char *direct, int (*dotitle) (),
 		if ((ch = egetch()) == EOF)
 			break;
 		can_R_endline = 0;
+		if (ch == KEY_MOUSE) {
+			int r = terminal_click_row - 3;
+			if (r >= 0 && r < entries
+			    && locmem->top_line + r <= last_line) {
+				int target = locmem->top_line + r;
+				int reloaded = cursor_pos(locmem, target, 0);
+				if (reloaded) {
+					recbase = locmem->top_line;
+					entries = get_records(currdirect, pnt, ssize,
+							      recbase, screen_len);
+					if (entries < screen_len && numextra)
+						entries += append_extra_records(
+							cmdmode, pnt, ssize, entries,
+							screen_len, recbase);
+				}
+				mode = PARTUPDATE;
+				ch = '\r';
+			} else {
+				continue;
+			}
+		}
 		if (talkrequest) {
 			talkreply();
 			mode = FULLUPDATE;

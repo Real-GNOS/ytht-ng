@@ -256,6 +256,25 @@ static int do_select_internal(struct _select_def *conf, int key)
         return SHOW_DIRCHANGE;
     case KEY_REFRESH:
         return refresh_select(conf);
+    case KEY_MOUSE:
+        {
+            int i, best = -1, bestx = -1;
+            for (i = 0; i < conf->item_per_page
+                 && conf->page_pos + i <= conf->item_count; i++) {
+                if (conf->item_pos[i].y == terminal_click_row
+                    && conf->item_pos[i].x <= terminal_click_col
+                    && conf->item_pos[i].x > bestx) {
+                    best = i;
+                    bestx = conf->item_pos[i].x;
+                }
+            }
+            if (best < 0)
+                return SHOW_CONTINUE;
+            ret = select_change(conf, conf->page_pos + best);
+            if (ret != SHOW_CONTINUE)
+                return ret;
+            return SHOW_SELECT;
+        }
     case KEY_UP:
         return select_change(conf, conf->pos - 1);
     case KEY_DOWN:

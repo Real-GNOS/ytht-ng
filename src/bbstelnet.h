@@ -158,6 +158,8 @@ extern sigjmp_buf bus_jump;
 #define KEY_END         0x0204
 #define KEY_PGUP        0x0205
 #define KEY_PGDN        0x0206
+#define KEY_MOUSE       0x0207
+extern int terminal_click_row, terminal_click_col;
 #endif
 
 #define Ctrl(c)         ( c & 037 )

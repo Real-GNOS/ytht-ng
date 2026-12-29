@@ -486,7 +486,7 @@ const struct sectree *sec;
 	if (clsflag) {
 		clear();
 		docmdtitle(title,
-			   "  \033[m主选单[\033[1;32m←\033[m,\033[1;32me\033[m] 阅读[\033[1;32m→\033[m,\033[1;32mRtn\033[m] 选择[\033[1;32m↑\033[m,\033[1;32m↓\033[m] 列出[\033[1;32my\033[m] 排序[\033[1;32ms\033[m] 搜寻[\033[1;32m/\033[m] 切换[\033[1;32mc\033[m] 求助[\033[1;32mh\033[m]\n");
+			   "  \033[m主菜单[\033[1;32m←\033[m,\033[1;32me\033[m] 阅读[\033[1;32m→\033[m,\033[1;32mRtn\033[m] 选择[\033[1;32m↑\033[m,\033[1;32m↓\033[m] 列出[\033[1;32my\033[m] 排序[\033[1;32ms\033[m] 搜索[\033[1;32m/\033[m] 切换[\033[1;32mc\033[m] 帮助[\033[1;32mh\033[m]\n");
 		prints
 		    ("\033[1;44;37m %s 讨论区名称   V 类别   %-21sS 管理员      在线   人气\033[m\n",
 		     newflag ? " 全部 未" : " 编号 未", "中  文  叙  述");
@@ -700,6 +700,16 @@ const struct sectree *sec;
 			can_R_endline = 1;
 			ch = egetch();
 			can_R_endline = 0;
+		}
+		if (ch == KEY_MOUSE) {
+			int r = terminal_click_row - 3;
+			if (r >= 0 && page + r >= 0 && page + r < brdnum + secnum) {
+				num = page + r;
+				number = -1;
+				ch = KEY_RIGHT;
+			} else {
+				ch = 0;
+			}
 		}
 		move(3 + num - page, 0);
 		prints(" ");
@@ -1007,7 +1017,7 @@ const struct sectree *sec;
 					prints
 					    ("选择一个讨论区 (英文字母大小写皆可)\n");
 					prints
-					    ("输入讨论区名 (按空白键自动搜寻): ");
+					    ("输入讨论区名 (按空格键自动搜索): ");
 					clrtoeol();
 					make_blist();
 					namecomplete((char *) NULL, bname);
@@ -1367,7 +1377,7 @@ readtitle()
 
 	showtitle(header, title);
 	prints
-	    ("离开[\033[1;32m←\033[m,\033[1;32mq\033[m] 选择[\033[1;32m↑\033[m,\033[1;32m↓\033[m] 阅读[\033[1;32m→\033[m,\033[1;32mRtn\033[m] 发表文章[\033[1;32mCtrl-P\033[m] 删文[\033[1;32md\033[m] 备忘录[\033[1;32mTAB\033[m] 求助[\033[1;32mh\033[m]\n");
+	    ("离开[\033[1;32m←\033[m,\033[1;32mq\033[m] 选择[\033[1;32m↑\033[m,\033[1;32m↓\033[m] 阅读[\033[1;32m→\033[m,\033[1;32mRtn\033[m] 发表文章[\033[1;32mCtrl-P\033[m] 删文[\033[1;32md\033[m] 备忘录[\033[1;32mTAB\033[m] 帮助[\033[1;32mh\033[m]\n");
 	switch (digestmode) {
 	case 0:
 		if (USERDEFINE(currentuser, DEF_THESIS))	/* youzi 1997.7.8 */
