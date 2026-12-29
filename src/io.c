@@ -285,14 +285,14 @@ hit_alarm_clock(int sig)
 			return;
 		}
 		clear();
-		prints("Idle timeout exceeded! Booting...\n");
+		prints("您长时间未操作，系统将断开连接\n");
 		oflush();
 		kill(getpid(), SIGHUP);
 		return;
 	}
 	if (i_mode == INPUT_IDLE) {
 		clear();
-		prints("Idle timeout exceeded! Booting...\n");
+		prints("您长时间未操作，系统将断开连接\n");
 		oflush();
 		kill(getpid(), SIGHUP);
 	}
