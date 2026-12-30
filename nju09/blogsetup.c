@@ -11,7 +11,7 @@ printLoginFormUTF8()
 	       getsenv("HTTP_HOST"), getsenv("SERVER_PORT"));
 #else
 	printf
-	    ("<form name=l accept-charset=\"gb2312\" action=bbslogin method=post target=_top>");
+	    ("<form name=l accept-charset=\"utf-8\" action=bbslogin method=post target=_top>");
 #endif
 	printf("<input type=hidden name=lastip1 value=''>"
 	       "<input type=hidden name=lastip2 value=''>"

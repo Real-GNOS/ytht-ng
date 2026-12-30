@@ -1027,6 +1027,36 @@ cache_header(time_t t, int age)
 
 int cssv;
 
+/*
+ * HTML5 baseline shared by every page.  Kept deliberately small: it only
+ * normalises typography, media and form controls, so the per-user theme
+ * stylesheets keep full control over layout.  Emitted before the theme <link>
+ * so a theme can still override anything here.
+ */
+static const char modern_base_css[] =
+	"html{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}"
+	"body{line-height:1.6}"
+	"body,input,select,textarea,button,font{font-family:-apple-system,"
+	"BlinkMacSystemFont,'Segoe UI','Noto Sans CJK SC','Noto Sans SC',"
+	"'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}"
+	"img,video{max-width:100%;height:auto}"
+	"table{border-collapse:collapse}"
+	"input,select,textarea,button{font-size:inherit}"
+	"pre,code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"
+	"'Noto Sans Mono CJK SC',monospace}"
+	"a{text-underline-offset:2px}"
+	"@media (max-width:768px){body{font-size:15px}}";
+
+static void
+html_head_open(void)
+{
+	printf("<head>\n");
+	printf("<meta charset='utf-8'>\n");
+	printf
+	    ("<meta name='viewport' content='width=device-width, initial-scale=1'>\n");
+	printf("<style>%s</style>\n", modern_base_css);
+}
+
 void
 html_header(int mode)
 {
@@ -1048,7 +1078,8 @@ html_header(int mode)
 	hasrun = 1;
 
 	printf("Content-type: text/html; charset=%s\r\n\r\n", CHARSET);
-	printf("<html>\n");
+	printf("<!DOCTYPE html>\n");
+	printf("<html lang='zh-CN'>\n");
 #if 0
 	//This doesn't work for some places!
 	printf("<!--%d;%d;%d;%d-->", thispid, sizeof (struct wwwsession),
@@ -1057,9 +1088,7 @@ html_header(int mode)
 	switch (mode) {
 	case 1:
 	case 11:		//bbsgetmsg
-		printf
-		    ("<head><meta http-equiv='Content-Type' content='text/html; charset=%s'>\n",
-		     CHARSET);
+		html_head_open();
 		printf("<link rel=stylesheet type=text/css href='%s?%d'>\n",
 		       currstyle->cssfile, cssv);
 #if 0
@@ -1072,9 +1101,7 @@ html_header(int mode)
 		printf("<script src=" BBSJS "?%d></script>\n", cssv);
 		break;
 	case 2:
-		printf
-		    ("<head><meta http-equiv=Content-Type content=\"text/html; charset=%s\">",
-		     CHARSET);
+		html_head_open();
 		printf
 		    ("<link rel='stylesheet' type='text/css' href=%s?%d>",
 		     currstyle->leftcssfile, cssv);
@@ -1084,10 +1111,8 @@ html_header(int mode)
 		//printf("<meta http-equiv=\"pragma\" content=\"no-cache\">");
 		//break;
 	case 4:
-		printf
-		    ("<head><meta http-equiv=Content-Type content=\"text/html; charset=%s\">",
-		     CHARSET);
 	default:
+		html_head_open();
 		break;
 	}
 }

@@ -9,8 +9,11 @@ bbsx_main()
 	struct stat st;
 	chm = atoi(getparm("chm"));
 	printf("Content-type: text/html; charset=%s\r\n\r\n", CHARSET);
-	printf("<html>\n");
+	printf("<!DOCTYPE html>\n<html lang='zh-CN'>\n");
 	check_msg();
+	printf("<head><meta charset='utf-8'>\n");
+	printf
+	    ("<meta name='viewport' content='width=device-width, initial-scale=1'>\n");
 	printf("<link rel=stylesheet href=/x.css>\n");
 	sprintf(BoardsFile, "%s/.BOARDS", BBSHOME);
 	fd = open(BoardsFile, O_RDONLY);

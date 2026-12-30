@@ -17,11 +17,11 @@
 
 #ifndef USEBIG5
 #define FIRST_PAGE      "/"
-#define CHARSET		"GBK"
+#define CHARSET		"UTF-8"
 #define CSSPATH		"/"
 #else
 #define FIRST_PAGE      "/" SMAGIC "/bbsindex"
-#define CHARSET		"Big5"
+#define CHARSET		"UTF-8"
 #define CSSPATH		"/big5/"
 #endif
 

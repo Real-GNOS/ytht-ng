@@ -104,11 +104,11 @@ static void
 html_header()
 {
 #ifndef USEBIG5
-	printf("Content-type: text/html; charset=gb2312\r\n\r\n");
+	printf("Content-type: text/html; charset=utf-8\r\n\r\n");
 #else
-	printf("Content-type: text/html; charset=big5\r\n\r\n");
+	printf("Content-type: text/html; charset=utf-8\r\n\r\n");
 #endif
-	printf("<HTML><head></head><body bgcolor=#f0f4f0>\n");
+	printf("<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head>\n<body bgcolor=#f0f4f0>\n");
 }
 
 static void

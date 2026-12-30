@@ -12,6 +12,7 @@
 #include <unicode/utrans.h>
 #include <unicode/ustring.h>
 #include <unicode/utf8.h>
+#include <unicode/ucnv.h>
 
 #include "ythtlib.h"
 #include "convcode.h"
@@ -287,4 +288,92 @@ big2gb(char *s, int *plen, int inst)
 	if (inst < 0 || inst >= MAX_INST)
 		inst = 0;
 	return ctx_convert(&ctxs[inst].t2s, "Traditional-Simplified", s, plen);
+}
+
+/*
+ * Legacy data guard.
+ *
+ * Everything ytht-ng writes is UTF-8, but archives carried over from the GBK
+ * era (and third party files dropped into the tree) may still hold GBK bytes.
+ * Validate strictly first: only a buffer that cannot be UTF-8 at all is handed
+ * to ICU as GB18030 (a superset of GBK), so pure UTF-8 passes through byte for
+ * byte and no data is ever rewritten on disk.
+ */
+int
+is_valid_utf8(const char *s, int len)
+{
+	const unsigned char *p = (const unsigned char *)s;
+	int i = 0, need, k;
+	unsigned int cp;
+
+	if (!s || len < 0)
+		return 0;
+	while (i < len) {
+		unsigned char c = p[i];
+		if (c < 0x80) {
+			i++;
+			continue;
+		}
+		if (c < 0xC2)	/* stray continuation byte or overlong lead */
+			return 0;
+		if (c < 0xE0) {
+			need = 1;
+			cp = c & 0x1F;
+		} else if (c < 0xF0) {
+			need = 2;
+			cp = c & 0x0F;
+		} else if (c < 0xF5) {
+			need = 3;
+			cp = c & 0x07;
+		} else {
+			return 0;
+		}
+		if (i + need >= len)
+			return 0;
+		for (k = 1; k <= need; k++) {
+			if ((p[i + k] & 0xC0) != 0x80)
+				return 0;
+			cp = (cp << 6) | (p[i + k] & 0x3F);
+		}
+		if (need == 2 && cp < 0x800)
+			return 0;
+		if (need == 3 && cp < 0x10000)
+			return 0;
+		if (cp > 0x10FFFF)
+			return 0;
+		if (cp >= 0xD800 && cp <= 0xDFFF)	/* surrogates */
+			return 0;
+		i += need + 1;
+	}
+	return 1;
+}
+
+/*
+ * Convert a non-UTF-8 (i.e. GBK/GB18030) buffer to UTF-8.  The caller owns the
+ * returned buffer; NULL means "could not convert, keep the original bytes".
+ */
+char *
+conv_to_utf8(const char *s, int len, int *outlen)
+{
+	UErrorCode err = U_ZERO_ERROR;
+	int32_t cap, n;
+	char *out;
+
+	if (outlen)
+		*outlen = 0;
+	if (!s || len <= 0)
+		return NULL;
+	cap = (int32_t)len * 4 + 16;
+	out = malloc((size_t)cap + 1);
+	if (!out)
+		return NULL;
+	n = ucnv_convert("UTF-8", "GB18030", out, cap, s, len, &err);
+	if (U_FAILURE(err) || n < 0) {
+		free(out);
+		return NULL;
+	}
+	out[n] = '\0';
+	if (outlen)
+		*outlen = (int)n;
+	return out;
 }

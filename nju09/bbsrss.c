@@ -254,7 +254,7 @@ bbsrss_showhot()
 			return -1;
 		hot_count = 0;
 		//cd = iconv_open("UTF-8", "GBK");
-		cd = iconv_open("GBK", "GBK");
+		cd = iconv_open("UTF-8", "UTF-8");
 		if (cd < 0)
 			return -1;
 		while (hot_count < HOT_LINE_MAXNUM
@@ -491,15 +491,15 @@ bbsrss_main(void)
 
 	if (strcmp(rssid, "hot") == 0) {
 		//bbsrss_header("UTF-8");
-		bbsrss_header("GBK");
+		bbsrss_header("UTF-8");
 		bbsrss_showhot();
 		return 0;
 	} else if (strcmp(rssid, "all") == 0) {
-		bbsrss_header("GBK");
+		bbsrss_header("UTF-8");
 		listallchannel();
 		return 0;
 	} else if ((x = getboard(rssid))) {
-		bbsrss_header("GBK");
+		bbsrss_header("UTF-8");
 		thread = atoi(getparm("thread"));
 		if (thread)
 			listchannel_thread(x->header.filename, thread);

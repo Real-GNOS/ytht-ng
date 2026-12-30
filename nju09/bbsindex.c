@@ -372,15 +372,13 @@ bbsindex_main()
 		return 0;
 	}
 	printf("Content-type: text/html; charset=%s\r\n\r\n", CHARSET);
-	printf
-	    ("<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" "
-	     "\"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\">");
+	printf("<!DOCTYPE html>");
+	printf("<html lang=\"zh-CN\">");
 	//<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml">
 	//printf("<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" "
 	//     "\"http://www.w3.org/TR/REC-html40/strict.dtd\">\n");
 	printf
-	    ("<html><head><meta http-equiv=\"Content-Type\" content=\"text/html; charset=%s\" />\n",
-	     CHARSET);
+	    ("<head><meta charset=\"utf-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n");
 	printf("<title>%s</title>\n", MY_BBS_NAME);
 	printf
 	    ("<style type=\"text/css\"><!--\n"

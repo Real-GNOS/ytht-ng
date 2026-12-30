@@ -555,6 +555,20 @@ mem2html(FILE * output, char *str, int size, char *filename)
 				fprintf(output, "</font>");
 			lastq = 0;
 		}
+		/*
+		 * Legacy guard: post bodies are UTF-8, but archives inherited
+		 * from the GBK era may not be.  Convert line by line so file
+		 * offsets (attachment seeks above) stay valid.
+		 */
+		if (!is_valid_utf8(ptr, len)) {
+			int cvlen = 0;
+			char *cv = conv_to_utf8(ptr, len, &cvlen);
+			if (cv) {
+				fhhprintf(output, "%.*s", cvlen, cv);
+				free(cv);
+				continue;
+			}
+		}
 		fhhprintf(output, "%.*s", len, ptr);
 	}
 	if (lastq)
