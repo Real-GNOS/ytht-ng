@@ -313,9 +313,13 @@ AC_LINK_IFELSE([AC_LANG_PROGRAM([[#include <unicode/ucnv.h>]], [[UErrorCode e = 
 LIBS="$save_LIBS"
 AC_SUBST(ICU_LIBS)
 CFLAGS="$CFLAGS -DHAVE_LIBICU"
-AC_CHECK_LIB(ghthash, ght_create, [LIBS="${LIBS} -lghthash"
-  WWW_CPPFLAGS="${WWW_CPPFLAGS} -DENABLE_GHTHASH"],
-  AC_MSG_WARN([ghthash not found; local_utl hash-table utilities will be skipped]))
+dnl libghthash: 上游自 2006 年后没有功能性更新，发行版也不再打包，
+dnl 因此 vendor 在 third_party/libghthash（MIT），编进 libytht.a，
+dnl 不再探测 / 链接系统 -lghthash。
+CPPFLAGS="$CPPFLAGS -DENABLE_GHTHASH"
+WWW_CPPFLAGS="${WWW_CPPFLAGS} -DENABLE_GHTHASH"
+AC_MSG_CHECKING([for bundled libghthash])
+AC_MSG_RESULT([yes (third_party/libghthash)])
 
 AC_CHECK_LIB(fcgi, FCGI_Accept, [WWW_LIBS="${WWW_LIBS} -lfcgi"
   WWW_CPPFLAGS="${WWW_CPPFLAGS} -DENABLE_FASTCGI"])

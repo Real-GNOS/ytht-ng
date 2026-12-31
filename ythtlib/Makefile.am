@@ -6,10 +6,14 @@ AM_CFLAGS = $(OPTI_CFLAGS) -DMY_BBS_HOME='"$(BBS_HOME)"'
 
 noinst_LIBRARIES = libytht.a
 
+# libghthash 自 2006 年起就不再更新、发行版也不再打包，改为 vendor 进仓库
+# （见 third_party/libghthash/README.md），编进 libytht.a 供 local_utl 使用。
 libytht_a_SOURCES = uudecode.c strhash.c common.c numbyte.c strop.c fileop.c \
 	strlib.c shmop.c uuencode.c net_socket.c named_socket.c crypt.c \
 	limitcpu.c timeop.c smth_filter.c mgrep.c md5.c compatible.c \
-	newconvcode.c htmlfunc.c szm.c setproctitle.c base64.c mime.c
+	newconvcode.c htmlfunc.c szm.c setproctitle.c base64.c mime.c \
+	$(top_srcdir)/third_party/libghthash/src/hash_table.c \
+	$(top_srcdir)/third_party/libghthash/src/hash_functions.c
 
 noinst_HEADERS = base64.h compatible.h convcode.h crypt.h fileop.h htmlfunc.h \
 	limitcpu.h md5.h mime.h named_socket.h net_socket.h setproctitle.h \
