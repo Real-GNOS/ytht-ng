@@ -453,6 +453,21 @@ struct boardmem *bptr;
 	return num;
 }
 
+/* 80 列时代留下的定宽列表：终端更宽时把多出来的宽度加给“版面标题”列，
+ * 否则 120 列的终端里右边仍然空着 40 列。上限受 buf[] 字节数限制。 */
+static int
+list_title_width(int base)
+{
+	int w;
+
+	if (t_columns <= 80)
+		return base;
+	w = base + (t_columns - 80);
+	if (w > base + 17)
+		w = base + 17;
+	return w;
+}
+
 static void
 show_brdlist(page, clsflag, newflag, brdnum, sec)
 int page, clsflag, newflag, brdnum;
@@ -488,8 +503,9 @@ const struct sectree *sec;
 		docmdtitle(title,
 			   "  \033[m主菜单[\033[1;32m←\033[m,\033[1;32me\033[m] 阅读[\033[1;32m→\033[m,\033[1;32mRtn\033[m] 选择[\033[1;32m↑\033[m,\033[1;32m↓\033[m] 列出[\033[1;32my\033[m] 排序[\033[1;32ms\033[m] 搜索[\033[1;32m/\033[m] 切换[\033[1;32mc\033[m] 帮助[\033[1;32mh\033[m]\n");
 		prints
-		    ("\033[1;44;37m %s 讨论区名称   V 类别   %-21sS 管理员      在线   人气\033[m\n",
-		     newflag ? " 全部 未" : " 编号 未", "中  文  叙  述");
+		    ("\033[1;44;37m %s 讨论区名称   V 类别   %-*sS 管理员      在线   人气\033[m\n",
+		     newflag ? " 全部 未" : " 编号 未", list_title_width(21),
+		     "中  文  叙  述");
 	}
 
 	if (sec && !allboard)
@@ -539,7 +555,7 @@ const struct sectree *sec;
 				bptr->header.title);
 			if (ptr->status == 'p')
 				sprintf(buf, "[只读] %s", bptr->header.title);
-			prints("%-13s%s%-28s %c %-12s%4d %6d\n", ptr->name, (ptr->flag & VOTE_FLAG) ? "\033[1;31mV\033[m" : " ", buf, ptr->status, (tmpBM[0] == '\0' ? "诚征版主中" : tmpBM), bptr->inboard, bptr->score);	//USERPERM(currentuser, PERM_POST)?ptr->status:' ',
+			prints("%-13s%s%-*s %c %-12s%4d %6d\n", ptr->name, (ptr->flag & VOTE_FLAG) ? "\033[1;31mV\033[m" : " ", list_title_width(28), buf, ptr->status, (tmpBM[0] == '\0' ? "诚征版主中" : tmpBM), bptr->inboard, bptr->score);	//USERPERM(currentuser, PERM_POST)?ptr->status:' ',
 		}
 	}
 }

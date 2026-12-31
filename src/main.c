@@ -1008,6 +1008,7 @@ char *argv[];
 	set_cpu_limit(MAXACTIVERUN / (2 * 2));	//第一个2表示两cpu,第二个是为了给点余量
 	init_tty();
 	telnet_probe_ttype();
+	telnet_sync_size();
 #ifndef SSHBBS
 	if (initbbsinfo(&bbsinfo) < 0) {
 		prints("please init shm first\n");
@@ -1173,7 +1174,7 @@ update_endline()
 	sprintf(buf, "[\033[36m%.12s\033[33m]", currentuser->userid);
 	num_alcounter();
 	prints
-	    ("\033[1;44;33m时间:[\033[36m%16s\033[33m] 在线/朋友:[\033[36m%4d\033[33m/\033[1;36m%3d\033[33m] 状态:[\033[36m%c%c%c%c%c%c\033[33m] 用户:%-s\033[m",
+	    ("\033[1;44;33m时间:[\033[36m%16s\033[33m] 在线/朋友:[\033[36m%4d\033[33m/\033[1;36m%3d\033[33m] 状态:[\033[36m%c%c%c%c%c%c\033[33m] 用户:%-s",
 	     ctime(&now_t), count_users, count_friends,
 	     (uinfo.pager & ALL_PAGER) ? 'P' : 'p',
 	     (uinfo.pager & FRIEND_PAGER) ? 'O' : 'o',
@@ -1181,6 +1182,17 @@ update_endline()
 	     (uinfo.pager & FRIENDMSG_PAGER) ? 'F' : 'f',
 	     (USERDEFINE(currentuser, DEF_MSGGETKEY)) ? 'X' : 'x',
 	     (uinfo.invisible == 1) ? 'C' : 'c', buf);
+	{
+		/* 状态栏原本只画到 80 列，宽终端右边一大块是空的，
+		 * 这里把背景色补满到终端右侧（最后一列留空防自动换行）。 */
+		int by, bx;
+		getyx(&by, &bx);
+		while (bx < t_columns - 1) {
+			prints(" ");
+			bx++;
+		}
+	}
+	prints("\033[m");
       END:
 	move(y, x);
 	return;
@@ -1192,10 +1204,18 @@ showtitle(title, mid)
 char *title, *mid;
 {
 	char buf[STRLEN], *note;
-	int spc1, spc2;
+	int spc1, spc2, half_l, half_r;
 	note = boardmargin();
-	spc1 = 39 - num_noans_chr(title) - strlen(mid) / 2;
-	spc2 = 40 - strlen(note) - strlen(mid) + strlen(mid) / 2;	//直接减strlen(mid)/2有整除问题
+	/* 原来写死 39/40 = 80 列的左右半屏，宽终端上右边那条永远停在
+	 * 第 80 列，右侧一大片空白。按 t_columns 分栏，80 列时与原值一致。 */
+	half_l = t_columns / 2 - 1;
+	half_r = t_columns / 2;
+	if (half_l < 39)
+		half_l = 39;
+	if (half_r < 40)
+		half_r = 40;
+	spc1 = half_l - num_noans_chr(title) - strlen(mid) / 2;
+	spc2 = half_r - strlen(note) - strlen(mid) + strlen(mid) / 2;	//直接减strlen(mid)/2有整除问题
 	if (spc1 < 2) {
 		spc2 -= 2 - spc1;	//ecnegrevid: 版面标题行太宽显示不好
 		spc1 = 2;

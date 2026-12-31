@@ -610,6 +610,48 @@ telnet_process_sb(void)
 	sb_opt = -1;
 }
 
+/* bbsd 在 exec 之前就发了 IAC DO NAWS / DO TTYPE，可传统实现只在用户真正
+ * 敲键时才读这些协商，于是首屏永远按 80x24 的编译期默认值排版：窗口再大，
+ * 也只在左上角画 80 列、24 行，右下留一大片空白。登录前先做一次限时探测，
+ * 把已经到达的字节收下来过一遍 filter_telnet()（里面会触发 do_naws() 重新
+ * 计算 t_lines/t_columns），纯输入字节则暂存，交给 igetch() 正常消费。 */
+static unsigned char early_input[IBUFSIZE];
+static int early_input_len = 0;
+
+void
+telnet_sync_size(void)
+{
+	fd_set fds;
+	struct timeval to;
+	int i, n, sr;
+	int was_changed = naw_changed;
+
+	if (early_input_len || naw_changed)
+		return;
+	for (i = 0; i < 8; i++) {	/* 8 * 60ms = 上限 ~480ms */
+		FD_ZERO(&fds);
+		FD_SET(0, &fds);
+		to.tv_sec = 0;
+		to.tv_usec = 60000;
+		sr = select(1, &fds, NULL, NULL, &to);
+		if (sr <= 0)
+			continue;
+		n = read(0, inbuffer + 1, IBUFSIZE);
+		if (n <= 0)
+			continue;
+		filter_telnet(inbuffer + 1, &n);
+		if (n > 0) {
+			int room = (int) sizeof (early_input) - early_input_len;
+			if (n > room)
+				n = room;
+			memcpy(early_input + early_input_len, inbuffer + 1, n);
+			early_input_len += n;
+		}
+		if (!was_changed && naw_changed)
+			break;	/* 尺寸已拿到，剩下的时间不必再等 */
+	}
+}
+
 static int
 telnet_machine(int ch)
 {
@@ -1969,6 +2011,13 @@ igetch()
 		return igetch2();
 
       igetagain:
+	if (ibufsize <= icurrchar && early_input_len > 0) {
+		memcpy(inbuffer + 1, early_input, early_input_len);
+		ibufsize = early_input_len;
+		icurrchar = 0;
+		early_input_len = 0;
+		inbuf = inbuffer + 1;
+	}
 	while ((icurrchar < ibufsize) && (inbuf[icurrchar] == 0))
 		icurrchar++;
 	if (ibufsize <= icurrchar) {

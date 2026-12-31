@@ -216,6 +216,81 @@ netty_more()
 	move(y, x);
 }
 
+/* 显示宽度：跳过 ANSI 转义序列，UTF-8 多字节字符按终端习惯计 2 列。
+ * 用于把 90 年代写死宽度的框线按 t_columns 重新排版。 */
+static int
+acbar_vwidth(const char *s)
+{
+	int w = 0;
+	unsigned char c;
+
+	while (s && *s) {
+		c = (unsigned char) *s;
+		if (c == 0x1b) {
+			s++;
+			if (*s == '[') {
+				s++;
+				while (*s && !(*s >= 0x40 && *s <= 0x7e))
+					s++;
+				if (*s)
+					s++;
+			} else if (*s) {
+				s++;
+			}
+			continue;
+		}
+		if (c < 0x80) {
+			w += 1;
+			s += 1;
+		} else if (c < 0xe0) {
+			w += 1;
+			s += 2;
+		} else if (c < 0xf0) {
+			w += 2;
+			s += 3;
+		} else {
+			w += 2;
+			s += 4;
+		}
+	}
+	return w;
+}
+
+/* 画一条铺满终端宽度的活动看版框线：
+ *   □———┤label├———□        (label 非空)
+ *   □———————————————□      (label 为空)
+ * 80 列终端上左右各留 1 列余量，避免自动换行打乱布局。
+ */
+static void
+acbar_rule(int row, const char *label)
+{
+	char buf[512];
+	int width, lw = 0, dashes, left, right, n;
+
+	width = (t_columns > 4) ? (t_columns - 2) : 78;
+	if (label && *label)
+		lw = acbar_vwidth(label);
+	dashes = width - 2 - (lw ? lw + 2 : 0);
+	if (dashes < 4)
+		dashes = 4;
+	left = (lw ? dashes / 2 : dashes);
+	right = dashes - left;
+
+	n = snprintf(buf, sizeof(buf), "\033[1;31m□");
+	while (left-- > 0 && n < (int) sizeof(buf) - 1)
+		n += snprintf(buf + n, sizeof(buf) - n, "—");
+	if (lw) {
+		n += snprintf(buf + n, sizeof(buf) - n, "┤\033[37m%s\033[31m├",
+			      label);
+		while (right-- > 0 && n < (int) sizeof(buf) - 1)
+			n += snprintf(buf + n, sizeof(buf) - n, "—");
+	}
+	n += snprintf(buf + n, sizeof(buf) - n, "□\033[m");
+	move(row, 0);
+	clrtoeol();
+	prints("%s", buf);
+}
+
 void
 printacbar()
 {
@@ -226,16 +301,11 @@ printacbar()
 	bp = getbcache("sysop");
 	if (bp == NULL)
 		return;
-	move(2, 0);
-	prints
-	    ("\033[1;31m□——————————————┤\033[37m活  动  看  版\033[31m├——————————————□ \033[m\n");
-	move(3 + MAXnettyLN, 0);
+	acbar_rule(2, "活  动  看  版");
 	if (bp->header.flag & VOTE_FLAG)
-		prints
-		    ("\033[1;31m□———————————┤\033[37m系统投票中 [ Config->Vote ] \033[31m├——————————□ \033[m\n");
+		acbar_rule(3 + MAXnettyLN, "系统投票中 [ Config->Vote ] ");
 	else
-		prints
-		    ("\033[1;31m□—————————————————————————————————————□ \033[m\n");
+		acbar_rule(3 + MAXnettyLN, NULL);
 	move(y, x);
 	refresh();
 }

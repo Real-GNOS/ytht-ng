@@ -354,6 +354,9 @@ void rscroll(void);
 void noscroll(void);
 void saveline(int line, int mode, char *buffer);
 void do_naws(int ln, int col);
+void telnet_probe_ttype(void);
+void telnet_sync_size(void);
+void terminal_input_modes_disable(void);
 /* io.c */
 void oflush(void);
 void init_alarm(void);

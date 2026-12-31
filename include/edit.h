@@ -62,6 +62,7 @@ extern int terminal_mouse_enabled;
 extern int terminal_mouse_x, terminal_mouse_y;
 extern char terminal_type[128];
 void telnet_probe_ttype(void);
+void telnet_sync_size(void);
 void terminal_input_modes_disable(void);
 int kitty_has_dropped_image(void);
 int kitty_take_dropped_image(char *out, int outsize);
