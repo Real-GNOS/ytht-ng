@@ -21,6 +21,7 @@
  *   YTHT_BBS_HOME     bbs home, holds boards/    (default cwd)
  *   YTHT_CGI_BIN      cgi-bin directory          (default <webroot>/cgi-bin)
  *   YTHT_CGI_TIMEOUT  cgi wall clock limit in ms (default 30000)
+ *   YTHT_WEB_MAGIC    url_parse() magic prefix     (default Ytht.Net)
  */
 
 const fs = require('fs');
@@ -65,6 +66,12 @@ const config = {
 	webRoot,
 	cgiBin,
 	cgiTimeout: Number(process.env.YTHT_CGI_TIMEOUT || 30000),
+	/* YTHT 的 url_parse() 只认 "/<SMAGIC>/<applet>[/...]" 这种 URL，
+	 * 所以桥在转发时必须把 SCRIPT_URL/REQUEST_URI 改写成这个形状。 */
+	magic: process.env.YTHT_WEB_MAGIC || 'Ytht.Net',
+	/* YTHT 只装一个多入口二进制 www（attach/regimage 是它的软链）。cgi-bin
+	 * 里没有对应名字时，回退到这个主程序，applet 仍由 SCRIPT_URL 决定。 */
+	mainCgi: process.env.YTHT_CGI_MAIN || 'www',
 	maxBody: 64 * 1024 * 1024,
 };
 
@@ -322,6 +329,10 @@ function cgiEnv(req, script) {
 	env.SCRIPT_FILENAME = path.join(config.cgiBin, script);
 	env.PATH_INFO = '';
 	env.QUERY_STRING = req.originalUrl.split('?')[1] || '';
+	/* nju09 的 url_parse() 读 SCRIPT_URL，退化时读 REQUEST_URI；两者都必须是
+	 * YTHT 自己的 /Ytht.Net/<applet> 形式，否则会落进"没有实现的功能"分支。 */
+	env.SCRIPT_URL = '/' + config.magic + '/' + script;
+	env.REQUEST_URI = env.SCRIPT_URL;
 	env.REMOTE_ADDR = req.ip || '';
 	env.REMOTE_PORT = String((req.socket && req.socket.remotePort) || '');
 	env.DOCUMENT_ROOT = config.webRoot;
@@ -363,8 +374,35 @@ function readBody(req) {
  * We read the header block, translate Status:/Location:/Set-Cookie, then pipe
  * the rest of stdout straight to the client.
  */
+function resolveCgiBinary(script) {
+	const direct = path.join(config.cgiBin, script);
+	try {
+		fs.accessSync(direct, fs.constants.X_OK);
+		return direct;
+	} catch (e) {
+		/* fall through to the multi-entry binary */
+	}
+	const main = path.join(config.cgiBin, config.mainCgi);
+	try {
+		fs.accessSync(main, fs.constants.X_OK);
+		return main;
+	} catch (e) {
+		return null;
+	}
+}
+
 function serveCgi(req, res, script) {
-	const binary = path.join(config.cgiBin, script);
+	const binary = resolveCgiBinary(script);
+	if (!binary) {
+		return Promise.resolve(
+			fail(
+				res,
+				502,
+				'CGI 未安装',
+				`<code>${path.join(config.cgiBin, script)}</code> 不存在，也没有可回退的 <code>${config.mainCgi}</code>。`
+			)
+		);
+	}
 
 	return readBody(req).then(
 		(body) =>

@@ -18,8 +18,21 @@ WWWLDFLAGS = $(AM_LDFLAGS)
 .PHONEY: convertEncoding
 convertEncoding:
 	$(MAKE) -C $(top_srcdir)/local_utl convertEncoding
+# proto.h is generated. Prefer cproto when installed; otherwise fall back to
+# mkproto.py, a dependency-free stand-in (python3 only). This keeps the tree
+# buildable on systems whose package repos do not ship cproto.
+PYTHON = python3
 proto.h:
-	cproto -DMAKE_PROTO -D__GNUC__ $(CFILE) $(OTHERS) $(AM_CFLAGS) $(WWWCFLAGS) $(CPPFLAGS) $(WWW_CPPFLAGS) -I$(BASEPATH)/libythtbbs -I$(BASEPATH)/ythtlib -I$(BASEPATH)/include > proto.h
+	@if command -v cproto >/dev/null 2>&1; then \
+		echo "  CPROTO   proto.h"; \
+		cproto -DMAKE_PROTO -D__GNUC__ $(CFILE) $(OTHERS) $(AM_CFLAGS) $(WWWCFLAGS) $(CPPFLAGS) $(WWW_CPPFLAGS) -I$(BASEPATH)/libythtbbs -I$(BASEPATH)/ythtlib -I$(BASEPATH)/include > proto.h; \
+	elif $(PYTHON) -c 'pass' >/dev/null 2>&1; then \
+		echo "  MKPROTO  proto.h (cproto not found, using mkproto.py)"; \
+		$(PYTHON) $(srcdir)/mkproto.py -o proto.h $(CFILE) $(OTHERS); \
+	else \
+		echo "ERROR: proto.h needs cproto or python3, neither was found" >&2; \
+		exit 1; \
+	fi
 
 BUILT_SOURCES = ythtlib convertEncoding
 
